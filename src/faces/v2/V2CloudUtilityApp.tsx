@@ -32,6 +32,7 @@ import {
   UNIFIED_PRICING,
 } from '@/shared/pricing-catalog'
 import { FaceReturnDock } from '@/shared/FaceReturnDock'
+import { DevRackStoryAnimation } from './DevRackStoryAnimation'
 import { readStoredPricingTier, writeStoredPricingTier } from '@/shared/pricing-preference'
 import { readStoredV2PlanId, writeStoredV2PlanId } from '@/shared/v2-plan-preference'
 import ErrorBoundary from '@/components/layout/ErrorBoundary'
@@ -584,9 +585,9 @@ export default function V2CloudUtilityApp() {
           tabIndex={-1}
           className="mx-auto w-[94vw] max-w-[1380px] pt-[98px] pb-[104px] focus:outline-none sm:w-[92vw] sm:pt-[68px] sm:pb-[112px]"
         >
-          {/* Hero + Sello Permanente de Autoría Directa + Estado Real de Mesa de Ingeniería (Lun–Vie 08:00–18:00 ART) */}
-          <section className="v2-enter v2-blueprint-hero mb-3.5 flex flex-col justify-between gap-3.5 rounded-xl border border-[#e2e8f0] bg-white/90 p-3.5 shadow-2xs sm:mb-4 sm:p-4 lg:flex-row lg:items-end lg:px-5">
-            <div className="max-w-3xl">
+          {/* Hero + Sello Permanente de Autoría Directa + Animación 30s Dev/Rack + CTAs */}
+          <section className="v2-enter v2-blueprint-hero mb-3.5 flex flex-col justify-between gap-4 rounded-xl border border-[#e2e8f0] bg-white/90 p-3.5 shadow-2xs sm:mb-4 sm:p-4 lg:flex-row lg:items-stretch lg:px-5">
+            <div className="flex max-w-2xl flex-col justify-between">
               <div className="mb-2.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] leading-snug font-semibold sm:px-3 sm:text-[11.5px] ${
@@ -656,36 +657,40 @@ export default function V2CloudUtilityApp() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
-              <button
-                type="button"
-                onClick={() => runLiveMatrixCheck()}
-                className="inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#cbd5e1] bg-white px-4 py-2 text-[13px] font-semibold whitespace-nowrap text-[#334155] transition-all duration-150 hover:-translate-y-[1px] hover:border-[#94a3b8] hover:text-[#0f172a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#047857] active:translate-y-0 sm:w-auto"
-              >
-                <RefreshCw
-                  className={`h-3.5 w-3.5 shrink-0 text-[#047857] ${cellState === 'checking' ? 'animate-spin' : ''}`}
-                  aria-hidden="true"
-                />
-                <span>{cellState === 'checking' ? copy.btnVerifying : copy.btnVerifyStatus}</span>
-              </button>
+            <div className="flex shrink-0 flex-col justify-between gap-3 lg:items-end">
+              <DevRackStoryAnimation lang={lang} />
 
-              <a
-                href={whatsappUrl(selectedPlan)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-md px-4 py-2 text-center text-[12.5px] font-semibold text-white shadow-xs transition-all duration-150 hover:-translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#047857] active:translate-y-0 sm:w-auto sm:px-5 sm:text-[13px] ${
-                  deskStatus?.isOpen === false
-                    ? 'bg-[#0f172a] hover:bg-[#1e293b]'
-                    : 'bg-[#047857] hover:bg-[#065f46]'
-                }`}
-              >
-                <span className="v2-mono-num">
-                  {deskStatus?.isOpen === false
-                    ? `${copy.btnReserveSlot} · ${selectedPlanCopy.name}`
-                    : `${copy.btnRequestPrefix} ${selectedPlanCopy.name} (${formatPlanPrice(selectedPlan)})`}
-                </span>
-                <ArrowRight className="h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
-              </a>
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => runLiveMatrixCheck()}
+                  className="inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#cbd5e1] bg-white px-4 py-2 text-[13px] font-semibold whitespace-nowrap text-[#334155] transition-all duration-150 hover:-translate-y-[1px] hover:border-[#94a3b8] hover:text-[#0f172a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#047857] active:translate-y-0 sm:w-auto"
+                >
+                  <RefreshCw
+                    className={`h-3.5 w-3.5 shrink-0 text-[#047857] ${cellState === 'checking' ? 'animate-spin' : ''}`}
+                    aria-hidden="true"
+                  />
+                  <span>{cellState === 'checking' ? copy.btnVerifying : copy.btnVerifyStatus}</span>
+                </button>
+
+                <a
+                  href={whatsappUrl(selectedPlan)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-md px-4 py-2 text-center text-[12.5px] font-semibold text-white shadow-xs transition-all duration-150 hover:-translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#047857] active:translate-y-0 sm:w-auto sm:px-5 sm:text-[13px] ${
+                    deskStatus?.isOpen === false
+                      ? 'bg-[#0f172a] hover:bg-[#1e293b]'
+                      : 'bg-[#047857] hover:bg-[#065f46]'
+                  }`}
+                >
+                  <span className="v2-mono-num">
+                    {deskStatus?.isOpen === false
+                      ? `${copy.btnReserveSlot} · ${selectedPlanCopy.name}`
+                      : `${copy.btnRequestPrefix} ${selectedPlanCopy.name} (${formatPlanPrice(selectedPlan)})`}
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </section>
 

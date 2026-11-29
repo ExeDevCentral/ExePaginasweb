@@ -293,6 +293,12 @@ export default function GatewayScreen() {
       </div>
 
       {/* Cabecera Editorial Minimalista */}
+      <a
+        href="#gateway-main-content"
+        className="sr-only fixed top-3 left-3 z-50 rounded-md bg-blue-500 px-3.5 py-2 text-xs font-semibold text-white shadow-lg focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-white"
+      >
+        Saltar al contenido principal
+      </a>
       <header className="relative z-20 border-b border-white/[0.08] px-5 py-4 sm:px-10">
         <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
@@ -439,7 +445,11 @@ export default function GatewayScreen() {
       </header>
 
       {/* Cuerpo Central Asimétrico — Encuadre completo en el primer vistazo (768p–1080p) */}
-      <main className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center px-5 py-6 sm:px-10 sm:py-8">
+      <main
+        id="gateway-main-content"
+        tabIndex={-1}
+        className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center px-5 py-6 focus:outline-none sm:px-10 sm:py-8"
+      >
         <div className="mb-6 max-w-3xl sm:mb-8">
           <h1 className="text-[clamp(1.85rem,3.9vw,3.35rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#f2f2ee]">
             {copy.heroBefore}{' '}
@@ -574,16 +584,19 @@ export default function GatewayScreen() {
           >
             <Link
               href="/cotizador"
-              className="text-zinc-400 transition-colors hover:text-[#f2f2ee]"
+              className="rounded-sm text-zinc-400 transition-colors hover:text-[#f2f2ee] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
             >
               /cotizador
             </Link>
-            <Link href="/tienda" className="text-zinc-400 transition-colors hover:text-[#f2f2ee]">
+            <Link
+              href="/tienda"
+              className="rounded-sm text-zinc-400 transition-colors hover:text-[#f2f2ee] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+            >
               /tienda
             </Link>
             <Link
               href="/dashboard"
-              className="text-zinc-400 transition-colors hover:text-[#f2f2ee]"
+              className="rounded-sm text-zinc-400 transition-colors hover:text-[#f2f2ee] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
             >
               /panel
             </Link>

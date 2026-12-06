@@ -1,201 +1,173 @@
 <div align="center">
 
-# ExePaginasWeb • Enterprise Cloud Ecosystem
-### *High-Throughput Multi-Tenant SaaS Platform, Reactive LLM Inference & Hexagonal Domain Kernel*
+# ExePaginasWeb
 
-[![Next.js 16](https://img.shields.io/badge/Next.js-16.3_App_Router-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![React 19](https://img.shields.io/badge/React-19.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript Strict](https://img.shields.io/badge/TypeScript-5.7_Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4.3-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Supabase RLS](https://img.shields.io/badge/Supabase-PostgreSQL_RLS-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
-[![Vitest](https://img.shields.io/badge/Vitest-183%2F183_Tests_Passing-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
-[![Playwright](https://img.shields.io/badge/Playwright-E2E_Certified-45BA4B?style=for-the-badge&logo=playwright&logoColor=white)](https://playwright.dev/)
-[![License: Proprietary](https://img.shields.io/badge/License-Proprietary_Engineering-blue.svg?style=for-the-badge)](https://exepaginasweb.com)
+### *Custom Web Systems, Cloud Platforms & Dedicated Linux Infrastructure — Est. 2025*
+
+[![Next.js 16](https://img.shields.io/badge/Next.js-16_App_Router-090d16?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React 19](https://img.shields.io/badge/React-19.3_+_Compiler-090d16?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript Strict](https://img.shields.io/badge/TypeScript-5.7_Strict-090d16?style=for-the-badge&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4.3-090d16?style=for-the-badge&logo=tailwind-css&logoColor=38B2AC)](https://tailwindcss.com/)
+[![Supabase RLS](https://img.shields.io/badge/Supabase-PostgreSQL_RLS-090d16?style=for-the-badge&logo=supabase&logoColor=3ECF8E)](https://supabase.com/)
+[![Vitest](https://img.shields.io/badge/Vitest-361_Tests_Passing-090d16?style=for-the-badge&logo=vitest&logoColor=6E9F18)](https://vitest.dev/)
+[![Playwright WCAG AA](https://img.shields.io/badge/Playwright-E2E_+_WCAG_AA-090d16?style=for-the-badge&logo=playwright&logoColor=45BA4B)](https://playwright.dev/)
 
 <p align="center">
-  <b>An enterprise cloud SaaS architecture featuring Hexagonal Domain-Driven Design (DDD), streaming LLM telemetry with automated ticket generation, cryptographic Svix HMAC webhook verification, and hardware-accelerated Delaunay triangulation shaders.</b>
+  Direct engineering platform by <b>Exequiel Echevarría</b> (Software &amp; Web Architect · Rosario, Argentina).<br/>
+  Hexagonal Domain Kernel · BigInt Monetary Precision · 7-Language i18n · Multi-Tenant Supabase RLS · CSS Craft &amp; GSAP Kinetic FX.
 </p>
-
----
 
 </div>
 
-## 1. Abstract & System Foundations
+---
 
-**ExePaginasWeb** is an enterprise-scale software-as-a-service (SaaS) and digital engineering platform architected to unify client lifecycle management, streaming generative artificial intelligence (AI SDK), billing reconciliation (PayPal SDK), and low-latency client dashboard telemetry.
+## 1. Platform Surfaces & Experience Architecture
 
-Structured under **Hexagonal Clean Architecture**, the core domain logic remains strictly isolated from framework and persistence drivers:
-- **Streaming LLM Orchestration:** Low-latency conversational streams leveraging Google Gemini and Groq engines, backed by automated client ticket indexing.
-- **Cryptographic Webhook Ingestion:** Invariant Svix SHA-256 HMAC payload verification preventing replay and forged injection attacks.
-- **Delaunay Geometric Shaders:** WebGL computational geometry (`delaunator`, `three`) delivering hardware-accelerated interactive topology fields.
+ExePaginasWeb runs a **dual-reading public experience** paired with dedicated operational portals:
 
-```
+| Route | Experience | Highlights |
+| :--- | :--- | :--- |
+| **`/`** | **Editorial Gateway** | Auto-detecting 7-language entry threshold (`es`, `en`, `pt-BR`, `de`, `fr`, `ar`, `zh-CN`) with persistent view preference and keyboard navigation (`[1]` / `[2]`). |
+| **`/classic`** | **Interactive Studio** | Full studio walkthrough: `OptimusScaleHero`, live product monitor, executive **Ownership vs. Subscription** `BigInt` workstation (reactive 36-month SVG curve, `HTTP 402` cut simulator, seam-locked laser circuit, 4-axis CLI X-ray), production portfolio, and direct engineering intake. |
+| **`/v2`** | **Direct Matrix & Pricing** | High-clarity architectural spec sheet: 12-column panoramic PyME → Custom Code → Deploy scene, 5 synchronized plan cards, Stretchy Pill 3-tier currency switcher (`ARS PyME` / `USD -31%` / `Global USD`), live `<KineticNumber>` pricing, and 1-click technical brief export. |
+| **`/linux`** | **Linux Infrastructure Console** | Interactive OS operations portal (zero wall-of-text): 4 modular `<SpotlightCard>` hardware services (`POS Quiosco 4.5s`, `Rescate Flota 480 MB`, `Nodo LAN SQL 0.4ms`, `Guardia & Live USB 3 min`), live subsystem telemetry, TCO fleet savings calculator, and Kernel 6.12-LTS benchmark/TTY inspector. |
+| **`/dashboard`** | **Unified Operations Cockpit** | Multi-tenant client & admin workspace with GSAP kinetic water-cascade transitions, aligned stretchy sidebar navigation, invoices & payments, SLA tickets, Linux fleet status, and editorial studio. |
+| **`/cotizador` · `/tienda` · `/demos` · `/portafolio`** | **Commercial & Interactive Modules** | Interactive project quoter (`BigInt`), subscription store with PayPal & CBU flows, live operational demos, and production case studies. |
+
+---
+
+## 2. Clean Hexagonal Architecture & Layer Boundaries
+
+Import boundaries are enforced automatically on every commit and CI run via `scripts/audit-imports.mjs`:
+
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
-│                        EDGE ADAPTERS & INGESTION                       │
-│  [Next.js App Router] ──► [Cryptographic Svix Verifier] ──► [Edge Guard]│
+│              NEXT.JS 16 APP ROUTER · EDGE & API ADAPTERS               │
+│   app/api/* (AI Streaming · Contact · Svix HMAC Webhooks · PayPal)     │
 └──────────────────────────────────┬─────────────────────────────────────┘
                                    │
                                    ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│                 HEXAGONAL DOMAIN KERNEL (CLEAN ARCHITECTURE)           │
-│    • Domain Ports: IAuthRepository, ITenantRepository, IClientRepository│
-│    • Pure Entities: Immutable Value Objects, Strict Invariant Checks   │
-│    • Zero External Coupling: Independent of Database Drivers or UI     │
+│               HEXAGONAL DOMAIN KERNEL (`src/core/domain/`)             │
+│   • Pure TypeScript — zero imports from React, Next, Supabase, or UI   │
+│   • Financial Engine (`BigInt` arithmetic), Auth ACLs, Tenant Rules,   │
+│     Reservations Collision, Onboarding & Editorial Linter              │
 └──────────────────────────────────┬─────────────────────────────────────┘
                                    │
          ┌─────────────────────────┴─────────────────────────┐
          ▼                                                   ▼
 ┌──────────────────────────────────┐        ┌──────────────────────────────────┐
-│      SUPABASE POSTGRESQL (RLS)   │        │     REAL-TIME STREAMING & AI     │
-│  Multi-Tenant Complex Isolation  │        │   Vercel AI SDK (Gemini/Groq)    │
-│  27 Atomic SQL Migrations        │        │   TanStack Query Cache Layer     │
+│    SUPABASE POSTGRESQL (RLS)     │        │     AI INFERENCE & TELEMETRY     │
+│  33 Atomic SQL Migrations        │        │  Vercel AI SDK (Gemini / Groq)   │
+│  Multi-Tenant Row Isolation      │        │  Sentry · PostHog · SpeedInsights│
 └──────────────────────────────────┘        └──────────────────────────────────┘
 ```
 
----
-
-## 2. Mathematical Invariants & Cryptographic Handshakes
-
-### 2.1. Cryptographic HMAC-SHA256 Webhook Verification
-Inbound transactional events (Resend, PayPal) enforce cryptographic signature validation over raw request streams prior to JSON deserialization:
-
-$$\text{HMAC}_{\mathcal{K}}(\text{MsgId} \mathbin{\Vert} \text{Timestamp} \mathbin{\Vert} \text{RawBody}) = \text{Signature}$$
-
-Rejects unauthorized transmissions or replay attacks where $|T_{\text{current}} - T_{\text{signature}}| > 300\text{ s}$.
-
-### 2.2. Delaunay Triangulation Topography
-Interactive spatial backgrounds compute planar Delaunay triangulations in $\mathcal{O}(N \log N)$ complexity:
-
-$$\forall \Delta(p_i, p_j, p_k) \in \mathcal{DT}(P), \quad \mathcal{B}(p_i, p_j, p_k) \cap P = \emptyset$$
-
-Where the circumcircle $\mathcal{B}$ of any triangle contains no extraneous vertices from vertex set $P$.
+### CSS Craft, Surface System & Kinetic Motion
+- **Single Motion Token Source** (`src/lib/motion.ts`): calibrated cubic-beziers, springs, durations, and `prefers-reduced-motion` guards.
+- **CSS Surface Primitives** (`src/styles/fx-surfaces.css`): 1px hairline gradient borders (`mask-composite: exclude`), inner specular highlights, static ambient glows, masked radial dot grids, and a single global SVG `feTurbulence` grain overlay.
+- **Surgical FX Components** (`src/components/fx/`): `<SpotlightCard>`, `<BorderBeam>`, `<LaserCircuitOverlay>`, `<LaserSeamLine>`, `<DecodeText>`, `<BlurText>`, `<Magnetic>` (with 8-step spring sub-stepping for strict numerical stability), and `<NoiseOverlay>`.
+- **GSAP Kinetic Primitives** (`src/shared/kineticMotion.tsx`): asymmetric leading/trailing `clip-path` `<StretchyPillTabs>`, vertical `useStretchyContainerIndicator`, blur-out `<KineticStage>`, `<MaskReveal>`, and `BigInt`-faithful `<KineticNumber>`.
 
 ---
 
-## 3. Technology Stack & Multi-Tier Topology
+## 3. Tech Stack
 
-| Layer | Technology | Architectural Functionality |
-| :--- | :--- | :--- |
-| **Framework** | Next.js 16.3 | App Router, React 19 Concurrent Mode, Turbopack |
-| **Compiler** | React Compiler | Automated memoization (`babel-plugin-react-compiler`) |
-| **AI Inference** | Vercel AI SDK | Edge-streamed tokens from Google Gemini & Groq Llama 3.3 |
-| **State & Cache** | TanStack Query v5 | Multi-tiered asynchronous server-state cache management |
-| **Data Engine** | Supabase (PostgreSQL 15) | Row Level Security (RLS) with 27 versioned DDL migrations |
-| **Visual Geometry** | Three.js + Delaunator | WebGL canvas shaders, holographic particle fields |
-| **Telemetry** | PostHog + Vercel Analytics | Micro-interaction tracking, Core Web Vitals diagnostics |
+| Layer | Stack |
+| :--- | :--- |
+| **Core** | Next.js 16 (App Router + Turbopack) · React 19.3 + React Compiler · TypeScript 5.7 Strict |
+| **Styling & Motion** | Tailwind CSS v4.3 · Custom CSS Craft FX · GSAP 3 · Framer Motion · Lenis |
+| **Data & Auth** | Supabase SSR + PostgreSQL (RLS · 33 SQL migrations) · TanStack Query v5 · Zustand |
+| **AI & Messaging** | Vercel AI SDK (`@ai-sdk/google`, `@ai-sdk/groq`) · Svix HMAC-SHA256 Webhooks |
+| **i18n** | `i18next` + `react-i18next` · 7 full locales (`2,231` audited keys · 0 parity drift) |
+| **Observability** | Sentry · PostHog · Vercel Analytics & Speed Insights |
+| **Quality & E2E** | Vitest (`60` suites / `361` tests) · Playwright + `@axe-core/playwright` (WCAG 2.2 AA) |
 
 ---
 
-## 4. Systems Directory Hierarchy
+## 4. Directory Structure
 
 ```text
 ExePaginasweb/
-├── app/                          # Next.js 16 App Router pages & serverless handlers
-│   ├── api/                      # REST endpoints (chat, contact, webhooks)
-│   ├── dashboard/                # Client & Enterprise Operations Cockpit
-│   └── page.tsx                  # High-performance landing page
+├── app/                          # Next.js 16 App Router routes, metadata, global-error & API handlers
 ├── src/
 │   ├── core/
-│   │   ├── domain/               # Hexagonal domain models, entities & value objects
-│   │   │   ├── auth/             # Session boundaries & role-based ACLs
-│   │   │   ├── financial/        # Monetary calculations & subscription ledgers
-│   │   │   └── onboarding/       # Workspace tenant provisioning
-│   │   └── infra/                # Supabase concrete drivers & InMemory test fakes
-│   ├── components/               # Atomic design primitives & WebGL canvases
-│   └── hooks/                    # Reactive hooks (`useDashboard`, `useTenant`)
-├── supabase/
-│   └── migrations/               # 27 production SQL migration scripts
-├── tests/
-│   ├── api/                      # Route handler integration tests
-│   └── e2e-units/                # Playwright E2E and Vitest unit suites (183 tests)
-└── web-automation-cli/           # Autonomous CLI tooling for workspace workflows
+│   │   ├── domain/               # Pure TypeScript domain kernel (financial BigInt, auth, tenant, i18n)
+│   │   ├── i18n/locales/         # 7 synchronized JSON locale catalogs (es, en, pt-BR, de, fr, ar, zh-CN)
+│   │   └── infra/                # Supabase repositories & in-memory test doubles
+│   ├── components/
+│   │   ├── fx/                   # Linear/Vercel CSS craft primitives (Spotlight, BorderBeam, Laser, Magnetic)
+│   │   ├── linux/                # Interactive Linux Infrastructure Console (/linux)
+│   │   ├── dashboard/            # Client & Admin Operations Cockpit
+│   │   ├── Hero/ · layout/ · shared/
+│   ├── faces/                    # Dual public interfaces (`classic/` and `v2/`)
+│   ├── lib/                      # Motion tokens (`motion.ts`), telemetry & platform clients
+│   ├── shared/                   # Leaf-layer utilities (`kineticMotion.tsx`, `GatewayScreen.tsx`)
+│   └── styles/                   # `fx-surfaces.css` surface & laser token layer
+├── supabase/migrations/          # 33 versioned PostgreSQL + RLS migration files
+├── scripts/                      # `verify-loop.mjs`, `audit-guardrails.mjs`, `audit-imports.mjs`, `audit-i18n.mjs`, `run-agent-evals.mjs`
+├── tests/                        # API, security, SEO, accessibility & component architecture suites
+└── .agents/                      # Engineering skills, domain playbooks & evals ledger (`lessons.md`)
 ```
 
 ---
 
-## 5. Development Runtime & Quality Verification
+## 5. Development & Verification Commands
 
 ### Prerequisites
-- **Node.js**: $\ge 24.0.0$
-- **Package Manager**: `npm` $\ge 10.x$
+- **Node.js** `>= 24.x`
+- **npm** `>= 10.x`
 
-### Installation & Initialization
+### Local Development
 ```bash
-# Clone the repository
 git clone https://github.com/ExeDevCentral/ExePaginasweb.git
 cd ExePaginasweb
-
-# Install dependencies deterministically
 npm install
-
-# Launch Next.js development server
 npm run dev
 ```
 
-### Static Analysis & Verification Suite
+### Automated Quality Gates
 ```bash
-# Execute full Vitest suite (183 tests covering domain, API, and auth)
-npm test
+# Fast unified feedback loop (TypeScript + ESLint + Guardrails + Import Boundaries + Vitest)
+npm run verify:loop
 
-# Run strict TypeScript static typecheck (0 errors)
-npm run typecheck
+# Full release gate (7-language i18n audit + verify:loop + Production Build + Playwright E2E)
+npm run verify:full
 
-# Execute code formatting and linting
-npm run lint
-npm run format
-
-# Compile production-optimized artifact
-npm run build
+# Individual checks
+npm test                  # 60 Vitest suites · 361 tests
+npm run typecheck         # tsc --noEmit (strict)
+npm run lint              # ESLint + jsx-a11y + React Hooks rules
+npm run audit:i18n        # 7-locale key parity & missing-key validator
+npm run audit:guardrails  # Physical guardrails (no @ts-ignore, secrets, unjustified effects)
+npm run audit:imports     # Clean architecture layer boundary enforcement
+npm run evals:agents      # Regression evals for physical engineering guardrails
+npm run build             # Next.js production build
 ```
 
 ---
 
-## 6. Formal Verification
+## 6. Security & Reliability Invariants
 
-```
- ✓ tests/api/audit/system-audit.test.js           (10 tests)
- ✓ tests/api/contact.test.ts                     (6 tests)
- ✓ tests/api/chat.test.ts                        (5 tests)
- ✓ tests/api/webhooks-resend.test.ts             (5 tests)
- ✓ tests/api/paypal-webhook.test.ts              (4 tests)
- ✓ tests/e2e-units/dashboard.test.tsx            (8 tests)
- ✓ tests/e2e-units/mobile-landing.test.tsx       (6 tests)
- ✓ src/core/domain/financial/financial.test.ts   (12 tests)
- ✓ src/core/domain/tenant/tenant.test.ts         (10 tests)
- ✓ src/core/domain/auth/authPolicy.test.ts       (14 tests)
- ✓ src/core/domain/onboarding/onboarding.test.ts (8 tests)
- ✓ src/core/domain/reservations/collision.test.ts(9 tests)
- ✓ src/core/domain/availability/slots.test.ts    (7 tests)
- ✓ src/core/infra/repositories/repositories.test (18 tests)
-
- Test Files  30 passed (30)
-      Tests  183 passed (183)
-   Duration  2.82s
-```
+- **Strict Security Headers** (`next.config.mjs`): HSTS (`max-age=31536000`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, and `COOP`.
+- **Cryptographic Webhook Verification**: Raw-body HMAC-SHA256 verification via Svix with replay-window protection (`<= 300s`).
+- **Deterministic Monetary Math**: Zero floating-point drift using `BigInt` for pricing, commissions, and multi-year financial projections.
+- **Accessibility Conformance**: Automated WCAG 2.2 AA validation via Playwright + `@axe-core/playwright`, localized skip links, scoped keyboard shortcuts (`WCAG 2.1.4`), and strict `prefers-reduced-motion` support across all CSS and GSAP animations.
 
 ---
 
-## 7. Mobile-First Ergonomic Architecture (`< 768px`)
+## 7. Contact & Authorship
 
-- **Native Bottom Navigation Dock (`MobileBottomNav`)**: Thumb-zone floating dock (`Inicio`, `Demos`, `Cotizar`, `Precios`, `Hablar`) with integrated conversion Action Sheet (direct WhatsApp + 24/7 AI Technical Assistant) and zero overlap over page CTAs.
-- **Dedicated Mobile Views (`< md`)**: Pragmatic, high-contrast views (`MobileLandingView` with interactive 3D planet `OptimusGlyphSphere`, `MobileQuoteView`, `MobilePricingView`, `MobilePortfolioView`, `MobileSolutionsView`, `MobileDemosView`) isolated from desktop (`>= md`) with strict `BigInt` monetary math and `overflow-x-clip`.
+**Exequiel Echevarría — Software & Web Architect**  
+*ExePaginasWeb · Est. 2025 · Rosario, Argentina*
 
----
-
-## 8. Contact & Engineering Inquiries
-
-**Exequiel Echevarría — Systems & Software Architect**  
-*ExeDevCentral · Digital Acceleration & Cloud Systems*
-
-- 🌐 **Official Portal:** [exepaginasweb.com](https://exepaginasweb.com)
-- 📱 **Direct Channel:** [+54 9 341 6874786](https://wa.me/5493416874786)
-- 📧 **Enterprise Inquiries:** [Contacto@exepaginasweb.com](mailto:Contacto@exepaginasweb.com)
-- 💻 **GitHub Profile:** [@ExeDevCentral](https://github.com/ExeDevCentral)
+- **Portal:** [exepaginasweb.com](https://exepaginasweb.com)
+- **WhatsApp:** [+54 9 341 6874786](https://wa.me/5493416874786)
+- **Email:** [Contacto@exepaginasweb.com](mailto:Contacto@exepaginasweb.com)
+- **GitHub:** [@ExeDevCentral](https://github.com/ExeDevCentral)
 
 ---
 
 <div align="center">
-  <sub>Engineered by <strong>Exequiel Echevarría</strong>. All rights reserved.</sub>
+  <sub>© 2025 Exequiel Echevarría — ExePaginasWeb. All rights reserved.</sub>
 </div>
-
-<!-- ExeDevCentral Audit & Quality Stamp: 2026-11-19 (Mobile UX & Zero-Overlap Verification) -->

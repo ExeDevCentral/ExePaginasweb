@@ -8,7 +8,6 @@
 import { motion } from 'framer-motion'
 import { useState, useEffect, type SyntheticEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Badge } from '@astryxdesign/core'
 import { MessageCircle, ArrowRight, CheckCircle, Mail, Send } from 'lucide-react'
 import { supabase } from '../../core/infra/supabase/client'
 import { toast } from 'sonner'
@@ -192,12 +191,15 @@ const ContactSection = () => {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="mb-12"
         >
-          <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white/75 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 backdrop-blur-md shadow-2xs mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-mono text-[11px] uppercase tracking-widest font-semibold text-slate-600 dark:text-slate-300">
+          <div className="inline-flex items-center gap-2.5 pl-3 pr-1.5 py-1 rounded-full bg-white/80 dark:bg-white/[0.03] border border-slate-200/85 dark:border-white/[0.1] backdrop-blur-md shadow-2xs fx-inner-highlight mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+            <span className="font-mono text-[11px] uppercase tracking-widest font-medium text-slate-600 dark:text-slate-300">
               FIG. 04 — REGISTRO DE REQUERIMIENTOS // 2025
             </span>
-            <Badge label="< 2H" variant="success" />
+            <span aria-hidden="true" className="h-3 w-px bg-slate-200 dark:bg-white/15 shrink-0" />
+            <span className="inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.12em] text-emerald-700 dark:text-emerald-300 tabular-nums">
+              &lt; 2H
+            </span>
           </div>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-[-0.028em] text-slate-950 dark:text-white">
             {t('contact.heading_1')}

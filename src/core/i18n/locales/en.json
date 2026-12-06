@@ -2416,12 +2416,12 @@
     "dock_currency_ars": "$ ARS",
     "dock_currency_usd": "u$s",
     "dock_currency_mobile_aria": "Cambiar moneda entre ARS y USD",
-    "srv_whatsapp_msg": "linux_page.srv_whatsapp_msg",
-    "sim_cta_single": "linux_page.sim_cta_single",
-    "sim_cta_plural": "linux_page.sim_cta_plural",
-    "dock_station_title": "linux_page.dock_station_title",
-    "dock_next_title": "linux_page.dock_next_title",
-    "dock_next_label": "linux_page.dock_next_label"
+    "srv_whatsapp_msg": "Hi Exequiel! I am browsing /linux and I am interested in: {{title}}.",
+    "sim_cta_single": "Build Quote for {{count}} Unit",
+    "sim_cta_plural": "Build Quote for {{count}} Units",
+    "dock_station_title": "Go to {{label}} (Alt+{{key}})",
+    "dock_next_title": "Advance to {{label}}",
+    "dock_next_label": "Next · {{num}}"
   },
   "common": {
     "dias": "días",

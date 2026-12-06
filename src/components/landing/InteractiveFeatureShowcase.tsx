@@ -11,7 +11,6 @@ import { useTranslation } from 'react-i18next'
 import { ti } from '@/core/i18n/typedT'
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
-import { Badge } from '@astryxdesign/core'
 import { Logo } from '@/components/layout/Logo'
 import {
   Zap,
@@ -728,14 +727,17 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
       {/* CABECERA EDITORIAL ASIMÉTRICA */}
       <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full border border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-white/[0.03] backdrop-blur-md font-mono text-[11px] uppercase tracking-widest mb-3 shadow-2xs transition-colors duration-300">
+          <div className="inline-flex items-center gap-2.5 pl-3 pr-1.5 py-1 rounded-full border border-slate-200/85 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.03] backdrop-blur-md font-mono text-[11px] uppercase tracking-widest mb-3 shadow-2xs fx-inner-highlight transition-colors duration-300">
             <ShieldCheck
               className={`w-3.5 h-3.5 transition-colors duration-300 ${theme.checkIcon}`}
             />
-            <span className="text-slate-700 dark:text-neutral-300 font-semibold">
+            <span className="text-slate-700 dark:text-neutral-300 font-medium">
               {ti(t, 'showcase.eyebrow')}
             </span>
-            <Badge label={ti(t, 'showcase.badge')} variant="cyan" />
+            <span aria-hidden="true" className="h-3 w-px bg-slate-200 dark:bg-white/15 shrink-0" />
+            <span className="inline-flex items-center rounded-full bg-cyan-500/10 border border-cyan-500/25 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.12em] text-cyan-700 dark:text-cyan-300 tabular-nums">
+              {ti(t, 'showcase.badge')}
+            </span>
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.028em] text-slate-900 dark:text-white leading-tight">

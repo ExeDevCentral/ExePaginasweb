@@ -220,9 +220,109 @@ h2 {
   animation: fxBlurWordIn var(--fx-duration-reveal) var(--fx-ease-out) both;
 }
 
+/* LaserCircuitOverlay & LaserSeamLine: haces láser 1px largos bloqueados a bordes y costuras reales */
+@keyframes fxLaserLoop {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fxLaserLoopReverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+
+@keyframes fxSeamFlowX {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(420%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes fxSeamFlowXReverse {
+  0% {
+    transform: translate3d(420%, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes fxSeamFlowY {
+  0% {
+    transform: translate3d(0, -120%, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 420%, 0);
+    opacity: 0;
+  }
+}
+
+.fx-laser-loop {
+  animation: fxLaserLoop var(--fx-laser-duration, 8.5s) linear infinite;
+  animation-delay: var(--fx-laser-delay, 0s);
+}
+
+.fx-laser-loop-rev {
+  animation: fxLaserLoopReverse var(--fx-laser-duration, 12s) linear infinite;
+  animation-delay: var(--fx-laser-delay, 0s);
+}
+
+.fx-seam-flow-x {
+  animation: fxSeamFlowX var(--fx-laser-duration, 9.5s) linear infinite;
+  animation-delay: var(--fx-laser-delay, 0s);
+}
+
+.fx-seam-flow-x-rev {
+  animation: fxSeamFlowXReverse var(--fx-laser-duration, 11.5s) linear infinite;
+  animation-delay: var(--fx-laser-delay, 0s);
+}
+
+.fx-seam-flow-y {
+  animation: fxSeamFlowY var(--fx-laser-duration, 8s) linear infinite;
+  animation-delay: var(--fx-laser-delay, 0s);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fx-border-beam,
-  .fx-blur-word {
+  .fx-blur-word,
+  .fx-laser-loop,
+  .fx-laser-loop-rev,
+  .fx-seam-flow-x,
+  .fx-seam-flow-x-rev,
+  .fx-seam-flow-y {
     animation: none !important;
     opacity: 1 !important;
     filter: none !important;

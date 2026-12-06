@@ -30,7 +30,7 @@ Prohibido dispersar valores mágicos fuera de `src/lib/motion.ts`:
 2. **`<BorderBeam>`**: haz de luz de 1px con `@property --fx-angle` (`<angle>`) + `conic-gradient` animado (`6–10s`). **Estrictamente en 1 solo elemento focal del hero por viewport**.
 3. **`<DecodeText>`**: scramble controlado izquierda→derecha (`20–30ms/tick`, charset acotado, máx `600ms`). **Solo en labels/eyebrows cortos, nunca en párrafos**; siempre con `aria-label` final y span visual `aria-hidden`.
 4. **`<BlurText>`**: reveal palabra por palabra (`blur 8→0` [mobile `6→0`], `y 12→0`, stagger `0.05s`).
-5. **`<Magnetic>`**: atracción sutil en CTAs primarios (radio ~80px, desplazamiento máx 8px, `spring.magnetic` en rAF, desactivado en punteros táctiles y `prefers-reduced-motion`).
+5. **`<Magnetic>`**: atracción sutil en CTAs primarios (radio ~80px, desplazamiento máx 8px, `spring.magnetic` en rAF con **sub-stepping de 8 pasos/frame** para estabilidad numérica estricta con `mass: 0.1` + clamp de seguridad, desactivado en punteros táctiles y `prefers-reduced-motion`).
 6. **`<NoiseOverlay>`**: 1 instancia global en el layout raíz.
 
 ## 4. Guardrails

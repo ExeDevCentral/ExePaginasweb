@@ -7,6 +7,7 @@ import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import { Inter, Space_Grotesk, JetBrains_Mono, Instrument_Serif } from 'next/font/google'
 import Providers from './providers'
+import { NoiseOverlay } from '@/components/fx'
 import '@astryxdesign/theme-neutral/theme.css'
 import '@astryxdesign/core/astryx.css'
 import './globals.css'
@@ -72,8 +73,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
-  authors: [{ name: 'Exe Páginas Web' }, { name: 'Exequiel Echevarria' }],
-  creator: 'Exe Páginas Web',
+  authors: [{ name: 'Exequiel Echevarría' }, { name: 'Exe Páginas Web' }],
+  creator: 'Exequiel Echevarría',
   publisher: 'Exe Páginas Web',
   robots: {
     index: true,
@@ -149,6 +150,7 @@ export default function RootLayout({
         description:
           'Estudio boutique de arquitectura de software, plataformas cloud y desarrollo web a medida con 100% código propio y alcance global.',
         inLanguage: 'es',
+        copyrightYear: 2025,
         publisher: {
           '@id': 'https://exepaginasweb.com/#organization',
         },
@@ -172,9 +174,11 @@ export default function RootLayout({
         },
         image: 'https://exepaginasweb.com/og-image.png',
         email: 'Contacto@exepaginasweb.com',
+        foundingDate: '2025',
         founder: {
           '@type': 'Person',
-          name: 'Exequiel Echevarria',
+          name: 'Exequiel Echevarría',
+          jobTitle: 'Software & Web Architect',
         },
         address: {
           '@type': 'PostalAddress',
@@ -291,6 +295,7 @@ ${googleAdsId ? `gtag('config', '${googleAdsId}');` : ''}`}
             </Script>
           </>
         )}
+        <NoiseOverlay />
         <Providers>{children}</Providers>
       </body>
     </html>

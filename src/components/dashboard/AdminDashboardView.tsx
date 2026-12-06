@@ -4,8 +4,9 @@
  * Prohibida su reproducción total o parcial sin autorización.
  */
 import { useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 import { Users, CreditCard, Ticket, Search, Filter } from 'lucide-react'
+import { KineticStage, StretchyPillTabs } from '@/shared/kineticMotion'
 import { supabase } from '../../core/infra/supabase/client'
 import type {
   AdminCliente,
@@ -39,6 +40,7 @@ export default function AdminDashboardView({
   stats,
   onRefresh,
 }: AdminDashboardViewProps) {
+  const { t } = useTranslation()
   const {
     activeTab,
     searchQuery,
@@ -93,45 +95,49 @@ export default function AdminDashboardView({
       {/* Tabs de Navegación y Filtros */}
       <div className="border border-border bg-card rounded-xl p-6 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-6 border-b border-border">
-          {/* Selector de Tabs */}
-          <div className="flex bg-muted/50 p-1 rounded-xl border border-border self-start">
-            <button
-              onClick={() => handleTabChange('clientes')}
-              className={`px-4 py-2 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 ${
-                activeTab === 'clientes'
-                  ? 'btn-soft-violet text-accent-violet'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-              }`}
-            >
-              <Users size={16} />
-              Clientes ({clientes.length})
-            </button>
-            <button
-              onClick={() => handleTabChange('tickets')}
-              className={`px-4 py-2 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 ${
-                activeTab === 'tickets'
-                  ? 'btn-soft-violet text-accent-violet'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-              }`}
-            >
-              <Ticket size={16} />
-              Soporte ({tickets.length})
-              {stats.ticketsAbiertos > 0 && (
-                <span className="w-2 h-2 rounded-full bg-accent-magenta animate-pulse" />
-              )}
-            </button>
-            <button
-              onClick={() => handleTabChange('pagos')}
-              className={`px-4 py-2 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 ${
-                activeTab === 'pagos'
-                  ? 'btn-soft-violet text-accent-violet'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-              }`}
-            >
-              <CreditCard size={16} />
-              Pagos ({pagos.length})
-            </button>
-          </div>
+          {/* Selector de Tabs con Stretchy Pill GSAP */}
+          <StretchyPillTabs
+            ariaLabel="Secciones de administración"
+            activeId={activeTab}
+            onSelect={handleTabChange}
+            items={[
+              {
+                id: 'clientes',
+                label: (
+                  <>
+                    <Users size={15} />
+                    <span>Clientes ({clientes.length})</span>
+                  </>
+                ),
+              },
+              {
+                id: 'tickets',
+                label: (
+                  <>
+                    <Ticket size={15} />
+                    <span>Soporte ({tickets.length})</span>
+                    {stats.ticketsAbiertos > 0 && (
+                      <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
+                    )}
+                  </>
+                ),
+              },
+              {
+                id: 'pagos',
+                label: (
+                  <>
+                    <CreditCard size={15} />
+                    <span>Pagos ({pagos.length})</span>
+                  </>
+                ),
+              },
+            ]}
+            containerClassName="inline-flex bg-muted/50 p-1 rounded-xl border border-border self-start gap-0.5 flex-wrap"
+            buttonClassName="px-4 py-2 rounded-lg font-semibold text-sm inline-flex items-center gap-2 cursor-pointer"
+            defaultPillBgClass="bg-[#4361EE]"
+            defaultActiveTextClass="text-white"
+            radiusPx={8}
+          />
 
           {/* Filtros Contextuales */}
           <div className="flex min-w-0 flex-wrap items-center gap-4 flex-1 lg:justify-end">
@@ -164,7 +170,7 @@ export default function AdminDashboardView({
                   className="bg-card border border-border text-foreground rounded-2xl px-4 py-3 text-sm focus:border-accent-cyan focus:outline-none shadow-xs cursor-pointer"
                 >
                   <option value="todos">Todos los Planes</option>
-                  <option value="basico">Plan Básico</option>
+                  <option value="basico">{t('admin.basic_plan')}</option>
                   <option value="avanzado">Plan Avanzado</option>
                   <option value="premium">Plan Premium</option>
                   <option value="sin_plan">Sin Plan Activo</option>
@@ -191,27 +197,29 @@ export default function AdminDashboardView({
           </div>
         </div>
 
-        {/* Contenido Dinámico de las Pestañas */}
-        <AnimatePresence mode="wait">
-          {activeTab === 'clientes' && (
-            <AdminClientesTable clientes={filteredClientes} suscripciones={suscripciones} />
-          )}
+        {/* Contenido Dinámico con Blur Exit (.15s) + Stagger Rise (.4s) */}
+        <KineticStage activeKey={activeTab}>
+          <div data-kinetic-item>
+            {activeTab === 'clientes' && (
+              <AdminClientesTable clientes={filteredClientes} suscripciones={suscripciones} />
+            )}
 
-          {activeTab === 'tickets' && (
-            <AdminTicketsTable
-              tickets={filteredTickets}
-              clientes={clientes}
-              editingTicket={editingTicket}
-              resolutionText={resolutionText}
-              updatingTicket={updatingTicket}
-              setEditingTicket={setEditingTicket}
-              setResolutionText={setResolutionText}
-              handleResolveTicket={handleResolveTicket}
-            />
-          )}
+            {activeTab === 'tickets' && (
+              <AdminTicketsTable
+                tickets={filteredTickets}
+                clientes={clientes}
+                editingTicket={editingTicket}
+                resolutionText={resolutionText}
+                updatingTicket={updatingTicket}
+                setEditingTicket={setEditingTicket}
+                setResolutionText={setResolutionText}
+                handleResolveTicket={handleResolveTicket}
+              />
+            )}
 
-          {activeTab === 'pagos' && <AdminPagosTable pagos={pagos} clientes={clientes} />}
-        </AnimatePresence>
+            {activeTab === 'pagos' && <AdminPagosTable pagos={pagos} clientes={clientes} />}
+          </div>
+        </KineticStage>
       </div>
     </div>
   )

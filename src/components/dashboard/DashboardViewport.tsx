@@ -1,5 +1,5 @@
 /**
- * © 2026 Exequiel Echevarria — ExePaginasWeb
+ * © 2025 Exequiel Echevarria — ExePaginasWeb
  * Todos los derechos reservados.
  * Prohibida su reproducción total o parcial sin autorización.
  */
@@ -9,6 +9,7 @@ import { useState, useCallback } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Crown, RefreshCw, Menu } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { KineticStage, StretchyPillTabs } from '@/shared/kineticMotion'
 import type { Cliente } from '../../core/domain/entities/Cliente'
 import type { Suscripcion } from '../../core/domain/entities/Suscripcion'
 import type { Pago } from '../../core/domain/entities/Pago'
@@ -33,6 +34,7 @@ import WorkGroupsPanel from '../workgroups/WorkGroupsPanel'
 import ServicesPanel, { type EcosystemSubTab } from '../services/ServicesPanel'
 import SLADashboard from '../sla/SLADashboard'
 import InvoicesPanel from '../invoices/InvoicesPanel'
+import InstagramStudioPanel from './InstagramStudioPanel'
 import SettingsPanel from './SettingsPanel'
 import SupportTicketPanel, { type TicketDraft } from './SupportTicketPanel'
 import CheckoutModal from '../store/CheckoutModal'
@@ -70,13 +72,6 @@ interface DashboardViewportProps {
   onOnboardingComplete: () => void
   ticketPanelOpen?: boolean | undefined
   onSetTicketPanelOpen?: ((open: boolean) => void) | undefined
-}
-
-const VIEW_TRANSITION = {
-  initial: { opacity: 0, y: 10, scale: 0.996 },
-  animate: { opacity: 1, y: 0, scale: 1 },
-  exit: { opacity: 0, y: -8, scale: 0.996 },
-  transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const },
 }
 
 export function DashboardViewport({
@@ -156,7 +151,7 @@ export function DashboardViewport({
   }, [onRefreshClient, refreshTickets])
 
   const adminPanel = (
-    <PanelErrorBoundary panelName={t('dashboard.panel_admin', 'Admin Dashboard')}>
+    <PanelErrorBoundary panelName={t('dashboard.panel_admin')}>
       <AdminDashboardView
         clientes={adminClientes}
         suscripciones={adminSuscripciones}
@@ -176,7 +171,7 @@ export function DashboardViewport({
         <button
           type="button"
           onClick={onOpenSidebar}
-          aria-label={t('dashboard.abrir_navegacion', 'Abrir navegación')}
+          aria-label={t('dashboard.abrir_navegacion')}
           className="p-2 rounded-xl bg-muted/40 text-foreground border border-border cursor-pointer"
         >
           <Menu className="w-5 h-5" />
@@ -185,10 +180,10 @@ export function DashboardViewport({
         <button
           type="button"
           onClick={onLogout}
-          aria-label={t('dashboard.salir', 'Salir')}
+          aria-label={t('dashboard.salir')}
           className="text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 px-3 py-1.5 rounded-xl border border-rose-500/20 cursor-pointer"
         >
-          {t('dashboard.salir', 'Salir')}
+          {t('dashboard.salir')}
         </button>
       </div>
 
@@ -218,49 +213,36 @@ export function DashboardViewport({
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] uppercase tracking-[0.25em] text-amber-600 dark:text-amber-400 font-bold font-mono">
-                      {t('dashboard.super_admin', 'SUPER ADMIN')}
+                      {t('dashboard.super_admin')}
                     </span>
                     <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
                   </div>
                   <p className="text-muted-foreground text-xs font-medium">
                     {viewMode === 'admin'
-                      ? t('dashboard.consola_central_operativa', 'Consola central operativa')
-                      : t('dashboard.vista_cliente_activa', 'Vista de cliente activa')}
+                      ? t('dashboard.consola_central_operativa')
+                      : t('dashboard.vista_cliente_activa')}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="flex bg-muted/50 p-1 rounded-xl border border-border">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onToggleViewMode('admin')
-                      onNavigate('overview')
-                    }}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                      viewMode === 'admin' && activeView === 'overview'
-                        ? 'bg-[#4361EE] text-white shadow-sm'
-                        : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                  >
-                    {t('dashboard.consola_admin', 'Consola Admin')}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onToggleViewMode('client')
-                      onNavigate('overview')
-                    }}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                      viewMode === 'client' && activeView === 'overview'
-                        ? 'bg-[#4361EE] text-white shadow-sm'
-                        : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                  >
-                    {t('dashboard.simular_cliente', 'Simular Cliente')}
-                  </button>
-                </div>
+                <StretchyPillTabs
+                  ariaLabel={t('dashboard.super_admin')}
+                  activeId={viewMode === 'admin' ? 'admin' : 'client'}
+                  onSelect={(mode) => {
+                    onToggleViewMode(mode)
+                    onNavigate('overview')
+                  }}
+                  items={[
+                    { id: 'admin', label: t('dashboard.consola_admin') },
+                    { id: 'client', label: t('dashboard.simular_cliente') },
+                  ]}
+                  containerClassName="inline-flex bg-muted/50 p-1 rounded-xl border border-border gap-0.5"
+                  buttonClassName="px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer"
+                  defaultPillBgClass="bg-[#4361EE]"
+                  defaultActiveTextClass="text-white"
+                  radiusPx={8}
+                />
 
                 <button
                   type="button"
@@ -282,31 +264,37 @@ export function DashboardViewport({
           </motion.div>
         )}
 
-        {/* Main Dashboard Views con Suavizado Premium AnimatePresence */}
-        {!isPreview && isAdmin && viewMode === 'admin' && activeView === 'overview' ? (
-          adminPanel
-        ) : !isPreview &&
-          !currentTenant &&
-          effectiveCliente &&
-          effectiveTier !== 'none' &&
-          activeView === 'overview' ? (
-          <PanelErrorBoundary panelName="Onboarding">
-            <OnboardingWizard
-              cliente={effectiveCliente}
-              planTier={effectiveTier ?? 'basico'}
-              onComplete={onOnboardingComplete}
-            />
-          </PanelErrorBoundary>
-        ) : (
-          <AnimatePresence mode="wait">
-            {activeView === 'admin' && (
-              <motion.div key="view-admin" {...VIEW_TRANSITION}>
-                {adminPanel}
-              </motion.div>
-            )}
+        {/* Main Dashboard Views con Secuencia Coreográfica GSAP: Blur Exit (.15s) -> Mask Reveal (.5s) -> Stagger (.4s) */}
+        <KineticStage
+          activeKey={
+            !isPreview && isAdmin && viewMode === 'admin' && activeView === 'overview'
+              ? 'admin-overview'
+              : activeView === 'services'
+                ? `services-${activeEcosystemTab}`
+                : activeView
+          }
+        >
+          {!isPreview && isAdmin && viewMode === 'admin' && activeView === 'overview' ? (
+            adminPanel
+          ) : !isPreview &&
+            !currentTenant &&
+            effectiveCliente &&
+            effectiveTier !== 'none' &&
+            activeView === 'overview' ? (
+            <PanelErrorBoundary panelName="Onboarding">
+              <div data-kinetic-item>
+                <OnboardingWizard
+                  cliente={effectiveCliente}
+                  planTier={effectiveTier ?? 'basico'}
+                  onComplete={onOnboardingComplete}
+                />
+              </div>
+            </PanelErrorBoundary>
+          ) : (
+            <>
+              {activeView === 'admin' && adminPanel}
 
-            {activeView === 'overview' && (
-              <motion.div key="view-overview" {...VIEW_TRANSITION}>
+              {activeView === 'overview' && (
                 <PanelErrorBoundary panelName="Resumen Cliente">
                   <ClientDashboard
                     planTier={resolvedTier}
@@ -322,13 +310,14 @@ export function DashboardViewport({
                     onSelectCheckoutPlan={(plan) => setSelectedCheckoutPlan(plan)}
                   />
                 </PanelErrorBoundary>
-              </motion.div>
-            )}
+              )}
 
-            {activeView === 'services' && (
-              <motion.div key="view-services" {...VIEW_TRANSITION}>
+              {activeView === 'services' && (
                 <PanelErrorBoundary panelName="Servicios">
-                  <div className="rounded-2xl bg-card border border-slate-300/85 dark:border-border p-4 sm:p-6 shadow-xs">
+                  <div
+                    data-kinetic-item
+                    className="rounded-2xl bg-card border border-slate-300/85 dark:border-border p-4 sm:p-6 shadow-xs"
+                  >
                     <ServicesPanel
                       tenantId={effectiveTenantId}
                       initialSubTab={activeEcosystemTab}
@@ -337,23 +326,25 @@ export function DashboardViewport({
                     />
                   </div>
                 </PanelErrorBoundary>
-              </motion.div>
-            )}
+              )}
 
-            {activeView === 'workgroups' && (
-              <motion.div key="view-workgroups" {...VIEW_TRANSITION}>
+              {activeView === 'workgroups' && (
                 <PanelErrorBoundary panelName="Equipo">
-                  <div className="rounded-2xl bg-card border border-slate-300/85 dark:border-border p-4 sm:p-6 shadow-xs">
+                  <div
+                    data-kinetic-item
+                    className="rounded-2xl bg-card border border-slate-300/85 dark:border-border p-4 sm:p-6 shadow-xs"
+                  >
                     <WorkGroupsPanel tenantId={effectiveTenantId} />
                   </div>
                 </PanelErrorBoundary>
-              </motion.div>
-            )}
+              )}
 
-            {activeView === 'sla' && (
-              <motion.div key="view-sla" {...VIEW_TRANSITION}>
+              {activeView === 'sla' && (
                 <PanelErrorBoundary panelName="SLA">
-                  <div className="rounded-2xl bg-card border border-slate-300/85 dark:border-border p-4 sm:p-6 shadow-xs">
+                  <div
+                    data-kinetic-item
+                    className="rounded-2xl bg-card border border-slate-300/85 dark:border-border p-4 sm:p-6 shadow-xs"
+                  >
                     <SLADashboard
                       tenantId={effectiveTenantId}
                       tickets={tickets}
@@ -362,13 +353,14 @@ export function DashboardViewport({
                     />
                   </div>
                 </PanelErrorBoundary>
-              </motion.div>
-            )}
+              )}
 
-            {activeView === 'invoices' && (
-              <motion.div key="view-invoices" {...VIEW_TRANSITION}>
+              {activeView === 'invoices' && (
                 <PanelErrorBoundary panelName="Facturas">
-                  <div className="rounded-2xl bg-card border border-slate-300/85 dark:border-border p-4 sm:p-6 shadow-xs">
+                  <div
+                    data-kinetic-item
+                    className="rounded-2xl bg-card border border-slate-300/85 dark:border-border p-4 sm:p-6 shadow-xs"
+                  >
                     <InvoicesPanel
                       tenantId={effectiveTenantId}
                       pagos={effectivePagos}
@@ -382,13 +374,22 @@ export function DashboardViewport({
                     />
                   </div>
                 </PanelErrorBoundary>
-              </motion.div>
-            )}
+              )}
 
-            {activeView === 'settings' && (
-              <motion.div key="view-settings" {...VIEW_TRANSITION}>
+              {activeView === 'instagram' && (
+                <PanelErrorBoundary panelName="Mesa Editorial IG">
+                  <div data-kinetic-item>
+                    <InstagramStudioPanel />
+                  </div>
+                </PanelErrorBoundary>
+              )}
+
+              {activeView === 'settings' && (
                 <PanelErrorBoundary panelName="Configuración">
-                  <div className="rounded-2xl bg-card border border-slate-300/85 dark:border-border p-4 sm:p-6 shadow-xs">
+                  <div
+                    data-kinetic-item
+                    className="rounded-2xl bg-card border border-slate-300/85 dark:border-border p-4 sm:p-6 shadow-xs"
+                  >
                     <SettingsPanel
                       cliente={effectiveCliente}
                       userEmail={userEmail}
@@ -399,10 +400,10 @@ export function DashboardViewport({
                     />
                   </div>
                 </PanelErrorBoundary>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        )}
+              )}
+            </>
+          )}
+        </KineticStage>
 
         {/* Modal Global de Soporte y Tickets (disponible en 1 clic desde cualquier pestaña) */}
         <SupportTicketPanel

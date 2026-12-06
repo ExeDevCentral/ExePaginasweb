@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 import V2CloudUtilityApp from '@/faces/v2/V2CloudUtilityApp'
 
 export const metadata: Metadata = {
-  title: 'Cloud Utility & Servicios Directos (V2) | Exe Páginas Web',
+  title: 'Cloud Utility & Servicios Directos (V2)',
   description:
     'Diagnóstico en vivo de infraestructura web y catálogo directo de servicios de ExePaginasWeb al estilo AWS Utility.',
   alternates: {

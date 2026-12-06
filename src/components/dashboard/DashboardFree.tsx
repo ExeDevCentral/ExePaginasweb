@@ -41,6 +41,7 @@ import ServicePulseHub from './ServicePulseHub'
 import SupportTicketPanel, { type TicketDraft } from './SupportTicketPanel'
 import AdjuntarComprobanteModal from './AdjuntarComprobanteModal'
 import HudButton from '../HudButton'
+import { KineticNumber, MaskReveal } from '@/shared/kineticMotion'
 
 const PREVIEW_TIERS = [
   {
@@ -191,9 +192,8 @@ export default function DashboardFree({
       )}
 
       {/* 1. Header Hero Card (Acciones Directas sin Salir del Panel) */}
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
+      <div
+        data-kinetic-item
         className="rounded-3xl border border-slate-300/90 dark:border-border bg-card p-6 sm:p-8 shadow-xs"
       >
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -205,17 +205,19 @@ export default function DashboardFree({
               <div className="flex items-center gap-2 flex-wrap">
                 <p className="text-xs uppercase tracking-wider text-[#4361EE] dark:text-[#38BDF8] font-bold">
                   {suscripciones.length > 0
-                    ? t('dash.suscripcion_en_revision', 'Cuenta Registrada')
-                    : t('dash.sin_suscripcion', 'Panel Unificado de Cliente')}
+                    ? t('dash.suscripcion_en_revision')
+                    : t('dash.sin_suscripcion')}
                 </p>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                   <CheckCircle2 className="w-3 h-3" />
-                  {t('dash.cuenta_activa', 'Sesión Activa')}
+                  {t('dash.cuenta_activa')}
                 </span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-bold text-foreground mt-1 tracking-tight">
-                {t('dashboard.hola', 'Hola')}, {nombre}
+                <MaskReveal>
+                  {t('dashboard.hola')}, {nombre}
+                </MaskReveal>
               </h1>
 
               <p className="mt-1.5 text-sm text-muted-foreground max-w-xl font-medium leading-relaxed">
@@ -232,7 +234,7 @@ export default function DashboardFree({
               className="flex-1 lg:flex-initial px-4 py-2.5 rounded-xl bg-muted/50 hover:bg-muted text-foreground border border-slate-300/80 dark:border-border font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Plus size={16} />
-              <span>{t('dashboard.abrir_ticket', 'Abrir Ticket')}</span>
+              <span>{t('dashboard.abrir_ticket')}</span>
             </button>
 
             <button
@@ -258,16 +260,17 @@ export default function DashboardFree({
               onClick={() => handleDirectPlanActivate('avanzado', 'mantenimiento-avanzado')}
               className="flex-1 lg:flex-initial px-5 py-2.5 rounded-xl bg-[#4361EE] hover:bg-[#3854E0] text-white font-semibold text-xs sm:text-sm transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-95"
             >
-              <span>{t('dash.subir_plan', 'Activar Abono')}</span>
+              <span>{t('dash.subir_plan')}</span>
               <ArrowRight size={16} />
             </button>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* 2. Key Metric Cards (Clickable Shortcuts) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <button
+          data-kinetic-item
           type="button"
           onClick={() => onOpenEcosystemSubTab?.('store')}
           className="text-left rounded-2xl border border-slate-300/85 dark:border-border bg-card p-5 shadow-xs hover:border-primary/50 transition-all cursor-pointer"
@@ -284,6 +287,7 @@ export default function DashboardFree({
         </button>
 
         <button
+          data-kinetic-item
           type="button"
           onClick={() => onOpenEcosystemSubTab?.('quoter')}
           className="text-left rounded-2xl border border-slate-300/85 dark:border-border bg-card p-5 shadow-xs hover:border-emerald-500/50 transition-all cursor-pointer"
@@ -298,6 +302,7 @@ export default function DashboardFree({
         </button>
 
         <button
+          data-kinetic-item
           type="button"
           onClick={() => triggerOpenTicket({ categoria: 'consulta' })}
           className="text-left rounded-2xl border border-slate-300/85 dark:border-border bg-card p-5 shadow-xs hover:border-primary/50 transition-all cursor-pointer"
@@ -305,13 +310,16 @@ export default function DashboardFree({
           <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">
             Tickets Soporte
           </p>
-          <p className="text-lg font-bold text-foreground mt-1 font-mono">{openCount}</p>
+          <p className="text-lg font-bold text-foreground mt-1 font-mono">
+            <KineticNumber formatted={String(openCount)} />
+          </p>
           <span className="text-xs text-muted-foreground font-medium mt-1 inline-block">
             {openCount === 0 ? 'Abrir consulta →' : `${openCount} en gestión →`}
           </span>
         </button>
 
         <button
+          data-kinetic-item
           type="button"
           onClick={() => onNavigate?.('invoices')}
           className="text-left rounded-2xl border border-slate-300/85 dark:border-border bg-card p-5 shadow-xs hover:border-primary/50 transition-all cursor-pointer"
@@ -319,7 +327,9 @@ export default function DashboardFree({
           <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">
             Comprobantes
           </p>
-          <p className="text-lg font-bold text-foreground mt-1 font-mono">{pagos.length}</p>
+          <p className="text-lg font-bold text-foreground mt-1 font-mono">
+            <KineticNumber formatted={String(pagos.length)} />
+          </p>
           <span className="text-xs text-emerald-700 dark:text-emerald-400 font-medium mt-1 inline-block">
             {pagos.length > 0
               ? `$${totalPaid.toLocaleString(i18n.language || 'es-AR')} registrado`
@@ -393,7 +403,7 @@ export default function DashboardFree({
       {/* 5. Activación Directa de Planes (Checkout en Modal sin Salir del Dashboard) */}
       <div className="pt-1">
         <p className="mb-4 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          {t('dashboard.vista_previa_planes', 'Activación Directa en 1 Clic (Sin Salir del Panel)')}
+          {t('dashboard.vista_previa_planes')}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

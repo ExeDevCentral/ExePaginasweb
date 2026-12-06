@@ -43,6 +43,7 @@ import type { PlanData } from '../store/PlanCard'
 import type { TicketDraft } from '../dashboard/SupportTicketPanel'
 import HudButton from '../HudButton'
 import { DataTable } from '../shared/DataTable'
+import { MaskReveal, StretchyPillTabs } from '@/shared/kineticMotion'
 import type { ColumnDef } from '@tanstack/react-table'
 
 export type EcosystemSubTab = 'active' | 'store' | 'linux' | 'quoter'
@@ -143,10 +144,12 @@ export default function ServicesPanel({
   const [osMode, setOsMode] = useState<'linux' | 'comercial'>('linux')
   const [selectedModuleIds, setSelectedModuleIds] = useState<string[]>(['turnos-247'])
 
+  // guardrail-ok(useEffect): sync selected service from external prop/hash changes
   useEffect(() => {
     setSubTab(initialSubTab)
   }, [initialSubTab])
 
+  // guardrail-ok(useEffect): sync component state from URL params/hash
   useEffect(() => {
     if (typeof window !== 'undefined' && window.location.hash === '#linux') {
       setSubTab('linux')
@@ -177,7 +180,7 @@ export default function ServicesPanel({
           slug: 'hosting-edge',
           nombre: 'Desarrollo Web & Hosting Vercel Edge',
           descripcion:
-            'Sitio web corporativo de alta velocidad con CDN global, SSL y Uptime 99.99%.',
+            'Sitio web corporativo de alta velocidad con CDN global, SSL y monitoreo continuo.',
           tipo: 'hosting',
           intervalo: 'mensual',
           precio_base: 65000,
@@ -290,32 +293,32 @@ export default function ServicesPanel({
     () => ({
       activo: {
         color: 'text-emerald-700 dark:text-emerald-400',
-        label: t('services.estado_activo', 'Activo'),
+        label: t('services.estado_activo'),
         icon: CheckCircle,
       },
       suspendido: {
         color: 'text-amber-700 dark:text-amber-400',
-        label: t('services.estado_suspendido', 'Suspendido'),
+        label: t('services.estado_suspendido'),
         icon: Clock,
       },
       pausado: {
         color: 'text-amber-700 dark:text-amber-400',
-        label: t('services.estado_pausado', 'Pausado'),
+        label: t('services.estado_pausado'),
         icon: Clock,
       },
       cancelado: {
         color: 'text-rose-700 dark:text-rose-400',
-        label: t('services.estado_cancelado', 'Cancelado'),
+        label: t('services.estado_cancelado'),
         icon: XCircle,
       },
       vencido: {
         color: 'text-rose-700 dark:text-rose-400',
-        label: t('services.estado_vencido', 'Vencido'),
+        label: t('services.estado_vencido'),
         icon: XCircle,
       },
       pendiente: {
         color: 'text-sky-700 dark:text-sky-400',
-        label: t('services.estado_pendiente', 'Pendiente'),
+        label: t('services.estado_pendiente'),
         icon: ShieldAlert,
       },
     }),
@@ -324,12 +327,12 @@ export default function ServicesPanel({
 
   const tipoLabels = useMemo<Record<string, string>>(
     () => ({
-      plan: t('services.tipo_plan', 'Plan Base'),
-      addon: t('services.tipo_addon', 'Módulo Adicional'),
-      hosting: t('services.tipo_hosting', 'Hosting & Dominio'),
-      saas: t('services.tipo_saas', 'Software SaaS'),
-      professional: t('services.tipo_profesional', 'Servicio Profesional'),
-      one_time: t('services.tipo_one_time', 'Pago Único'),
+      plan: t('services.tipo_plan'),
+      addon: t('services.tipo_addon'),
+      hosting: t('services.tipo_hosting'),
+      saas: t('services.tipo_saas'),
+      professional: t('services.tipo_profesional'),
+      one_time: t('services.tipo_one_time'),
     }),
     [t]
   )
@@ -338,7 +341,7 @@ export default function ServicesPanel({
     () => [
       {
         accessorKey: 'service.nombre',
-        header: t('services.col_servicio', 'Servicio'),
+        header: t('services.col_servicio'),
         cell: ({ row }) => (
           <div>
             <span className="font-bold text-foreground text-xs sm:text-sm">
@@ -354,7 +357,7 @@ export default function ServicesPanel({
       },
       {
         accessorKey: 'service.tipo',
-        header: t('services.col_tipo', 'Tipo'),
+        header: t('services.col_tipo'),
         cell: ({ row }) => (
           <span className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-muted/60 text-[#38BDF8] border border-border uppercase tracking-wider">
             {tipoLabels[row.original.service?.tipo || ''] || row.original.service?.tipo || '—'}
@@ -363,7 +366,7 @@ export default function ServicesPanel({
       },
       {
         accessorKey: 'precio_actual',
-        header: t('services.col_precio', 'Precio'),
+        header: t('services.col_precio'),
         cell: ({ row }) => (
           <div className="font-bold font-mono text-foreground text-xs sm:text-sm">
             ${row.original.precio_actual.toLocaleString(i18n.language || 'es-AR')}
@@ -375,7 +378,7 @@ export default function ServicesPanel({
       },
       {
         accessorKey: 'estado',
-        header: t('services.col_estado', 'Estado'),
+        header: t('services.col_estado'),
         cell: ({ row }) => {
           const config = estadoConfig[row.original.estado] || estadoConfig.activo
           const Icon = config.icon
@@ -391,7 +394,7 @@ export default function ServicesPanel({
       },
       {
         accessorKey: 'started_at',
-        header: t('services.col_inicio', 'Inicio'),
+        header: t('services.col_inicio'),
         cell: ({ row }) => (
           <span className="text-xs text-muted-foreground flex items-center gap-1 font-medium">
             <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
@@ -491,7 +494,7 @@ export default function ServicesPanel({
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2.5 tracking-tight">
             <Sparkles className="w-5 h-5 text-[#38BDF8]" />
-            <span>Centro Unificado de Servicios, Tienda & Linux</span>
+            <MaskReveal>Centro Unificado de Servicios, Tienda &amp; Linux</MaskReveal>
           </h2>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1 font-medium">
             {activeServices.length} servicios activos · Activá abonos, simulá flotas Linux o cotizá
@@ -500,66 +503,50 @@ export default function ServicesPanel({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Sub-Dock con layoutId elástico */}
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-slate-100/90 dark:bg-muted/50 border border-slate-300/90 dark:border-border">
-            {SUB_TABS.map((tab) => {
+          {/* Sub-Dock con Stretchy Pill GSAP (clip-path asimétrico lead/trail) */}
+          <StretchyPillTabs
+            ariaLabel="Módulos del ecosistema"
+            activeId={subTab}
+            onSelect={(id) => setSubTab(id)}
+            items={SUB_TABS.map((tab) => {
               const Icon = tab.icon
-              const isActive = subTab === tab.id
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setSubTab(tab.id)}
-                  className={`relative px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
-                    isActive
-                      ? tab.id === 'linux' || tab.id === 'quoter'
-                        ? 'text-white dark:text-slate-950'
-                        : 'text-white'
-                      : 'text-slate-600 hover:text-slate-950 dark:text-muted-foreground dark:hover:text-foreground'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="ecosystem-sub-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className={`absolute inset-0 rounded-xl ${tab.pillBg}`}
-                    />
-                  )}
-                  <Icon className="w-3.5 h-3.5 relative z-10 shrink-0" />
-                  <span className="relative z-10 hidden sm:inline">{tab.label}</span>
-                  <span className="relative z-10 sm:hidden">{tab.shortLabel}</span>
-                </button>
-              )
+              return {
+                id: tab.id,
+                pillBgClass: tab.pillBg,
+                activeTextClass:
+                  tab.id === 'linux' || tab.id === 'quoter'
+                    ? 'text-white dark:text-slate-950'
+                    : 'text-white',
+                label: (
+                  <>
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    <span className="hidden sm:inline">{tab.label}</span>
+                    <span className="sm:hidden">{tab.shortLabel}</span>
+                  </>
+                ),
+              }
             })}
-          </div>
+            containerClassName="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-slate-100/90 dark:bg-muted/50 border border-slate-300/90 dark:border-border"
+            buttonClassName="px-3 py-1.5 rounded-xl text-xs font-bold inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            radiusPx={12}
+          />
 
-          {/* Selector de Moneda en Vivo */}
-          <div className="inline-flex items-center rounded-xl bg-slate-100 dark:bg-muted/50 border border-slate-300/90 dark:border-border p-1 font-mono text-xs">
-            {(['ARS', 'USD'] as const).map((curr) => {
-              const activeCurr = currency === curr
-              return (
-                <button
-                  key={curr}
-                  type="button"
-                  onClick={() => setCurrency(curr)}
-                  className={`relative px-2.5 py-1 rounded-lg font-bold transition-colors cursor-pointer ${
-                    activeCurr
-                      ? 'text-slate-950 dark:text-slate-950'
-                      : 'text-slate-500 dark:text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  {activeCurr && (
-                    <motion.span
-                      layoutId="ecosystem-currency"
-                      transition={{ type: 'spring', stiffness: 440, damping: 32 }}
-                      className="absolute inset-0 rounded-lg bg-white dark:bg-emerald-400 border border-slate-300/80 dark:border-transparent shadow-2xs"
-                    />
-                  )}
-                  <span className="relative z-10">{curr === 'ARS' ? '$ ARS' : 'u$s'}</span>
-                </button>
-              )
-            })}
-          </div>
+          {/* Selector de Moneda en Vivo con Stretchy Pill GSAP */}
+          <StretchyPillTabs
+            ariaLabel="Moneda"
+            activeId={currency}
+            onSelect={(curr) => setCurrency(curr)}
+            items={[
+              { id: 'ARS' as const, label: '$ ARS' },
+              { id: 'USD' as const, label: 'u$s' },
+            ]}
+            containerClassName="inline-flex shrink-0 items-center rounded-xl bg-slate-100 dark:bg-muted/50 border border-slate-300/90 dark:border-border p-1 font-mono text-xs gap-0.5"
+            buttonClassName="px-2.5 py-1 rounded-lg font-bold shrink-0 whitespace-nowrap cursor-pointer"
+            inactiveButtonClassName="text-slate-500 dark:text-muted-foreground hover:text-foreground transition-colors"
+            defaultPillBgClass="bg-white dark:bg-emerald-400 border border-slate-300/80 dark:border-transparent shadow-2xs"
+            defaultActiveTextClass="text-slate-950"
+            radiusPx={8}
+          />
         </div>
       </div>
 
@@ -581,15 +568,9 @@ export default function ServicesPanel({
               <DataTable
                 columns={columns}
                 data={services}
-                searchPlaceholder={t(
-                  'services.buscar_placeholder',
-                  'Buscar servicio por nombre...'
-                )}
+                searchPlaceholder={t('services.buscar_placeholder')}
                 pageSize={5}
-                emptyMessage={t(
-                  'services.sin_servicios',
-                  'No se encontraron servicios contratados.'
-                )}
+                emptyMessage={t('services.sin_servicios')}
               />
             </div>
 
@@ -667,7 +648,7 @@ export default function ServicesPanel({
             ).length > 0 && (
               <div className="pt-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-                  {t('services.disponible_agregar', 'Módulos adicionales disponibles')}
+                  {t('services.disponible_agregar')}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {catalog
@@ -935,7 +916,7 @@ export default function ServicesPanel({
                     </span>
                   </div>
                   <div className="flex justify-between text-xs pb-2 border-b border-border">
-                    <span className="text-muted-foreground">Migración Linux:</span>
+                    <span className="text-muted-foreground">{t('services.linux_migration')}</span>
                     <span className="text-foreground font-bold">
                       {currency === 'ARS'
                         ? formatARS(linuxMigrationARS)
@@ -1147,7 +1128,9 @@ export default function ServicesPanel({
                       <span className="font-bold text-foreground">
                         {currency === 'ARS' ? formatARS(mod.priceARS) : formatUSD(mod.priceUSD)}
                       </span>
-                      <span className="text-[10px] text-muted-foreground">~{mod.days} días</span>
+                      <span className="text-[10px] text-muted-foreground">
+                        {t('services.days_est').replace('{{days}}', String(mod.days))}
+                      </span>
                     </div>
                   </motion.button>
                 )
@@ -1177,7 +1160,7 @@ export default function ServicesPanel({
 
               {hasMultiDiscount && (
                 <div className="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold flex items-center justify-between">
-                  <span>Bonificación pack (-10%)</span>
+                  <span>{t('services.pack_bonus')}</span>
                   <span>Aplicada ✓</span>
                 </div>
               )}

@@ -53,7 +53,7 @@ export const PLAN_THEMES: Record<Exclude<PlanTier, 'none'>, PlanDashboardTheme> 
     metrics: [
       { label: 'Visitas del mes', value: '12.4K', delta: '+18.4% ↗', trend: 'up' },
       { label: 'Consultas recibidas', value: '48', delta: '+12.0% ↗', trend: 'up' },
-      { label: 'Disponibilidad Uptime', value: '99.99%', delta: 'Óptimo ↗', trend: 'up' },
+      { label: 'Estado del Servicio', value: 'Operativo', delta: 'Monitoreado ↗', trend: 'up' },
       { label: 'Tickets de soporte', value: '0', delta: 'Sin demoras ↗', trend: 'up' },
     ],
     chartLabel: 'Tráfico Web Semanal',

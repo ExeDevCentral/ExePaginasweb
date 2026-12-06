@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 import ClassicFaceView from '@/faces/classic/ClassicFaceView'
 
 export const metadata: Metadata = {
-  title: 'Versión Classic | Exe Páginas Web',
+  title: 'Versión Classic',
   description:
     'Experiencia interactiva completa de ExePaginasWeb: portafolio, cotizador, demos y tienda.',
   alternates: {

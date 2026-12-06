@@ -35,6 +35,7 @@ import SupportTicketPanel, { type TicketDraft } from './SupportTicketPanel'
 import AdjuntarComprobanteModal from './AdjuntarComprobanteModal'
 import HudButton from '../HudButton'
 import { useTranslation } from 'react-i18next'
+import { MaskReveal } from '@/shared/kineticMotion'
 import {
   MetricGrid,
   QuickActionsHub,
@@ -244,7 +245,9 @@ export default function PlanDashboardView({
         <div>
           <div className="flex items-center gap-2 mb-1">
             <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
-              {t('dashboard.hola')}, {nombre}
+              <MaskReveal>
+                {t('dashboard.hola')}, {nombre}
+              </MaskReveal>
             </h1>
             <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-muted/50 border border-border text-[#4361EE] dark:text-[#38BDF8] flex items-center gap-1">
               <Icon size={12} />

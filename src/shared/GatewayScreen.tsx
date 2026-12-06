@@ -21,6 +21,8 @@ import {
 } from '@/core/i18n/languageDetector'
 import { GATEWAY_COPY } from '@/shared/gateway-i18n'
 import { type SiteFace, useFacePreference } from '@/shared/face-preference'
+import { MaskReveal, prefersReducedMotionNow, useKineticStagger } from '@/shared/kineticMotion'
+import gsap from 'gsap'
 
 interface LocalDeskClock {
   timeText: string
@@ -236,6 +238,9 @@ export default function GatewayScreen() {
     void i18n.changeLanguage(nextLang)
   }, [])
 
+  const doorsStaggerRef = useKineticStagger(lang)
+  const gatewayMainRef = useRef<HTMLElement>(null)
+
   const handleSelectFace = useCallback(
     (selected: SiteFace) => {
       setNavigatingTo(selected)
@@ -243,9 +248,22 @@ export default function GatewayScreen() {
       if (typeof window !== 'undefined') {
         window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
       }
-      runWithViewTransition(() => {
-        router.push(`/${selected}`, { scroll: true })
-      })
+      const go = () => {
+        runWithViewTransition(() => {
+          router.push(`/${selected}`, { scroll: true })
+        })
+      }
+      if (gatewayMainRef.current && !prefersReducedMotionNow()) {
+        gsap.to(gatewayMainRef.current, {
+          opacity: 0,
+          filter: 'blur(6px)',
+          duration: 0.15,
+          ease: 'power2.in',
+          onComplete: go,
+        })
+      } else {
+        go()
+      }
     },
     [router, setFace]
   )
@@ -446,30 +464,34 @@ export default function GatewayScreen() {
 
       {/* Cuerpo Central Asimétrico — Encuadre completo en el primer vistazo (768p–1080p) */}
       <main
+        ref={gatewayMainRef}
         id="gateway-main-content"
         tabIndex={-1}
         className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center px-5 py-6 focus:outline-none sm:px-10 sm:py-8"
       >
         <div className="mb-6 max-w-3xl sm:mb-8">
           <h1 className="text-[clamp(1.85rem,3.9vw,3.35rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#f2f2ee]">
-            {copy.heroBefore}{' '}
-            <span
-              className={`mx-1 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 align-middle font-mono text-[clamp(0.72rem,1.1vw,0.88rem)] font-normal tracking-normal transition-colors duration-1000 ${activePhase.badgeTextClass}`}
-            >
+            <MaskReveal triggerKey={lang}>
+              {copy.heroBefore}{' '}
               <span
-                className={`gw-dot-breathe h-1.5 w-1.5 rounded-full transition-colors duration-1000 ${activePhase.dotBgClass}`}
-              />
-              {copy.heroPill}
-            </span>{' '}
-            {copy.heroAfter}
+                className={`mx-1 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 align-middle font-mono text-[clamp(0.72rem,1.1vw,0.88rem)] font-normal tracking-normal transition-colors duration-1000 ${activePhase.badgeTextClass}`}
+              >
+                <span
+                  className={`gw-dot-breathe h-1.5 w-1.5 rounded-full transition-colors duration-1000 ${activePhase.dotBgClass}`}
+                />
+                {copy.heroPill}
+              </span>{' '}
+              {copy.heroAfter}
+            </MaskReveal>
           </h1>
           <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-zinc-400 sm:text-base">
             {copy.heroSubtitle}
           </p>
         </div>
 
-        {/* Díptico Arquitectónico Proporcional */}
+        {/* Díptico Arquitectónico Proporcional con Stagger Rise GSAP (.4s, stagger .05s) */}
         <div
+          ref={doorsStaggerRef}
           role="group"
           aria-label={copy.selectorAria}
           onMouseLeave={() => setHoveredDoor(null)}
@@ -477,6 +499,7 @@ export default function GatewayScreen() {
         >
           {/* Entrada 01 — Classic */}
           <button
+            data-kinetic-item
             type="button"
             onClick={() => handleSelectFace('classic')}
             onMouseEnter={() => {
@@ -524,6 +547,7 @@ export default function GatewayScreen() {
 
           {/* Entrada 02 — V2 Cloud Utility */}
           <button
+            data-kinetic-item
             type="button"
             onClick={() => handleSelectFace('v2')}
             onMouseEnter={() => {

@@ -32,6 +32,13 @@ import {
   UNIFIED_PRICING,
 } from '@/shared/pricing-catalog'
 import { FaceReturnDock } from '@/shared/FaceReturnDock'
+import {
+  KineticNumber,
+  KineticStage,
+  MaskReveal,
+  StretchyPillTabs,
+  useKineticStagger,
+} from '@/shared/kineticMotion'
 import { DevRackStoryAnimation } from './DevRackStoryAnimation'
 import { readStoredPricingTier, writeStoredPricingTier } from '@/shared/pricing-preference'
 import { readStoredV2PlanId, writeStoredV2PlanId } from '@/shared/v2-plan-preference'
@@ -285,6 +292,8 @@ export default function V2CloudUtilityApp() {
     writeStoredPricingTier(nextTier)
   }
 
+  const cardsStaggerRef = useKineticStagger(lang)
+
   const triggerMatrixSweepOnly = useCallback(() => {
     setCellState('checking')
     setCheckRunId((n) => n + 1)
@@ -458,52 +467,40 @@ export default function V2CloudUtilityApp() {
               </span>
             </div>
 
-            {/* Derecha: Selector 3 Niveles (Desktop) + 7 Idiomas + Cambiar versión + CTA */}
+            {/* Derecha: Selector 3 Niveles con Stretchy Pill GSAP (Desktop) + 7 Idiomas + CTA */}
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-              <div
-                role="group"
-                aria-label="Seleccionar modalidad de precio"
-                className="hidden h-8 shrink-0 items-center rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-0.5 text-[11px] font-bold sm:inline-flex"
-              >
-                <button
-                  type="button"
-                  aria-pressed={tier === 'ARS_PYME'}
-                  onClick={() => handleTierChange('ARS_PYME')}
-                  title="Precios en Pesos para PyMEs y Emprendedores de Argentina"
-                  className={`inline-flex h-full shrink-0 cursor-pointer items-center justify-center rounded px-2.5 leading-none whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#047857] ${
-                    tier === 'ARS_PYME'
-                      ? 'bg-[#047857] text-white'
-                      : 'text-[#64748b] hover:text-[#0f172a]'
-                  }`}
-                >
-                  🇦🇷 PyME $
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={tier === 'USD_AR'}
-                  onClick={() => handleTierChange('USD_AR')}
-                  title="Precios en USD para Empresas de Argentina (~31% bonificación sobre tarifa internacional)"
-                  className={`v2-mono-num inline-flex h-full shrink-0 cursor-pointer items-center justify-center rounded px-2.5 leading-none whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0f172a] ${
-                    tier === 'USD_AR'
-                      ? 'bg-[#0f172a] text-white'
-                      : 'text-[#64748b] hover:text-[#0f172a]'
-                  }`}
-                >
-                  🇦🇷 USD -31%
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={tier === 'USD_INTL'}
-                  onClick={() => handleTierChange('USD_INTL')}
-                  title="International / Global USD Rate"
-                  className={`inline-flex h-full shrink-0 cursor-pointer items-center justify-center rounded px-2.5 leading-none whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#2563eb] ${
-                    tier === 'USD_INTL'
-                      ? 'bg-[#2563eb] text-white'
-                      : 'text-[#64748b] hover:text-[#0f172a]'
-                  }`}
-                >
-                  🌎 Global
-                </button>
+              <div className="hidden sm:inline-flex">
+                <StretchyPillTabs
+                  ariaLabel="Seleccionar modalidad de precio"
+                  activeId={tier}
+                  onSelect={(next) => handleTierChange(next)}
+                  items={[
+                    {
+                      id: 'ARS_PYME' as const,
+                      label: 'AR · PyME $',
+                      title: 'Precios en Pesos para PyMEs y Emprendedores de Argentina',
+                      pillBgClass: 'bg-[#047857]',
+                    },
+                    {
+                      id: 'USD_AR' as const,
+                      label: 'AR · USD -31%',
+                      title:
+                        'Precios en USD para Empresas de Argentina (~31% bonificación sobre tarifa internacional)',
+                      pillBgClass: 'bg-[#0f172a]',
+                    },
+                    {
+                      id: 'USD_INTL' as const,
+                      label: 'Global USD',
+                      title: 'International / Global USD Rate',
+                      pillBgClass: 'bg-[#2563eb]',
+                    },
+                  ]}
+                  containerClassName="inline-flex h-8 shrink-0 items-center rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-0.5 text-[11px] font-bold gap-0.5"
+                  buttonClassName="v2-mono-num inline-flex h-7 shrink-0 cursor-pointer items-center justify-center rounded px-2.5 leading-none whitespace-nowrap"
+                  inactiveButtonClassName="text-[#64748b] hover:text-[#0f172a] transition-colors"
+                  defaultActiveTextClass="text-white"
+                  radiusPx={5}
+                />
               </div>
 
               <label className="relative inline-flex shrink-0 items-center">
@@ -538,44 +535,23 @@ export default function V2CloudUtilityApp() {
             </div>
           </div>
 
-          {/* Sub-barra Mobile (solo <sm): Selector 3 Niveles de Moneda a ancho completo sin desbordar */}
+          {/* Sub-barra Mobile (solo <sm): Selector 3 Niveles con Stretchy Pill GSAP */}
           <div className="border-t border-[#e2e8f0] bg-[#f8fafc] px-3 py-1.5 sm:hidden">
-            <div
-              role="group"
-              aria-label="Seleccionar modalidad de precio móvil"
-              className="mx-auto grid max-w-[460px] grid-cols-3 gap-1 rounded-md border border-[#e2e8f0] bg-white p-0.5 text-[11px] font-bold"
-            >
-              <button
-                type="button"
-                aria-pressed={tier === 'ARS_PYME'}
-                onClick={() => handleTierChange('ARS_PYME')}
-                className={`inline-flex h-7 cursor-pointer items-center justify-center rounded px-1.5 leading-none whitespace-nowrap transition-colors ${
-                  tier === 'ARS_PYME' ? 'bg-[#047857] text-white' : 'text-[#475569]'
-                }`}
-              >
-                🇦🇷 PyME $
-              </button>
-              <button
-                type="button"
-                aria-pressed={tier === 'USD_AR'}
-                onClick={() => handleTierChange('USD_AR')}
-                className={`v2-mono-num inline-flex h-7 cursor-pointer items-center justify-center rounded px-1.5 leading-none whitespace-nowrap transition-colors ${
-                  tier === 'USD_AR' ? 'bg-[#0f172a] text-white' : 'text-[#475569]'
-                }`}
-              >
-                🇦🇷 USD -31%
-              </button>
-              <button
-                type="button"
-                aria-pressed={tier === 'USD_INTL'}
-                onClick={() => handleTierChange('USD_INTL')}
-                className={`inline-flex h-7 cursor-pointer items-center justify-center rounded px-1.5 leading-none whitespace-nowrap transition-colors ${
-                  tier === 'USD_INTL' ? 'bg-[#2563eb] text-white' : 'text-[#475569]'
-                }`}
-              >
-                🌎 Global
-              </button>
-            </div>
+            <StretchyPillTabs
+              ariaLabel="Seleccionar modalidad de precio móvil"
+              activeId={tier}
+              onSelect={(next) => handleTierChange(next)}
+              items={[
+                { id: 'ARS_PYME' as const, label: 'AR · PyME $', pillBgClass: 'bg-[#047857]' },
+                { id: 'USD_AR' as const, label: 'USD -31%', pillBgClass: 'bg-[#0f172a]' },
+                { id: 'USD_INTL' as const, label: 'Global', pillBgClass: 'bg-[#2563eb]' },
+              ]}
+              containerClassName="mx-auto grid max-w-[460px] grid-cols-3 gap-1 rounded-md border border-[#e2e8f0] bg-white p-0.5 text-[11px] font-bold"
+              buttonClassName="v2-mono-num inline-flex h-7 cursor-pointer items-center justify-center rounded px-1.5 leading-none whitespace-nowrap"
+              inactiveButtonClassName="text-[#475569] hover:text-[#0f172a]"
+              defaultActiveTextClass="text-white"
+              radiusPx={5}
+            />
           </div>
         </header>
 
@@ -585,62 +561,68 @@ export default function V2CloudUtilityApp() {
           tabIndex={-1}
           className="mx-auto w-[94vw] max-w-[1380px] pt-[98px] pb-[104px] focus:outline-none sm:w-[92vw] sm:pt-[68px] sm:pb-[112px]"
         >
-          {/* Hero + Sello Permanente de Autoría Directa + Animación 30s Dev/Rack + CTAs */}
-          <section className="v2-enter v2-blueprint-hero mb-3.5 flex flex-col justify-between gap-4 rounded-xl border border-[#e2e8f0] bg-white/90 p-3.5 shadow-2xs sm:mb-4 sm:p-4 lg:flex-row lg:items-stretch lg:px-5">
-            <div className="flex max-w-2xl flex-col justify-between">
-              <div className="mb-2.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] leading-snug font-semibold sm:px-3 sm:text-[11.5px] ${
-                    deskStatus?.isOpen
-                      ? 'border-[#047857]/25 bg-[#ecfdf5] text-[#047857]'
-                      : deskStatus
-                        ? 'border-[#b45309]/30 bg-[#fffbeb] text-[#92400e]'
-                        : 'border-[#cbd5e1] bg-[#f8fafc] text-[#475569]'
-                  }`}
-                  title={copy.deskHoursRule}
-                >
-                  {deskStatus?.isOpen ? (
-                    <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10b981] opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#047857]" />
-                    </span>
-                  ) : deskStatus ? (
-                    <Lock className="h-3 w-3 shrink-0 text-[#b45309]" aria-hidden="true" />
-                  ) : (
-                    <Clock className="h-3 w-3 shrink-0 text-[#64748b]" aria-hidden="true" />
-                  )}
-                  <span>
-                    {deskStatus ? (
-                      <>
-                        {deskStatus.isOpen ? copy.deskOpenBadge : copy.deskClosedBadge} ·{' '}
-                        <span className="v2-mono-num whitespace-nowrap">
-                          {deskStatus.artTimeFormatted}
-                        </span>
-                      </>
+          {/* Hero + Sello Permanente de Autoría Directa + Escena Panorámica PyME/Código/Deploy + CTAs */}
+          <section className="v2-enter v2-blueprint-hero mb-3.5 grid grid-cols-1 gap-4 rounded-xl border border-[#e2e8f0] bg-white/90 p-3.5 shadow-2xs sm:mb-4 sm:p-4 lg:grid-cols-12 lg:items-stretch lg:gap-5 lg:px-5">
+            <div className="flex flex-col justify-between lg:col-span-5">
+              <div>
+                <div className="mb-2.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] leading-snug font-semibold sm:px-3 sm:text-[11.5px] ${
+                      deskStatus?.isOpen
+                        ? 'border-[#047857]/25 bg-[#ecfdf5] text-[#047857]'
+                        : deskStatus
+                          ? 'border-[#b45309]/30 bg-[#fffbeb] text-[#92400e]'
+                          : 'border-[#cbd5e1] bg-[#f8fafc] text-[#475569]'
+                    }`}
+                    title={copy.deskHoursRule}
+                  >
+                    {deskStatus?.isOpen ? (
+                      <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10b981] opacity-75" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#047857]" />
+                      </span>
+                    ) : deskStatus ? (
+                      <Lock className="h-3 w-3 shrink-0 text-[#b45309]" aria-hidden="true" />
                     ) : (
-                      copy.deskHoursRule
+                      <Clock className="h-3 w-3 shrink-0 text-[#64748b]" aria-hidden="true" />
                     )}
+                    <span>
+                      {deskStatus ? (
+                        <>
+                          {deskStatus.isOpen ? copy.deskOpenBadge : copy.deskClosedBadge} ·{' '}
+                          <span className="v2-mono-num whitespace-nowrap">
+                            {deskStatus.artTimeFormatted}
+                          </span>
+                        </>
+                      ) : (
+                        copy.deskHoursRule
+                      )}
+                    </span>
                   </span>
-                </span>
 
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#cbd5e1] bg-[#f8fafc] px-2.5 py-1 text-[10.5px] leading-snug font-semibold text-[#1e293b] sm:text-[11px]">
-                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#047857]" aria-hidden="true" />
-                  <span>{copy.architectBadge}</span>
-                </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#cbd5e1] bg-[#f8fafc] px-2.5 py-1 text-[10.5px] leading-snug font-semibold text-[#1e293b] sm:text-[11px]">
+                    <ShieldCheck
+                      className="h-3.5 w-3.5 shrink-0 text-[#047857]"
+                      aria-hidden="true"
+                    />
+                    <span>{copy.architectBadge}</span>
+                  </span>
 
-                <span className="v2-mono-num text-[10.5px] text-[#64748b] sm:text-[11px]">
-                  {copy.deskHoursRule}
-                </span>
+                  <span className="v2-mono-num text-[10.5px] text-[#64748b] sm:text-[11px]">
+                    {copy.deskHoursRule}
+                  </span>
+                </div>
+
+                <h1 className="v2-display text-xl leading-tight font-bold text-[#0f172a] sm:text-2xl lg:text-[26px] xl:text-[28px]">
+                  <MaskReveal triggerKey={lang}>{copy.heroTitle}</MaskReveal>
+                </h1>
+                <p className="mt-1.5 max-w-[62ch] text-[13.5px] leading-relaxed text-[#334155] sm:text-[14px]">
+                  {copy.heroSubtitle}
+                </p>
               </div>
 
-              <h1 className="v2-display text-xl leading-tight font-bold text-[#0f172a] sm:text-2xl lg:text-[28px]">
-                {copy.heroTitle}
-              </h1>
-              <p className="mt-1.5 max-w-[65ch] text-[13.5px] leading-relaxed text-[#334155] sm:text-[14px]">
-                {copy.heroSubtitle}
-              </p>
               <p
-                className={`mt-2 text-[12px] font-medium sm:text-[12.5px] ${
+                className={`mt-2.5 text-[12px] font-medium sm:text-[12.5px] ${
                   deskStatus?.isOpen
                     ? 'text-[#047857]'
                     : deskStatus
@@ -657,10 +639,10 @@ export default function V2CloudUtilityApp() {
               </p>
             </div>
 
-            <div className="flex shrink-0 flex-col justify-between gap-3 lg:items-end">
+            <div className="flex w-full flex-col justify-between gap-2.5 lg:col-span-7">
               <DevRackStoryAnimation lang={lang} />
 
-              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-2.5">
                 <button
                   type="button"
                   onClick={() => runLiveMatrixCheck()}
@@ -694,8 +676,8 @@ export default function V2CloudUtilityApp() {
             </div>
           </section>
 
-          {/* 3. CARDS INTERACTIVAS SINCRONIZADAS CON LA MATRIZ */}
-          <section aria-label="Service cards" className="mb-4">
+          {/* 3. CARDS INTERACTIVAS SINCRONIZADAS CON LA MATRIZ (Stagger GSAP + Count-Up) */}
+          <section ref={cardsStaggerRef} aria-label="Service cards" className="mb-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {SERVICE_PLANS.map((plan, index) => {
                 const planCopy = copy.plans[plan.id] ?? copy.plans['tienda-turnos']!
@@ -706,14 +688,14 @@ export default function V2CloudUtilityApp() {
                 return (
                   <button
                     key={plan.id}
+                    data-kinetic-item
                     ref={(el) => {
                       cardRefs.current[plan.id] = el
                     }}
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => focusMatrixColumn(plan.id, true)}
-                    style={{ animationDelay: `${index * 40}ms` }}
-                    className={`v2-enter v2-hover-lift group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-4 text-start transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                    className={`v2-hover-lift group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-4 text-start transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${
                       isLinux
                         ? isSelected
                           ? '-translate-y-1.5 border-[#f59e0b] bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#1e1b4b] text-white shadow-[0_14px_30px_-8px_rgba(245,158,11,0.45)] ring-2 ring-[#f59e0b] focus-visible:outline-[#f59e0b]'
@@ -789,17 +771,14 @@ export default function V2CloudUtilityApp() {
                         isLinux ? 'border-white/15' : 'border-[#f1f5f9]'
                       }`}
                     >
-                      <div
-                        key={tier}
-                        className="v2-price-flash flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1"
-                      >
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
                         <div className="flex items-baseline gap-1.5">
                           <span
                             className={`v2-display v2-mono-num text-[15px] font-extrabold whitespace-nowrap ${
                               isLinux ? 'text-white' : 'text-[#0f172a]'
                             }`}
                           >
-                            {formattedPrice.primary}
+                            <KineticNumber formatted={formattedPrice.primary} />
                           </span>
                           {formattedPrice.strikeIntl && (
                             <span
@@ -868,66 +847,70 @@ export default function V2CloudUtilityApp() {
               })}
             </div>
 
-            {/* Barra empresarial resumen + Botón "Copiar resumen técnico" (1 clic para gerentes/equipos) */}
-            <div
-              ref={briefBarRef}
-              key={`${selectedPlan.id}-${lang}-${focusPulseKey}`}
-              data-brief-bar="true"
-              className={`v2-enter relative mt-3 flex scroll-mt-[106px] flex-col justify-between gap-3 overflow-hidden rounded-lg border bg-white p-3.5 shadow-xs sm:scroll-mt-[72px] lg:flex-row lg:items-center lg:px-5 ${
-                selectedPlan.isLinuxSpecial
-                  ? 'v2-focus-ring-amber border-[#f59e0b]/45'
-                  : 'v2-focus-ring border-[#047857]/35'
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute top-0 bottom-0 left-0 w-1 ${
-                  selectedPlan.isLinuxSpecial ? 'bg-[#f59e0b]' : 'bg-[#047857]'
-                }`}
-              />
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
-                <span className="v2-display inline-flex items-center gap-1.5 font-bold text-[#0f172a]">
-                  <Zap className="h-4 w-4 text-[#047857]" aria-hidden="true" />
-                  {selectedPlanCopy.name}:
-                </span>
-                {selectedPlanCopy.highlights.map((item) => (
-                  <span key={item} className="inline-flex items-center gap-1.5 text-[#334155]">
-                    <Check className="h-3.5 w-3.5 text-[#047857]" aria-hidden="true" />
-                    <span>{item}</span>
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex shrink-0 flex-wrap items-center gap-2">
-                {selectedPlan.isLinuxSpecial && (
-                  <Link
-                    href="/linux"
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#f59e0b] px-3 py-1.5 text-xs font-extrabold text-[#0f172a] shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#fbbf24]"
-                  >
-                    <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{copy.linuxExploreBtn}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => void handleCopyBrief()}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1.5 text-xs font-semibold text-[#334155] transition-colors hover:border-[#047857]/40 hover:text-[#047857]"
+            {/* Barra empresarial resumen con Blur Exit (.15s) -> Rise al cambiar plan seleccionado */}
+            <div ref={briefBarRef} className="mt-3 scroll-mt-[106px] sm:scroll-mt-[72px]">
+              <KineticStage activeKey={`${selectedPlan.id}-${lang}`}>
+                <div
+                  key={`${selectedPlan.id}-${lang}-${focusPulseKey}`}
+                  data-kinetic-item
+                  data-brief-bar="true"
+                  className={`relative flex flex-col justify-between gap-3 overflow-hidden rounded-lg border bg-white p-3.5 shadow-xs lg:flex-row lg:items-center lg:px-5 ${
+                    selectedPlan.isLinuxSpecial
+                      ? 'v2-focus-ring-amber border-[#f59e0b]/45'
+                      : 'v2-focus-ring border-[#047857]/35'
+                  }`}
                 >
-                  {briefCopied ? (
-                    <Check className="h-3.5 w-3.5 text-[#047857]" aria-hidden="true" />
-                  ) : (
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
-                  <span>{briefCopied ? copy.copyBriefDone : copy.copyBriefBtn}</span>
-                </button>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-0 bottom-0 left-0 w-1 ${
+                      selectedPlan.isLinuxSpecial ? 'bg-[#f59e0b]' : 'bg-[#047857]'
+                    }`}
+                  />
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
+                    <span className="v2-display inline-flex items-center gap-1.5 font-bold text-[#0f172a]">
+                      <Zap className="h-4 w-4 text-[#047857]" aria-hidden="true" />
+                      {selectedPlanCopy.name}:
+                    </span>
+                    {selectedPlanCopy.highlights.map((item) => (
+                      <span key={item} className="inline-flex items-center gap-1.5 text-[#334155]">
+                        <Check className="h-3.5 w-3.5 text-[#047857]" aria-hidden="true" />
+                        <span>{item}</span>
+                      </span>
+                    ))}
+                  </div>
 
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ecfdf5] px-3 py-1 text-xs font-semibold text-[#047857]">
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  {selectedPlanCopy.availability}
-                </span>
-              </div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    {selectedPlan.isLinuxSpecial && (
+                      <Link
+                        href="/linux"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-[#f59e0b] px-3 py-1.5 text-xs font-extrabold text-[#0f172a] shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#fbbf24]"
+                      >
+                        <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{copy.linuxExploreBtn}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyBrief()}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1.5 text-xs font-semibold text-[#334155] transition-colors hover:border-[#047857]/40 hover:text-[#047857]"
+                    >
+                      {briefCopied ? (
+                        <Check className="h-3.5 w-3.5 text-[#047857]" aria-hidden="true" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                      <span>{briefCopied ? copy.copyBriefDone : copy.copyBriefBtn}</span>
+                    </button>
+
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ecfdf5] px-3 py-1 text-xs font-semibold text-[#047857]">
+                      <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      {selectedPlanCopy.availability}
+                    </span>
+                  </div>
+                </div>
+              </KineticStage>
             </div>
           </section>
 

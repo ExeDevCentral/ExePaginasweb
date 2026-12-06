@@ -6,7 +6,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
+import { spawnWaterDropRipple, useStretchyContainerIndicator } from '@/shared/kineticMotion'
 import {
   Search,
   Users,
@@ -189,6 +189,12 @@ export function DashboardSidebar({
 
   const filteredPrimary = filterList(primaryItems)
   const filteredDirect = filterList(directModules)
+  const activeSidebarId =
+    [...filteredPrimary, ...filteredDirect].find((it) => it.isActive)?.id ?? ''
+  const { containerRef, indicatorRef, registerItem } = useStretchyContainerIndicator(
+    activeSidebarId,
+    'y'
+  )
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
@@ -262,81 +268,84 @@ export function DashboardSidebar({
           )}
         </div>
 
-        {/* Primary Unified Views */}
-        {filteredPrimary.length > 0 && (
-          <div className="space-y-1">
-            <p className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-wider px-2.5 py-1">
-              {t('dashboard.gestion_principal')}
-            </p>
-            {filteredPrimary.map((item) => {
-              const Icon = item.icon
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={item.onSelect}
-                  className={`relative w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2.5 cursor-pointer ${
-                    item.isActive
-                      ? 'text-foreground'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
-                  }`}
-                >
-                  {item.isActive && (
-                    <motion.span
-                      layoutId="sidebar-active-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-primary/12 border border-primary/30 shadow-2xs"
-                    />
-                  )}
-                  <Icon
-                    className={`w-4 h-4 relative z-10 shrink-0 ${
-                      item.isActive ? 'text-primary' : 'text-muted-foreground'
-                    }`}
-                  />
-                  <span className="relative z-10 truncate">{item.label}</span>
-                </button>
-              )
-            })}
-          </div>
-        )}
+        {/* Contenedor unificado con Stretchy Pill vertical (lead 0.36s / trail 0.55s) */}
+        <div ref={containerRef} className="relative space-y-3">
+          <span
+            ref={indicatorRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute rounded-xl bg-primary/14 border border-primary/35 shadow-2xs opacity-0"
+          />
 
-        {/* Direct In-Dashboard Ecosystem Modules (Zero Page Reloads) */}
-        {filteredDirect.length > 0 && (
-          <div className="space-y-1 pt-2 border-t border-border">
-            <p className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-wider px-2.5 py-1">
-              {t('dashboard.modulos_directos')}
-            </p>
-            {filteredDirect.map((item) => {
-              const Icon = item.icon
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={item.onSelect}
-                  className={`relative w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2.5 cursor-pointer ${
-                    item.isActive
-                      ? 'text-foreground'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
-                  }`}
-                >
-                  {item.isActive && (
-                    <motion.span
-                      layoutId="sidebar-active-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-primary/12 border border-primary/30 shadow-2xs"
-                    />
-                  )}
-                  <Icon
-                    className={`w-4 h-4 relative z-10 shrink-0 ${
-                      item.accentClass ?? 'text-primary'
+          {/* Primary Unified Views */}
+          {filteredPrimary.length > 0 && (
+            <div className="space-y-1">
+              <p className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-wider px-2.5 py-1">
+                {t('dashboard.gestion_principal')}
+              </p>
+              {filteredPrimary.map((item) => {
+                const Icon = item.icon
+                return (
+                  <button
+                    key={item.id}
+                    ref={registerItem(item.id)}
+                    type="button"
+                    onClick={(e) => {
+                      spawnWaterDropRipple(e.currentTarget, e.clientX, e.clientY)
+                      item.onSelect()
+                    }}
+                    className={`relative overflow-hidden w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2.5 cursor-pointer ${
+                      item.isActive
+                        ? 'text-foreground'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
                     }`}
-                  />
-                  <span className="relative z-10 truncate">{item.label}</span>
-                </button>
-              )
-            })}
-          </div>
-        )}
+                  >
+                    <Icon
+                      className={`w-4 h-4 relative z-10 shrink-0 ${
+                        item.isActive ? 'text-primary' : 'text-muted-foreground'
+                      }`}
+                    />
+                    <span className="relative z-10 truncate">{item.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+          )}
+
+          {/* Direct In-Dashboard Ecosystem Modules (Zero Page Reloads) */}
+          {filteredDirect.length > 0 && (
+            <div className="space-y-1 pt-2 border-t border-border">
+              <p className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-wider px-2.5 py-1">
+                {t('dashboard.modulos_directos')}
+              </p>
+              {filteredDirect.map((item) => {
+                const Icon = item.icon
+                return (
+                  <button
+                    key={item.id}
+                    ref={registerItem(item.id)}
+                    type="button"
+                    onClick={(e) => {
+                      spawnWaterDropRipple(e.currentTarget, e.clientX, e.clientY)
+                      item.onSelect()
+                    }}
+                    className={`relative overflow-hidden w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2.5 cursor-pointer ${
+                      item.isActive
+                        ? 'text-foreground'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
+                    }`}
+                  >
+                    <Icon
+                      className={`w-4 h-4 relative z-10 shrink-0 ${
+                        item.accentClass ?? 'text-primary'
+                      }`}
+                    />
+                    <span className="relative z-10 truncate">{item.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+          )}
+        </div>
 
         {filteredPrimary.length === 0 && filteredDirect.length === 0 && (
           <p className="text-xs text-muted-foreground px-3 py-4 text-center">

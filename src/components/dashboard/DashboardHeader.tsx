@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from '../layout/LanguageSwitcher'
 import ThemeToggle from '../layout/ThemeToggle'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { StretchyPillTabs } from '@/shared/kineticMotion'
 import type { DashboardView } from './DashboardView'
 import type { EcosystemSubTab } from '../services/ServicesPanel'
 
@@ -104,34 +105,21 @@ export function DashboardHeader({
         </motion.button>
       </div>
 
-      {/* Barra central rápida de 1 clic con píldora elástica (Desktop) */}
+      {/* Barra central rápida de 1 clic con Stretchy Pill GSAP (clip-path asimétrico lead/trail) */}
       {onNavigate && (
-        <nav
-          aria-label={t('dashboard.cambio_rapido_vista')}
-          className="hidden xl:flex items-center gap-0.5 p-1 rounded-xl bg-slate-100/90 dark:bg-muted/50 border border-slate-300/85 dark:border-border"
-        >
-          {quickTabs.map((qt) => (
-            <button
-              key={qt.id}
-              type="button"
-              onClick={qt.onClick}
-              className={`relative px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                qt.active
-                  ? 'text-white'
-                  : 'text-slate-600 hover:text-slate-950 dark:text-muted-foreground dark:hover:text-foreground'
-              }`}
-            >
-              {qt.active && (
-                <motion.span
-                  layoutId="header-quick-pill"
-                  transition={{ type: 'spring', stiffness: 430, damping: 32 }}
-                  className="absolute inset-0 rounded-lg bg-[#4361EE] shadow-2xs"
-                />
-              )}
-              <span className="relative z-10">{qt.label}</span>
-            </button>
-          ))}
-        </nav>
+        <div className="hidden xl:block">
+          <StretchyPillTabs
+            ariaLabel={t('dashboard.cambio_rapido_vista')}
+            activeId={quickTabs.find((qt) => qt.active)?.id ?? 'q-overview'}
+            onSelect={(id) => quickTabs.find((qt) => qt.id === id)?.onClick()}
+            items={quickTabs.map((qt) => ({ id: qt.id, label: qt.label }))}
+            containerClassName="inline-flex items-center gap-0.5 p-1 rounded-xl bg-slate-100/90 dark:bg-muted/50 border border-slate-300/85 dark:border-border"
+            buttonClassName="px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer"
+            defaultPillBgClass="bg-[#4361EE]"
+            defaultActiveTextClass="text-white"
+            radiusPx={8}
+          />
+        </div>
       )}
 
       <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">

@@ -41,6 +41,7 @@ import ServicePulseHub from './ServicePulseHub'
 import SupportTicketPanel, { type TicketDraft } from './SupportTicketPanel'
 import AdjuntarComprobanteModal from './AdjuntarComprobanteModal'
 import HudButton from '../HudButton'
+import { KineticNumber, MaskReveal } from '@/shared/kineticMotion'
 
 const PREVIEW_TIERS = [
   {
@@ -191,9 +192,8 @@ export default function DashboardFree({
       )}
 
       {/* 1. Header Hero Card (Acciones Directas sin Salir del Panel) */}
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
+      <div
+        data-kinetic-item
         className="rounded-3xl border border-slate-300/90 dark:border-border bg-card p-6 sm:p-8 shadow-xs"
       >
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -215,7 +215,9 @@ export default function DashboardFree({
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-bold text-foreground mt-1 tracking-tight">
-                {t('dashboard.hola')}, {nombre}
+                <MaskReveal>
+                  {t('dashboard.hola')}, {nombre}
+                </MaskReveal>
               </h1>
 
               <p className="mt-1.5 text-sm text-muted-foreground max-w-xl font-medium leading-relaxed">
@@ -263,11 +265,12 @@ export default function DashboardFree({
             </button>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* 2. Key Metric Cards (Clickable Shortcuts) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <button
+          data-kinetic-item
           type="button"
           onClick={() => onOpenEcosystemSubTab?.('store')}
           className="text-left rounded-2xl border border-slate-300/85 dark:border-border bg-card p-5 shadow-xs hover:border-primary/50 transition-all cursor-pointer"
@@ -284,6 +287,7 @@ export default function DashboardFree({
         </button>
 
         <button
+          data-kinetic-item
           type="button"
           onClick={() => onOpenEcosystemSubTab?.('quoter')}
           className="text-left rounded-2xl border border-slate-300/85 dark:border-border bg-card p-5 shadow-xs hover:border-emerald-500/50 transition-all cursor-pointer"
@@ -298,6 +302,7 @@ export default function DashboardFree({
         </button>
 
         <button
+          data-kinetic-item
           type="button"
           onClick={() => triggerOpenTicket({ categoria: 'consulta' })}
           className="text-left rounded-2xl border border-slate-300/85 dark:border-border bg-card p-5 shadow-xs hover:border-primary/50 transition-all cursor-pointer"
@@ -305,13 +310,16 @@ export default function DashboardFree({
           <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">
             Tickets Soporte
           </p>
-          <p className="text-lg font-bold text-foreground mt-1 font-mono">{openCount}</p>
+          <p className="text-lg font-bold text-foreground mt-1 font-mono">
+            <KineticNumber formatted={String(openCount)} />
+          </p>
           <span className="text-xs text-muted-foreground font-medium mt-1 inline-block">
             {openCount === 0 ? 'Abrir consulta →' : `${openCount} en gestión →`}
           </span>
         </button>
 
         <button
+          data-kinetic-item
           type="button"
           onClick={() => onNavigate?.('invoices')}
           className="text-left rounded-2xl border border-slate-300/85 dark:border-border bg-card p-5 shadow-xs hover:border-primary/50 transition-all cursor-pointer"
@@ -319,7 +327,9 @@ export default function DashboardFree({
           <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">
             Comprobantes
           </p>
-          <p className="text-lg font-bold text-foreground mt-1 font-mono">{pagos.length}</p>
+          <p className="text-lg font-bold text-foreground mt-1 font-mono">
+            <KineticNumber formatted={String(pagos.length)} />
+          </p>
           <span className="text-xs text-emerald-700 dark:text-emerald-400 font-medium mt-1 inline-block">
             {pagos.length > 0
               ? `$${totalPaid.toLocaleString(i18n.language || 'es-AR')} registrado`

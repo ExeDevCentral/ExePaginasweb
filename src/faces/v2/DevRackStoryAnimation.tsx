@@ -1,58 +1,167 @@
 'use client'
 
+/**
+ * © 2025 Exequiel Echevarría — ExePaginasWeb
+ * Escena panorámica animada: Problema real en PyME → Crear Código Propio → Deploy → Gente trabajando sin trabas.
+ * Cero dependencias externas pesadas; animaciones aceleradas por GPU (transform/opacity) y soporte reduced-motion.
+ */
+
 import { useEffect, useState } from 'react'
-import { Pause, Play, RotateCcw } from 'lucide-react'
+import { Pause, Play } from 'lucide-react'
+import { StretchyPillTabs } from '@/shared/kineticMotion'
 
-const STORY_DURATION_SEC = 30
+const STORY_CYCLE_SEC = 16
 
-export type StoryAct = 0 | 1 | 2
+export type StoryPhase = 0 | 1 | 2 | 3
 
 interface DevRackStoryAnimationProps {
   lang?: string
 }
 
-interface ActCopy {
-  step: string
-  label: string
-  screenTag: string
+interface StoryLocaleCopy {
+  ariaScene: string
+  pauseLabel: string
+  playLabel: string
+  zones: {
+    pyme: string
+    code: string
+    deploy: string
+  }
+  pills: readonly [string, string, string, string]
+  statusLine: readonly [string, string, string, string]
+  svgText: {
+    paper1: string
+    paper2: string
+    chatAlert: string
+    stalledTag: string
+    solved1: string
+    solved2: string
+    solved3: string
+    readyBox: string
+    codeHeader: string
+    deployReady: string
+    returnArc: string
+  }
 }
 
-const STORY_COPY: Record<'es' | 'en' | 'pt', readonly [ActCopy, ActCopy, ActCopy]> = {
-  es: [
-    { step: '01/03', label: 'Código propio en PC + Notebook', screenTag: 'DEV · CODE' },
-    { step: '02/03', label: 'Compilando & conectando rack', screenTag: 'BUILD · 100%' },
-    { step: '03/03', label: 'Sistema en producción · 200 OK', screenTag: 'LIVE · 200 OK' },
-  ],
-  en: [
-    { step: '01/03', label: 'Writing custom code on PC + Laptop', screenTag: 'DEV · CODE' },
-    { step: '02/03', label: 'Building & syncing server rack', screenTag: 'BUILD · 100%' },
-    { step: '03/03', label: 'System live in production · 200 OK', screenTag: 'LIVE · 200 OK' },
-  ],
-  pt: [
-    { step: '01/03', label: 'Código próprio no PC + Notebook', screenTag: 'DEV · CODE' },
-    { step: '02/03', label: 'Compilando & conectando rack', screenTag: 'BUILD · 100%' },
-    { step: '03/03', label: 'Sistema em produção · 200 OK', screenTag: 'LIVE · 200 OK' },
-  ],
+const COPY_BY_LANG: Record<'es' | 'en' | 'pt', StoryLocaleCopy> = {
+  es: {
+    ariaScene:
+      'Animación de ingeniería para PyMEs: del caos manual a crear el código propio, deployar a producción y destrabar el trabajo diario',
+    pauseLabel: 'Pausar animación',
+    playLabel: 'Reanudar animación',
+    zones: {
+      pyme: 'PYME · MOSTRADOR & EQUIPO',
+      code: 'CÓDIGO PROPIO A MEDIDA',
+      deploy: 'DEPLOY · PRODUCCIÓN',
+    },
+    pills: ['Problema PyME', 'Crear código', 'Deploy activo', 'Trabajo resuelto'],
+    statusLine: [
+      'Planillas sueltas, WhatsApp colapsado y demoras frenando a la gente de trabajo',
+      'Escribiendo arquitectura y código 100% propio adaptado al flujo real de la PyME',
+      'Tests superados y deploy directo a servidores listos para operar sin caídas',
+      'Pedidos ordenados, turnos solos y stock al día: el equipo trabaja tranquilo',
+    ],
+    svgText: {
+      paper1: 'PLANILLAS',
+      paper2: 'SIN STOCK',
+      chatAlert: 'MSJ +19',
+      stalledTag: 'TRABADO',
+      solved1: '✓ Turnos solos',
+      solved2: '✓ Stock al día',
+      solved3: '✓ Cobro listo',
+      readyBox: 'PEDIDO OK',
+      codeHeader: 'pyme-core.ts',
+      deployReady: 'DEPLOY OK',
+      returnArc: 'SISTEMA EN VIVO EN EL LOCAL',
+    },
+  },
+  en: {
+    ariaScene:
+      'SMB engineering animation: from manual bottlenecks to writing custom code, deploying to production, and solving daily work friction',
+    pauseLabel: 'Pause animation',
+    playLabel: 'Resume animation',
+    zones: {
+      pyme: 'SMB · SHOP FLOOR & TEAM',
+      code: 'CUSTOM CODE STUDIO',
+      deploy: 'DEPLOY · PRODUCTION',
+    },
+    pills: ['SMB Bottleneck', 'Write Code', 'Live Deploy', 'Work Solved'],
+    statusLine: [
+      'Paper spreadsheets, flooded chats, and stock delays slowing down working teams',
+      'Building 100% custom architecture tailored to the business workflow',
+      'Tests passing and zero-friction deploy shipping straight to cloud servers',
+      'Orders flowing, automated bookings, and synced stock for stress-free work',
+    ],
+    svgText: {
+      paper1: 'MANUAL CSV',
+      paper2: 'STOCK GAP',
+      chatAlert: 'CHAT +19',
+      stalledTag: 'DELAYED',
+      solved1: '✓ Auto bookings',
+      solved2: '✓ Synced stock',
+      solved3: '✓ Paid & ready',
+      readyBox: 'ORDER OK',
+      codeHeader: 'smb-core.ts',
+      deployReady: 'DEPLOY OK',
+      returnArc: 'LIVE SYSTEM AT WORKSPACE',
+    },
+  },
+  pt: {
+    ariaScene:
+      'Animação para PMEs: do caos manual à criação de código próprio, deploy em produção e rotina de trabalho resolvida',
+    pauseLabel: 'Pausar animação',
+    playLabel: 'Retomar animação',
+    zones: {
+      pyme: 'PME · BALCÃO & EQUIPE',
+      code: 'CÓDIGO PRÓPRIO SOB MEDIDA',
+      deploy: 'DEPLOY · PRODUÇÃO',
+    },
+    pills: ['Gargalo PME', 'Criar código', 'Deploy ativo', 'Trabalho fluindo'],
+    statusLine: [
+      'Planilhas manuais, WhatsApp lotado e atrasos travando quem precisa trabalhar',
+      'Criando arquitetura e código 100% próprio para a operação real da PME',
+      'Testes aprovados e deploy direto em produção com segurança e estabilidade',
+      'Pedidos em dia, agenda automática e estoque certo para a equipe trabalhar bem',
+    ],
+    svgText: {
+      paper1: 'PLANILHAS',
+      paper2: 'SEM ESTOQUE',
+      chatAlert: 'MSG +19',
+      stalledTag: 'TRAVADO',
+      solved1: '✓ Agenda só',
+      solved2: '✓ Estoque ok',
+      solved3: '✓ Pedido pronto',
+      readyBox: 'ENTREGA OK',
+      codeHeader: 'pme-core.ts',
+      deployReady: 'DEPLOY OK',
+      returnArc: 'SISTEMA ATIVO NO BALCÃO',
+    },
+  },
 }
 
-export function resolveStoryAct(elapsedSec: number): StoryAct {
-  const normalized = ((elapsedSec % STORY_DURATION_SEC) + STORY_DURATION_SEC) % STORY_DURATION_SEC
-  if (normalized < 10) return 0
-  if (normalized < 20) return 1
+export function resolveStoryPhase(elapsedSec: number): StoryPhase {
+  const normalized = ((elapsedSec % STORY_CYCLE_SEC) + STORY_CYCLE_SEC) % STORY_CYCLE_SEC
+  if (normalized < 4) return 0
+  if (normalized < 8) return 1
+  if (normalized < 12) return 2
+  return 3
+}
+
+/** Compatibilidad hacia atrás si algún consumidor consulta el resolver anterior */
+export function resolveStoryAct(elapsedSec: number): 0 | 1 | 2 {
+  const phase = resolveStoryPhase(elapsedSec)
+  if (phase === 0) return 0
+  if (phase === 1 || phase === 2) return 1
   return 2
 }
 
-/**
- * Animación vectorial liviana de 30 segundos (Principio → Medio → Fin)
- * ilustrando a un Dev programando en Notebook + PC conectado a un Rack de Sistemas.
- * Cero dependencias pesadas; animaciones GPU-only y soporte estático para reduced-motion.
- */
 export function DevRackStoryAnimation({ lang = 'es' }: DevRackStoryAnimationProps) {
   const [elapsedSec, setElapsedSec] = useState(0)
   const [isPlaying, setIsPlaying] = useState(true)
   const [reducedMotion, setReducedMotion] = useState(false)
 
-  // guardrail-ok(useEffect): sincroniza preferencia prefers-reduced-motion del navegador
+  // guardrail-ok(useEffect): sincroniza preferencia de accesibilidad prefers-reduced-motion
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -60,7 +169,7 @@ export function DevRackStoryAnimation({ lang = 'es' }: DevRackStoryAnimationProp
       setReducedMotion(mq.matches)
       if (mq.matches) {
         setIsPlaying(false)
-        setElapsedSec(24) // Acto final estático LIVE 200 OK
+        setElapsedSec(13)
       }
     }
     sync()
@@ -68,501 +177,1176 @@ export function DevRackStoryAnimation({ lang = 'es' }: DevRackStoryAnimationProp
     return () => mq.removeEventListener('change', sync)
   }, [])
 
-  // guardrail-ok(useEffect): temporizador liviano (250ms) para la historia de 30 segundos
+  // guardrail-ok(useEffect): reloj liviano de 125ms para transiciones fluidas del ciclo narrativo de 16s
   useEffect(() => {
     if (!isPlaying || reducedMotion) return
     const timer = window.setInterval(() => {
       setElapsedSec((prev) => {
-        const next = prev + 0.25
-        return next >= STORY_DURATION_SEC ? 0 : next
+        const next = prev + 0.125
+        return next >= STORY_CYCLE_SEC ? 0 : next
       })
-    }, 250)
+    }, 125)
     return () => window.clearInterval(timer)
   }, [isPlaying, reducedMotion])
 
-  const act = resolveStoryAct(elapsedSec)
-  const copyLocale = lang === 'en' ? 'en' : lang === 'pt' ? 'pt' : 'es'
-  const currentCopy = STORY_COPY[copyLocale][act]
-  const progressRatio = Math.min(1, Math.max(0.02, elapsedSec / STORY_DURATION_SEC))
-  const secondsDisplay = `${String(Math.floor(elapsedSec)).padStart(2, '0')}s`
-  const pausedClass = !isPlaying || reducedMotion ? 'dev-story-paused' : ''
+  const phase = resolveStoryPhase(elapsedSec)
+  const localeKey: 'es' | 'en' | 'pt' = lang.startsWith('en')
+    ? 'en'
+    : lang.startsWith('pt')
+      ? 'pt'
+      : 'es'
+  const copy = COPY_BY_LANG[localeKey]
+  const progressRatio = Math.min(1, Math.max(0.02, elapsedSec / STORY_CYCLE_SEC))
+  const pausedClass = !isPlaying || reducedMotion ? 'pyme-story-paused' : ''
 
-  const jumpToAct = (targetAct: StoryAct) => {
-    setElapsedSec(targetAct * 10 + 0.25)
-  }
+  const isChaos = phase === 0
+  const isCoding = phase === 1
+  const isDeploying = phase === 2
+  const isSolved = phase === 3
 
   return (
     <div
-      className={`dev-story-root relative w-full overflow-hidden rounded-lg border border-[#e2e8f0] bg-[#f8fafc]/95 p-2.5 shadow-2xs sm:max-w-[430px] ${pausedClass}`}
-      aria-label="Animación de 30 segundos: Dev programando PC, notebook y rack de sistemas"
+      className={`pyme-story-root relative flex w-full flex-col justify-between overflow-hidden rounded-xl border border-[#cbd5e1]/90 bg-gradient-to-b from-[#f8fafc] to-[#f1f5f9]/85 p-2.5 shadow-xs sm:p-3 ${pausedClass}`}
+      aria-label={copy.ariaScene}
     >
       <style>{`
-        @keyframes devTypeL {
+        @keyframes pymePaperShakeA {
+          0%, 100% { transform: translate(0px, 0px) rotate(-5deg); }
+          50% { transform: translate(-2px, -4px) rotate(-11deg); }
+        }
+        @keyframes pymePaperShakeB {
+          0%, 100% { transform: translate(0px, 0px) rotate(5deg); }
+          50% { transform: translate(2px, -4px) rotate(11deg); }
+        }
+        @keyframes pymeAlertBounce {
+          0%, 100% { transform: translateY(0px) scale(1); }
+          50% { transform: translateY(-3.5px) scale(1.04); }
+        }
+        @keyframes pymeWorkerStress {
+          0%, 100% { transform: translateY(0px) rotate(-1.8deg); }
+          50% { transform: translateY(1.2px) rotate(2deg); }
+        }
+        @keyframes pymeWorkerHappy {
           0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-2.5px); }
+          50% { transform: translateY(-3px); }
         }
-        @keyframes devTypeR {
-          0%, 100% { transform: translateY(-2px); }
-          50% { transform: translateY(0.5px); }
+        @keyframes pymeBoxSlide {
+          0% { transform: translateX(-8px); opacity: 0.35; }
+          25% { opacity: 1; }
+          80% { opacity: 1; }
+          100% { transform: translateX(22px); opacity: 0.3; }
         }
-        @keyframes devHeadBob {
+        @keyframes pymeCheckFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-3px); }
+        }
+        @keyframes pymeDevHandL {
+          0%, 100% { transform: translate(0px, 0px); }
+          50% { transform: translate(2px, -3.5px); }
+        }
+        @keyframes pymeDevHandR {
+          0%, 100% { transform: translate(0px, -3px); }
+          50% { transform: translate(-2px, 0.5px); }
+        }
+        @keyframes pymeDevNod {
           0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(1.2px) rotate(1.5deg); }
+          50% { transform: translateY(1.4px) rotate(1.8deg); }
         }
-        @keyframes devCelebrate {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-4px); }
+        @keyframes pymeCodeGrow {
+          0% { transform: scaleX(0.3); opacity: 0.65; }
+          55% { transform: scaleX(1); opacity: 1; }
+          100% { transform: scaleX(0.88); opacity: 0.92; }
         }
-        @keyframes devSteam {
+        @keyframes pymePacketRight {
+          0% { transform: translateX(0px); opacity: 0; }
+          18% { opacity: 1; }
+          82% { opacity: 1; }
+          100% { transform: translateX(48px); opacity: 0; }
+        }
+        @keyframes pymeReturnSweep {
+          0% { stroke-dashoffset: 36; }
+          100% { stroke-dashoffset: 0; }
+        }
+        @keyframes pymeRadarRing {
+          0% { transform: scale(0.75); opacity: 0.85; }
+          100% { transform: scale(1.7); opacity: 0; }
+        }
+        @keyframes pymeSteamUp {
           0% { opacity: 0; transform: translateY(4px); }
           45% { opacity: 0.75; }
           100% { opacity: 0; transform: translateY(-8px); }
         }
-        @keyframes devPacketFlow {
-          0% { transform: translateX(0px); opacity: 0; }
-          15% { opacity: 1; }
-          85% { opacity: 1; }
-          100% { transform: translateX(62px); opacity: 0; }
-        }
-        @keyframes devLedPulse {
+        @keyframes pymeLedBlink {
           0%, 100% { opacity: 0.35; }
           50% { opacity: 1; }
         }
-        @keyframes devLivePop {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-2.5px); }
-        }
-        .dev-type-l { animation: devTypeL 0.34s ease-in-out infinite; }
-        .dev-type-r { animation: devTypeR 0.34s ease-in-out infinite; }
-        .dev-head-bob { animation: devHeadBob 1.8s ease-in-out infinite; transform-origin: 48px 42px; }
-        .dev-celebrate { animation: devCelebrate 0.9s ease-in-out infinite; }
-        .dev-steam-1 { animation: devSteam 2.2s ease-out infinite; }
-        .dev-steam-2 { animation: devSteam 2.2s ease-out 0.9s infinite; }
-        .dev-packet-1 { animation: devPacketFlow 1.25s linear infinite; }
-        .dev-packet-2 { animation: devPacketFlow 1.25s linear 0.6s infinite; }
-        .dev-led-1 { animation: devLedPulse 1.1s ease-in-out infinite; }
-        .dev-led-2 { animation: devLedPulse 1.1s ease-in-out 0.35s infinite; }
-        .dev-led-3 { animation: devLedPulse 1.1s ease-in-out 0.7s infinite; }
-        .dev-live-pop { animation: devLivePop 1.8s ease-in-out infinite; }
-        .dev-story-paused * { animation: none !important; }
+        .pyme-paper-a { animation: pymePaperShakeA 0.85s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+        .pyme-paper-b { animation: pymePaperShakeB 0.95s ease-in-out 0.15s infinite; transform-box: fill-box; transform-origin: center; }
+        .pyme-alert-pop { animation: pymeAlertBounce 0.75s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+        .pyme-worker-stress { animation: pymeWorkerStress 0.9s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+        .pyme-worker-happy { animation: pymeWorkerHappy 1.1s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+        .pyme-box-glide { animation: pymeBoxSlide 1.8s ease-in-out infinite; }
+        .pyme-check-1 { animation: pymeCheckFloat 1.6s ease-in-out infinite; }
+        .pyme-check-2 { animation: pymeCheckFloat 1.6s ease-in-out 0.35s infinite; }
+        .pyme-check-3 { animation: pymeCheckFloat 1.6s ease-in-out 0.7s infinite; }
+        .pyme-hand-l { animation: pymeDevHandL 0.28s ease-in-out infinite; }
+        .pyme-hand-r { animation: pymeDevHandR 0.28s ease-in-out infinite; }
+        .pyme-dev-nod { animation: pymeDevNod 1.5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+        .pyme-code-1 { animation: pymeCodeGrow 1.5s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+        .pyme-code-2 { animation: pymeCodeGrow 1.8s ease-in-out 0.3s infinite; transform-box: fill-box; transform-origin: left center; }
+        .pyme-code-3 { animation: pymeCodeGrow 1.6s ease-in-out 0.6s infinite; transform-box: fill-box; transform-origin: left center; }
+        .pyme-pkt-a1 { animation: pymePacketRight 0.95s linear infinite; }
+        .pyme-pkt-a2 { animation: pymePacketRight 0.95s linear 0.48s infinite; }
+        .pyme-pkt-b1 { animation: pymePacketRight 0.78s linear infinite; }
+        .pyme-pkt-b2 { animation: pymePacketRight 0.78s linear 0.39s infinite; }
+        .pyme-return-arc { animation: pymeReturnSweep 1.1s linear infinite; }
+        .pyme-radar { animation: pymeRadarRing 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        .pyme-steam-1 { animation: pymeSteamUp 2.1s ease-out infinite; }
+        .pyme-steam-2 { animation: pymeSteamUp 2.1s ease-out 0.95s infinite; }
+        .pyme-led-1 { animation: pymeLedBlink 0.9s ease-in-out infinite; }
+        .pyme-led-2 { animation: pymeLedBlink 0.9s ease-in-out 0.3s infinite; }
+        .pyme-led-3 { animation: pymeLedBlink 0.9s ease-in-out 0.6s infinite; }
+        .pyme-story-paused * { animation-play-state: paused !important; }
         @media (prefers-reduced-motion: reduce) {
-          .dev-story-root * { animation: none !important; }
+          .pyme-story-root * { animation: none !important; }
         }
       `}</style>
 
-      {/* Cabecera compacta de estado + controles */}
-      <div className="mb-1.5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 min-w-0">
-          <span
-            className={`inline-block h-2 w-2 shrink-0 rounded-full ${
-              act === 2 ? 'bg-[#047857]' : act === 1 ? 'bg-[#2563eb]' : 'bg-[#d97706]'
-            }`}
-            aria-hidden="true"
-          />
-          <span className="v2-mono-num truncate text-[10.5px] font-semibold text-[#0f172a]">
-            {currentCopy.step} · {currentCopy.label}
-          </span>
-        </div>
-
-        <div className="flex shrink-0 items-center gap-1">
-          <span className="v2-mono-num text-[10px] text-[#64748b]">{secondsDisplay}/30s</span>
-          <button
-            type="button"
-            onClick={() => setIsPlaying((p) => !p)}
-            aria-label={isPlaying ? 'Pausar animación' : 'Reproducir animación'}
-            title={isPlaying ? 'Pausar' : 'Reproducir'}
-            className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded border border-[#cbd5e1] bg-white text-[#334155] transition-colors hover:border-[#94a3b8] hover:text-[#0f172a]"
-          >
-            {isPlaying ? <Pause className="h-2.5 w-2.5" /> : <Play className="h-2.5 w-2.5" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setElapsedSec(0)
-              if (!reducedMotion) setIsPlaying(true)
-            }}
-            aria-label="Reiniciar animación desde 0 segundos"
-            title="Reiniciar 30s"
-            className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded border border-[#cbd5e1] bg-white text-[#334155] transition-colors hover:border-[#94a3b8] hover:text-[#0f172a]"
-          >
-            <RotateCcw className="h-2.5 w-2.5" />
-          </button>
-        </div>
-      </div>
-
-      {/* Escena Vectorial Minimalista: Dev + Notebook + PC + Cable Bus + Rack 3U */}
-      <svg
-        viewBox="0 0 380 108"
-        className="block h-[96px] w-full sm:h-[104px]"
-        role="img"
-        aria-label={`Escena ${currentCopy.step}: ${currentCopy.label}`}
-      >
-        {/* Fondo técnico sutil */}
-        <rect x="0" y="0" width="380" height="108" rx="6" fill="#ffffff" stroke="#e2e8f0" />
-
-        {/* Línea de escritorio */}
-        <line
-          x1="12"
-          y1="88"
-          x2="255"
-          y2="88"
-          stroke="#cbd5e1"
-          strokeWidth="2"
-          strokeLinecap="round"
+      {/* Barra superior contextual con Stretchy Pill GSAP (clip-path asimétrico) + Pausa/Play */}
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <StretchyPillTabs
+          ariaLabel={copy.ariaScene}
+          activeId={String(phase) as '0' | '1' | '2' | '3'}
+          onSelect={(id) => setElapsedSec(Number(id) * 4 + 0.2)}
+          items={([0, 1, 2, 3] as const).map((idx) => ({
+            id: String(idx) as '0' | '1' | '2' | '3',
+            label: copy.pills[idx],
+            pillBgClass:
+              idx === 0
+                ? 'bg-[#d97706]'
+                : idx === 1
+                  ? 'bg-[#2563eb]'
+                  : idx === 2
+                    ? 'bg-[#0284c7]'
+                    : 'bg-[#047857]',
+            activeTextClass: 'text-white',
+          }))}
+          containerClassName="inline-flex flex-wrap items-center gap-0.5 rounded-full border border-[#cbd5e1]/80 bg-white/85 p-0.5"
+          buttonClassName="rounded-full px-2 py-0.5 text-[10.5px] font-semibold whitespace-nowrap cursor-pointer sm:px-2.5 sm:text-[11px]"
+          inactiveButtonClassName="text-[#64748b] hover:text-[#0f172a] transition-colors"
+          radiusPx={999}
         />
 
-        {/* === 1. TAZA DE CAFÉ CON VAPOR === */}
-        <g transform="translate(18, 72)">
-          <rect
-            x="0"
-            y="5"
-            width="11"
-            height="11"
-            rx="2"
-            fill="#f1f5f9"
-            stroke="#475569"
-            strokeWidth="1.4"
-          />
-          <path d="M11 8 C15 8, 15 13, 11 13" fill="none" stroke="#475569" strokeWidth="1.4" />
+        <button
+          type="button"
+          onClick={() => setIsPlaying((p) => !p)}
+          aria-label={isPlaying ? copy.pauseLabel : copy.playLabel}
+          title={isPlaying ? copy.pauseLabel : copy.playLabel}
+          className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#cbd5e1] bg-white text-[#334155] transition-colors hover:border-[#94a3b8] hover:text-[#0f172a] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#047857]"
+        >
+          {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+        </button>
+      </div>
+
+      {/* Escenario Panorámico Vectorial con separación limpia de carriles espaciales */}
+      <svg
+        viewBox="0 0 740 190"
+        className="block h-[152px] w-full sm:h-[172px] lg:h-[180px]"
+        role="img"
+        aria-label={copy.statusLine[phase]}
+      >
+        {/* Lienzo arquitectónico */}
+        <rect
+          x="1"
+          y="1"
+          width="738"
+          height="188"
+          rx="10"
+          fill="#ffffff"
+          stroke="#e2e8f0"
+          strokeWidth="1.5"
+        />
+
+        {/* Banda de encabezados de las 3 estaciones (y: 1..24) */}
+        <line x1="12" y1="24" x2="728" y2="24" stroke="#f1f5f9" strokeWidth="1.2" />
+        <line x1="256" y1="8" x2="256" y2="180" stroke="#f1f5f9" strokeWidth="1.5" />
+        <line x1="520" y1="8" x2="520" y2="180" stroke="#f1f5f9" strokeWidth="1.5" />
+
+        <text
+          x="18"
+          y="16.5"
+          fill={isSolved ? '#047857' : isChaos ? '#b45309' : '#475569'}
+          fontSize="7.8"
+          fontFamily="monospace"
+          fontWeight="700"
+        >
+          {copy.zones.pyme}
+        </text>
+        <text
+          x="268"
+          y="16.5"
+          fill={isCoding ? '#1d4ed8' : '#0f172a'}
+          fontSize="7.8"
+          fontFamily="monospace"
+          fontWeight="700"
+        >
+          {copy.zones.code}
+        </text>
+        <text
+          x="532"
+          y="16.5"
+          fill={isDeploying || isSolved ? '#047857' : '#475569'}
+          fontSize="7.8"
+          fontFamily="monospace"
+          fontWeight="700"
+        >
+          {copy.zones.deploy}
+        </text>
+
+        {/* === CARRIL AÉREO EXCLUSIVO (y: 26..48): DEPLOY CLOUD -> IMPACTO EN LA PYME === */}
+        <g opacity={isDeploying || isSolved ? 1 : 0.28}>
           <path
-            className="dev-steam-1"
-            d="M3 3 Q5 0 3 -3"
+            d="M 642 52 C 555 27, 230 27, 132 52"
             fill="none"
-            stroke="#94a3b8"
-            strokeWidth="1.2"
-            strokeLinecap="round"
+            stroke={isSolved ? '#047857' : isDeploying ? '#0284c7' : '#cbd5e1'}
+            strokeWidth={isDeploying || isSolved ? '2.2' : '1.4'}
+            strokeDasharray="6 6"
+            className={isDeploying || isSolved ? 'pyme-return-arc' : ''}
           />
-          <path
-            className="dev-steam-2"
-            d="M7 3 Q9 0 7 -3"
-            fill="none"
-            stroke="#94a3b8"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-          />
+          {(isDeploying || isSolved) && (
+            <g transform="translate(388, 27)">
+              <rect
+                x="-84"
+                y="0"
+                width="168"
+                height="14"
+                rx="7"
+                fill={isSolved ? '#ecfdf5' : '#f0f9ff'}
+                stroke={isSolved ? '#10b981' : '#38bdf8'}
+                strokeWidth="1"
+              />
+              <text
+                x="0"
+                y="9.8"
+                textAnchor="middle"
+                fill={isSolved ? '#047857' : '#0369a1'}
+                fontSize="7.2"
+                fontFamily="monospace"
+                fontWeight="700"
+              >
+                {copy.svgText.returnArc}
+              </text>
+            </g>
+          )}
         </g>
 
-        {/* === 2. DEV MINIMALISTA CON AURICULARES === */}
+        {/* ===================================================================== */}
+        {/* ZONA 1 (Izquierda): LA PYME Y SU GENTE DE TRABAJO (x: 14 -> 248)      */}
+        {/* ===================================================================== */}
         <g>
-          {/* Torso */}
-          <path d="M39 87 C39 67, 45 58, 56 58 C67 58, 73 67, 73 87 Z" fill="#0f172a" />
-          {/* Badge verde en remera */}
-          <rect x="52" y="69" width="8" height="3" rx="1.5" fill="#10b981" />
+          {isSolved && (
+            <rect x="12" y="46" width="236" height="134" rx="8" fill="#ecfdf5" opacity="0.55" />
+          )}
 
-          {/* Cabeza + auriculares */}
-          <g className={act === 2 ? 'dev-celebrate' : 'dev-head-bob'}>
-            {/* Arco de auriculares */}
-            <path d="M44 42 C44 30, 68 30, 68 42" fill="none" stroke="#047857" strokeWidth="2.4" />
-            <circle cx="56" cy="43" r="11" fill="#fde68a" stroke="#0f172a" strokeWidth="1.6" />
-            {/* Copas auriculares */}
-            <rect x="42.5" y="39" width="3.5" height="8" rx="1.5" fill="#0f172a" />
-            <rect x="66" y="39" width="3.5" height="8" rx="1.5" fill="#0f172a" />
-            {/* Anteojos */}
+          {/* Estantería de mercadería / insumos de trabajo */}
+          <g transform="translate(18, 66)">
             <rect
-              x="49.5"
-              y="40.5"
-              width="5.5"
-              height="4"
-              rx="1"
-              fill="#ffffff"
-              stroke="#0f172a"
+              x="0"
+              y="0"
+              width="44"
+              height="80"
+              rx="3"
+              fill="#f8fafc"
+              stroke="#cbd5e1"
+              strokeWidth="1.3"
+            />
+            <line x1="0" y1="27" x2="44" y2="27" stroke="#cbd5e1" strokeWidth="1.3" />
+            <line x1="0" y1="54" x2="44" y2="54" stroke="#cbd5e1" strokeWidth="1.3" />
+            <rect
+              x="4"
+              y="8"
+              width="15"
+              height="16"
+              rx="2"
+              fill={isChaos ? '#fed7aa' : '#e2e8f0'}
+              stroke={isChaos ? '#d97706' : '#64748b'}
               strokeWidth="1.2"
             />
             <rect
-              x="57"
-              y="40.5"
-              width="5.5"
-              height="4"
-              rx="1"
-              fill="#ffffff"
-              stroke="#0f172a"
+              x="23"
+              y={isChaos ? '11' : '8'}
+              width="16"
+              height={isChaos ? '13' : '16'}
+              rx="2"
+              fill={isSolved ? '#d1fae5' : '#e2e8f0'}
+              stroke={isSolved ? '#047857' : '#64748b'}
               strokeWidth="1.2"
             />
-            <line x1="55" y1="42.5" x2="57" y2="42.5" stroke="#0f172a" strokeWidth="1.2" />
-            {/* Expresión: concentrado (Acto I/II) vs sonrisa (Acto III) */}
-            {act === 2 ? (
+            <rect
+              x="5"
+              y="35"
+              width="16"
+              height="16"
+              rx="2"
+              fill={isSolved ? '#d1fae5' : '#f1f5f9'}
+              stroke={isSolved ? '#047857' : '#64748b'}
+              strokeWidth="1.2"
+            />
+            {!isChaos && (
+              <rect
+                x="25"
+                y="35"
+                width="14"
+                height="16"
+                rx="2"
+                fill={isSolved ? '#a7f3d0' : '#e2e8f0'}
+                stroke={isSolved ? '#047857' : '#64748b'}
+                strokeWidth="1.2"
+              />
+            )}
+            <circle
+              cx="38"
+              cy="5.5"
+              r="2.5"
+              fill={isSolved ? '#10b981' : isChaos ? '#ef4444' : '#f59e0b'}
+              className="pyme-led-1"
+            />
+          </g>
+
+          {/* Persona 1: Encargada / Dueña PyME detrás del mostrador */}
+          <g transform="translate(0, 16)">
+            <g className={isSolved ? 'pyme-worker-happy' : isChaos ? 'pyme-worker-stress' : ''}>
+              <path d="M78 128 C78 106, 85 97, 96 97 C107 97, 114 106, 114 128 Z" fill="#1e293b" />
+              <rect
+                x="87"
+                y="105"
+                width="18"
+                height="21"
+                rx="2"
+                fill={isSolved ? '#047857' : '#475569'}
+              />
+              <circle cx="96" cy="82" r="11.5" fill="#fde68a" stroke="#0f172a" strokeWidth="1.6" />
+              <path d="M84.5 80 C84.5 67, 107.5 67, 107.5 80" fill="#0f172a" />
+              <circle cx="83.5" cy="75" r="3.8" fill="#0f172a" />
+              <circle cx="92" cy="81" r="1.3" fill="#0f172a" />
+              <circle cx="100" cy="81" r="1.3" fill="#0f172a" />
+              {isSolved ? (
+                <path
+                  d="M91.5 85.5 Q96 89.5 100.5 85.5"
+                  fill="none"
+                  stroke="#0f172a"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              ) : isChaos ? (
+                <path
+                  d="M92 87.5 Q96 84 100 87.5"
+                  fill="none"
+                  stroke="#0f172a"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <line
+                  x1="92.5"
+                  y1="86.5"
+                  x2="99.5"
+                  y2="86.5"
+                  stroke="#0f172a"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                />
+              )}
+
+              {isChaos ? (
+                <g>
+                  <path
+                    d="M81 105 L74 86"
+                    stroke="#1e293b"
+                    strokeWidth="3.8"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M111 105 L118 86"
+                    stroke="#1e293b"
+                    strokeWidth="3.8"
+                    strokeLinecap="round"
+                  />
+                  <path d="M113 70 Q116 75 113 77 Q110 75 113 70 Z" fill="#38bdf8" />
+                </g>
+              ) : isSolved ? (
+                <g>
+                  <path
+                    d="M81 106 L72 94"
+                    stroke="#1e293b"
+                    strokeWidth="3.8"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M111 105 L128 113"
+                    stroke="#1e293b"
+                    strokeWidth="3.8"
+                    strokeLinecap="round"
+                  />
+                </g>
+              ) : (
+                <path
+                  d="M110 107 L126 118"
+                  stroke="#1e293b"
+                  strokeWidth="3.8"
+                  strokeLinecap="round"
+                />
+              )}
+            </g>
+          </g>
+
+          {/* Terminal / Pantalla del Mostrador PyME */}
+          <g transform="translate(124, 112)">
+            <rect
+              x="0"
+              y="0"
+              width="38"
+              height="26"
+              rx="3.5"
+              fill="#0f172a"
+              stroke={isSolved ? '#10b981' : isChaos ? '#ef4444' : '#475569'}
+              strokeWidth="1.6"
+            />
+            {isChaos ? (
+              <g>
+                <line
+                  x1="7"
+                  y1="8"
+                  x2="31"
+                  y2="8"
+                  stroke="#ef4444"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="7"
+                  y1="13.5"
+                  x2="24"
+                  y2="13.5"
+                  stroke="#f59e0b"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <text
+                  x="19"
+                  y="22"
+                  textAnchor="middle"
+                  fill="#fca5a5"
+                  fontSize="5.8"
+                  fontFamily="monospace"
+                  fontWeight="700"
+                >
+                  ERR!
+                </text>
+              </g>
+            ) : isSolved ? (
+              <g>
+                <rect x="6" y="6" width="26" height="3.8" rx="1.5" fill="#34d399" />
+                <rect x="6" y="12.5" width="18" height="3.5" rx="1.5" fill="#a7f3d0" />
+                <circle cx="29.5" cy="18.5" r="3.8" fill="#047857" />
+                <path
+                  d="M27.6 18.5 L29 20 L31.6 17"
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth="1.3"
+                  strokeLinecap="round"
+                />
+              </g>
+            ) : (
+              <g>
+                <rect x="6" y="8" width="24" height="3.5" rx="1.5" fill="#38bdf8" />
+                <rect x="6" y="14.5" width="17" height="3.5" rx="1.5" fill="#94a3b8" />
+              </g>
+            )}
+            <rect x="15" y="26" width="8" height="5" fill="#475569" />
+          </g>
+
+          {/* Persona 2: Trabajador / Operario recibiendo pedido (Outer translate separado de inner CSS class) */}
+          <g transform="translate(198, 86)">
+            <g className={isSolved ? 'pyme-worker-happy' : ''}>
+              <path d="M11 10 C11 2, 31 2, 31 10 Z" fill={isSolved ? '#047857' : '#334155'} />
+              <line
+                x1="7"
+                y1="10"
+                x2="25"
+                y2="10"
+                stroke="#0f172a"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <circle cx="21" cy="17" r="10" fill="#fed7aa" stroke="#0f172a" strokeWidth="1.5" />
+              <circle cx="17.5" cy="16.5" r="1.2" fill="#0f172a" />
+              <circle cx="24" cy="16.5" r="1.2" fill="#0f172a" />
+              {isSolved ? (
+                <path
+                  d="M17.5 21 Q21 24.5 25 21"
+                  fill="none"
+                  stroke="#0f172a"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <line
+                  x1="18"
+                  y1="21.5"
+                  x2="24"
+                  y2="21.5"
+                  stroke="#0f172a"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                />
+              )}
+              <path d="M7 57 C7 38, 12.5 30, 21 30 C29.5 30, 35 38, 35 57 Z" fill="#334155" />
+              {isSolved ? (
+                <path d="M32 38 L41 26" stroke="#334155" strokeWidth="3.8" strokeLinecap="round" />
+              ) : (
+                <path d="M9 40 L-1 47" stroke="#334155" strokeWidth="3.6" strokeLinecap="round" />
+              )}
+            </g>
+          </g>
+
+          {/* Mostrador Principal de la PyME */}
+          <rect
+            x="70"
+            y="143"
+            width="170"
+            height="8.5"
+            rx="3"
+            fill="#cbd5e1"
+            stroke="#64748b"
+            strokeWidth="1.3"
+          />
+          <rect
+            x="76"
+            y="151.5"
+            width="158"
+            height="23"
+            rx="2"
+            fill="#f1f5f9"
+            stroke="#cbd5e1"
+            strokeWidth="1.2"
+          />
+
+          {/* Paquete / Pedido sobre el mostrador (Outer translate separado de inner CSS class) */}
+          {isSolved ? (
+            <g transform="translate(166, 124)">
+              <g className="pyme-box-glide">
+                <rect
+                  x="0"
+                  y="0"
+                  width="32"
+                  height="18"
+                  rx="2.5"
+                  fill="#d1fae5"
+                  stroke="#047857"
+                  strokeWidth="1.5"
+                />
+                <line x1="0" y1="6.5" x2="32" y2="6.5" stroke="#047857" strokeWidth="1.1" />
+                <text
+                  x="16"
+                  y="14.8"
+                  textAnchor="middle"
+                  fill="#065f46"
+                  fontSize="5.4"
+                  fontFamily="monospace"
+                  fontWeight="700"
+                >
+                  {copy.svgText.readyBox}
+                </text>
+              </g>
+            </g>
+          ) : (
+            <g transform="translate(168, 125)">
+              <rect
+                x="0"
+                y="0"
+                width="30"
+                height="17"
+                rx="2.5"
+                fill={isChaos ? '#fee2e2' : '#fef3c7'}
+                stroke={isChaos ? '#dc2626' : '#d97706'}
+                strokeWidth="1.4"
+              />
+              <text
+                x="15"
+                y="11.5"
+                textAnchor="middle"
+                fill={isChaos ? '#991b1b' : '#92400e'}
+                fontSize="5.4"
+                fontFamily="monospace"
+                fontWeight="700"
+              >
+                {copy.svgText.stalledTag}
+              </text>
+            </g>
+          )}
+
+          {/* TARJETAS FLOTANTES EN LA PYME (Outer translate separado de inner CSS class para cero solapamiento) */}
+          {(isChaos || isCoding) && (
+            <g opacity={isChaos ? 1 : 0.55}>
+              <g transform="translate(68, 55)">
+                <g className="pyme-paper-a">
+                  <rect
+                    x="0"
+                    y="0"
+                    width="48"
+                    height="15"
+                    rx="3"
+                    fill="#fffbeb"
+                    stroke="#d97706"
+                    strokeWidth="1.3"
+                  />
+                  <text
+                    x="24"
+                    y="10.2"
+                    textAnchor="middle"
+                    fill="#92400e"
+                    fontSize="6.2"
+                    fontFamily="monospace"
+                    fontWeight="700"
+                  >
+                    {copy.svgText.paper1}
+                  </text>
+                </g>
+              </g>
+              <g transform="translate(124, 52)">
+                <g className="pyme-alert-pop">
+                  <rect
+                    x="0"
+                    y="0"
+                    width="50"
+                    height="15"
+                    rx="7.5"
+                    fill="#fef2f2"
+                    stroke="#ef4444"
+                    strokeWidth="1.4"
+                  />
+                  <text
+                    x="25"
+                    y="10.2"
+                    textAnchor="middle"
+                    fill="#b91c1c"
+                    fontSize="6.2"
+                    fontFamily="monospace"
+                    fontWeight="700"
+                  >
+                    {copy.svgText.chatAlert}
+                  </text>
+                </g>
+              </g>
+              <g transform="translate(142, 74)">
+                <g className="pyme-paper-b">
+                  <rect
+                    x="0"
+                    y="0"
+                    width="54"
+                    height="15"
+                    rx="3"
+                    fill="#fff7ed"
+                    stroke="#ea580c"
+                    strokeWidth="1.3"
+                  />
+                  <text
+                    x="27"
+                    y="10.2"
+                    textAnchor="middle"
+                    fill="#9a3412"
+                    fontSize="6"
+                    fontFamily="monospace"
+                    fontWeight="700"
+                  >
+                    {copy.svgText.paper2}
+                  </text>
+                </g>
+              </g>
+            </g>
+          )}
+
+          {isSolved && (
+            <g>
+              <g transform="translate(68, 52)">
+                <g className="pyme-check-1">
+                  <rect x="0" y="0" width="66" height="15.5" rx="7.8" fill="#047857" />
+                  <text
+                    x="33"
+                    y="10.4"
+                    textAnchor="middle"
+                    fill="#ffffff"
+                    fontSize="6.2"
+                    fontFamily="monospace"
+                    fontWeight="700"
+                  >
+                    {copy.svgText.solved1}
+                  </text>
+                </g>
+              </g>
+              <g transform="translate(140, 52)">
+                <g className="pyme-check-2">
+                  <rect x="0" y="0" width="64" height="15.5" rx="7.8" fill="#0f172a" />
+                  <text
+                    x="32"
+                    y="10.4"
+                    textAnchor="middle"
+                    fill="#34d399"
+                    fontSize="6.2"
+                    fontFamily="monospace"
+                    fontWeight="700"
+                  >
+                    {copy.svgText.solved2}
+                  </text>
+                </g>
+              </g>
+              <g transform="translate(128, 74)">
+                <g className="pyme-check-3">
+                  <rect
+                    x="0"
+                    y="0"
+                    width="66"
+                    height="15"
+                    rx="7.5"
+                    fill="#ffffff"
+                    stroke="#047857"
+                    strokeWidth="1.3"
+                  />
+                  <text
+                    x="33"
+                    y="10.2"
+                    textAnchor="middle"
+                    fill="#047857"
+                    fontSize="6.2"
+                    fontFamily="monospace"
+                    fontWeight="700"
+                  >
+                    {copy.svgText.solved3}
+                  </text>
+                </g>
+              </g>
+            </g>
+          )}
+        </g>
+
+        {/* === CONECTOR A: PROBLEMA PYME -> CREAR EL CÓDIGO === */}
+        <g>
+          <path
+            d="M 244 118 L 294 118"
+            fill="none"
+            stroke={isCoding || isChaos ? '#2563eb' : '#94a3b8'}
+            strokeWidth="2.2"
+            strokeDasharray="4 4"
+          />
+          <circle cx="245" cy="118" r="3.4" fill="#d97706" className="pyme-pkt-a1" />
+          <circle cx="245" cy="118" r="2.7" fill="#2563eb" className="pyme-pkt-a2" />
+        </g>
+
+        {/* ===================================================================== */}
+        {/* ZONA 2 (Centro): CREAR EL CÓDIGO PROPIO (x: 268 -> 508)               */}
+        {/* ===================================================================== */}
+        <g transform="translate(0, 14)">
+          <line
+            x1="272"
+            y1="148"
+            x2="506"
+            y2="148"
+            stroke="#94a3b8"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+
+          {/* Taza de café / mate con vapor continuo */}
+          <g transform="translate(278, 129)">
+            <rect
+              x="0"
+              y="5"
+              width="13"
+              height="13"
+              rx="2.5"
+              fill="#f8fafc"
+              stroke="#334155"
+              strokeWidth="1.5"
+            />
+            <path d="M13 8 C17 8, 17 15, 13 15" fill="none" stroke="#334155" strokeWidth="1.5" />
+            <path
+              className="pyme-steam-1"
+              d="M4 3 Q6 -1 4 -5"
+              fill="none"
+              stroke="#94a3b8"
+              strokeWidth="1.3"
+              strokeLinecap="round"
+            />
+            <path
+              className="pyme-steam-2"
+              d="M9 3 Q11 -1 9 -5"
+              fill="none"
+              stroke="#94a3b8"
+              strokeWidth="1.3"
+              strokeLinecap="round"
+            />
+          </g>
+
+          {/* Arquitecto de Software creando el código */}
+          <g>
+            <path
+              d="M300 147 C300 121, 307 110, 320 110 C333 110, 340 121, 340 147 Z"
+              fill="#0f172a"
+            />
+            <rect x="315" y="122" width="10" height="3.5" rx="1.5" fill="#10b981" />
+
+            <g className="pyme-dev-nod">
               <path
-                d="M52 48.5 Q56 52 60 48.5"
+                d="M306 91 C306 76, 334 76, 334 91"
+                fill="none"
+                stroke="#047857"
+                strokeWidth="2.8"
+              />
+              <circle cx="320" cy="92" r="13" fill="#fde68a" stroke="#0f172a" strokeWidth="1.6" />
+              <rect x="304" y="87" width="4" height="9" rx="1.8" fill="#0f172a" />
+              <rect x="332" y="87" width="4" height="9" rx="1.8" fill="#0f172a" />
+              <rect
+                x="312"
+                y="89"
+                width="6.8"
+                height="4.8"
+                rx="1.2"
+                fill="#ffffff"
+                stroke="#0f172a"
+                strokeWidth="1.3"
+              />
+              <rect
+                x="321.2"
+                y="89"
+                width="6.8"
+                height="4.8"
+                rx="1.2"
+                fill="#ffffff"
+                stroke="#0f172a"
+                strokeWidth="1.3"
+              />
+              <line x1="318.8" y1="91.4" x2="321.2" y2="91.4" stroke="#0f172a" strokeWidth="1.3" />
+              <path
+                d={isSolved ? 'M315 98.5 Q320 103 325 98.5' : 'M316 99 Q320 101 324 99'}
                 fill="none"
                 stroke="#0f172a"
                 strokeWidth="1.5"
                 strokeLinecap="round"
               />
-            ) : (
-              <line
-                x1="53"
-                y1="49"
-                x2="59"
-                y2="49"
-                stroke="#0f172a"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-              />
-            )}
+            </g>
+
+            <circle
+              cx="344"
+              cy="142"
+              r="3.6"
+              fill="#fde68a"
+              stroke="#0f172a"
+              strokeWidth="1.4"
+              className="pyme-hand-l"
+            />
+            <circle
+              cx="355"
+              cy="142"
+              r="3.6"
+              fill="#fde68a"
+              stroke="#0f172a"
+              strokeWidth="1.4"
+              className="pyme-hand-r"
+            />
           </g>
 
-          {/* Brazos/Manos: tipeando rápido en Acto I y II, festejando en Acto III */}
-          {act === 2 ? (
-            <g className="dev-celebrate">
-              <path d="M42 66 L32 49" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
-              <path d="M70 66 L80 49" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
-              <circle cx="32" cy="47.5" r="2.6" fill="#fde68a" stroke="#0f172a" strokeWidth="1.2" />
-              <circle cx="80" cy="47.5" r="2.6" fill="#fde68a" stroke="#0f172a" strokeWidth="1.2" />
-            </g>
-          ) : (
-            <g>
-              <circle
-                className="dev-type-l"
-                cx="78"
-                cy="83"
-                r="3"
-                fill="#fde68a"
-                stroke="#0f172a"
-                strokeWidth="1.3"
-              />
-              <circle
-                className="dev-type-r"
-                cx="87"
-                cy="83"
-                r="3"
-                fill="#fde68a"
-                stroke="#0f172a"
-                strokeWidth="1.3"
-              />
-            </g>
-          )}
+          {/* Notebook secundaria abierta */}
+          <g transform="translate(344, 123)">
+            <path d="M4 0 L34 0 L38 21 L0 21 Z" fill="#0f172a" stroke="#334155" strokeWidth="1.4" />
+            <rect x="7" y="5" width="14" height="2.4" rx="1" fill="#34d399" />
+            <rect x="7" y="10" width="21" height="2.4" rx="1" fill="#38bdf8" />
+            <rect x="7" y="15" width="16" height="2.4" rx="1" fill="#fbbf24" />
+            <rect x="-3" y="21" width="44" height="3.5" rx="1.5" fill="#64748b" />
+          </g>
+
+          {/* Monitor Ultrawide Principal: Editor de Código + Módulos PyME en vivo */}
+          <g transform="translate(376, 46)">
+            <rect
+              x="0"
+              y="0"
+              width="126"
+              height="82"
+              rx="6"
+              fill="#0f172a"
+              stroke={isCoding ? '#2563eb' : isSolved ? '#047857' : '#334155'}
+              strokeWidth="2"
+            />
+            <rect x="2" y="2" width="122" height="14" rx="4" fill="#1e293b" />
+            <circle cx="9" cy="9" r="2" fill="#ef4444" />
+            <circle cx="16" cy="9" r="2" fill="#f59e0b" />
+            <circle cx="23" cy="9" r="2" fill="#10b981" />
+            <text
+              x="118"
+              y="11.5"
+              textAnchor="end"
+              fill="#93c5fd"
+              fontSize="6.8"
+              fontFamily="monospace"
+              fontWeight="700"
+            >
+              {copy.svgText.codeHeader}
+            </text>
+
+            <rect
+              x="8"
+              y="23"
+              width="38"
+              height="3.6"
+              rx="1.8"
+              fill="#34d399"
+              className="pyme-code-1"
+            />
+            <rect
+              x="8"
+              y="32"
+              width="56"
+              height="3.6"
+              rx="1.8"
+              fill="#38bdf8"
+              className="pyme-code-2"
+            />
+            <rect
+              x="14"
+              y="41"
+              width="46"
+              height="3.6"
+              rx="1.8"
+              fill="#fbbf24"
+              className="pyme-code-3"
+            />
+            <rect
+              x="14"
+              y="50"
+              width="50"
+              height="3.6"
+              rx="1.8"
+              fill="#cbd5e1"
+              className="pyme-code-1"
+            />
+            <rect
+              x="8"
+              y="59"
+              width="28"
+              height="3.6"
+              rx="1.8"
+              fill="#a78bfa"
+              className="pyme-code-2"
+            />
+            <rect x="40" y="58.5" width="2.5" height="5" fill="#34d399" className="pyme-led-1" />
+
+            <rect
+              x="73"
+              y="21"
+              width="45"
+              height="43"
+              rx="4"
+              fill="#1e293b"
+              stroke="#334155"
+              strokeWidth="1"
+            />
+            <rect
+              x="78"
+              y="26"
+              width="35"
+              height="8"
+              rx="2"
+              fill={isSolved || isDeploying ? '#047857' : '#2563eb'}
+            />
+            <rect x="78" y="38" width="15" height="10" rx="2" fill="#334155" />
+            <rect x="97" y="38" width="16" height="10" rx="2" fill="#334155" />
+            <rect x="78" y="52" width="35" height="8" rx="2" fill="#0f172a" />
+            <circle cx="108" cy="56" r="2.2" fill="#34d399" className="pyme-led-2" />
+
+            <rect x="8" y="69" width="110" height="6.8" rx="3.4" fill="#1e293b" />
+            <rect
+              x="8"
+              y="69"
+              width={isChaos ? '42' : isCoding ? '82' : '110'}
+              height="6.8"
+              rx="3.4"
+              fill={isDeploying || isSolved ? '#10b981' : '#3b82f6'}
+            />
+
+            <rect x="55" y="82" width="16" height="14" fill="#475569" />
+            <rect x="41" y="96" width="44" height="4" rx="2" fill="#64748b" />
+          </g>
         </g>
 
-        {/* === 3. NOTEBOOK ABIERTA EN ESCRITORIO === */}
-        <g transform="translate(88, 66)">
-          {/* Pantalla notebook */}
-          <path d="M5 0 L33 0 L37 19 L1 19 Z" fill="#0f172a" stroke="#334155" strokeWidth="1.2" />
-          {/* Líneas de código en notebook */}
-          <rect x="7" y="4" width="12" height="2" rx="1" fill="#10b981" />
-          <rect x="7" y="8" width="19" height="2" rx="1" fill={act === 0 ? '#f59e0b' : '#38bdf8'} />
-          <rect x="7" y="12" width="15" height="2" rx="1" fill="#94a3b8" />
-          {/* Base notebook */}
-          <rect x="-2" y="19" width="42" height="3" rx="1.5" fill="#64748b" />
-        </g>
-
-        {/* === 4. PC MONITOR PRINCIPAL === */}
-        <g transform="translate(142, 24)">
-          {/* Marco monitor */}
-          <rect
-            x="0"
-            y="0"
-            width="90"
-            height="54"
-            rx="5"
-            fill="#0f172a"
-            stroke="#334155"
-            strokeWidth="1.6"
-          />
-          {/* Barra superior ventana */}
-          <circle cx="7" cy="7" r="1.7" fill="#ef4444" />
-          <circle cx="13" cy="7" r="1.7" fill="#f59e0b" />
-          <circle cx="19" cy="7" r="1.7" fill="#10b981" />
-          <text
-            x="83"
-            y="9.5"
-            textAnchor="end"
-            fill={act === 2 ? '#34d399' : act === 1 ? '#60a5fa' : '#fbbf24'}
-            fontSize="6.5"
-            fontFamily="monospace"
-            fontWeight="700"
-          >
-            {currentCopy.screenTag}
-          </text>
-
-          {/* Contenido dinámico del monitor según Acto */}
-          {act === 0 && (
-            <g>
-              <rect x="8" y="16" width="28" height="3" rx="1.5" fill="#34d399" />
-              <rect x="8" y="23" width="54" height="3" rx="1.5" fill="#94a3b8" />
-              <rect x="14" y="30" width="42" height="3" rx="1.5" fill="#fbbf24" />
-              <rect x="14" y="37" width="60" height="3" rx="1.5" fill="#38bdf8" />
-              <rect
-                x="8"
-                y="44"
-                width="20"
-                height="3"
-                rx="1.5"
-                fill="#34d399"
-                className="dev-led-1"
-              />
-            </g>
-          )}
-
-          {act === 1 && (
-            <g>
-              <text x="8" y="23" fill="#e2e8f0" fontSize="7" fontFamily="monospace">
-                $ deploy --rack
-              </text>
-              <rect x="8" y="28" width="74" height="6" rx="3" fill="#1e293b" />
-              <rect x="8" y="28" width="62" height="6" rx="3" fill="#10b981" />
-              <text
-                x="8"
-                y="44"
-                fill="#34d399"
-                fontSize="6.8"
-                fontFamily="monospace"
-                fontWeight="700"
-              >
-                ✓ 30/30 TESTS PASS
-              </text>
-            </g>
-          )}
-
-          {act === 2 && (
-            <g>
-              {/* Curva de telemetría verde */}
-              <polyline
-                points="8,42 20,37 32,39 46,27 60,29 74,19 82,21"
-                fill="none"
-                stroke="#34d399"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="82" cy="21" r="2.6" fill="#34d399" className="dev-led-1" />
-              <text
-                x="8"
-                y="23"
-                fill="#34d399"
-                fontSize="7"
-                fontFamily="monospace"
-                fontWeight="700"
-              >
-                UPTIME · EDGE OK
-              </text>
-            </g>
-          )}
-
-          {/* Base del monitor */}
-          <rect x="38" y="54" width="14" height="7" fill="#475569" />
-          <rect x="27" y="61" width="36" height="3" rx="1.5" fill="#64748b" />
-        </g>
-
-        {/* === 5. CABLE BUS DE RED (PC -> RACK) CON PAQUETES ANIMADOS === */}
+        {/* === CONECTOR B: CÓDIGO -> DEPLOY A PRODUCCIÓN === */}
         <g>
           <path
-            d="M232 62 L298 62"
+            d="M 506 106 L 558 106"
             fill="none"
-            stroke={act >= 1 ? '#10b981' : '#cbd5e1'}
-            strokeWidth="2"
+            stroke={isDeploying || isSolved ? '#047857' : '#64748b'}
+            strokeWidth="2.4"
             strokeDasharray="4 4"
           />
-          {act >= 1 && (
-            <>
-              <circle cx="234" cy="62" r="3.2" fill="#047857" className="dev-packet-1" />
-              <circle cx="234" cy="62" r="2.4" fill="#34d399" className="dev-packet-2" />
-            </>
-          )}
+          <circle cx="508" cy="106" r="3.8" fill="#10b981" className="pyme-pkt-b1" />
+          <circle cx="508" cy="106" r="3" fill="#38bdf8" className="pyme-pkt-b2" />
         </g>
 
-        {/* === 6. RACK DE SISTEMAS (3U CABINET) === */}
-        <g transform="translate(298, 22)">
-          {/* Gabinete Rack */}
-          <rect
-            x="0"
-            y="0"
-            width="68"
-            height="72"
-            rx="5"
-            fill="#0f172a"
-            stroke="#334155"
-            strokeWidth="1.6"
-          />
+        {/* ===================================================================== */}
+        {/* ZONA 3 (Derecha): DEPLOY & INFRAESTRUCTURA PRODUCTIVA (x: 534 -> 726) */}
+        {/* ===================================================================== */}
+        <g>
+          {/* Nodo Edge irradiando señal hacia la PyME */}
+          <g transform="translate(642, 54)">
+            <circle
+              cx="0"
+              cy="0"
+              r="8.5"
+              fill="none"
+              stroke="#10b981"
+              strokeWidth="1.5"
+              className="pyme-radar"
+            />
+            <circle cx="0" cy="0" r="4.2" fill={isDeploying || isSolved ? '#047857' : '#64748b'} />
+          </g>
 
-          {/* Unidad 1U: API */}
-          <rect x="6" y="8" width="56" height="15" rx="2.5" fill="#1e293b" />
-          <circle
-            cx="12"
-            cy="15.5"
-            r="2.4"
-            fill={act >= 1 ? '#10b981' : '#f59e0b'}
-            className={act >= 1 ? 'dev-led-1' : ''}
-          />
-          <rect x="19" y="13.5" width="22" height="4" rx="1.5" fill="#475569" />
-          <text x="58" y="18" textAnchor="end" fill="#94a3b8" fontSize="6" fontFamily="monospace">
-            API
-          </text>
+          {/* Rack Productivo 3U + Telemetría en Vivo */}
+          <g transform="translate(558, 66)">
+            <rect
+              x="0"
+              y="0"
+              width="164"
+              height="104"
+              rx="7"
+              fill="#0f172a"
+              stroke={isDeploying || isSolved ? '#10b981' : '#334155'}
+              strokeWidth="1.8"
+            />
 
-          {/* Unidad 2U: DB */}
-          <rect x="6" y="28" width="56" height="15" rx="2.5" fill="#1e293b" />
-          <circle
-            cx="12"
-            cy="35.5"
-            r="2.4"
-            fill={act >= 1 ? '#10b981' : '#64748b'}
-            className={act >= 1 ? 'dev-led-2' : ''}
-          />
-          <rect x="19" y="33.5" width="26" height="4" rx="1.5" fill="#475569" />
-          <text x="58" y="38" textAnchor="end" fill="#94a3b8" fontSize="6" fontFamily="monospace">
-            DB
-          </text>
-
-          {/* Unidad 3U: EDGE */}
-          <rect x="6" y="48" width="56" height="15" rx="2.5" fill="#1e293b" />
-          <circle
-            cx="12"
-            cy="55.5"
-            r="2.4"
-            fill={act === 2 ? '#34d399' : act === 1 ? '#38bdf8' : '#64748b'}
-            className={act >= 1 ? 'dev-led-3' : ''}
-          />
-          <rect x="19" y="53.5" width="18" height="4" rx="1.5" fill="#475569" />
-          <text x="58" y="58" textAnchor="end" fill="#94a3b8" fontSize="6" fontFamily="monospace">
-            SSL
-          </text>
-
-          {/* Sello LIVE flotante sobre el Rack en Acto III */}
-          {act === 2 && (
-            <g className="dev-live-pop" transform="translate(8, -14)">
-              <rect x="0" y="0" width="52" height="13" rx="6.5" fill="#047857" />
+            <g transform="translate(8, 10)">
+              <rect x="0" y="0" width="82" height="23" rx="3.5" fill="#1e293b" />
+              <circle cx="9" cy="11.5" r="3" fill="#10b981" className="pyme-led-1" />
+              <rect x="18" y="9" width="32" height="5" rx="2" fill="#475569" />
               <text
-                x="26"
-                y="8.8"
+                x="76"
+                y="14"
+                textAnchor="end"
+                fill="#e2e8f0"
+                fontSize="7.2"
+                fontFamily="monospace"
+                fontWeight="700"
+              >
+                API
+              </text>
+
+              <rect x="0" y="30" width="82" height="23" rx="3.5" fill="#1e293b" />
+              <circle
+                cx="9"
+                cy="41.5"
+                r="3"
+                fill={isChaos ? '#f59e0b' : '#10b981'}
+                className="pyme-led-2"
+              />
+              <rect x="18" y="39" width="38" height="5" rx="2" fill="#475569" />
+              <text
+                x="76"
+                y="44"
+                textAnchor="end"
+                fill="#e2e8f0"
+                fontSize="7.2"
+                fontFamily="monospace"
+                fontWeight="700"
+              >
+                DB
+              </text>
+
+              <rect x="0" y="60" width="82" height="23" rx="3.5" fill="#1e293b" />
+              <circle
+                cx="9"
+                cy="71.5"
+                r="3"
+                fill={isDeploying || isSolved ? '#34d399' : '#38bdf8'}
+                className="pyme-led-3"
+              />
+              <rect x="18" y="69" width="28" height="5" rx="2" fill="#475569" />
+              <text
+                x="76"
+                y="74"
+                textAnchor="end"
+                fill="#e2e8f0"
+                fontSize="7.2"
+                fontFamily="monospace"
+                fontWeight="700"
+              >
+                SSL
+              </text>
+            </g>
+
+            <g transform="translate(96, 10)">
+              <rect
+                x="0"
+                y="0"
+                width="60"
+                height="84"
+                rx="4"
+                fill="#111827"
+                stroke="#1e293b"
+                strokeWidth="1.2"
+              />
+              <text
+                x="30"
+                y="14"
                 textAnchor="middle"
-                fill="#ffffff"
+                fill="#34d399"
                 fontSize="6.5"
                 fontFamily="monospace"
                 fontWeight="700"
               >
-                LIVE · 200
+                {copy.svgText.deployReady}
               </text>
+              <polyline
+                points="6,50 16,46 24,48 34,32 44,35 54,23"
+                fill="none"
+                stroke="#34d399"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="54" cy="23" r="2.8" fill="#34d399" className="pyme-led-1" />
+
+              <rect x="8" y="61" width="44" height="4.5" rx="2" fill="#1e293b" />
+              <rect
+                x="8"
+                y="61"
+                width={isSolved ? '42' : '32'}
+                height="4.5"
+                rx="2"
+                fill="#10b981"
+              />
+              <rect x="8" y="70" width="44" height="4.5" rx="2" fill="#1e293b" />
+              <rect
+                x="8"
+                y="70"
+                width={isSolved ? '39' : '28'}
+                height="4.5"
+                rx="2"
+                fill="#38bdf8"
+              />
             </g>
-          )}
+          </g>
         </g>
       </svg>
 
-      {/* Barra inferior de progreso 30s + saltos rápidos a Principio / Medio / Fin */}
-      <div className="mt-1.5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1" role="group" aria-label="Actos de la animación">
-          {([0, 1, 2] as const).map((idx) => {
-            const active = act === idx
-            const names = ['Principio', 'Medio', 'Fin']
-            return (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => jumpToAct(idx)}
-                aria-pressed={active}
-                className={`cursor-pointer rounded px-1.5 py-0.5 font-mono text-[9.5px] font-semibold transition-colors ${
-                  active
-                    ? 'bg-[#0f172a] text-white'
-                    : 'text-[#64748b] hover:bg-[#e2e8f0]/70 hover:text-[#0f172a]'
-                }`}
-              >
-                {names[idx]}
-              </button>
-            )
-          })}
-        </div>
-
-        <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#e2e8f0]" aria-hidden="true">
+      {/* Pie narrativo limpio (sin etiquetas internas ni contadores debug) + hilo de progreso continuo */}
+      <div className="mt-2 flex flex-col gap-1.5">
+        <p
+          className="line-clamp-2 text-[11.5px] leading-snug font-medium text-[#334155] sm:line-clamp-1 sm:text-[12px]"
+          aria-live="off"
+        >
+          {copy.statusLine[phase]}
+        </p>
+        <div className="h-1 w-full overflow-hidden rounded-full bg-[#cbd5e1]/70" aria-hidden="true">
           <div
-            className="h-full w-full origin-left rounded-full bg-[#047857] transition-transform duration-200 ease-linear"
+            className="h-full w-full origin-left rounded-full bg-[#047857] transition-transform duration-150 ease-linear"
             style={{ transform: `scaleX(${progressRatio})` }}
           />
         </div>

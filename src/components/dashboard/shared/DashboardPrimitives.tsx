@@ -8,6 +8,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
+import { KineticNumber } from '@/shared/kineticMotion'
 import {
   ShieldCheck,
   Activity,
@@ -61,13 +62,11 @@ export function MetricGrid({
         return (
           <motion.button
             key={m.label}
+            data-kinetic-item
             type="button"
             onClick={() => onMetricClick?.(i)}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.99 }}
-            transition={{ delay: i * 0.04, duration: 0.2 }}
             className="group text-left rounded-2xl border border-slate-300/85 dark:border-border bg-card p-5 shadow-xs hover:border-primary/50 hover:shadow-md transition-all cursor-pointer"
           >
             <div className="flex items-center justify-between text-muted-foreground">
@@ -78,9 +77,9 @@ export function MetricGrid({
               <ArrowUpRight className="w-4 h-4 text-muted-foreground/50 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </div>
 
-            <div className="mt-4 flex items-baseline justify-between gap-3">
-              <span className="text-xl sm:text-2xl font-bold text-foreground tracking-tight truncate">
-                {m.value}
+            <div className="mt-4 flex items-baseline justify-between gap-2">
+              <span className="text-lg sm:text-xl font-bold text-foreground tracking-tight truncate">
+                <KineticNumber formatted={m.value} />
               </span>
               <span
                 className={`text-xs font-semibold px-2 py-0.5 rounded-md inline-flex items-center gap-0.5 shrink-0 ${
@@ -116,7 +115,10 @@ export function QuickActionsHub({
   const { t } = useTranslation()
 
   return (
-    <div className="rounded-2xl border border-slate-300/85 dark:border-border bg-card p-6 space-y-4 shadow-xs">
+    <div
+      data-kinetic-item
+      className="rounded-2xl border border-slate-300/85 dark:border-border bg-card p-6 space-y-4 shadow-xs"
+    >
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
           {t('dashboard.acciones_rapidas')}

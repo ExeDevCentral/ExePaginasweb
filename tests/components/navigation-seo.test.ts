@@ -55,7 +55,7 @@ describe('Cross-version navigation and SEO metadata', () => {
     const gateway = read('src/shared/GatewayScreen.tsx')
 
     expect(gateway).toContain(
-      'aria-label={`${copy.languageMenuLabel}: ${activeLangOption.nativeName} (${activeLangOption.short})`}'
+      "aria-label={`${activeLangOption.short}${detectionSource === 'navigator' ? ` · ${copy.autoDetectedTag}` : ''} — ${copy.languageMenuLabel}: ${activeLangOption.nativeName}`}"
     )
   })
 

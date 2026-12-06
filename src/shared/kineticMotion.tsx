@@ -304,11 +304,16 @@ export function useStretchyContainerIndicator(activeKey: string, axis: 'x' | 'y'
     }
 
     const paint = (b: InsetBox) => {
+      const cW = container.clientWidth
+      const cH = container.clientHeight
+      const width = Math.max(0, cW - b.left - b.right)
+      const height = Math.max(0, cH - b.top - b.bottom)
       indicator.style.opacity = '1'
+      indicator.style.margin = '0px'
       indicator.style.top = `${b.top.toFixed(2)}px`
-      indicator.style.bottom = `${b.bottom.toFixed(2)}px`
       indicator.style.left = `${b.left.toFixed(2)}px`
-      indicator.style.right = `${b.right.toFixed(2)}px`
+      indicator.style.width = `${width.toFixed(2)}px`
+      indicator.style.height = `${height.toFixed(2)}px`
     }
 
     const to = computeBox()
@@ -323,22 +328,33 @@ export function useStretchyContainerIndicator(activeKey: string, axis: 'x' | 'y'
       gsap.to(st, {
         [lead]: to[lead],
         ...(axis === 'y' ? { left: to.left, right: to.right } : { top: to.top, bottom: to.bottom }),
-        duration: 0.34,
+        duration: 0.32,
         ease: 'power3.out',
         overwrite: 'auto',
         onUpdate: () => paint(st),
       })
       gsap.to(st, {
         [trail]: to[trail],
-        delay: 0.045,
-        duration: 0.58,
+        delay: 0.05,
+        duration: 0.56,
         ease: 'power3.inOut',
         overwrite: 'auto',
         onUpdate: () => paint(st),
       })
     }
 
+    const handleResize = () => {
+      const next = computeBox()
+      boxRef.current = { ...next }
+      paint(next)
+    }
+
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null
+    ro?.observe(container)
+    ro?.observe(target)
+
     return () => {
+      ro?.disconnect()
       if (boxRef.current) gsap.killTweensOf(boxRef.current)
     }
   }, [activeKey, axis])

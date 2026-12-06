@@ -64,7 +64,7 @@ const NODES: NodeData[] = [
     image: '/assets/infrastructure/satellite.webp',
     icon: Orbit,
     badgeColor: 'from-purple-500 to-indigo-500',
-    stats: 'Uptime 99.98% garantizado',
+    stats: 'Monitoreo continuo 24/7',
   },
 ]
 
@@ -330,10 +330,10 @@ export const NetworkInfrastructureHero: React.FC = () => {
           </div>
           <div className="p-3 rounded-lg bg-white/2 border border-white/6">
             <p className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-linear-to-r from-emerald-400 to-teal-300">
-              99.98%
+              24/7
             </p>
             <p className="text-[11px] font-mono text-slate-400 uppercase mt-0.5">
-              Uptime Conectado al Mundo
+              Monitoreo Activo Global
             </p>
           </div>
         </div>

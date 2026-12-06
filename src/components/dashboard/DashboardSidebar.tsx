@@ -268,12 +268,12 @@ export function DashboardSidebar({
           )}
         </div>
 
-        {/* Contenedor unificado con Stretchy Pill vertical (lead 0.36s / trail 0.55s) */}
-        <div ref={containerRef} className="relative space-y-3">
+        {/* Contenedor unificado con Stretchy Pill vertical (flex gap-3 evita margin-bottom de space-y sobre el indicador absoluto) */}
+        <div ref={containerRef} className="relative flex flex-col gap-3">
           <span
             ref={indicatorRef}
             aria-hidden="true"
-            className="pointer-events-none absolute rounded-xl bg-primary/14 border border-primary/35 shadow-2xs opacity-0"
+            className="pointer-events-none absolute top-0 left-0 m-0 rounded-xl bg-primary/14 border border-primary/35 shadow-2xs opacity-0 will-change-[top,height,transform]"
           />
 
           {/* Primary Unified Views */}

@@ -793,7 +793,7 @@ export default function Login() {
               </div>
               <div className="flex flex-col items-center gap-1 p-1.5 rounded-xl bg-white/2 border border-white/5">
                 <Zap className="w-3.5 h-3.5 text-purple-400" />
-                <span>Uptime 99.9%</span>
+                <span>SSL TLS 1.3</span>
               </div>
               <div className="flex flex-col items-center gap-1 p-1.5 rounded-xl bg-white/2 border border-white/5">
                 <Lock className="w-3.5 h-3.5 text-emerald-400" />

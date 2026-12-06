@@ -108,7 +108,7 @@ const NODES: ChaosNode[] = [
     icon: ShieldCheck,
     badgeText: 'SEGURIDAD',
     metricChaos: 'UNPROTECTED',
-    metricSystem: '99.99% SLA',
+    metricSystem: 'ZERO-TRUST SSL',
   },
   {
     id: 'node-6',
@@ -635,13 +635,9 @@ export const ChaosToSystemHero: React.FC<ChaosToSystemHeroProps> = ({
             </div>
 
             <div className="flex items-center gap-4 text-[11px]">
-              <div>
-                <span className="text-slate-500">LATENCIA: </span>
-                <span className="text-emerald-400 font-bold">&lt; 120ms</span>
-              </div>
               <div className="hidden sm:block">
-                <span className="text-slate-500">SLA: </span>
-                <span className="text-cyan-400 font-bold">99.99%</span>
+                <span className="text-slate-500">CÓDIGO: </span>
+                <span className="text-cyan-400 font-bold">100% PROPIO</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="text-slate-500">ESTADO: </span>

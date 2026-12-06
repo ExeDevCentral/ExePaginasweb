@@ -13,14 +13,16 @@ Cuando se ejecuta una tarea compleja con `/teamwork`, `/goal` o `swarm`:
 
 1. **`builder` (Implementador — `workspace: "share"`)**
    - Implementa la solución siguiendo `AGENTS.md`, `GLOSSARY.md`, `CONTEXT.md` y TDD.
+   - Para sistemas distribuidos, pipelines asíncronos de IA/jobs, monorepos Rust+TS o despliegues multi-Worker en Cloudflare, aplica la skill `monorepo-async-architecture` (contratos compartidos, separación en 4 almacenes SQL/Redis/Search/R2, tokens de job no bloqueantes y Workers aislados).
    - Ejecuta `npm run verify:loop` después de cada cambio.
    - Si algún gate falla, lee el reporte estructurado y se auto-corrige en bucle (máx. 5 iteraciones) hasta lograr `Score: 100/100`.
 2. **`auditor` (Auditor de Arquitectura y Seguridad — `workspace: "inherit"`, solo lectura)**
    - Revisa `git diff` contra:
      - Vocabulario ubicuo (`GLOSSARY.md`) y dominio (`CONTEXT.md`).
      - Invariantes de `AGENTS.md` (autoría directa, año 2025, BigInt monetario, Deep Modules).
+     - Fronteras de almacenamiento/jobs/Workers (`monorepo-async-architecture`: cero llamadas bloqueantes en inferencia, cero mezcla de secretos entre Workers, registro dual en workflows de release).
      - Seguridad (RLS, validación Zod, secretos, endpoints API).
-     - Calidad de código (sin sobre-ingeniería, sin `useEffect` injustificados, sin `@ts-ignore`).
+     - Calidad de código (sin sobre-ingeniería, sin `useEffect` injustificados, sin `@ts-ignore`, sin métricas artificiales `99.99%`).
    - Devuelve veredicto `APPROVE` o `CHANGES_REQUESTED` con lista puntual de archivo:línea.
 3. **`verifier` (Tester & Verificador Visual — `browser` subagent + Playwright)**
    - Ejecuta pruebas de integración/E2E (`npm run verify:full` si corresponde).

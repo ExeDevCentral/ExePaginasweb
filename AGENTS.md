@@ -33,7 +33,7 @@ Single-context repo (one `CONTEXT.md` + `GLOSSARY.md` + `docs/adr/` at the root)
 
 - **Auto-activación obligatoria según tipo de tarea** (leer la `SKILL.md` correspondiente en `.agents/skills/` automáticamente sin que el usuario lo pida):
   - **UI / Estilos / Heroes / Navbars / Landing / Animaciones**: `frontend-design`, `ui-ux-pro-max`, `taste-design`, `better-layout`, `better-ui`, `shadcn-ui`, `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `web-design-guidelines`, `accessibility-engineering`.
-  - **Features complejas / Refactors / Auditorías multi-agente**: `autonomous-agent-loop`, `constraint-driven-development`, `codebase-design`, `domain-modeling`, `code-review-and-quality`.
+  - **Features complejas / Refactors / Auditorías multi-agente**: `autonomous-agent-loop`, `monorepo-async-architecture`, `constraint-driven-development`, `codebase-design`, `domain-modeling`, `code-review-and-quality`.
   - **Bugs / Errores / Regresiones**: `diagnose` / `systematic-debugging` + `tdd`.
   - **Seguridad / APIs / Auth / Pagos**: `security-and-hardening` + `supabase-migration-checker` / `supabase-postgres-best-practices`.
   - **Performance / Core Web Vitals**: `performance-optimization` + `vercel-react-best-practices`.

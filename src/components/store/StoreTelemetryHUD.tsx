@@ -81,9 +81,9 @@ export const StoreTelemetryHUD: React.FC = () => {
             </div>
 
             <div className="hidden lg:flex items-center gap-1.5">
-              <Activity className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-              <span>{t('store.hud_uptime_label')}</span>
-              <span className="text-foreground font-bold">99.98%</span>
+              <Activity className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>TLS 1.3</span>
+              <span className="text-foreground font-bold">Activo</span>
             </div>
           </div>
 

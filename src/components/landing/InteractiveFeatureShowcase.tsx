@@ -318,7 +318,7 @@ function buildSteps(t: any): MainStep[] {
           ],
           visual: {
             type: 'ring',
-            primaryMetric: '99.9%',
+            primaryMetric: '24/7',
             primaryLabel: ti(t, 'showcase.stages.cloud.metric_label'),
             ringPercent: 99,
             secondaryMetrics: [

@@ -180,7 +180,7 @@ export default function ServicesPanel({
           slug: 'hosting-edge',
           nombre: 'Desarrollo Web & Hosting Vercel Edge',
           descripcion:
-            'Sitio web corporativo de alta velocidad con CDN global, SSL y Uptime 99.99%.',
+            'Sitio web corporativo de alta velocidad con CDN global, SSL y monitoreo continuo.',
           tipo: 'hosting',
           intervalo: 'mensual',
           precio_base: 65000,

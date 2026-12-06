@@ -1,5 +1,6 @@
 export { SpotlightCard } from './SpotlightCard'
 export { BorderBeam } from './BorderBeam'
+export { LaserCircuitOverlay, LaserSeamLine } from './LaserCircuitOverlay'
 export { DecodeText } from './DecodeText'
 export { BlurText } from './BlurText'
 export { Magnetic } from './Magnetic'

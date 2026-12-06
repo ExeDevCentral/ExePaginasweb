@@ -791,7 +791,7 @@ export default function V2CloudUtilityApp() {
                       }`}
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
-                        <div className="flex items-baseline gap-1.5">
+                        <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
                           <span
                             className={`v2-display v2-mono-num text-[15px] font-extrabold whitespace-nowrap ${
                               isLinux ? 'text-white' : 'text-[#0f172a]'

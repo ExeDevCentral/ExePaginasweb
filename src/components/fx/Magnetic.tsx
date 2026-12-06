@@ -37,14 +37,22 @@ export function Magnetic({
       }
       const cur = currentRef.current
       const tgt = targetRef.current
-      const dt = 1 / 60
+      // Sub-stepping (8 pasos por frame) garantiza estabilidad numérica estricta para mass=0.1 (c*h/m = 0.31 << 2)
+      const subSteps = 8
+      const h = 1 / (60 * subSteps)
 
-      const ax = (-stiffness * (cur.x - tgt.x) - damping * cur.vx) / mass
-      const ay = (-stiffness * (cur.y - tgt.y) - damping * cur.vy) / mass
-      cur.vx += ax * dt
-      cur.vy += ay * dt
-      cur.x += cur.vx * dt
-      cur.y += cur.vy * dt
+      for (let i = 0; i < subSteps; i += 1) {
+        const ax = (-stiffness * (cur.x - tgt.x) - damping * cur.vx) / mass
+        const ay = (-stiffness * (cur.y - tgt.y) - damping * cur.vy) / mass
+        cur.vx += ax * h
+        cur.vy += ay * h
+        cur.x += cur.vx * h
+        cur.y += cur.vy * h
+      }
+
+      const limit = maxOffsetPx * 1.5
+      cur.x = Math.max(-limit, Math.min(limit, Number.isFinite(cur.x) ? cur.x : 0))
+      cur.y = Math.max(-limit, Math.min(limit, Number.isFinite(cur.y) ? cur.y : 0))
 
       el.style.transform = `translate3d(${cur.x.toFixed(2)}px, ${cur.y.toFixed(2)}px, 0)`
 
@@ -68,7 +76,7 @@ export function Magnetic({
     }
 
     rafRef.current = window.requestAnimationFrame(step)
-  }, [])
+  }, [maxOffsetPx])
 
   // guardrail-ok(useEffect): escucha global pasiva de puntero fino dentro del radio magnético
   React.useEffect(() => {

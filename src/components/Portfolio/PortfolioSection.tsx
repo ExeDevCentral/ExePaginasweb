@@ -9,7 +9,6 @@ import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { ti } from '@/core/i18n/typedT'
-import { Badge } from '@astryxdesign/core'
 import {
   Calendar,
   ShoppingBag,
@@ -86,13 +85,19 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full border border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-white/[0.03] backdrop-blur-md mb-4 shadow-2xs"
+            className="inline-flex items-center gap-2.5 pl-3.5 pr-1.5 py-1 rounded-full border border-slate-200/85 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.03] backdrop-blur-md mb-4 shadow-2xs fx-inner-highlight"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-600 dark:text-slate-300">
               {t('portfolio.fig_badge')}
             </span>
-            <Badge label="LIVE" variant="success" />
+            <span aria-hidden="true" className="h-3 w-px bg-slate-200 dark:bg-white/15 shrink-0" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">
+              <span className="relative flex h-1.5 w-1.5 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+              </span>
+              LIVE
+            </span>
           </motion.div>
 
           <motion.h2

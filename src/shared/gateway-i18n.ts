@@ -6,6 +6,7 @@
 import type { SupportedLang } from '@/core/i18n/languageDetector'
 
 export interface GatewayCopy {
+  skipToContent: string
   footerCopyright: string
   headerRole: string
   directContact: string
@@ -39,6 +40,7 @@ export interface GatewayCopy {
 
 export const GATEWAY_COPY: Record<SupportedLang, GatewayCopy> = {
   es: {
+    skipToContent: 'Saltar al contenido principal',
     footerCopyright: '© 2025 Exequiel Echevarria — ExePaginasWeb',
     headerRole: 'Exequiel Echevarría · Arquitectura de Software',
     directContact: 'Contacto directo',
@@ -73,6 +75,7 @@ export const GATEWAY_COPY: Record<SupportedLang, GatewayCopy> = {
     },
   },
   en: {
+    skipToContent: 'Skip to main content',
     footerCopyright: '© 2025 Exequiel Echevarria — ExePaginasWeb',
     headerRole: 'Exequiel Echevarría · Software Architecture',
     directContact: 'Direct contact',
@@ -107,6 +110,7 @@ export const GATEWAY_COPY: Record<SupportedLang, GatewayCopy> = {
     },
   },
   'pt-BR': {
+    skipToContent: 'Pular para o conteúdo principal',
     footerCopyright: '© 2025 Exequiel Echevarria — ExePaginasWeb',
     headerRole: 'Exequiel Echevarría · Arquitetura de Software',
     directContact: 'Contato direto',
@@ -141,6 +145,7 @@ export const GATEWAY_COPY: Record<SupportedLang, GatewayCopy> = {
     },
   },
   de: {
+    skipToContent: 'Zum Hauptinhalt springen',
     footerCopyright: '© 2025 Exequiel Echevarria — ExePaginasWeb',
     headerRole: 'Exequiel Echevarría · Softwarearchitektur',
     directContact: 'Direktkontakt',
@@ -175,6 +180,7 @@ export const GATEWAY_COPY: Record<SupportedLang, GatewayCopy> = {
     },
   },
   fr: {
+    skipToContent: 'Aller au contenu principal',
     footerCopyright: '© 2025 Exequiel Echevarria — ExePaginasWeb',
     headerRole: 'Exequiel Echevarría · Architecture Logicielle',
     directContact: 'Contact direct',
@@ -209,6 +215,7 @@ export const GATEWAY_COPY: Record<SupportedLang, GatewayCopy> = {
     },
   },
   ar: {
+    skipToContent: 'انتقل إلى المحتوى الرئيسي',
     footerCopyright: '© 2025 Exequiel Echevarria — ExePaginasWeb',
     headerRole: 'Exequiel Echevarría · هندسة البرمجيات',
     directContact: 'تواصل مباشر',
@@ -243,6 +250,7 @@ export const GATEWAY_COPY: Record<SupportedLang, GatewayCopy> = {
     },
   },
   'zh-CN': {
+    skipToContent: '跳至主要内容',
     footerCopyright: '© 2025 Exequiel Echevarria — ExePaginasWeb',
     headerRole: 'Exequiel Echevarría · 软件架构',
     directContact: '直接联系',

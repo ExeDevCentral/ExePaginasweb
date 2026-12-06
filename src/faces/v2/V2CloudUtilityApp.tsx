@@ -222,6 +222,13 @@ export default function V2CloudUtilityApp() {
 
         if (headerBtn) {
           headerBtn.focus({ preventScroll: true })
+          if (window.innerWidth < 1024 && typeof headerBtn.scrollIntoView === 'function') {
+            headerBtn.scrollIntoView({
+              behavior: prefersReduced ? 'auto' : 'smooth',
+              block: 'nearest',
+              inline: 'center',
+            })
+          }
         }
 
         // Solo desplazar suavemente si la barra resumen o el encabezado de la matriz quedan cortados fuera de vista
@@ -344,15 +351,22 @@ export default function V2CloudUtilityApp() {
     return () => window.clearInterval(interval)
   }, [])
 
-  // guardrail-ok(useEffect): atajos de consola (teclas 1-5) para conmutar planes y sincronizar matriz en vivo
+  // guardrail-ok(useEffect): atajos de consola (teclas 1-5) acotados al foco de planes/matriz o Alt+1..5 (WCAG 2.1.4)
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return
       const target = event.target as HTMLElement | null
       const tag = target?.tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
         return
       }
+      const insidePlanControls = Boolean(
+        target &&
+        (cardsStaggerRef.current?.contains(target) ||
+          matrixSectionRef.current?.contains(target) ||
+          briefBarRef.current?.contains(target))
+      )
+      if (!insidePlanControls && !event.altKey) return
       const digit = Number.parseInt(event.key, 10)
       if (digit >= 1 && digit <= SERVICE_PLANS.length) {
         const plan = SERVICE_PLANS[digit - 1]
@@ -363,7 +377,7 @@ export default function V2CloudUtilityApp() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [focusMatrixColumn])
+  }, [cardsStaggerRef, focusMatrixColumn])
 
   const copy = V2_COPY[lang]
   const selectedPlan = SERVICE_PLANS.find((col) => col.id === selectedId) ?? SERVICE_PLANS[1]!
@@ -426,6 +440,7 @@ export default function V2CloudUtilityApp() {
             <div className="flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3">
               <Link
                 href="/v2"
+                aria-label={`ExePaginasWeb — ${copy.brandSuffix}`}
                 className="group flex shrink-0 items-center gap-2 whitespace-nowrap text-[#0f172a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#047857]"
               >
                 <ExeBrandLogo className="h-5 w-auto text-[#0f172a] transition-transform duration-200 group-hover:scale-[1.03]" />

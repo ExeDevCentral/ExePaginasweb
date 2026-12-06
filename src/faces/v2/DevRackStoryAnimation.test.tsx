@@ -36,5 +36,20 @@ describe('DevRackStoryAnimation (PyME -> Código -> Deploy -> Trabajo Resuelto)'
 
     const htmlEn = renderToStaticMarkup(<DevRackStoryAnimation lang="en" />)
     expect(htmlEn.toLowerCase()).toContain('deploy')
+
+    const htmlPt = renderToStaticMarkup(<DevRackStoryAnimation lang="pt-BR" />)
+    expect(htmlPt).toContain('Gargalo PME')
+
+    const htmlDe = renderToStaticMarkup(<DevRackStoryAnimation lang="de" />)
+    expect(htmlDe).toContain('KMU-Engpass')
+
+    const htmlFr = renderToStaticMarkup(<DevRackStoryAnimation lang="fr" />)
+    expect(htmlFr).toContain('Blocage PME')
+
+    const htmlAr = renderToStaticMarkup(<DevRackStoryAnimation lang="ar" />)
+    expect(htmlAr).toContain('مشكلة العمل')
+
+    const htmlZh = renderToStaticMarkup(<DevRackStoryAnimation lang="zh-CN" />)
+    expect(htmlZh).toContain('业务痛点')
   })
 })

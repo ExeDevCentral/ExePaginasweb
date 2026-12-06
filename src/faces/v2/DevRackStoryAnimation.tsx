@@ -44,7 +44,21 @@ interface StoryLocaleCopy {
   }
 }
 
-const COPY_BY_LANG: Record<'es' | 'en' | 'pt', StoryLocaleCopy> = {
+type StoryLocaleKey = 'es' | 'en' | 'pt-BR' | 'de' | 'fr' | 'ar' | 'zh-CN'
+
+function resolveStoryLocale(lang?: string): StoryLocaleKey {
+  if (!lang) return 'es'
+  const lower = lang.toLowerCase()
+  if (lower.startsWith('en')) return 'en'
+  if (lower.startsWith('pt')) return 'pt-BR'
+  if (lower.startsWith('de')) return 'de'
+  if (lower.startsWith('fr')) return 'fr'
+  if (lower.startsWith('ar')) return 'ar'
+  if (lower.startsWith('zh')) return 'zh-CN'
+  return 'es'
+}
+
+const COPY_BY_LANG: Record<StoryLocaleKey, StoryLocaleCopy> = {
   es: {
     ariaScene:
       'Animación de ingeniería para PyMEs: del caos manual a crear el código propio, deployar a producción y destrabar el trabajo diario',
@@ -107,7 +121,7 @@ const COPY_BY_LANG: Record<'es' | 'en' | 'pt', StoryLocaleCopy> = {
       returnArc: 'LIVE SYSTEM AT WORKSPACE',
     },
   },
-  pt: {
+  'pt-BR': {
     ariaScene:
       'Animação para PMEs: do caos manual à criação de código próprio, deploy em produção e rotina de trabalho resolvida',
     pauseLabel: 'Pausar animação',
@@ -136,6 +150,129 @@ const COPY_BY_LANG: Record<'es' | 'en' | 'pt', StoryLocaleCopy> = {
       codeHeader: 'pme-core.ts',
       deployReady: 'DEPLOY OK',
       returnArc: 'SISTEMA ATIVO NO BALCÃO',
+    },
+  },
+  de: {
+    ariaScene:
+      'KMU-Engineering-Animation: von manuellen Engpässen zu eigenem Code, produktivem Deploy und reibungslosem Arbeitsalltag',
+    pauseLabel: 'Animation pausieren',
+    playLabel: 'Animation fortsetzen',
+    zones: {
+      pyme: 'KMU · BETRIEB & TEAM',
+      code: 'EIGENER MASSGESCHNEIDERTER CODE',
+      deploy: 'DEPLOY · PRODUKTION',
+    },
+    pills: ['KMU-Engpass', 'Code bauen', 'Live-Deploy', 'Alltag gelöst'],
+    statusLine: [
+      'Lose Tabellen, überfüllte Chats und Lagerverzögerungen bremsen das Team aus',
+      '100 % eigene Software-Architektur exakt für den realen Betriebsablauf',
+      'Tests bestanden und direkter Deploy auf produktive Server ohne Reibung',
+      'Klare Aufträge, automatische Termine und synchroner Bestand für ruhiges Arbeiten',
+    ],
+    svgText: {
+      paper1: 'TABELLEN',
+      paper2: 'LAGER FEHLT',
+      chatAlert: 'CHAT +19',
+      stalledTag: 'STAU',
+      solved1: '✓ Auto-Termine',
+      solved2: '✓ Bestand live',
+      solved3: '✓ Bezahlt OK',
+      readyBox: 'AUFTRAG OK',
+      codeHeader: 'kmu-core.ts',
+      deployReady: 'DEPLOY OK',
+      returnArc: 'LIVE-SYSTEM IM BETRIEB',
+    },
+  },
+  fr: {
+    ariaScene:
+      'Animation d’ingénierie PME : du chaos manuel au code sur mesure, au déploiement en production et au travail quotidien fluide',
+    pauseLabel: 'Mettre l’animation en pause',
+    playLabel: 'Reprendre l’animation',
+    zones: {
+      pyme: 'PME · COMPTOIR & ÉQUIPE',
+      code: 'CODE PROPRIÉTAIRE SUR MESURE',
+      deploy: 'DÉPLOIEMENT · PRODUCTION',
+    },
+    pills: ['Blocage PME', 'Écrire le code', 'Déploiement', 'Travail fluide'],
+    statusLine: [
+      'Tableurs dispersés, messages saturés et retards de stock freinant l’équipe',
+      'Architecture et code 100 % sur mesure adaptés au flux réel de la PME',
+      'Tests validés et déploiement direct sur des serveurs prêts pour la production',
+      'Commandes fluides, rendez-vous automatisés et stock à jour pour travailler sereinement',
+    ],
+    svgText: {
+      paper1: 'TABLEURS',
+      paper2: 'STOCK VIDE',
+      chatAlert: 'MSG +19',
+      stalledTag: 'BLOQUÉ',
+      solved1: '✓ RDV auto',
+      solved2: '✓ Stock à jour',
+      solved3: '✓ Paiement OK',
+      readyBox: 'COMMANDE OK',
+      codeHeader: 'pme-core.ts',
+      deployReady: 'DEPLOY OK',
+      returnArc: 'SYSTÈME ACTIF EN MAGASIN',
+    },
+  },
+  ar: {
+    ariaScene:
+      'رسوم توضيحية لهندسة أنظمة الأعمال: من الفوضى اليدوية إلى كتابة شيفرة مخصصة والنشر الإنتاجي وتسهيل العمل اليومي',
+    pauseLabel: 'إيقاف الحركة مؤقتًا',
+    playLabel: 'استئناف الحركة',
+    zones: {
+      pyme: 'العمل اليومي والفريق',
+      code: 'شيفرة مخصصة بالكامل',
+      deploy: 'النشر والإنتاج',
+    },
+    pills: ['مشكلة العمل', 'بناء الشيفرة', 'نشر مباشر', 'عمل منظم'],
+    statusLine: [
+      'جداول متفرقة ورسائل متراكمة وتأخير المخزون يعطل فريق العمل يوميًا',
+      'بناء معمارية وشيفرة مخصصة 100% تلائم دورة العمل الفعلية للشركة',
+      'اجتياز الاختبارات والنشر المباشر على خوادم إنتاجية جاهزة دون توقف',
+      'طلبات منظمة وحجوزات تلقائية ومخزون متزامن يعمل معه الفريق بسلاسة',
+    ],
+    svgText: {
+      paper1: 'جداول يدوية',
+      paper2: 'نقص مخزون',
+      chatAlert: 'رسائل +19',
+      stalledTag: 'متعطل',
+      solved1: '✓ حجوزات آلية',
+      solved2: '✓ مخزون محدث',
+      solved3: '✓ دفع جاهز',
+      readyBox: 'طلب جاهز',
+      codeHeader: 'core.ts',
+      deployReady: 'DEPLOY OK',
+      returnArc: 'النظام يعمل مباشرة بالمقر',
+    },
+  },
+  'zh-CN': {
+    ariaScene: '中小企业工程动画：从手工混乱到编写专属源码、部署上线并理顺团队日常工作',
+    pauseLabel: '暂停动画',
+    playLabel: '继续动画',
+    zones: {
+      pyme: '门店 · 业务与团队',
+      code: '100% 专属源码开发',
+      deploy: '部署 · 生产环境',
+    },
+    pills: ['业务痛点', '编写源码', '上线部署', '高效运转'],
+    statusLine: [
+      '零散表格、爆满消息与库存延迟不断拖慢一线团队效率',
+      '围绕真实业务流程编写 100% 专属架构与自有源码',
+      '测试通过并无缝部署至生产服务器，稳定承接日常业务',
+      '订单井然有序、预约自动处理、库存实时同步，团队轻松运转',
+    ],
+    svgText: {
+      paper1: '手工表格',
+      paper2: '库存失准',
+      chatAlert: '消息 +19',
+      stalledTag: '阻塞中',
+      solved1: '✓ 自动预约',
+      solved2: '✓ 实时库存',
+      solved3: '✓ 支付完成',
+      readyBox: '订单就绪',
+      codeHeader: 'smb-core.ts',
+      deployReady: 'DEPLOY OK',
+      returnArc: '生产系统实时运行中',
     },
   },
 }
@@ -190,12 +327,7 @@ export function DevRackStoryAnimation({ lang = 'es' }: DevRackStoryAnimationProp
   }, [isPlaying, reducedMotion])
 
   const phase = resolveStoryPhase(elapsedSec)
-  const localeKey: 'es' | 'en' | 'pt' = lang.startsWith('en')
-    ? 'en'
-    : lang.startsWith('pt')
-      ? 'pt'
-      : 'es'
-  const copy = COPY_BY_LANG[localeKey]
+  const copy = COPY_BY_LANG[resolveStoryLocale(lang)]
   const progressRatio = Math.min(1, Math.max(0.02, elapsedSec / STORY_CYCLE_SEC))
   const pausedClass = !isPlaying || reducedMotion ? 'pyme-story-paused' : ''
 
@@ -337,15 +469,17 @@ export function DevRackStoryAnimation({ lang = 'es' }: DevRackStoryAnimationProp
           radiusPx={999}
         />
 
-        <button
-          type="button"
-          onClick={() => setIsPlaying((p) => !p)}
-          aria-label={isPlaying ? copy.pauseLabel : copy.playLabel}
-          title={isPlaying ? copy.pauseLabel : copy.playLabel}
-          className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#cbd5e1] bg-white text-[#334155] transition-colors hover:border-[#94a3b8] hover:text-[#0f172a] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#047857]"
-        >
-          {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-        </button>
+        {!reducedMotion && (
+          <button
+            type="button"
+            onClick={() => setIsPlaying((p) => !p)}
+            aria-label={isPlaying ? copy.pauseLabel : copy.playLabel}
+            title={isPlaying ? copy.pauseLabel : copy.playLabel}
+            className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#cbd5e1] bg-white text-[#334155] transition-colors hover:border-[#94a3b8] hover:text-[#0f172a] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#047857]"
+          >
+            {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+          </button>
+        )}
       </div>
 
       {/* Escenario Panorámico Vectorial con separación limpia de carriles espaciales */}

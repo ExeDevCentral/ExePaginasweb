@@ -4,7 +4,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import robots from '../../app/robots'
 import sitemap from '../../app/sitemap'
 
@@ -60,7 +60,12 @@ describe('Production security & SEO config invariants', () => {
     expect(layoutSource).toContain("jobTitle: 'Software & Web Architect'")
   })
 
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
   it('exposes canonical https://exepaginasweb.com endpoints in robots and sitemap', () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://exepaginasweb.com')
     const robotsConfig = robots()
     const sitemapEntries = sitemap()
 

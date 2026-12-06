@@ -104,7 +104,7 @@ export interface StretchyPillItem<T extends string = string> {
 
 interface StretchyPillTabsProps<T extends string = string> {
   items: readonly StretchyPillItem<T>[]
-  activeId: T
+  activeId: T | null
   onSelect: (id: T) => void
   ariaLabel?: string
   roleType?: 'tablist' | 'group'
@@ -117,9 +117,9 @@ interface StretchyPillTabsProps<T extends string = string> {
 }
 
 /**
- * Barra segmentada con doble capa y `clip-path: inset(...) round ...` animado con GSAP:
- * el borde delantero viaja en 0.36s (`power3.out`) y el trasero en 0.55s (`power3.inOut`),
- * estirando orgánicamente la píldora y revelando el texto activo pixel a pixel sin saltos.
+ * Barra segmentada con píldora elástica `clip-path: inset(...) round ...` animada con GSAP:
+ * el borde delantero viaja en 0.34s (`power3.out`) y el trasero en 0.58s (`power3.inOut`),
+ * estirando orgánicamente la píldora detrás de los botones reales sin duplicar layout.
  */
 export function StretchyPillTabs<T extends string = string>({
   items,
@@ -140,7 +140,8 @@ export function StretchyPillTabs<T extends string = string>({
   const stateRef = useRef<InsetBox | null>(null)
   const [ready, setReady] = useState(false)
 
-  const activeItem = items.find((it) => it.id === activeId) ?? items[0]
+  const activeItem = activeId ? items.find((it) => it.id === activeId) : undefined
+  const hasActive = Boolean(activeItem)
   const resolvedPillBg = activeItem?.pillBgClass ?? defaultPillBgClass
   const resolvedActiveText = activeItem?.activeTextClass ?? defaultActiveTextClass
 
@@ -148,8 +149,15 @@ export function StretchyPillTabs<T extends string = string>({
   useIsomorphicLayoutEffect(() => {
     const host = hostRef.current
     const overlay = overlayRef.current
-    const targetBtn = btnRefs.current[activeId]
-    if (!host || !overlay || !targetBtn) return
+    const targetBtn = activeId ? btnRefs.current[activeId] : null
+    if (!host || !overlay) return
+
+    if (!targetBtn) {
+      if (stateRef.current) gsap.killTweensOf(stateRef.current)
+      stateRef.current = null
+      overlay.style.clipPath = `inset(0px 100% 0px 0px round ${radiusPx}px)`
+      return
+    }
 
     const measureTarget = (): InsetBox => {
       const hostW = host.clientWidth
@@ -168,7 +176,7 @@ export function StretchyPillTabs<T extends string = string>({
     const to = measureTarget()
     const st = stateRef.current
 
-    gsap.killTweensOf(st ?? {})
+    if (st) gsap.killTweensOf(st)
 
     if (!st || prefersReducedMotionNow()) {
       const initial = { ...to }
@@ -198,6 +206,7 @@ export function StretchyPillTabs<T extends string = string>({
     }
 
     const handleResize = () => {
+      if (stateRef.current) gsap.killTweensOf(stateRef.current)
       const next = measureTarget()
       stateRef.current = { ...next }
       paint(next)
@@ -205,7 +214,7 @@ export function StretchyPillTabs<T extends string = string>({
 
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null
     ro?.observe(host)
-    if (targetBtn) ro?.observe(targetBtn)
+    ro?.observe(targetBtn)
 
     return () => {
       ro?.disconnect()
@@ -220,9 +229,19 @@ export function StretchyPillTabs<T extends string = string>({
       aria-label={ariaLabel}
       className={`relative select-none ${containerClassName}`}
     >
-      {/* Capa 1: Botones interactivos accesibles */}
+      {/* Capa 0: Píldora elástica enmascarada con clip-path asimétrico detrás de los botones reales */}
+      <div
+        ref={overlayRef}
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 z-0 transition-colors duration-200 ${
+          ready && hasActive ? 'opacity-100' : 'opacity-0'
+        } ${resolvedPillBg}`}
+        style={{ clipPath: `inset(0px 100% 0px 0px round ${radiusPx}px)` }}
+      />
+
+      {/* Capa 1: Botones interactivos accesibles sobre el mismo layout nativo (flex/grid/wrap) */}
       {items.map((item) => {
-        const isActive = item.id === activeId
+        const isActive = Boolean(activeId && item.id === activeId)
         return (
           <button
             key={item.id}
@@ -238,9 +257,11 @@ export function StretchyPillTabs<T extends string = string>({
               spawnWaterDropRipple(e.currentTarget, e.clientX, e.clientY)
               onSelect(item.id)
             }}
-            className={`relative z-10 overflow-hidden ${buttonClassName} ${
-              !ready && isActive
-                ? `${resolvedPillBg} ${resolvedActiveText}`
+            className={`relative z-10 overflow-hidden transition-colors duration-200 ${buttonClassName} ${
+              isActive
+                ? !ready
+                  ? `${resolvedPillBg} ${resolvedActiveText}`
+                  : resolvedActiveText
                 : inactiveButtonClassName
             }`}
           >
@@ -248,25 +269,6 @@ export function StretchyPillTabs<T extends string = string>({
           </button>
         )
       })}
-
-      {/* Capa 2: Píldora elástica enmascarada con clip-path asimétrico */}
-      <div
-        ref={overlayRef}
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-20 flex items-center gap-[inherit] p-[inherit] transition-colors duration-200 ${
-          ready ? 'opacity-100' : 'opacity-0'
-        } ${resolvedPillBg} ${resolvedActiveText}`}
-        style={{ clipPath: 'inset(0px 100% 0px 0px round 8px)' }}
-      >
-        {items.map((item) => (
-          <span
-            key={item.id}
-            className={`${buttonClassName} pointer-events-none select-none ${resolvedActiveText}`}
-          >
-            {item.label}
-          </span>
-        ))}
-      </div>
     </div>
   )
 }
@@ -275,7 +277,11 @@ export function StretchyPillTabs<T extends string = string>({
  * Indicador elástico vertical u horizontal para listas con separadores intermedios (ej. Sidebar).
  * Usa la misma física desfasada: borde líder 0.36s `power3.out`, borde trasero 0.55s `power3.inOut`.
  */
-export function useStretchyContainerIndicator(activeKey: string, axis: 'x' | 'y' = 'y') {
+export function useStretchyContainerIndicator(
+  activeKey: string,
+  axis: 'x' | 'y' = 'y',
+  layoutKey?: string | number
+) {
   const containerRef = useRef<HTMLDivElement>(null)
   const indicatorRef = useRef<HTMLSpanElement>(null)
   const itemRefs = useRef<Record<string, HTMLElement | null>>({})
@@ -289,6 +295,7 @@ export function useStretchyContainerIndicator(activeKey: string, axis: 'x' | 'y'
     if (!container || !indicator) return
 
     if (!target) {
+      if (boxRef.current) gsap.killTweensOf(boxRef.current)
       indicator.style.opacity = '0'
       return
     }
@@ -344,6 +351,7 @@ export function useStretchyContainerIndicator(activeKey: string, axis: 'x' | 'y'
     }
 
     const handleResize = () => {
+      if (boxRef.current) gsap.killTweensOf(boxRef.current)
       const next = computeBox()
       boxRef.current = { ...next }
       paint(next)
@@ -357,7 +365,7 @@ export function useStretchyContainerIndicator(activeKey: string, axis: 'x' | 'y'
       ro?.disconnect()
       if (boxRef.current) gsap.killTweensOf(boxRef.current)
     }
-  }, [activeKey, axis])
+  }, [activeKey, axis, layoutKey])
 
   const registerItem = (key: string) => (el: HTMLElement | null) => {
     itemRefs.current[key] = el
@@ -585,7 +593,6 @@ export function KineticStage({
 }: Readonly<KineticStageProps>) {
   const stageRef = useRef<HTMLDivElement>(null)
   const latestChildrenRef = useRef<React.ReactNode>(children)
-  latestChildrenRef.current = children
 
   const [rendered, setRendered] = useState<{ key: string; node: React.ReactNode }>({
     key: activeKey,
@@ -598,6 +605,12 @@ export function KineticStage({
     setRendered({ key: activeKey, node: children })
   }
 
+  // Sincroniza el ref de children únicamente tras commit para evitar emparejar renders no confirmados
+  // guardrail-ok(useEffect): persiste children ya confirmados tras commit antes del efecto de salida
+  useEffect(() => {
+    latestChildrenRef.current = children
+  }, [children])
+
   // Paso 1: Cuando cambia `activeKey`, ejecuta Fade + Blur Out (.15s) sobre la vista saliente y luego conmuta
   // guardrail-ok(useEffect): coordina salida GSAP blur(6px) 0.15s antes de conmutar el subárbol de vista
   useEffect(() => {
@@ -609,6 +622,10 @@ export function KineticStage({
       return
     }
 
+    const prevOpacity = stage.style.opacity
+    const prevFilter = stage.style.filter
+    let completed = false
+
     gsap.killTweensOf(stage)
     const exitTween = gsap.to(stage, {
       opacity: 0,
@@ -616,12 +633,17 @@ export function KineticStage({
       duration: 0.15,
       ease: 'power2.in',
       onComplete: () => {
+        completed = true
         setRendered({ key: activeKey, node: latestChildrenRef.current })
       },
     })
 
     return () => {
       exitTween.kill()
+      if (!completed) {
+        stage.style.opacity = prevOpacity
+        stage.style.filter = prevFilter
+      }
     }
   }, [activeKey, rendered.key])
 

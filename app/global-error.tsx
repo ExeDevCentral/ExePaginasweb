@@ -10,10 +10,10 @@ import { posthogClient, posthogEnabled } from '@/lib/posthog/client'
 
 export default function GlobalError({
   error,
-  reset,
+  retry,
 }: {
   error: Error & { digest?: string }
-  reset: () => void
+  retry: () => void
 }) {
   // guardrail-ok(useEffect): captura de excepciones críticas de layout raíz hacia telemetría
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function GlobalError({
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => reset()}
+              onClick={() => retry()}
               className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-lg bg-emerald-600 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
             >
               Reintentar

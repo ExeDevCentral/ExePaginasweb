@@ -315,7 +315,7 @@ export default function GatewayScreen() {
         href="#gateway-main-content"
         className="sr-only fixed top-3 left-3 z-50 rounded-md bg-blue-500 px-3.5 py-2 text-xs font-semibold text-white shadow-lg focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-white"
       >
-        Saltar al contenido principal
+        {copy.skipToContent}
       </a>
       <header className="relative z-20 border-b border-white/[0.08] px-5 py-4 sm:px-10">
         <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4">

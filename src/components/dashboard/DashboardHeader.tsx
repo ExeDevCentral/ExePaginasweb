@@ -110,7 +110,7 @@ export function DashboardHeader({
         <div className="hidden xl:block">
           <StretchyPillTabs
             ariaLabel={t('dashboard.cambio_rapido_vista')}
-            activeId={quickTabs.find((qt) => qt.active)?.id ?? 'q-overview'}
+            activeId={quickTabs.find((qt) => qt.active)?.id ?? null}
             onSelect={(id) => quickTabs.find((qt) => qt.id === id)?.onClick()}
             items={quickTabs.map((qt) => ({ id: qt.id, label: qt.label }))}
             containerClassName="inline-flex items-center gap-0.5 p-1 rounded-xl bg-slate-100/90 dark:bg-muted/50 border border-slate-300/85 dark:border-border"

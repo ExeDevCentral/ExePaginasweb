@@ -193,7 +193,8 @@ export function DashboardSidebar({
     [...filteredPrimary, ...filteredDirect].find((it) => it.isActive)?.id ?? ''
   const { containerRef, indicatorRef, registerItem } = useStretchyContainerIndicator(
     activeSidebarId,
-    'y'
+    'y',
+    `${normalizedQuery}:${filteredPrimary.length}:${filteredDirect.length}`
   )
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {

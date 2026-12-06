@@ -1,0 +1,235 @@
+/**
+ * © 2025 Exequiel Echevarría — ExePaginasWeb
+ * Sistema de Superficies CSS (Restraint extremo: Hairlines, Inner Highlight, Noise, Ambient Glow, Dot Grid, BorderBeam, Spotlight).
+ */
+
+@property --fx-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  --fx-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --fx-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --fx-duration-reveal: 0.72s;
+  --fx-duration-hover: 0.2s;
+  --fx-duration-beam: 8s;
+  --fx-stagger: 0.05s;
+  --fx-blur-word: 8px;
+  --fx-accent: oklch(0.69 0.16 162);
+  --fx-accent-soft: oklch(0.69 0.16 162 / 0.14);
+  --fx-hairline-top: rgba(15, 23, 42, 0.12);
+  --fx-hairline-bottom: rgba(15, 23, 42, 0.02);
+  --fx-inner-hl: rgba(255, 255, 255, 0.7);
+  --fx-spotlight-inner: oklch(0.69 0.16 162 / 0.09);
+  --fx-spotlight-border: oklch(0.69 0.16 162 / 0.42);
+}
+
+.dark,
+[data-face='gateway'] {
+  --fx-hairline-top: rgba(255, 255, 255, 0.14);
+  --fx-hairline-bottom: rgba(255, 255, 255, 0.02);
+  --fx-inner-hl: rgba(255, 255, 255, 0.06);
+  --fx-spotlight-inner: oklch(0.75 0.14 162 / 0.11);
+  --fx-spotlight-border: oklch(0.75 0.14 162 / 0.48);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --fx-blur-word: 6px;
+  }
+}
+
+/* Tipografía de precisión */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+/* 1. Hairline Gradient Border (1px vía mask-composite: exclude) */
+.fx-hairline {
+  position: relative;
+}
+
+.fx-hairline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, var(--fx-hairline-top), var(--fx-hairline-bottom));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 2. Inner Highlight */
+.fx-inner-highlight {
+  box-shadow: inset 0 1px 0 var(--fx-inner-hl);
+}
+
+/* 3. Global Grain / Noise (1 sola instancia fija, pointer-events: none) */
+.fx-noise-global {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* 4. Ambient Glow estático (sin animar blur, <= 14% opacidad) */
+.fx-ambient-glow {
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 0%,
+    var(--fx-accent-soft),
+    transparent 72%
+  );
+  opacity: 0.85;
+}
+
+/* 5. Dot / Grid pattern disuelto radialmente en los bordes */
+.fx-dot-grid {
+  pointer-events: none;
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 42%, #000 18%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 42%, #000 18%, transparent 80%);
+}
+
+/* SpotlightCard: interior radial + hairline border iluminado en el punto exacto del cursor */
+.fx-spotlight {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--fx-duration-hover) var(--fx-ease-out),
+    border-color var(--fx-duration-hover) var(--fx-ease-out);
+  box-shadow: inset 0 1px 0 var(--fx-inner-hl);
+}
+
+.fx-spotlight:hover {
+  transform: translateY(-2px);
+}
+
+.fx-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--fx-x, -400px) var(--fx-y, -400px),
+    var(--fx-spotlight-inner),
+    transparent 70%
+  );
+  opacity: var(--fx-active, 0);
+  transition: opacity var(--fx-duration-hover) var(--fx-ease-out);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fx-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    220px circle at var(--fx-x, -400px) var(--fx-y, -400px),
+    var(--fx-spotlight-border),
+    transparent 72%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: var(--fx-active, 0);
+  transition: opacity var(--fx-duration-hover) var(--fx-ease-out);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* BorderBeam: haz cónico de 1px en un único elemento hero focal (6-10s) */
+@keyframes fxBorderBeamSpin {
+  to {
+    --fx-angle: 360deg;
+  }
+}
+
+.fx-border-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 3;
+  background: conic-gradient(
+    from var(--fx-angle),
+    transparent 0deg,
+    transparent 295deg,
+    var(--fx-beam-color, var(--fx-accent)) 336deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: fxBorderBeamSpin var(--fx-beam-duration, var(--fx-duration-beam)) linear infinite;
+}
+
+/* BlurText: reveal palabra por palabra (blur 8->0, y 12->0, stagger 0.05s) */
+@keyframes fxBlurWordIn {
+  from {
+    opacity: 0;
+    filter: blur(var(--fx-blur-word));
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fx-blur-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  animation: fxBlurWordIn var(--fx-duration-reveal) var(--fx-ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-border-beam,
+  .fx-blur-word {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .fx-spotlight:hover {
+    transform: none;
+  }
+}

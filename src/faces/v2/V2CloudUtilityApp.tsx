@@ -40,6 +40,7 @@ import {
   useKineticStagger,
 } from '@/shared/kineticMotion'
 import { DevRackStoryAnimation } from './DevRackStoryAnimation'
+import { BorderBeam, DecodeText, Magnetic } from '@/components/fx'
 import { readStoredPricingTier, writeStoredPricingTier } from '@/shared/pricing-preference'
 import { readStoredV2PlanId, writeStoredV2PlanId } from '@/shared/v2-plan-preference'
 import ErrorBoundary from '@/components/layout/ErrorBoundary'
@@ -562,7 +563,8 @@ export default function V2CloudUtilityApp() {
           className="mx-auto w-[94vw] max-w-[1380px] pt-[98px] pb-[104px] focus:outline-none sm:w-[92vw] sm:pt-[68px] sm:pb-[112px]"
         >
           {/* Hero + Sello Permanente de Autoría Directa + Escena Panorámica PyME/Código/Deploy + CTAs */}
-          <section className="v2-enter v2-blueprint-hero mb-3.5 grid grid-cols-1 gap-4 rounded-xl border border-[#e2e8f0] bg-white/90 p-3.5 shadow-2xs sm:mb-4 sm:p-4 lg:grid-cols-12 lg:items-stretch lg:gap-5 lg:px-5">
+          <section className="v2-enter v2-blueprint-hero fx-hairline fx-inner-highlight relative mb-3.5 grid grid-cols-1 gap-4 rounded-xl border border-[#e2e8f0] bg-white/90 p-3.5 shadow-2xs sm:mb-4 sm:p-4 lg:grid-cols-12 lg:items-stretch lg:gap-5 lg:px-5">
+            <BorderBeam color="#047857" durationSec={9} />
             <div className="flex flex-col justify-between lg:col-span-5">
               <div>
                 <div className="mb-2.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -605,7 +607,7 @@ export default function V2CloudUtilityApp() {
                       className="h-3.5 w-3.5 shrink-0 text-[#047857]"
                       aria-hidden="true"
                     />
-                    <span>{copy.architectBadge}</span>
+                    <DecodeText text={copy.architectBadge} />
                   </span>
 
                   <span className="v2-mono-num text-[10.5px] text-[#64748b] sm:text-[11px]">
@@ -655,23 +657,25 @@ export default function V2CloudUtilityApp() {
                   <span>{cellState === 'checking' ? copy.btnVerifying : copy.btnVerifyStatus}</span>
                 </button>
 
-                <a
-                  href={whatsappUrl(selectedPlan)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-md px-4 py-2 text-center text-[12.5px] font-semibold text-white shadow-xs transition-all duration-150 hover:-translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#047857] active:translate-y-0 sm:w-auto sm:px-5 sm:text-[13px] ${
-                    deskStatus?.isOpen === false
-                      ? 'bg-[#0f172a] hover:bg-[#1e293b]'
-                      : 'bg-[#047857] hover:bg-[#065f46]'
-                  }`}
-                >
-                  <span className="v2-mono-num">
-                    {deskStatus?.isOpen === false
-                      ? `${copy.btnReserveSlot} · ${selectedPlanCopy.name}`
-                      : `${copy.btnRequestPrefix} ${selectedPlanCopy.name} (${formatPlanPrice(selectedPlan)})`}
-                  </span>
-                  <ArrowRight className="h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
-                </a>
+                <Magnetic className="w-full sm:w-auto">
+                  <a
+                    href={whatsappUrl(selectedPlan)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-md px-4 py-2 text-center text-[12.5px] font-semibold text-white shadow-xs transition-all duration-150 hover:-translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#047857] active:translate-y-0 sm:w-auto sm:px-5 sm:text-[13px] ${
+                      deskStatus?.isOpen === false
+                        ? 'bg-[#0f172a] hover:bg-[#1e293b]'
+                        : 'bg-[#047857] hover:bg-[#065f46]'
+                    }`}
+                  >
+                    <span className="v2-mono-num">
+                      {deskStatus?.isOpen === false
+                        ? `${copy.btnReserveSlot} · ${selectedPlanCopy.name}`
+                        : `${copy.btnRequestPrefix} ${selectedPlanCopy.name} (${formatPlanPrice(selectedPlan)})`}
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+                  </a>
+                </Magnetic>
               </div>
             </div>
           </section>

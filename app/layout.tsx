@@ -7,6 +7,7 @@ import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import { Inter, Space_Grotesk, JetBrains_Mono, Instrument_Serif } from 'next/font/google'
 import Providers from './providers'
+import { NoiseOverlay } from '@/components/fx'
 import '@astryxdesign/theme-neutral/theme.css'
 import '@astryxdesign/core/astryx.css'
 import './globals.css'
@@ -294,6 +295,7 @@ ${googleAdsId ? `gtag('config', '${googleAdsId}');` : ''}`}
             </Script>
           </>
         )}
+        <NoiseOverlay />
         <Providers>{children}</Providers>
       </body>
     </html>

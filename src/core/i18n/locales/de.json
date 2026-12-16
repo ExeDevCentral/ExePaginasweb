@@ -411,78 +411,140 @@
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Gastronomie-SaaS",
         "title": "RESTOia — Intelligente Gastro-Suite & KOBE-Engine",
-        "description": "Missionskritische Gastro-Suite: interaktiver Saalplan (POS), Live-KDS, 100 % Offline-Bestellungen mit Auto-Sync, PIN-Kassenabschluss, KI-Sommelier und SHA-256-Audit."
+        "description": "Missionskritische Gastro-Suite: interaktiver Saalplan (POS), Live-KDS, 100 % Offline-Bestellungen mit Auto-Sync, PIN-Kassenabschluss, KI-Sommelier und SHA-256-Audit.",
+        "metric_0_label": "Ausfallsicherheit",
+        "metric_0_value": "100% Offline",
+        "metric_1_label": "Audit",
+        "metric_1_value": "SHA-256",
+        "client": "RESTOia · Präzisionsgastronomie"
       },
       "chispa32": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Landing & Web",
         "title": "Chispa32 — ESP32-Werkstatt",
-        "description": "Konversionsstarke Landingpage für eine Fachwerkstatt für ESP32-Reparatur und Reflashing."
+        "description": "Konversionsstarke Landingpage für eine Fachwerkstatt für ESP32-Reparatur und Reflashing.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Next.js",
+        "metric_1_label": "Typ",
+        "metric_1_value": "Landing"
       },
       "gam": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Landing & Web",
         "title": "GAM Handwerkswerkstatt",
-        "description": "Website für die handwerkliche Restaurierung von Schreibmaschinen im Vintage-Premium-Design."
+        "description": "Website für die handwerkliche Restaurierung von Schreibmaschinen im Vintage-Premium-Design.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Vite",
+        "metric_1_label": "Typ",
+        "metric_1_value": "Landing"
       },
       "noema": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Landing & Web",
         "title": "Noema — Marktforschung",
-        "description": "Corporate-Website für Marktforschungsberatung mit interaktivem Diagnoserechner und Chart.js-Dashboard."
+        "description": "Corporate-Website für Marktforschungsberatung mit interaktivem Diagnoserechner und Chart.js-Dashboard.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Features",
+        "metric_1_value": "Rechner + Charts"
       },
       "celstore": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "E-Commerce",
         "title": "CelStore — Flagship-Store für Smartphones & Hardware",
-        "description": "High-End-E-Commerce mit interaktivem Three.js-3D-Viewer, Konfigurator und atomarer Lagerverwaltung mit Supabase."
+        "description": "High-End-E-Commerce mit interaktivem Three.js-3D-Viewer, Konfigurator und atomarer Lagerverwaltung mit Supabase.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Next.js + 3D",
+        "metric_1_label": "Zahlungen",
+        "metric_1_value": "MercadoPago"
       },
       "coleccion-patrimonial": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Landing & Web",
         "title": "Kulturerbe-Sammlung & Historisches Archiv",
-        "description": "Digitales Museum einer chilenischen historischen Sammlung mit kuratiertem Katalog seltener Bücher und Manuskripte."
+        "description": "Digitales Museum einer chilenischen historischen Sammlung mit kuratiertem Katalog seltener Bücher und Manuskripte.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Vite",
+        "metric_1_label": "Typ",
+        "metric_1_value": "Digitales Museum"
       },
       "bilex": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Web-Tool",
         "title": "Bilex — PDF- & Bildübersetzer",
-        "description": "Web-App zur Übersetzung von PDFs und Bildern mit synchronisierter zweisprachiger Ansicht und Tesseract.js-OCR."
+        "description": "Web-App zur Übersetzung von PDFs und Bildern mit synchronisierter zweisprachiger Ansicht und Tesseract.js-OCR.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Typ",
+        "metric_1_value": "OCR/KI-Tool"
       },
       "owleye": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "SaaS & Cloud",
         "title": "OwlEyeEngine — Cybersicherheit & Aktive Abwehr",
-        "description": "Echtzeit-Cybersicherheitsplattform mit heuristischem Threat-Scoring, aktiver Abwehr und WebSocket-Dashboard."
+        "description": "Echtzeit-Cybersicherheitsplattform mit heuristischem Threat-Scoring, aktiver Abwehr und WebSocket-Dashboard.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Python + FastAPI",
+        "metric_1_label": "Typ",
+        "metric_1_value": "Sicherheit / EDR"
       },
       "fixi": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Marktplatz",
         "title": "FIXI — Marktplatz für lokale Dienstleistungen",
-        "description": "Plattform für lokale Handwerker und Kunden in Echtzeit mit WhatsApp-Direktkontakt, Geo-Alerts und 3D-Erlebnis."
+        "description": "Plattform für lokale Handwerker und Kunden in Echtzeit mit WhatsApp-Direktkontakt, Geo-Alerts und 3D-Erlebnis.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Dienste",
+        "metric_1_value": "Marktplatz + GPS"
       },
       "sportmanager": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Buchung & Termine",
         "title": "SportManager / PlayHub — Sportanlagen-SaaS",
-        "description": "Komplette SaaS-Plattform für Sportanlagen: Multi-Platz-Buchung, Webhook-Zahlungen, CRM, Excel-Import und Multi-Tenant-Supabase."
+        "description": "Komplette SaaS-Plattform für Sportanlagen: Multi-Platz-Buchung, Webhook-Zahlungen, CRM, Excel-Import und Multi-Tenant-Supabase.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Next.js + Supabase",
+        "metric_1_label": "Typ",
+        "metric_1_value": "Multi-Tenant SaaS"
       },
       "pelu-rosario": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Termine & E-Commerce",
         "title": "Pelu Rosario — Boutique-Barbershop & KI-Visagismus",
-        "description": "All-in-One-Plattform für Boutique-Barbershop: Online-Termine per WhatsApp, interaktiver Katalog, Shop und KI-Visagismus."
+        "description": "All-in-One-Plattform für Boutique-Barbershop: Online-Termine per WhatsApp, interaktiver Katalog, Shop und KI-Visagismus.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Innovation",
+        "metric_1_value": "KI-Visagismus"
       },
       "cuarteto-arquus": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Ticketing & QR-Einlass",
         "client": "Cuarteto Arquus · Posadas, Argentinien",
         "title": "Cuarteto Arquus — Kulturplattform & QR-Ticketing",
-        "description": "Komplettlösung für ein professionelles Streichquartett: eigenes Ticket-System ohne Vermittlungsgebühren, fälschungssichere HMAC-SHA256 QR-Tickets, Offline-Einlasskontrolle, Foyer-TV-Modus und eigenständiges Admin-Panel auf Cloudflare Workers + Supabase ($0/Monat Start)."
+        "description": "Komplettlösung für ein professionelles Streichquartett: eigenes Ticket-System ohne Vermittlungsgebühren, fälschungssichere HMAC-SHA256 QR-Tickets, Offline-Einlasskontrolle, Foyer-TV-Modus und eigenständiges Admin-Panel auf Cloudflare Workers + Supabase ($0/Monat Start).",
+        "metric_0_label": "Start-Infra",
+        "metric_0_value": "$0/Mo Edge",
+        "metric_1_label": "Tickets",
+        "metric_1_value": "QR HMAC-256"
       }
     },
     "real_production": "echte Produktion",
-    "ver_todos": "Ver todos los proyectos"
+    "ver_todos": "Alle Projekte ansehen",
+    "heading_prefix": "Software-Architektur in",
+    "launch_padel": "PADEL LIVE TESTEN",
+    "launch_celstore": "3D-SHOP TESTEN",
+    "launch_restoai": "RESTOIA TESTEN",
+    "launch_owleye": "RADAR TESTEN",
+    "launch_default": "LIVE-APP STARTEN",
+    "launch_sublabel": "PRODUKTION · DIREKT",
+    "custom_card_badge": "MASSANFERTIGUNG // 2025",
+    "modal_open_sportmanager": "SPORTMANAGER LIVE ÖFFNEN",
+    "modal_open_celstore": "CELSTORE 3D-SHOP ÖFFNEN",
+    "modal_open_restoai": "RESTOIA LIVE ÖFFNEN",
+    "modal_open_default": "PRODUKTIVSYSTEM ÖFFNEN",
+    "modal_open_sublabel": "DIREKTZUGANG · LIVE DEPLOYED"
   },
   "pricing": {
     "seccion_titulo": "Transparente Investition",
@@ -834,7 +896,20 @@
     "response_time_value": "< 2 GESCHÄFTSSTUNDEN",
     "form_telefono": "WhatsApp / Teléfono",
     "form_error_conexion": "Error de conexión. Intenta nuevamente.",
-    "form_error_prefix": "Error:"
+    "form_error_prefix": "Error:",
+    "fig_badge": "FIG. 04 — ANFORDERUNGSERFASSUNG // 2025",
+    "form_sheet_header": "PROJEKTBRIEFING · TECHNISCHE SPEZIFIKATION",
+    "channel_whatsapp": "DIREKTES WHATSAPP",
+    "channel_support": "KONTAKT & SUPPORT",
+    "channel_sales": "VERTRIEB & PROJEKTE",
+    "chip_web_saas": "Maßgeschneiderte Web / SaaS",
+    "chip_ecommerce": "E-Commerce / Buchungen",
+    "chip_linux_pos": "Linux POS / PC-Rettung",
+    "chip_lan_server": "Lokaler LAN-Server",
+    "status_label": "STATUS:",
+    "status_registered": "EINGEGANGEN & REGISTRIERT",
+    "estimated_response": "GESCHÄTZTE ANTWORT:",
+    "open_whatsapp_chat": "Direkten WhatsApp-Chat öffnen"
   },
   "footer": {
     "descripcion": "High-End-Softwarearchitektur, Cloud-Plattformen und maßgeschneiderte Websysteme. Entwickelt mit maximaler Sicherheit, kompromisslosem Datenschutz und 100% eigenem Quellcode für Unternehmen in Europa, den USA, Südamerika, China und Australien ohne Mietgebühren.",
@@ -878,7 +953,9 @@
     "built_by": "Built & maintained by",
     "nav_linux": "Linux-POS-Terminals & Knoten",
     "own_code_sla": "100% Eigener Code · SLA <2h",
-    "architect_location": "Exequiel Echevarría — Architect (Rosario, AR)"
+    "architect_location": "Exequiel Echevarría — Architect (Rosario, AR)",
+    "tagline_studio": "KMU · $0/Monat Cloud · Rosario, AR",
+    "nav_dashboard": "Panel"
   },
   "socialproof": {
     "texto": "Skalierbare Systeme, die in zahlreichen Branchen im Einsatz sind",
@@ -1743,7 +1820,18 @@
     "cta_charla_sub": "Unverbindlich · Direkt mit Exequiel",
     "cta_auditoria": "5-Minuten-Video-Audit anfordern",
     "cta_auditoria_sub": "100% Kostenlos · Analyse von Website oder Instagram",
-    "audit_cta": "Video anfordern"
+    "audit_cta": "Video anfordern",
+    "step1_btn_label": "15M DIREKTGESPRÄCH",
+    "step1_btn_sublabel": "DIAGNOSE MIT EXEQUIEL",
+    "step2_btn_label": "3D-SHOP ANSEHEN",
+    "step2_btn_sublabel": "LIVE-VALIDIERUNG",
+    "step3_btn_label": "PADEL LIVE TESTEN",
+    "step3_btn_sublabel": "AUSGELIEFERTES SYSTEM",
+    "quick_audit_badge": "PRÄZISIONS-AUDIT · 5 MINUTEN",
+    "quick_audit_title": "Video-Diagnose Ihrer Website oder Ihres Profils",
+    "quick_quote_badge": "SOFORTIGE PARAMETRISCHE KALKULATION",
+    "quick_quote_title": "Berechnen Sie Ihre Investition in 30 Sekunden",
+    "quick_quote_cta": "Kalkulieren"
   },
   "mobile": {
     "eyebrow": "EXEQUIEL ECHEVARRÍA · ARCHITECT · 2025",
@@ -2010,7 +2098,14 @@
     "rent_suspended": "Shop gesperrt",
     "month_abbr": "Mo.",
     "own_3y": "EIGENES SYSTEM",
-    "own_zero_fee": "0 $/Mo. · HTTP 200 OK"
+    "own_zero_fee": "0 $/Mo. · HTTP 200 OK",
+    "brutal_honesty": "BRUTALE EHRLICHKEIT",
+    "commission_label": "Provision",
+    "chart_rent": "Miete",
+    "chart_own": "Eigenes System ($0/Monat)",
+    "status_cut_active": "HTTP 402 · SPERRE AKTIV",
+    "chart_suspended": "402 · GESPERRT",
+    "month_0": "MONAT 0"
   },
   "showcase": {
     "eyebrow": "Transparente Technik",
@@ -2271,7 +2366,14 @@
     "resto_title": "RESTOia · Gastronomie & Bestellungen",
     "resto_desc": "100% offline KOBE-Engine und interaktive Karte",
     "try_resto": "RESTOIA TESTEN",
-    "detail_aria": "Details der hervorgehobenen Funktionen"
+    "detail_aria": "Details der hervorgehobenen Funktionen",
+    "celstore_desc": "Interaktiver Three.js 3D-Katalog & Checkout",
+    "try_celstore": "CELSTORE TESTEN",
+    "sim_event_turnos": "✓ Termin #842 in 14ms bestätigt · Anzahlung direkt auf Ihr Konto",
+    "sim_event_ecommerce": "✓ Bestellung #3910 genehmigt · $0.00 Gebühr einbehalten (100% Ihrs)",
+    "sim_event_gestion": "✓ Bon #108 im KDS + Fiskalbeleg in 11ms erstellt",
+    "cinema_header": "KINOMODUS // SOFTWARE-DEMONSTRATION",
+    "cinema_exit": "Beenden (ESC)"
   },
   "showcase_prod": {
     "live_systems": "Testen Sie reale Systeme, die in Produktion auf Vercel laufen"

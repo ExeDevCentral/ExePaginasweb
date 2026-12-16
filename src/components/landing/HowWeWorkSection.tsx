@@ -270,8 +270,8 @@ export default function HowWeWorkSection() {
               <div className="mt-5 pt-3 border-t border-slate-200/80 dark:border-white/10">
                 {item.step === '01' && (
                   <LiveSystemLauncherButton
-                    label="CHARLA 15M DIRECTA"
-                    sublabel="DIAGNÓSTICO CON EXEQUIEL"
+                    label={t('how_we_work.step1_btn_label', 'CHARLA 15M DIRECTA')}
+                    sublabel={t('how_we_work.step1_btn_sublabel', 'DIAGNÓSTICO CON EXEQUIEL')}
                     href={whatsappUrl}
                     icon={
                       <PhoneCall size={14} className="text-emerald-600 dark:text-emerald-400" />
@@ -283,8 +283,8 @@ export default function HowWeWorkSection() {
                 )}
                 {item.step === '02' && (
                   <LiveSystemLauncherButton
-                    label="VER TIENDA 3D CELSTORE"
-                    sublabel="VALIDACIÓN EN VIVO"
+                    label={t('how_we_work.step2_btn_label', 'VER TIENDA 3D CELSTORE')}
+                    sublabel={t('how_we_work.step2_btn_sublabel', 'VALIDACIÓN EN VIVO')}
                     href="https://celstore.com/catalogo"
                     icon={
                       <LayoutDashboard size={14} className="text-amber-600 dark:text-amber-400" />
@@ -296,8 +296,8 @@ export default function HowWeWorkSection() {
                 )}
                 {item.step === '03' && (
                   <LiveSystemLauncherButton
-                    label="PROBAR PÁDEL EN VIVO"
-                    sublabel="SISTEMA ENTREGADO"
+                    label={t('how_we_work.step3_btn_label', 'PROBAR PÁDEL EN VIVO')}
+                    sublabel={t('how_we_work.step3_btn_sublabel', 'SISTEMA ENTREGADO')}
                     href="https://sportmanager-playhub.vercel.app"
                     icon={<CyberPitchRadarIcon size={14} />}
                     color="cyan"
@@ -322,10 +322,10 @@ export default function HowWeWorkSection() {
             </div>
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-emerald-700 dark:text-emerald-400 block">
-                AUDITORÍA DE PRECISIÓN · 5 MINUTOS
+                {t('how_we_work.quick_audit_badge', 'AUDITORÍA DE PRECISIÓN · 5 MINUTOS')}
               </span>
               <h4 className="text-sm font-bold text-slate-950 dark:text-white">
-                Diagnóstico en video de tu web o perfil
+                {t('how_we_work.quick_audit_title', 'Diagnóstico en video de tu web o perfil')}
               </h4>
             </div>
           </div>
@@ -352,15 +352,15 @@ export default function HowWeWorkSection() {
             </div>
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-cyan-700 dark:text-cyan-400 block">
-                COTIZACIÓN PARAMÉTRICA INMEDIATA
+                {t('how_we_work.quick_quote_badge', 'COTIZACIÓN PARAMÉTRICA INMEDIATA')}
               </span>
               <h4 className="text-sm font-bold text-slate-950 dark:text-white">
-                Calculá tu inversión en 30 segundos
+                {t('how_we_work.quick_quote_title', 'Calculá tu inversión en 30 segundos')}
               </h4>
             </div>
           </div>
           <HudButton
-            label="Cotizar"
+            label={t('how_we_work.quick_quote_cta', 'Cotizar')}
             href="/cotizador"
             variant="secondary"
             size="sm"

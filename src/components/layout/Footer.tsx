@@ -98,22 +98,23 @@ const Footer = () => {
   ]
 
   return (
-    <footer className="fx-footer-horizon relative z-10 mt-10 border-t border-slate-200/80 dark:border-white/[0.08] bg-white/95 dark:bg-[#03050a]/96 backdrop-blur-xl overflow-clip">
-      {/* Textura dot-grid ultra-sutil */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 fx-dot-grid text-slate-400/15 dark:text-white/[0.04]"
-      />
+    <footer className="relative z-30 mt-10 border-t border-slate-200/80 dark:border-white/[0.08] bg-white/95 dark:bg-[#03050a]/96 backdrop-blur-xl">
+      {/* Capa decorativa aislada con overflow-hidden para no recortar el menú de idiomas */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="fx-footer-horizon h-full w-full">
+          {/* Textura dot-grid ultra-sutil */}
+          <div className="absolute inset-0 fx-dot-grid text-slate-400/15 dark:text-white/[0.04]" />
 
-      {/* Aura ambiental discreta en el horizonte */}
-      <div
-        aria-hidden="true"
-        className="fx-ambient-breathe pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 h-40 w-[min(640px,88vw)] rounded-full opacity-[0.07] dark:opacity-[0.11]"
-        style={{
-          background:
-            'radial-gradient(ellipse 65% 55% at 50% 60%, rgba(16, 185, 129, 0.55), transparent 72%)',
-        }}
-      />
+          {/* Aura ambiental discreta en el horizonte */}
+          <div
+            className="fx-ambient-breathe absolute -bottom-24 left-1/2 -translate-x-1/2 h-40 w-[min(640px,88vw)] rounded-full opacity-[0.07] dark:opacity-[0.11]"
+            style={{
+              background:
+                'radial-gradient(ellipse 65% 55% at 50% 60%, rgba(16, 185, 129, 0.55), transparent 72%)',
+            }}
+          />
+        </div>
+      </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-6 pt-6 pb-5 sm:px-8 sm:pt-7 sm:pb-6">
         {/* ============================================================
@@ -139,7 +140,7 @@ const Footer = () => {
               /
             </span>
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-              PyMEs · Nube $0/mes · Rosario, AR
+              {safeT('footer.tagline_studio', 'PyMEs · Nube $0/mes · Rosario, AR')}
             </span>
           </div>
 

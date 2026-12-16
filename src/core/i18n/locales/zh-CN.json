@@ -411,78 +411,140 @@
         "statusLabel": "已上线",
         "categoryLabel": "餐饮 SaaS",
         "title": "RESTOia — 智能餐饮套件与 KOBE 引擎",
-        "description": "面向高端餐厅的关键任务套件：交互式桌位图 (POS)、实时厨房 KDS、100% 离线点单自动同步、PIN 盲盘结账、AI 侍酒师与 SHA-256 不可篡改审计。"
+        "description": "面向高端餐厅的关键任务套件：交互式桌位图 (POS)、实时厨房 KDS、100% 离线点单自动同步、PIN 盲盘结账、AI 侍酒师与 SHA-256 不可篡改审计。",
+        "metric_0_label": "离线韧性",
+        "metric_0_value": "100% 离线",
+        "metric_1_label": "审计追踪",
+        "metric_1_value": "SHA-256",
+        "client": "RESTOia · 精密餐饮管理"
       },
       "chispa32": {
         "statusLabel": "已上线",
         "categoryLabel": "着陆页与网站",
         "title": "Chispa32 — ESP32 硬件实验室",
-        "description": "专注于 ESP32 主板维修与刷写的高转化技术着陆页，提供清晰的服务展示与直接联系入口。"
+        "description": "专注于 ESP32 主板维修与刷写的高转化技术着陆页，提供清晰的服务展示与直接联系入口。",
+        "metric_0_label": "技术栈",
+        "metric_0_value": "Next.js",
+        "metric_1_label": "类型",
+        "metric_1_value": "落地页"
       },
       "gam": {
         "statusLabel": "已上线",
         "categoryLabel": "着陆页与网站",
         "title": "GAM 手工打字机修复工坊",
-        "description": "专注于复古打字机手工修复的精品网站，以典雅复古美学展现匠心工艺与修复服务。"
+        "description": "专注于复古打字机手工修复的精品网站，以典雅复古美学展现匠心工艺与修复服务。",
+        "metric_0_label": "技术栈",
+        "metric_0_value": "Vite",
+        "metric_1_label": "类型",
+        "metric_1_value": "落地页"
       },
       "noema": {
         "statusLabel": "已上线",
         "categoryLabel": "着陆页与网站",
         "title": "Noema — 市场研究咨询",
-        "description": "面向定性与定量市场研究咨询机构的企业官网，配备方法论诊断计算器与 Chart.js 数据洞察面板。"
+        "description": "面向定性与定量市场研究咨询机构的企业官网，配备方法论诊断计算器与 Chart.js 数据洞察面板。",
+        "metric_0_label": "技术栈",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "功能",
+        "metric_1_value": "计算器 + 图表"
       },
       "celstore": {
         "statusLabel": "已上线",
         "categoryLabel": "电子商务",
         "title": "CelStore — 智能手机与硬件旗舰店",
-        "description": "高端智能手机与精密硬件电商平台，集成 Three.js 3D 交互展示、多精品店目录、外观配置器及 Supabase 原子库存控制。"
+        "description": "高端智能手机与精密硬件电商平台，集成 Three.js 3D 交互展示、多精品店目录、外观配置器及 Supabase 原子库存控制。",
+        "metric_0_label": "技术栈",
+        "metric_0_value": "Next.js + 3D",
+        "metric_1_label": "支付",
+        "metric_1_value": "MercadoPago"
       },
       "coleccion-patrimonial": {
         "statusLabel": "已上线",
         "categoryLabel": "数字博物馆",
         "title": "文化遗产典藏与历史档案馆",
-        "description": "智利历史典藏数字博物馆，呈现古籍、殖民时期陶瓷、手稿与古董打字机的策展目录及捐赠协议。"
+        "description": "智利历史典藏数字博物馆，呈现古籍、殖民时期陶瓷、手稿与古董打字机的策展目录及捐赠协议。",
+        "metric_0_label": "技术栈",
+        "metric_0_value": "Vite",
+        "metric_1_label": "类型",
+        "metric_1_value": "数字博物馆"
       },
       "bilex": {
         "statusLabel": "已上线",
         "categoryLabel": "Web 工具",
         "title": "Bilex — PDF 与图像双语翻译器",
-        "description": "支持整份 PDF 与图像文档翻译的 Web 应用，提供双语对照同步视图、Tesseract.js OCR 与多 AI 引擎支持。"
+        "description": "支持整份 PDF 与图像文档翻译的 Web 应用，提供双语对照同步视图、Tesseract.js OCR 与多 AI 引擎支持。",
+        "metric_0_label": "技术栈",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "类型",
+        "metric_1_value": "OCR/AI 工具"
       },
       "owleye": {
         "statusLabel": "已上线",
         "categoryLabel": "SaaS 与云安全",
         "title": "OwlEyeEngine — 网络安全与主动防御引擎",
-        "description": "实时网络安全监控平台：底层进程与网络检测、启发式威胁评分 (0-100)、主动防御与 WebSocket 实时面板。"
+        "description": "实时网络安全监控平台：底层进程与网络检测、启发式威胁评分 (0-100)、主动防御与 WebSocket 实时面板。",
+        "metric_0_label": "技术栈",
+        "metric_0_value": "Python + FastAPI",
+        "metric_1_label": "类型",
+        "metric_1_value": "安全 / EDR"
       },
       "fixi": {
         "statusLabel": "已上线",
         "categoryLabel": "服务交易平台",
         "title": "FIXI — 本地生活服务交易平台",
-        "description": "实时连接本地技师与客户的智能服务平台，支持 WhatsApp 直连、地理定位提醒与 3D 交互体验。"
+        "description": "实时连接本地技师与客户的智能服务平台，支持 WhatsApp 直连、地理定位提醒与 3D 交互体验。",
+        "metric_0_label": "技术栈",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "服务",
+        "metric_1_value": "本地市场 + GPS"
       },
       "sportmanager": {
         "statusLabel": "已上线",
         "categoryLabel": "预约与场馆管理",
         "title": "SportManager / PlayHub — 体育场馆 SaaS 管理系统",
-        "description": "面向体育场馆的完整 SaaS 平台：多场地可视化预约、支付回调、CRM、Excel 批量导入及多租户架构。"
+        "description": "面向体育场馆的完整 SaaS 平台：多场地可视化预约、支付回调、CRM、Excel 批量导入及多租户架构。",
+        "metric_0_label": "技术栈",
+        "metric_0_value": "Next.js + Supabase",
+        "metric_1_label": "类型",
+        "metric_1_value": "多租户 SaaS"
       },
       "pelu-rosario": {
         "statusLabel": "已上线",
         "categoryLabel": "预约与电商",
         "title": "Pelu Rosario — 精品理发店与 AI 面部美学顾问",
-        "description": "精品理发店一体化平台：支持 WhatsApp 确认的在线预约、交互式发型目录、周边商城及 AI 面部美学分析助手。"
+        "description": "精品理发店一体化平台：支持 WhatsApp 确认的在线预约、交互式发型目录、周边商城及 AI 面部美学分析助手。",
+        "metric_0_label": "技术栈",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "创新",
+        "metric_1_value": "AI 发型顾问"
       },
       "cuarteto-arquus": {
         "statusLabel": "生产运行中",
         "categoryLabel": "票务与 QR 核销",
         "client": "Cuarteto Arquus · 阿根廷波萨达斯",
         "title": "Cuarteto Arquus — 室内乐演出平台与防伪 QR 票务系统",
-        "description": "专为专业弦乐四重奏打造的端到端平台：零第三方抽成自有票务（Mercado Pago、银行转账与 WhatsApp）、HMAC-SHA256 防伪电子票、离线门禁核销、剧场电视模式及自主后台，基于 Cloudflare Workers + Supabase（初期 $0/月）。"
+        "description": "专为专业弦乐四重奏打造的端到端平台：零第三方抽成自有票务（Mercado Pago、银行转账与 WhatsApp）、HMAC-SHA256 防伪电子票、离线门禁核销、剧场电视模式及自主后台，基于 Cloudflare Workers + Supabase（初期 $0/月）。",
+        "metric_0_label": "初始架构",
+        "metric_0_value": "$0/月 Edge",
+        "metric_1_label": "电子票务",
+        "metric_1_value": "QR HMAC-256"
       }
     },
     "real_production": "真实生产",
-    "ver_todos": "Ver todos los proyectos"
+    "ver_todos": "查看所有项目",
+    "heading_prefix": "真实生产环境中的",
+    "launch_padel": "在线体验板式网球",
+    "launch_celstore": "体验 3D 商店",
+    "launch_restoai": "体验 RESTOIA",
+    "launch_owleye": "测试雷达",
+    "launch_default": "启动在线应用",
+    "launch_sublabel": "生产环境 · 直连",
+    "custom_card_badge": "定制开发 // 2025",
+    "modal_open_sportmanager": "打开 SPORTMANAGER 在线版",
+    "modal_open_celstore": "打开 CELSTORE 3D 商店",
+    "modal_open_restoai": "打开 RESTOIA 在线版",
+    "modal_open_default": "打开生产环境系统",
+    "modal_open_sublabel": "直接访问 · 已部署上线"
   },
   "pricing": {
     "seccion_titulo": "透明投资",
@@ -834,7 +896,20 @@
     "response_time_value": "< 2 个工作小时",
     "form_telefono": "WhatsApp / Teléfono",
     "form_error_conexion": "Error de conexión. Intenta nuevamente.",
-    "form_error_prefix": "Error:"
+    "form_error_prefix": "Error:",
+    "fig_badge": "FIG. 04 — 项目需求登记 // 2025",
+    "form_sheet_header": "项目输入表 · 技术规格说明",
+    "channel_whatsapp": "WHATSAPP 直连",
+    "channel_support": "联系与技术支持",
+    "channel_sales": "销售与项目合作",
+    "chip_web_saas": "定制网站 / SaaS",
+    "chip_ecommerce": "电商 / 预约系统",
+    "chip_linux_pos": "Linux POS / 旧电脑焕新",
+    "chip_lan_server": "局域网本地服务器",
+    "status_label": "状态：",
+    "status_registered": "已接收并登记",
+    "estimated_response": "预计回复：",
+    "open_whatsapp_chat": "打开 WhatsApp 直接聊天"
   },
   "footer": {
     "descripcion": "高端软件架构设计、定制化云平台与专属Web系统。以银行级安全体系、严密数据隐私与100%自主源码构筑底层，面向欧洲、美国、南美、中国与澳大利亚全球企业，告别租赁模板绑架与抽成。",
@@ -878,7 +953,9 @@
     "built_by": "Built & maintained by",
     "nav_linux": "Linux POS 终端与边缘节点",
     "own_code_sla": "100% 自有代码 · SLA <2h",
-    "architect_location": "Exequiel Echevarría — Architect (Rosario, AR)"
+    "architect_location": "Exequiel Echevarría — Architect (Rosario, AR)",
+    "tagline_studio": "中小企业 · $0/月云端 · 罗萨里奥, 阿根廷",
+    "nav_dashboard": "控制台"
   },
   "socialproof": {
     "texto": "可扩展系统，深受多个行业信赖",
@@ -1730,7 +1807,18 @@
     "cta_charla_sub": "无强制消费 · 架构师 Exequiel 直面沟通",
     "cta_auditoria": "申请 5 分钟视频诊断",
     "cta_auditoria_sub": "完全免费 · 针对您的现有网站或主页",
-    "audit_cta": "索取视频"
+    "audit_cta": "索取视频",
+    "step1_btn_label": "15分钟直接沟通",
+    "step1_btn_sublabel": "与 EXEQUIEL 诊断",
+    "step2_btn_label": "查看 CELSTORE 3D",
+    "step2_btn_sublabel": "在线实时验证",
+    "step3_btn_label": "在线体验板式网球",
+    "step3_btn_sublabel": "已交付系统",
+    "quick_audit_badge": "精准诊断 · 5 分钟",
+    "quick_audit_title": "您的网站或主页视频诊断",
+    "quick_quote_badge": "即时参数化报价",
+    "quick_quote_title": "30 秒估算您的项目投资",
+    "quick_quote_cta": "获取报价"
   },
   "mobile": {
     "eyebrow": "EXEQUIEL ECHEVARRÍA · ARCHITECT · 2025",
@@ -1997,7 +2085,14 @@
     "rent_suspended": "商店已暂停",
     "month_abbr": "月",
     "own_3y": "自有系统",
-    "own_zero_fee": "$0/月 · HTTP 200 OK"
+    "own_zero_fee": "$0/月 · HTTP 200 OK",
+    "brutal_honesty": "坦诚直白",
+    "commission_label": "抽成",
+    "chart_rent": "租用",
+    "chart_own": "自有系统 ($0/月)",
+    "status_cut_active": "HTTP 402 · 服务已暂停",
+    "chart_suspended": "402 · 已暂停",
+    "month_0": "第 0 月"
   },
   "showcase": {
     "eyebrow": "透明工程",
@@ -2258,7 +2353,14 @@
     "resto_title": "RESTOia · 餐饮与点单",
     "resto_desc": "100% 离线 KOBE 引擎和交互地图",
     "try_resto": "试用 RESTOIA",
-    "detail_aria": "重点能力详情"
+    "detail_aria": "重点能力详情",
+    "celstore_desc": "Three.js 交互式 3D 目录与结账",
+    "try_celstore": "体验 CELSTORE",
+    "sim_event_turnos": "✓ 预约 #842 已在 14ms 内确认 · 定金直达您的银行账户",
+    "sim_event_ecommerce": "✓ 订单 #3910 已通过 · $0.00 抽成扣留（100% 归您所有）",
+    "sim_event_gestion": "✓ 点单 #108 已发送至厨房 KDS + 11ms 内开具税票",
+    "cinema_header": "影院模式 // 软件演示",
+    "cinema_exit": "退出 (ESC)"
   },
   "notfound": {
     "eyebrow": "错误 404 // 坐标偏离平面",

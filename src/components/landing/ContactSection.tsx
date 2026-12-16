@@ -70,8 +70,9 @@ const ContactSection = () => {
 
   const channels = [
     {
+      id: 'whatsapp',
       icon: MessageCircle,
-      tag: 'WHATSAPP DIRECTO',
+      tag: t('contact.channel_whatsapp', 'WHATSAPP DIRECTO'),
       value: DISPLAY_WHATSAPP_NUMBER,
       href: getWhatsAppUrl(
         '¡Hola ExeSistemasWEB! Me contacto desde la sección de contacto de la web.'
@@ -79,15 +80,17 @@ const ContactSection = () => {
       tone: 'brand' as const,
     },
     {
+      id: 'support',
       icon: Mail,
-      tag: 'CONTACTO & SOPORTE',
+      tag: t('contact.channel_support', 'CONTACTO & SOPORTE'),
       value: 'Contacto@exepaginasweb.com',
       href: 'mailto:Exemetal@hotmail.com?subject=Contacto%20y%20Soporte%20ExeSistemasWEB&body=Hola%20ExeSistemasWEB,%20quisiera%20hacer%20una%20consulta:',
       tone: 'neutral' as const,
     },
     {
+      id: 'sales',
       icon: Send,
-      tag: 'VENTAS & PROYECTOS',
+      tag: t('contact.channel_sales', 'VENTAS & PROYECTOS'),
       value: 'Ventas@exepaginasweb.com',
       href: 'mailto:Exemetal@hotmail.com?subject=Ventas%20y%20Proyectos%20ExeSistemasWEB&body=Hola%20ExeSistemasWEB,%20quisiera%20cotizar%20un%20proyecto:',
       tone: 'signal' as const,
@@ -197,7 +200,7 @@ const ContactSection = () => {
               className="w-[2.5px] h-3 rounded-[1px] bg-emerald-500 dark:bg-emerald-400 shrink-0"
             />
             <span className="font-mono text-[11px] uppercase tracking-[0.14em] font-medium text-slate-600 dark:text-slate-300">
-              FIG. 04 — REGISTRO DE REQUERIMIENTOS // 2025
+              {t('contact.fig_badge', 'FIG. 04 — REGISTRO DE REQUERIMIENTOS // 2025')}
             </span>
             <span
               aria-hidden="true"
@@ -264,13 +267,13 @@ const ContactSection = () => {
 
                 <div className="w-full max-w-sm rounded-sm border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4 text-left font-mono text-xs">
                   <div className="flex items-center justify-between text-slate-600 dark:text-slate-400 mb-1">
-                    <span>ESTADO:</span>
+                    <span>{t('contact.status_label', 'ESTADO:')}</span>
                     <span className="font-bold text-brand dark:text-emerald-400">
-                      INGRESADO & REGISTRADO
+                      {t('contact.status_registered', 'INGRESADO & REGISTRADO')}
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
-                    <span>RESPUESTA ESTIMADA:</span>
+                    <span>{t('contact.estimated_response', 'RESPUESTA ESTIMADA:')}</span>
                     <span className="font-bold text-signal">
                       {t('contact.response_time_value')}
                     </span>
@@ -286,7 +289,10 @@ const ContactSection = () => {
                   className="mt-2 inline-flex items-center justify-center gap-2 rounded-sm bg-brand hover:bg-brand/90 text-white font-mono font-bold px-5 py-3 text-xs shadow-md transition-all cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Abrir Chat Directo en WhatsApp ({DISPLAY_WHATSAPP_NUMBER})</span>
+                  <span>
+                    {t('contact.open_whatsapp_chat', 'Abrir Chat Directo en WhatsApp')} (
+                    {DISPLAY_WHATSAPP_NUMBER})
+                  </span>
                 </a>
 
                 <HudButton
@@ -301,7 +307,10 @@ const ContactSection = () => {
               <form onSubmit={handleSubmit} className="flex flex-col gap-4 h-full">
                 <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/10 pb-3 mb-1">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-white/40">
-                    PLIEGO DE ENTRADA · ESPECIFICACIÓN DE PROYECTO
+                    {t(
+                      'contact.form_sheet_header',
+                      'PLIEGO DE ENTRADA · ESPECIFICACIÓN DE PROYECTO'
+                    )}
                   </span>
                   <span className="font-mono text-[10px] text-brand dark:text-emerald-400 font-bold">
                     [REQ-ONLINE]
@@ -369,14 +378,20 @@ const ContactSection = () => {
                 {/* Chips rápidos de preselección técnica (incluyendo División Linux) */}
                 <div className="flex flex-wrap items-center gap-1.5">
                   {[
-                    { label: 'Web / SaaS a Medida', tag: '[PROYECTO: WEB / SAAS A MEDIDA]' },
-                    { label: 'E-Commerce / Turnos', tag: '[PROYECTO: E-COMMERCE / TURNOS]' },
                     {
-                      label: 'Linux POS / Rescate PCs',
+                      label: t('contact.chip_web_saas', 'Web / SaaS a Medida'),
+                      tag: '[PROYECTO: WEB / SAAS A MEDIDA]',
+                    },
+                    {
+                      label: t('contact.chip_ecommerce', 'E-Commerce / Turnos'),
+                      tag: '[PROYECTO: E-COMMERCE / TURNOS]',
+                    },
+                    {
+                      label: t('contact.chip_linux_pos', 'Linux POS / Rescate PCs'),
                       tag: '[DIVISIÓN LINUX: TERMINALES POS / MIGRACIÓN PCS]',
                     },
                     {
-                      label: 'Servidor Local LAN',
+                      label: t('contact.chip_lan_server', 'Servidor Local LAN'),
                       tag: '[DIVISIÓN LINUX: SERVIDOR LOCAL OFFLINE-FIRST]',
                     },
                   ].map((topic) => {
@@ -463,7 +478,7 @@ const ContactSection = () => {
 
               return (
                 <motion.a
-                  key={ch.tag}
+                  key={ch.id}
                   href={ch.href}
                   target="_blank"
                   rel="noopener noreferrer"

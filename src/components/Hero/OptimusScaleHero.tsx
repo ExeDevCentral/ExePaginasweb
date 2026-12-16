@@ -105,8 +105,9 @@ export const OptimusScaleHero: React.FC = () => {
 
   const tickerItems = useMemo(
     () =>
-      TICKER_BASE.map((it) => ({
+      TICKER_BASE.map((it, i) => ({
         ...it,
+        value: t(`hero.ticker.${i}.value`, it.value),
         label: t(it.labelKey, it.label),
         tag: t(it.tagKey, it.tag),
       })),

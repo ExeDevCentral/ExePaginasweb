@@ -146,15 +146,33 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
 
   const currentTab: TabConfig = TABS.find((t) => t.id === activeTab) ?? (TABS[0] as TabConfig)
 
-  const triggerSimulation = useCallback((tab: ShowcaseTab) => {
-    if (tab === 'turnos') {
-      setSimulatedEvent('✓ Turno #842 confirmado en 14ms · Seña acreditada directo a tu banco')
-    } else if (tab === 'ecommerce') {
-      setSimulatedEvent('✓ Orden #3910 aprobada · $0.00 comisión retenida (100% tuyo)')
-    } else if (tab === 'gestion') {
-      setSimulatedEvent('✓ Comanda #108 en KDS + Ticket Fiscal ARCA emitido en 11ms')
-    }
-  }, [])
+  const triggerSimulation = useCallback(
+    (tab: ShowcaseTab) => {
+      if (tab === 'turnos') {
+        setSimulatedEvent(
+          t(
+            'showcase.sim_event_turnos',
+            '✓ Turno #842 confirmado en 14ms · Seña acreditada directo a tu banco'
+          )
+        )
+      } else if (tab === 'ecommerce') {
+        setSimulatedEvent(
+          t(
+            'showcase.sim_event_ecommerce',
+            '✓ Orden #3910 aprobada · $0.00 comisión retenida (100% tuyo)'
+          )
+        )
+      } else if (tab === 'gestion') {
+        setSimulatedEvent(
+          t(
+            'showcase.sim_event_gestion',
+            '✓ Comanda #108 en KDS + Ticket Fiscal ARCA emitido en 11ms'
+          )
+        )
+      }
+    },
+    [t]
+  )
 
   // Temporizador para auto-ocultar controles tras 4 segundos de inactividad
   const resetControlsTimer = useCallback(() => {
@@ -574,11 +592,14 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
                       <div>
                         <div className="font-bold text-emerald-400">CelStore · E-Commerce 3D</div>
                         <div className="text-[11px] text-slate-300">
-                          Catálogo interactivo con Three.js & checkout
+                          {t(
+                            'showcase.celstore_desc',
+                            'Catálogo interactivo con Three.js & checkout'
+                          )}
                         </div>
                       </div>
                       <LiveSystemLauncherButton
-                        label="PROBAR CELSTORE"
+                        label={t('showcase.try_celstore', 'PROBAR CELSTORE')}
                         href="https://multi-tiendas-celphone.vercel.app"
                         icon={<CyberShopBagIcon size={14} />}
                         color="emerald"
@@ -723,7 +744,7 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
                   <div className="flex items-center justify-between px-5 py-3 bg-[#0a0f1d] border-b border-white/10 font-mono text-xs">
                     <span className="text-white font-bold flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      MODO CINE // DEMOSTRACIÓN DE SOFTWARE
+                      {t('showcase.cinema_header', 'MODO CINE // DEMOSTRACIÓN DE SOFTWARE')}
                     </span>
                     <button
                       type="button"
@@ -731,7 +752,7 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
                       className="flex items-center gap-1.5 px-3 py-1 rounded bg-white/10 text-white hover:bg-white/20 font-mono text-xs cursor-pointer"
                     >
                       <Minimize2 className="w-3.5 h-3.5" />
-                      <span>Salir (ESC)</span>
+                      <span>{t('showcase.cinema_exit', 'Salir (ESC)')}</span>
                     </button>
                   </div>
 

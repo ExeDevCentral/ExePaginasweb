@@ -411,78 +411,140 @@
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "SaaS للمطاعم",
         "title": "RESTOia — منصة المطاعم الذكية ومحرك KOBE",
-        "description": "منظومة متكاملة للمطاعم: خريطة صالة تفاعلية (POS)، شاشة مطبخ حية (KDS)، طلبات تعمل دون إنترنت 100% مع مزامنة تلقائية، جرد صندوق محمي بـ PIN، ومستشار نبيذ ذكي وتدقيق SHA-256."
+        "description": "منظومة متكاملة للمطاعم: خريطة صالة تفاعلية (POS)، شاشة مطبخ حية (KDS)، طلبات تعمل دون إنترنت 100% مع مزامنة تلقائية، جرد صندوق محمي بـ PIN، ومستشار نبيذ ذكي وتدقيق SHA-256.",
+        "metric_0_label": "المرونة",
+        "metric_0_value": "100% دون إنترنت",
+        "metric_1_label": "التدقيق",
+        "metric_1_value": "SHA-256",
+        "client": "RESTOia · إدارة المطاعم الدقيقة"
       },
       "chispa32": {
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "صفحة هبوط وويب",
         "title": "Chispa32 — مختبر ESP32",
-        "description": "صفحة هبوط عالية التحويل لمختبر متخصص في إصلاح وبرمجة لوحات ESP32."
+        "description": "صفحة هبوط عالية التحويل لمختبر متخصص في إصلاح وبرمجة لوحات ESP32.",
+        "metric_0_label": "التقنية",
+        "metric_0_value": "Next.js",
+        "metric_1_label": "النوع",
+        "metric_1_value": "صفحة هبوط"
       },
       "gam": {
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "صفحة هبوط وويب",
         "title": "ورشة GAM الحرفية",
-        "description": "موقع مخصص لترميم الآلات الكاتبة يدوياً بتصميم كلاسيكي فاخر."
+        "description": "موقع مخصص لترميم الآلات الكاتبة يدوياً بتصميم كلاسيكي فاخر.",
+        "metric_0_label": "التقنية",
+        "metric_0_value": "Vite",
+        "metric_1_label": "النوع",
+        "metric_1_value": "صفحة هبوط"
       },
       "noema": {
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "صفحة هبوط وويب",
         "title": "Noema — أبحاث السوق",
-        "description": "موقع مؤسسي لاستشارات أبحاث السوق مع حاسبة تشخيصية ولوحة بيانات Chart.js."
+        "description": "موقع مؤسسي لاستشارات أبحاث السوق مع حاسبة تشخيصية ولوحة بيانات Chart.js.",
+        "metric_0_label": "التقنية",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "المزايا",
+        "metric_1_value": "حاسبة + رسوم بيانية"
       },
       "celstore": {
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "تجارة إلكترونية",
         "title": "CelStore — متجر الهواتف الذكية والأجهزة الرائد",
-        "description": "متجر إلكتروني فاخر للهواتف الذكية يتضمن عارض Three.js ثلاثي الأبعاد ومخزوناً ذرياً عبر Supabase."
+        "description": "متجر إلكتروني فاخر للهواتف الذكية يتضمن عارض Three.js ثلاثي الأبعاد ومخزوناً ذرياً عبر Supabase.",
+        "metric_0_label": "التقنية",
+        "metric_0_value": "Next.js + 3D",
+        "metric_1_label": "المدفوعات",
+        "metric_1_value": "MercadoPago"
       },
       "coleccion-patrimonial": {
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "متحف رقمي",
         "title": "المجموعة التراثية والأرشيف التاريخي",
-        "description": "متحف رقمي لمجموعة تاريخية تشيلية يضم كتالوجاً للكتب القديمة والمخطوطات."
+        "description": "متحف رقمي لمجموعة تاريخية تشيلية يضم كتالوجاً للكتب القديمة والمخطوطات.",
+        "metric_0_label": "التقنية",
+        "metric_0_value": "Vite",
+        "metric_1_label": "النوع",
+        "metric_1_value": "متحف رقمي"
       },
       "bilex": {
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "أداة ويب",
         "title": "Bilex — مترجم ملفات PDF والصور",
-        "description": "تطبيق ويب لترجمة ملفات PDF والصور مع عرض ثنائي اللغة متزامن وتقنية OCR."
+        "description": "تطبيق ويب لترجمة ملفات PDF والصور مع عرض ثنائي اللغة متزامن وتقنية OCR.",
+        "metric_0_label": "التقنية",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "النوع",
+        "metric_1_value": "أداة OCR/ذكاء اصطناعي"
       },
       "owleye": {
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "SaaS وسحابة",
         "title": "OwlEyeEngine — الأمن السيبراني والدفاع النشط",
-        "description": "منصة أمن سيبراني للمراقبة الفورية مع تقييم التهديدات واستجابة نشطة عبر WebSocket."
+        "description": "منصة أمن سيبراني للمراقبة الفورية مع تقييم التهديدات واستجابة نشطة عبر WebSocket.",
+        "metric_0_label": "التقنية",
+        "metric_0_value": "Python + FastAPI",
+        "metric_1_label": "النوع",
+        "metric_1_value": "أمن سيبراني / EDR"
       },
       "fixi": {
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "سوق خدمات",
         "title": "FIXI — سوق الخدمات المحلية",
-        "description": "منصة ذكية تربط الحرفيين بالعملاء لحظياً مع تواصل عبر واتساب وتنبيهات جغرافية وتجربة 3D."
+        "description": "منصة ذكية تربط الحرفيين بالعملاء لحظياً مع تواصل عبر واتساب وتنبيهات جغرافية وتجربة 3D.",
+        "metric_0_label": "التقنية",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "الخدمات",
+        "metric_1_value": "سوق محلي + GPS"
       },
       "sportmanager": {
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "الحجوزات والمواعيد",
         "title": "SportManager / PlayHub — نظام إدارة المراكز الرياضية",
-        "description": "منصة SaaS متكاملة للمجمعات الرياضية: حجز ملاعب متعددة، مدفوعات آلية، CRM وإدارة متعددة المستأجرين."
+        "description": "منصة SaaS متكاملة للمجمعات الرياضية: حجز ملاعب متعددة، مدفوعات آلية، CRM وإدارة متعددة المستأجرين.",
+        "metric_0_label": "التقنية",
+        "metric_0_value": "Next.js + Supabase",
+        "metric_1_label": "النوع",
+        "metric_1_value": "SaaS متعدد المستأجرين"
       },
       "pelu-rosario": {
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "حجوزات وتجارة إلكترونية",
         "title": "Pelu Rosario — صالون حلاقة بوتيك ومستشار مظهر ذكي",
-        "description": "منصة متكاملة لصالون حلاقة بوتيك: حجوزات أونلاين عبر واتساب، كتالوج تفاعلي، متجر، ومساعد ذكي لتحليل المظهر."
+        "description": "منصة متكاملة لصالون حلاقة بوتيك: حجوزات أونلاين عبر واتساب، كتالوج تفاعلي، متجر، ومساعد ذكي لتحليل المظهر.",
+        "metric_0_label": "التقنية",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "الابتكار",
+        "metric_1_value": "تحليل الوجه بالذكاء الاصطناعي"
       },
       "cuarteto-arquus": {
         "statusLabel": "قيد التشغيل",
         "categoryLabel": "تذاكر ودخول QR",
         "client": "Cuarteto Arquus · ميسيونس، الأرجنتين",
         "title": "Cuarteto Arquus — منصة ثقافية ونظام تذاكر QR",
-        "description": "منصة متكاملة لرباعي وتري احترافي: شباك تذاكر خاص بدون عمولات وسطاء، تذاكر QR موقّعة بتشفير HMAC-SHA256، فحص دخول يعمل دون إنترنت، وضع شاشة المسرح ولوحة إدارة ذاتية على Cloudflare Workers + Supabase بتكلفة ابتدائية $0/شهر."
+        "description": "منصة متكاملة لرباعي وتري احترافي: شباك تذاكر خاص بدون عمولات وسطاء، تذاكر QR موقّعة بتشفير HMAC-SHA256، فحص دخول يعمل دون إنترنت، وضع شاشة المسرح ولوحة إدارة ذاتية على Cloudflare Workers + Supabase بتكلفة ابتدائية $0/شهر.",
+        "metric_0_label": "البنية الأولية",
+        "metric_0_value": "$0/شهر Edge",
+        "metric_1_label": "التذاكر",
+        "metric_1_value": "QR HMAC-256"
       }
     },
     "real_production": "إنتاج حقيقي",
-    "ver_todos": "Ver todos los proyectos"
+    "ver_todos": "عرض جميع المشاريع",
+    "heading_prefix": "هندسة البرمجيات في",
+    "launch_padel": "جرّب نظام البادل مباشرة",
+    "launch_celstore": "جرّب المتجر ثلاثي الأبعاد",
+    "launch_restoai": "جرّب RESTOIA",
+    "launch_owleye": "اختبر الرادار",
+    "launch_default": "تشغيل التطبيق مباشرة",
+    "launch_sublabel": "إنتاج · مباشر",
+    "custom_card_badge": "بناء مخصص // 2025",
+    "modal_open_sportmanager": "افتح SPORTMANAGER مباشرة",
+    "modal_open_celstore": "افتح متجر CELSTORE 3D",
+    "modal_open_restoai": "افتح RESTOIA مباشرة",
+    "modal_open_default": "افتح النظام في الإنتاج",
+    "modal_open_sublabel": "وصول مباشر · منشور على السحابة"
   },
   "pricing": {
     "seccion_titulo": "استثمار شفاف",
@@ -834,7 +896,20 @@
     "response_time_value": "< ساعتان عمل",
     "form_telefono": "WhatsApp / Teléfono",
     "form_error_conexion": "Error de conexión. Intenta nuevamente.",
-    "form_error_prefix": "Error:"
+    "form_error_prefix": "Error:",
+    "fig_badge": "FIG. 04 — تسجيل متطلبات المشروع // 2025",
+    "form_sheet_header": "نموذج الإدخال · المواصفات الفنية للمشروع",
+    "channel_whatsapp": "واتساب مباشر",
+    "channel_support": "التواصل والدعم",
+    "channel_sales": "المبيعات والمشاريع",
+    "chip_web_saas": "موقع / SaaS مخصص",
+    "chip_ecommerce": "متجر إلكتروني / حجوزات",
+    "chip_linux_pos": "نقاط بيع Linux / إحياء الحواسيب",
+    "chip_lan_server": "خادم محلي LAN",
+    "status_label": "الحالة:",
+    "status_registered": "تم الاستلام والتسجيل",
+    "estimated_response": "الاستجابة المتوقعة:",
+    "open_whatsapp_chat": "افتح محادثة واتساب مباشرة"
   },
   "footer": {
     "descripcion": "هندسة برمجيات رفيعة المستوى ومنصات سحابية وأنظمة ويب مخصصة. تطوير بأعلى معايير الأمان وخصوصية محصنة وشفرة برمجية ملك لك 100% للشركات في أوروبا والولايات المتحدة وأمريكا الجنوبية والصين وأستراليا للنمو دون قيود الإيجار.",
@@ -878,7 +953,9 @@
     "built_by": "بناء وصيانة بواسطة",
     "nav_linux": "محطات Linux POS والعقد المحلية",
     "own_code_sla": "100% كود ملكك · SLA <2h",
-    "architect_location": "Exequiel Echevarría — Architect (Rosario, AR)"
+    "architect_location": "Exequiel Echevarría — Architect (Rosario, AR)",
+    "tagline_studio": "شركات صغيرة ومتوسطة · سحابة $0/شهر · روساريو، الأرجنتين",
+    "nav_dashboard": "لوحة التحكم"
   },
   "socialproof": {
     "texto": "أنظمة قابلة للتوسع موثوقة عبر صناعات متعددة",
@@ -1730,7 +1807,18 @@
     "cta_charla_sub": "بدون التزام · مباشرة مع Exequiel",
     "cta_auditoria": "طلب تدقيق فيديو (5 دقائق)",
     "cta_auditoria_sub": "مجاني 100% · تحليل لموقعك أو حسابك",
-    "audit_cta": "طلب فيديو"
+    "audit_cta": "طلب فيديو",
+    "step1_btn_label": "مكالمة مباشرة 15 دقيقة",
+    "step1_btn_sublabel": "تشخيص مع إيزيكيل",
+    "step2_btn_label": "عرض متجر CELSTORE 3D",
+    "step2_btn_sublabel": "تحقق مباشر",
+    "step3_btn_label": "جرّب نظام البادل مباشرة",
+    "step3_btn_sublabel": "نظام مُسلَّم",
+    "quick_audit_badge": "تدقيق دقيق · 5 دقائق",
+    "quick_audit_title": "تشخيص بالفيديو لموقعك أو حسابك",
+    "quick_quote_badge": "تسعير فوري بالمعايير",
+    "quick_quote_title": "احسب استثمارك في 30 ثانية",
+    "quick_quote_cta": "احسب السعر"
   },
   "mobile": {
     "eyebrow": "EXEQUIEL ECHEVARRÍA · ARCHITECT · 2025",
@@ -1997,7 +2085,14 @@
     "rent_suspended": "تم تعليق المتجر",
     "month_abbr": "شهر",
     "own_3y": "نظام مملوك",
-    "own_zero_fee": "$0/شهر · HTTP 200 OK"
+    "own_zero_fee": "$0/شهر · HTTP 200 OK",
+    "brutal_honesty": "صراحة مطلقة",
+    "commission_label": "العمولة",
+    "chart_rent": "إيجار",
+    "chart_own": "نظام مملوك ($0/شهر)",
+    "status_cut_active": "HTTP 402 · إيقاف نشط",
+    "chart_suspended": "402 · متوقف",
+    "month_0": "الشهر 0"
   },
   "showcase": {
     "eyebrow": "هندسة شفافة",
@@ -2258,7 +2353,14 @@
     "resto_title": "RESTOia · المطاعم والطلبات",
     "resto_desc": "محرك KOBE بدون اتصال 100% وخريطة تفاعلية",
     "try_resto": "جرّب RESTOIA",
-    "detail_aria": "تفاصيل القدرات المميزة"
+    "detail_aria": "تفاصيل القدرات المميزة",
+    "celstore_desc": "كتالوج تفاعلي ثلاثي الأبعاد عبر Three.js ودفع آمن",
+    "try_celstore": "جرّب CELSTORE",
+    "sim_event_turnos": "✓ تم تأكيد الحجز #842 خلال 14ms · أُودِع العربون مباشرة في حسابك",
+    "sim_event_ecommerce": "✓ تمت الموافقة على الطلب #3910 · $0.00 عمولة مقتطعة (100% لك)",
+    "sim_event_gestion": "✓ الطلب #108 في شاشة المطبخ KDS + إصدار الفاتورة خلال 11ms",
+    "cinema_header": "وضع السينما // عرض البرمجيات",
+    "cinema_exit": "خروج (ESC)"
   },
   "notfound": {
     "eyebrow": "خطأ 404 // إحداثيات خارج المخطط",

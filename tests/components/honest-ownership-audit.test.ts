@@ -11,17 +11,17 @@ describe('OwnershipVsSubscription Streamlined Honest Audit & Cyber Terminal', ()
   const compPath = path.resolve(process.cwd(), 'src/components/shared/OwnershipVsSubscription.tsx')
   const content = fs.readFileSync(compPath, 'utf-8')
 
-  it('debe contener la auditoría de honestidad brutal (cuándo alquilar vs cuándo ser dueño)', () => {
-    expect(content).toContain('HONESTIDAD BRUTAL')
-    expect(content).toContain('¿Cuándo Conviene Alquilar y Cuándo Ser Dueño?')
-    expect(content).toContain('Si estás experimentando')
+  it('debe contener la filosofía de inicio liviano ($0/mes) y escala sin reescribir', () => {
+    expect(content).toContain('CRITERIO FINANCIERO')
+    expect(content).toContain('¿Cómo Arrancar Liviano y Escalar Sin Reescribir?')
+    expect(content).toContain('costo fijo $0/mes')
   })
 
   it('debe incorporar el escáner holográfico y reactor de telemetría de capital', () => {
     // Efecto 1: Escáner holográfico de decisión estratégica
     expect(content).toContain('data-hologram-scanner')
-    expect(content).toContain('FASE EXPERIMENTAL')
-    expect(content).toContain('FASE ESCALA')
+    expect(content).toContain('ETAPA 01 · VALIDACIÓN Y MVP')
+    expect(content).toContain('ETAPA 03 · ESCALA Y AUTONOMÍA')
 
     // Efecto 2: Reactor de retención de capital
     expect(content).toContain('data-energy-reactor')
@@ -41,10 +41,10 @@ describe('OwnershipVsSubscription Streamlined Honest Audit & Cyber Terminal', ()
 
   it('debe incorporar la matriz táctica de 4 ejes de ingeniería (formato especificación)', () => {
     expect(content).toContain('data-tactical-matrix')
-    expect(content).toContain('Propiedad del Código Fuente')
-    expect(content).toContain('Base de Datos y Tus Clientes')
-    expect(content).toContain('Comisiones de Venta y Pasarelas')
-    expect(content).toContain('Continuidad Operativa')
+    expect(content).toContain('Propiedad e Independencia Tecnológica')
+    expect(content).toContain('Base de Datos Propia y Autogestión')
+    expect(content).toContain('Cobros Directos Sin Intermediarios')
+    expect(content).toContain('Crecimiento Progresivo Sin Cortes')
   })
 
   it('debe incorporar la terminal interactiva de liberación de código', () => {

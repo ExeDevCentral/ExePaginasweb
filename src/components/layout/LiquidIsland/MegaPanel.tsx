@@ -105,7 +105,7 @@ export default function MegaPanel({
         href: '/soluciones#peluqueria',
         label: t('megapanel.item_1_label'),
         detail: t('megapanel.item_1_detail'),
-        techFact: 'Event-Driven · WhatsApp Cloud API · Postgres RLS',
+        techFact: 'Turnos 24/7 · Avisos por WhatsApp',
         icon: Calendar,
         category: 'rubro',
       },
@@ -115,7 +115,7 @@ export default function MegaPanel({
         href: '/soluciones#panaderia',
         label: t('megapanel.item_2_label'),
         detail: t('megapanel.item_2_detail'),
-        techFact: 'Offline-First · Sync Local · WebSockets KDS',
+        techFact: 'Pedidos rápidos · Funciona sin internet',
         icon: UtensilsCrossed,
         category: 'rubro',
       },
@@ -125,7 +125,7 @@ export default function MegaPanel({
         href: '/soluciones#indumentaria',
         label: t('megapanel.item_3_label'),
         detail: t('megapanel.item_3_detail'),
-        techFact: 'Multi-Tenant · 0% Fee Gateway · Edge CDN',
+        techFact: '0% comisión · Talles, stock y cobro directo',
         icon: Shirt,
         category: 'rubro',
       },
@@ -135,7 +135,7 @@ export default function MegaPanel({
         href: '/soluciones#canchas',
         label: t('megapanel.item_4_label'),
         detail: t('megapanel.item_4_detail'),
-        techFact: 'Locking Anti-Solapamiento · Realtime · State Engine',
+        techFact: 'Reservas con seña · Cero turnos pisados',
         icon: Trophy,
         category: 'rubro',
       },
@@ -145,7 +145,7 @@ export default function MegaPanel({
         href: '/linux',
         label: t('megapanel.item_7_label'),
         detail: t('megapanel.item_7_detail'),
-        techFact: 'Kiosk Mode · 480MB RAM · USB Rescue Key · Offline-First',
+        techFact: 'Revive PCs de caja · $0 en licencias',
         icon: Terminal,
         category: 'rubro',
       },
@@ -155,7 +155,7 @@ export default function MegaPanel({
         href: '/cotizador',
         label: t('megapanel.item_5_label'),
         detail: t('megapanel.item_5_detail'),
-        techFact: 'Reactive State Engine · PDF Streaming · Zero Latency',
+        techFact: 'Presupuesto claro en 30 seg · Sin vueltas',
         icon: Calculator,
         category: 'action',
         isPrimaryCta: true,
@@ -166,7 +166,7 @@ export default function MegaPanel({
         href: '/tienda',
         label: t('megapanel.item_abonos_label'),
         detail: t('megapanel.item_abonos_detail'),
-        techFact: 'Hosting Edge · Backups Diarios · SLA Prioritario',
+        techFact: 'Soporte opcional · Backups y acompañamiento',
         icon: ShoppingBag,
         category: 'action',
       },
@@ -578,7 +578,7 @@ export default function MegaPanel({
             className="fixed inset-0 bg-black/60 dark:bg-black/80 backdrop-blur-md z-[55]"
           />
 
-          <div className="fixed inset-x-0 top-16 z-[60] flex justify-center px-3 pt-2 pointer-events-auto select-none sm:top-20 sm:px-4">
+          <div className="fixed inset-x-0 top-14 z-[60] flex justify-center px-3 pt-2 pointer-events-auto select-none sm:top-18 sm:px-4">
             <motion.div
               ref={panelRef}
               id="mega-panel-palette"
@@ -593,7 +593,7 @@ export default function MegaPanel({
                 boxShadow:
                   '0 24px 60px -12px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.06)',
               }}
-              className="relative w-full max-w-3xl max-h-[calc(100dvh-88px)] sm:max-h-[min(85vh,calc(100dvh-104px))] overflow-hidden rounded-2xl border border-black/8 dark:border-white/8 bg-[#FFFDF9] dark:bg-[#0B0F14] flex flex-col"
+              className="relative w-full max-w-4xl max-h-[calc(100dvh-88px)] sm:max-h-[min(88vh,calc(100dvh-88px))] overflow-hidden rounded-2xl border border-black/8 dark:border-white/8 bg-[#FFFDF9] dark:bg-[#0B0F14] flex flex-col"
             >
               {/* Recurso visual sutil: Grilla de puntos con máscara radial (3-4% opacidad) */}
               <div
@@ -655,8 +655,8 @@ export default function MegaPanel({
               </div>
 
               {/* Contenedor escrolleable de tarjetas */}
-              <div className="overflow-y-auto overscroll-contain p-3.5 sm:p-4 flex-1 min-h-0 space-y-3">
-                {/* Categoría: Rubros */}
+              <div className="overflow-y-auto overscroll-contain p-3 sm:p-3.5 flex-1 min-h-0 space-y-2.5">
+                {/* Categoría: Rubros (Grid 3x2 simétrico en desktop: 0 filas huérfanas, nada queda escondido) */}
                 {rubroItems.length > 0 && (
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
@@ -668,7 +668,7 @@ export default function MegaPanel({
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                       {rubroItems.map((item) => {
                         const globalIdx = filteredItems.indexOf(item)
                         const isSelected = selectedIndex === globalIdx
@@ -685,16 +685,16 @@ export default function MegaPanel({
                             style={{
                               boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)',
                             }}
-                            className={`group relative overflow-hidden flex flex-col justify-between p-3 rounded-xl border transition-all duration-150 ${
+                            className={`fx-subcard-float fx-sheen-card group relative overflow-hidden flex flex-col justify-between p-2.5 rounded-xl border ${
                               isSelected
-                                ? 'border-emerald-500/60 dark:border-emerald-500/60 bg-emerald-500/5 dark:bg-emerald-500/7 -translate-y-0.5'
-                                : 'border-black/7 dark:border-white/8 bg-black/2 dark:bg-[#11161D] hover:border-black/15 dark:hover:border-white/18 hover:-translate-y-0.5'
+                                ? 'border-emerald-500/60 dark:border-emerald-500/60 bg-emerald-500/5 dark:bg-emerald-500/7'
+                                : 'border-black/7 dark:border-white/8 bg-black/2 dark:bg-[#11161D] hover:border-black/15 dark:hover:border-white/18'
                             }`}
                           >
                             {renderCardMicroFx(item.id, 'emerald')}
                             <div className="relative z-10">
-                              <div className="flex items-center justify-between gap-2 mb-1.5">
-                                <div className="flex items-center gap-2">
+                              <div className="flex items-center justify-between gap-2 mb-1">
+                                <div className="flex items-center gap-2 min-w-0">
                                   <motion.div
                                     animate={
                                       !reduceMotion && activeFx?.cardId === item.id
@@ -710,36 +710,31 @@ export default function MegaPanel({
                                         : { rotate: 0, scale: 1 }
                                     }
                                     transition={{ duration: 0.42, ease: 'easeOut' }}
-                                    className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
+                                    className={`w-6.5 h-6.5 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
                                       isSelected
                                         ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
                                         : 'bg-emerald-500/8 border-emerald-500/20 text-emerald-600 dark:text-emerald-500/90'
                                     }`}
                                   >
-                                    <Icon size={15} strokeWidth={1.8} />
+                                    <Icon size={14} strokeWidth={1.8} />
                                   </motion.div>
-                                  <h4 className="font-semibold text-xs sm:text-[13px] text-slate-900 dark:text-[#E6EAF0] tracking-[-0.01em] leading-tight">
+                                  <h4 className="font-semibold text-xs text-slate-900 dark:text-[#E6EAF0] tracking-[-0.01em] leading-tight truncate">
                                     {item.label}
                                   </h4>
                                 </div>
 
-                                <div className="flex items-center gap-2">
-                                  <span className="font-mono text-[8px] tracking-[0.18em] uppercase text-emerald-700/70 dark:text-emerald-200/80">
-                                    ENGINE // READY
-                                  </span>
-                                  <kbd className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/8 text-slate-500 dark:text-[#CBD5E1] border border-black/5 dark:border-white/6 group-hover:border-emerald-500/40 group-hover:text-emerald-400 transition-colors">
-                                    {item.shortcutNumber}
-                                  </kbd>
-                                </div>
+                                <kbd className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/8 text-slate-500 dark:text-[#CBD5E1] border border-black/5 dark:border-white/6 group-hover:border-emerald-500/40 group-hover:text-emerald-400 transition-colors shrink-0">
+                                  {item.shortcutNumber}
+                                </kbd>
                               </div>
 
-                              <p className="text-xs text-slate-600 dark:text-[#CBD5E1] leading-snug line-clamp-2 pl-0.5">
+                              <p className="text-[11.5px] text-slate-600 dark:text-[#CBD5E1] leading-snug line-clamp-2 pl-0.5">
                                 {item.detail}
                               </p>
                             </div>
 
-                            {/* Hecho arquitectónico en mono con luminosidad optimizada y ↵ condicional */}
-                            <div className="mt-2 pt-1.5 border-t border-black/4 dark:border-white/5 flex items-center justify-between text-[10px] font-mono text-slate-600 dark:text-[#CBD5E1]">
+                            {/* Beneficio concreto para el negocio */}
+                            <div className="mt-1.5 pt-1.5 border-t border-black/4 dark:border-white/5 flex items-center justify-between text-[10px] font-mono text-slate-600 dark:text-[#94A3B8]">
                               <span className="truncate">{item.techFact}</span>
                               <span
                                 className={`font-mono text-xs transition-opacity duration-150 ml-1 shrink-0 ${
@@ -754,6 +749,38 @@ export default function MegaPanel({
                           </Link>
                         )
                       })}
+
+                      {/* 6ta tarjeta simétrica: Acceso directo a todas las soluciones */}
+                      {!searchQuery.trim() && (
+                        <Link
+                          href="/soluciones"
+                          data-custom-scroll="true"
+                          onClick={(e) => navigateToTarget('/soluciones', e)}
+                          className="fx-subcard-float fx-sheen-card group relative overflow-hidden flex flex-col justify-between p-2.5 rounded-xl border border-dashed border-emerald-500/35 dark:border-emerald-400/30 bg-emerald-500/[0.04] dark:bg-emerald-500/[0.06] hover:border-emerald-500/65"
+                        >
+                          <div className="relative z-10">
+                            <div className="flex items-center justify-between gap-2 mb-1">
+                              <div className="flex items-center gap-2 min-w-0">
+                                <div className="w-6.5 h-6.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                                  <Layers size={14} />
+                                </div>
+                                <h4 className="font-semibold text-xs text-slate-900 dark:text-[#E6EAF0] tracking-[-0.01em] truncate">
+                                  {t('megapanel.arch_banner_title')}
+                                </h4>
+                              </div>
+                              <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 shrink-0">
+                                ↗
+                              </span>
+                            </div>
+                            <p className="text-[11.5px] text-slate-600 dark:text-[#CBD5E1] leading-snug line-clamp-2 pl-0.5">
+                              {t('megapanel.arch_banner_sub')}
+                            </p>
+                          </div>
+                          <div className="mt-1.5 pt-1.5 border-t border-emerald-500/15 flex items-center justify-between text-[10px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
+                            <span className="truncate">{t('megapanel.arch_banner_cta')}</span>
+                          </div>
+                        </Link>
+                      )}
                     </div>
                   </div>
                 )}
@@ -860,51 +887,25 @@ export default function MegaPanel({
                   </div>
                 )}
 
-                {/* Barra de Secciones Directas del Sitio (Acceso 1-clic tanto en Desktop como en Mobile) */}
-                <div className="pt-1 space-y-2">
-                  <Link
-                    href="/soluciones"
-                    data-custom-scroll="true"
-                    onClick={(e) => navigateToTarget('/soluciones', e)}
-                    className="group flex items-center justify-between px-3 py-2 rounded-xl border border-black/7 dark:border-white/8 bg-black/1.5 dark:bg-white/2 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 hover:bg-emerald-500/3 transition-all"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-6 h-6 rounded-md bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
-                        <Layers size={13} />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="font-semibold text-xs text-slate-900 dark:text-[#E6EAF0] tracking-[-0.01em] truncate">
-                          {t('megapanel.arch_banner_title')}
-                        </div>
-                        <div className="font-mono text-[10px] text-slate-500 dark:text-[#CBD5E1] truncate">
-                          {t('megapanel.arch_banner_sub')}
-                        </div>
-                      </div>
-                    </div>
-                    <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform shrink-0 ml-2">
-                      {t('megapanel.arch_banner_cta')}
-                    </span>
-                  </Link>
-
-                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                    {[
-                      { href: '/portafolio', label: t('nav.casos') },
-                      { href: '/precios', label: t('nav.planes') },
-                      { href: '/demos', label: t('footer.nav_demo') },
-                      { href: '/linux', label: t('nav.linux') },
-                      { href: '/classic#contact', label: t('nav.contacto') },
-                    ].map((quickLink) => (
-                      <Link
-                        key={quickLink.href}
-                        href={quickLink.href}
-                        data-custom-scroll="true"
-                        onClick={(e) => navigateToTarget(quickLink.href, e)}
-                        className="px-2.5 py-1.5 rounded-lg border border-black/8 dark:border-white/10 bg-black/2.5 dark:bg-white/4 hover:border-cyan-500/45 hover:text-cyan-700 dark:hover:text-cyan-300 text-[11px] font-semibold text-slate-700 dark:text-[#CBD5E1] transition-colors"
-                      >
-                        {quickLink.label}
-                      </Link>
-                    ))}
-                  </div>
+                {/* Barra de Secciones Directas del Sitio (Acceso 1-clic sin duplicar el banner de soluciones) */}
+                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  {[
+                    { href: '/portafolio', label: t('nav.casos') },
+                    { href: '/precios', label: t('nav.planes') },
+                    { href: '/demos', label: t('footer.nav_demo') },
+                    { href: '/linux', label: t('nav.linux') },
+                    { href: '/classic#contact', label: t('nav.contacto') },
+                  ].map((quickLink) => (
+                    <Link
+                      key={quickLink.href}
+                      href={quickLink.href}
+                      data-custom-scroll="true"
+                      onClick={(e) => navigateToTarget(quickLink.href, e)}
+                      className="fx-subcard-float px-2.5 py-1.5 rounded-lg border border-black/8 dark:border-white/10 bg-black/2.5 dark:bg-white/4 hover:border-emerald-500/45 hover:text-emerald-700 dark:hover:text-emerald-300 text-[11px] font-semibold text-slate-700 dark:text-[#CBD5E1]"
+                    >
+                      {quickLink.label}
+                    </Link>
+                  ))}
                 </div>
 
                 {/* Si no hay resultados de búsqueda */}

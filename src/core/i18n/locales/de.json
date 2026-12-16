@@ -42,7 +42,7 @@
     "compare_stat_carga": "Ladezeit",
     "compare_stat_tuyo": "deins",
     "compare_stat_duracion": "Dauer",
-    "eyebrow_plataforma": "Webarchitektur & Cloud-Systeme · Europa · USA · Südamerika · China · Australien",
+    "eyebrow_plataforma": "Websysteme für KMU & Gründer im Alltag · Direktkontakt",
     "titulo_prefijo": "Die Plattform zum",
     "palabras_rotativas": [
       "automatisieren",
@@ -50,11 +50,11 @@
       "mehr verkaufen",
       "wachsen"
     ],
-    "sub_part_1": "Ihre ganzheitliche Lösung, um Schluss mit langsamen Vorlagen und Knebelverträgen zu machen. Wir entwickeln ",
-    "sub_phrase_1": "Websites mit maximaler Konversion",
-    "sub_part_2": " und ",
-    "sub_phrase_2": "maßgeschneiderte Cloud-Systeme",
-    "sub_part_3": " mit 100% eigenem Code zur Multiplikation Ihrer Umsätze.",
+    "sub_part_1": "Wir entwickeln Websysteme, Shops, Buchungsplattformen und Dashboards für die Realität von KMU und Gründern. Starten Sie professionell mit $0/Monat Cloud-Fixkosten und wachsen Sie auf derselben Basis: ",
+    "sub_phrase_1": "ohne Neuschreibung",
+    "sub_part_2": ", ",
+    "sub_phrase_2": "mit echter Autonomie",
+    "sub_part_3": ".",
     "sub_replay": "Animation & Scanner wiederholen",
     "sub_hover_hint": "Über Kapseln fahren, um erneut zu scannen",
     "cta_comenzar": "Mein Projekt starten",
@@ -63,12 +63,12 @@
     "trust_proyectos": "(+50 Projekte)",
     "trust_sla": "Vertragliches SLA",
     "trust_entrega": "Lieferung in 7-15 Tagen",
-    "metric_carga": "0.38s Ladezeit",
-    "metric_carga_sub": "Globales Edge CDN",
-    "metric_tuyo": "100% Ihres",
-    "metric_tuyo_sub": "Keine laufenden Mietgebühren",
-    "metric_autonomo": "Autonom 24/7",
-    "metric_autonomo_sub": "WhatsApp & Abrechnung",
+    "metric_carga": "$0/Monat Cloud-Start",
+    "metric_carga_sub": "Professionell ohne Fixkosten",
+    "metric_tuyo": "Skalierung ohne Rewrite",
+    "metric_tuyo_sub": "Dieselbe Basis wächst mit Ihnen",
+    "metric_autonomo": "Echte Autonomie",
+    "metric_autonomo_sub": "Eigenes Panel · 100 % Ihr Code",
     "ticker_turnos": "AUTOMATISIERTE TERMINE & ABRECHNUNGEN",
     "ticker_senas": "ANZAHLUNGEN DIREKT AUF IHR KONTO",
     "ticker_codigo": "100% EIGENER CODE OHNE VORLAGEN",
@@ -111,34 +111,34 @@
     "network_metric": "METRIK",
     "ticker": {
       "0": {
-        "label": "Verkaufsprovisionen",
-        "tag": "100% IHR GEWINN"
+        "label": "fixe Cloud-Startkosten",
+        "tag": "SCHLANK STARTEN"
       },
       "1": {
-        "label": "mobile Ladegeschwindigkeit",
-        "tag": "KEINE VERLORENEN KUNDEN"
+        "label": "mobile Ladezeit",
+        "tag": "FLÜSSIGES ERLEBNIS"
       },
       "2": {
-        "label": "automatische Termine und Zahlungen",
-        "tag": "ANZAHLUNGEN DIREKT AUF IHR KONTO"
+        "label": "Plattformgebühr pro Verkauf",
+        "tag": "DIREKTE ZAHLUNGEN"
       },
       "3": {
-        "label": "eigener Code ohne Vorlagen",
-        "tag": "EXKLUSIVES DESIGN"
+        "label": "eigener portabler Code",
+        "tag": "OHNE NEUSCHREIBUNG"
       },
       "4": {
-        "label": "mehr qualifizierte Anfragen",
-        "tag": "ABSCHLÜSSE PER WHATSAPP"
+        "label": "eigenständiges Admin-Panel",
+        "tag": "ECHTE AUTONOMIE"
       },
       "5": {
-        "label": "Tage bis zum Start",
-        "tag": "SCHLÜSSELFERTIGE LIEFERUNG"
+        "label": "Tage bis zum Launch",
+        "tag": "DIREKTE BEGLEITUNG"
       }
     },
     "cta_cotizar": "Cotizar Proyecto a Medida",
     "cta_casos": "Ver Portafolio en Vivo",
-    "metric_velocidad": "0.38s Carga",
-    "metric_velocidad_sub": "100% Core Web Vitals"
+    "metric_velocidad": "$0/Monat Cloud-Start",
+    "metric_velocidad_sub": "Professionell ohne Fixkosten"
   },
   "features": {
     "seccion_titulo": "Warum ExeSistemasWEB?",
@@ -472,6 +472,13 @@
         "categoryLabel": "Termine & E-Commerce",
         "title": "Pelu Rosario — Boutique-Barbershop & KI-Visagismus",
         "description": "All-in-One-Plattform für Boutique-Barbershop: Online-Termine per WhatsApp, interaktiver Katalog, Shop und KI-Visagismus."
+      },
+      "cuarteto-arquus": {
+        "statusLabel": "IN PRODUKTION",
+        "categoryLabel": "Ticketing & QR-Einlass",
+        "client": "Cuarteto Arquus · Posadas, Argentinien",
+        "title": "Cuarteto Arquus — Kulturplattform & QR-Ticketing",
+        "description": "Komplettlösung für ein professionelles Streichquartett: eigenes Ticket-System ohne Vermittlungsgebühren, fälschungssichere HMAC-SHA256 QR-Tickets, Offline-Einlasskontrolle, Foyer-TV-Modus und eigenständiges Admin-Panel auf Cloudflare Workers + Supabase ($0/Monat Start)."
       }
     },
     "real_production": "echte Produktion",
@@ -1705,28 +1712,28 @@
   },
   "how_we_work": {
     "fig_badge": "ABB. 01 — ENTWICKLUNGSPROTOKOLL // 2025",
-    "title_pre": "Wie wir bauen: ",
-    "title_highlight": "3 reibungslose Phasen",
-    "subtitle": "Von der ersten Bedarfsanalyse bis zum produktiven System im Echtbetrieb.",
+    "title_pre": "Wie wir Sie begleiten: ",
+    "title_highlight": "3 Phasen ohne Kapitalverschwendung",
+    "subtitle": "Vom ersten MVP in der $0/Monat-Cloud bis zum skalierten Betrieb mit Zahlungen, eigenem Panel und Wachstum ohne Neuschreibung.",
     "phase_1_phase": "PHASE 01 / 03",
-    "phase_1_badge": "15 MIN · DIAGNOSE",
-    "phase_1_title": "15-minütiges Fachgespräch",
+    "phase_1_badge": "PHASE 01 · $0/MONAT CLOUD",
+    "phase_1_title": "Validierung & schlankes MVP",
     "phase_1_subtitle": "Analyse des Geschäftsmodells",
     "phase_1_desc": "Ohne unnötigen Fachjargon. Wir analysieren Ihr Angebot, Ihre Zielgruppe und Konversionsziele für die optimale Softwarearchitektur.",
     "phase_1_point_1": "Gründliche Unternehmensdiagnose",
     "phase_1_point_2": "Klares Architekturkonzept",
     "phase_1_point_3": "Keine anfängliche Verpflichtung",
     "phase_2_phase": "PHASE 02 / 03",
-    "phase_2_badge": "VALIDIERUNG · PROTOTYP",
-    "phase_2_title": "Interface-Design & Engineering",
+    "phase_2_badge": "PHASE 02 · AUTONOMIE",
+    "phase_2_title": "Live-Betrieb & Zahlungen",
     "phase_2_subtitle": "Interaktive Prüfung vor dem Rollout",
     "phase_2_desc": "Wir bauen die auf Verkäufe und Performance optimierte Struktur. Wir prüfen jedes Modul gemeinsam für maximale Sicherheit.",
     "phase_2_point_1": "Sichtbare iterative Zwischenschritte",
     "phase_2_point_2": "Gezielte Feinabstimmung",
     "phase_2_point_3": "Keine bösen Überraschungen",
     "phase_3_phase": "PHASE 03 / 03",
-    "phase_3_badge": "PRODUKTION · 100% IHRES",
-    "phase_3_title": "Go-Live & Vollständige Übergabe",
+    "phase_3_badge": "PHASE 03 · ECHTE SKALIERUNG",
+    "phase_3_title": "Wachstum ohne Neuschreibung",
     "phase_3_subtitle": "Online-Infrastruktur bereit für Umsatz",
     "phase_3_desc": "Wir deployen Ihre Website mit Spitzenwerten bei Core Web Vitals. Sie erhalten vollen Zugriff und eine praxisnahe Einweisung.",
     "phase_3_point_1": "Ultraschnelles Edge-Deployment",
@@ -1768,7 +1775,7 @@
     "cta_quote_whatsapp": "Per WhatsApp anfragen",
     "cta_calculator": "Rechner",
     "cta_view_demos": "Demos ansehen",
-    "view_all_11": "Alle 11 ansehen",
+    "view_all_11": "Alle 12 ansehen",
     "try_live_system": "Live-System testen",
     "customize_plan": "Diesen Plan anpassen",
     "own_code": "Ihr Code",
@@ -1926,10 +1933,10 @@
     "toast_light": "☀️ Heller Modus aktiviert"
   },
   "ownership": {
-    "badge": "KI-MINI-AUDIT · BRUTALE EHRLICHKEIT",
+    "badge": "KAPITALEFFIZIENZ · SCHLANK STARTEN & SKALIEREN",
     "badge_months": "36 MONATE",
-    "title": "Software rund um Ihr Unternehmen: Wann Mieten vs. Eigentum?",
-    "subtitle": "Wenn Sie noch ohne validierte Umsätze testen, sagen wir Ihnen die Wahrheit: Mieten Sie etwas Günstiges. Aber wenn Ihr Geschäft bereits verkauft, sehen Sie im interaktiven Chart, wie viel Geld Sie verlieren.",
+    "title": "Smarte Architektur für Ihr Unternehmen: Schlank starten und ohne Neuschreibung skalieren",
+    "subtitle": "Sie müssen nicht zwischen langsamen Templates und teuren Servern wählen. Sehen Sie, wie ein $0/Monat Cloud-Start und eigenes Eigentum Ihre Marge schützen.",
     "step1_label": "Wählen Sie Ihre aktuelle Geschäftsphase:",
     "step2_label": "Ihr Monatsumsatz:",
     "capital_protected": "GESCHÜTZTES KAPITAL // 0% VERLUST",
@@ -1944,17 +1951,17 @@
     "own_platform_label": "Mit ExePaginasWeb",
     "your_control": "Ihre Kontrolle",
     "seal_badge": "ECHTE EIGENTUMSGARANTIE · SEIT 2025",
-    "seal_title": "Direkter Kontakt mit Exequiel Echevarría — Keine Agenturen oder versteckten Mieten",
-    "seal_desc": "GitHub-Repository auf Ihren Namen, dedizierte PostgreSQL-Datenbank und 0 % Verkaufsprovision.",
+    "seal_title": "Direkte Begleitung durch Exequiel Echevarría — Ohne Agenturen oder unnötige Fixkosten",
+    "seal_desc": "$0/Monat Free-First Cloud-Start, GitHub-Repository auf Ihren Namen, eigenes PostgreSQL und Skalierung ohne Neuschreibung.",
     "seal_cta": "Eigenes System anfragen",
     "scenarios": {
       "experimental": {
-        "badge": "EXPERIMENTELLE PHASE",
-        "shortLabel": "Gerade erst gestartet",
-        "subtitle": "Noch keine festen Umsätze",
-        "aiVerdictTag": "BRUTALE EHRLICHKEIT · KI-EMPFEHLUNG",
-        "aiHeadline": "Investieren Sie noch NICHT in Individualsoftware: Mieten Sie zuerst etwas Einfaches",
-        "aiExplanation": "Wenn Sie noch testen und keine monatlichen Umsätze validiert haben, ist eine günstige Vorlage für 3–6 Monate die klügste Entscheidung."
+        "badge": "PHASE 01 · VALIDIERUNG & MVP",
+        "shortLabel": "Neu am Start",
+        "subtitle": "Verkäufe ohne Fixkosten validieren",
+        "aiVerdictTag": "KAPITALEFFIZIENZ · SCHLANKER START ($0/MONAT)",
+        "aiHeadline": "Starten Sie ein professionelles MVP mit $0/Monat Cloud-Fixkosten",
+        "aiExplanation": "Verzichten Sie auf träge Templates und hohe Serverrechnungen vor dem ersten Umsatz. Starten Sie in einer echten Free-Tier-Cloud und skalieren Sie später auf derselben Codebasis."
       },
       "ecommerce": {
         "badge": "SKALIERUNGSPHASE · AKTIVE VERKÄUFE",
@@ -2009,8 +2016,8 @@
     "eyebrow": "Transparente Technik",
     "badge": "4 PHASEN",
     "heading_prefix": "Wie wir Ihr",
-    "heading_accent": "digitales Asset aufbauen und skalieren",
-    "subtitle": "Vier Phasen, ein verantwortlicher Ingenieur. Keine Mittelsmänner oder Ebenen, die Entscheidungen verwässern.",
+    "heading_accent": "eigenes System skalieren",
+    "subtitle": "Vier Säulen für KMU und Gründer: schlank starten, eigenständig arbeiten und ohne Neubau wachsen.",
     "auto_seq": "Automatische Sequenz",
     "step_counter": "Schritt",
     "pause": "Pause",

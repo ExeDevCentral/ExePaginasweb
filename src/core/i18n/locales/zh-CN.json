@@ -42,7 +42,7 @@
     "compare_stat_carga": "加载",
     "compare_stat_tuyo": "你的",
     "compare_stat_duracion": "时长",
-    "eyebrow_plataforma": "Web软件架构与云端系统 · 欧洲 · 美国 · 南美 · 中国 · 澳大利亚",
+    "eyebrow_plataforma": "面向中小商户与创业者的实用 Web 系统 · 直接对接",
     "titulo_prefijo": "赋能企业实现",
     "palabras_rotativas": [
       "自动化运营",
@@ -50,11 +50,11 @@
       "翻倍业绩",
       "持续增长"
     ],
-    "sub_part_1": "告别缓慢模板与绑定费用的全方位数字解决方案。我们打造",
-    "sub_phrase_1": "极高转化率的专属网站",
-    "sub_part_2": "与",
-    "sub_phrase_2": "定制化企业云系统",
-    "sub_part_3": "，交付100%自主代码，实现业绩数倍增长。",
+    "sub_part_1": "我们专为中小企业与创业者打造定制 Web 系统、商城、预约平台与管理后台。以 $0/月固定云成本专业上线，并在同一套代码上持续成长：",
+    "sub_phrase_1": "扩展无需重写",
+    "sub_part_2": "，",
+    "sub_phrase_2": "真正自主可控",
+    "sub_part_3": "。",
     "sub_replay": "重播打字与激光扫描",
     "sub_hover_hint": "鼠标悬停胶囊以重新扫描",
     "cta_comenzar": "启动我的项目",
@@ -63,12 +63,12 @@
     "trust_proyectos": "(已交付 50+ 项目)",
     "trust_sla": "合同约束 SLA 保障",
     "trust_entrega": "7-15 天快速交付",
-    "metric_carga": "0.38秒 极速加载",
-    "metric_carga_sub": "全球边缘 CDN 节点",
-    "metric_tuyo": "100% 完全归属您",
-    "metric_tuyo_sub": "零月租零捆绑费用",
-    "metric_autonomo": "24/7 全自动运转",
-    "metric_autonomo_sub": "WhatsApp 直连与自动结算",
+    "metric_carga": "$0/月云端起航",
+    "metric_carga_sub": "专业上线，零固定服务器负担",
+    "metric_tuyo": "零重写平滑扩展",
+    "metric_tuyo_sub": "同一套代码随业务同步成长",
+    "metric_autonomo": "真正自主管理",
+    "metric_autonomo_sub": "专属后台 · 100% 源码归您",
     "ticker_turnos": "自动化预约排期与支付",
     "ticker_senas": "定金直接到账银行账户",
     "ticker_codigo": "100% 自主开发代码·绝无套用模板",
@@ -111,34 +111,34 @@
     "network_metric": "指标",
     "ticker": {
       "0": {
-        "label": "销售佣金",
-        "tag": "利润 100% 归你"
+        "label": "初期固定云成本",
+        "tag": "轻装起航"
       },
       "1": {
         "label": "移动端加载速度",
-        "tag": "零客户流失"
+        "tag": "丝滑体验"
       },
       "2": {
-        "label": "自动预约和收款",
-        "tag": "定金直达你的银行"
+        "label": "我方交易抽成",
+        "tag": "资金直达账户"
       },
       "3": {
-        "label": "无模板自有代码",
-        "tag": "专属设计"
+        "label": "自主可迁移源码",
+        "tag": "扩展无需重写"
       },
       "4": {
-        "label": "更多高质量咨询",
-        "tag": "通过 WhatsApp 成交"
+        "label": "自主管理后台",
+        "tag": "真正自主可控"
       },
       "5": {
-        "label": "天上线",
-        "tag": "交钥匙交付"
+        "label": "天快速上线",
+        "tag": "架构师直接陪伴"
       }
     },
     "cta_cotizar": "Cotizar Proyecto a Medida",
     "cta_casos": "Ver Portafolio en Vivo",
-    "metric_velocidad": "0.38s Carga",
-    "metric_velocidad_sub": "100% Core Web Vitals"
+    "metric_velocidad": "$0/月云端起航",
+    "metric_velocidad_sub": "专业上线，零固定服务器负担"
   },
   "features": {
     "seccion_titulo": "为什么选择 ExeSistemasWEB？",
@@ -472,6 +472,13 @@
         "categoryLabel": "预约与电商",
         "title": "Pelu Rosario — 精品理发店与 AI 面部美学顾问",
         "description": "精品理发店一体化平台：支持 WhatsApp 确认的在线预约、交互式发型目录、周边商城及 AI 面部美学分析助手。"
+      },
+      "cuarteto-arquus": {
+        "statusLabel": "生产运行中",
+        "categoryLabel": "票务与 QR 核销",
+        "client": "Cuarteto Arquus · 阿根廷波萨达斯",
+        "title": "Cuarteto Arquus — 室内乐演出平台与防伪 QR 票务系统",
+        "description": "专为专业弦乐四重奏打造的端到端平台：零第三方抽成自有票务（Mercado Pago、银行转账与 WhatsApp）、HMAC-SHA256 防伪电子票、离线门禁核销、剧场电视模式及自主后台，基于 Cloudflare Workers + Supabase（初期 $0/月）。"
       }
     },
     "real_production": "真实生产",
@@ -1692,28 +1699,28 @@
   },
   "how_we_work": {
     "fig_badge": "图 01 — 开发协议 // 2025",
-    "title_pre": "我们如何构建：",
-    "title_highlight": "3个无摩擦阶段",
-    "subtitle": "从初次需求调研到投入生产并承接商业交易的完整系统。",
+    "title_pre": "我们如何陪伴您成长：",
+    "title_highlight": "3 个阶段不浪费一分预算",
+    "subtitle": "从 $0/月固定云成本的 MVP 起步，到自动化收款、自主后台管理，再到高并发规模化扩展，全程无需推倒重写。",
     "phase_1_phase": "阶段 01 / 03",
-    "phase_1_badge": "15分钟 · 需求诊断",
-    "phase_1_title": "15分钟技术沟通",
+    "phase_1_badge": "阶段 01 · $0/月云端",
+    "phase_1_title": "业务验证与专业 MVP",
     "phase_1_subtitle": "商业模式与需求调研",
     "phase_1_desc": "不讲空洞术语。我们深入分析您的业务产品、客户画像与转化目标，规划精准的软件架构。",
     "phase_1_point_1": "深度业务场景诊断",
     "phase_1_point_2": "清晰透明的架构方案",
     "phase_1_point_3": "前期零门槛无强制约束",
     "phase_2_phase": "阶段 02 / 03",
-    "phase_2_badge": "方案验证 · 原型设计",
-    "phase_2_title": "界面设计与工程实现",
+    "phase_2_badge": "阶段 02 · 自主运营",
+    "phase_2_title": "真实运营与自动收款",
     "phase_2_subtitle": "部署前的交互式评审",
     "phase_2_desc": "打造专为转化与极致性能优化的系统架构。与您共同检验每个模块与流程，让您安心确认。",
     "phase_2_point_1": "清晰可见的阶段性成果",
     "phase_2_point_2": "定向精准调整打磨",
     "phase_2_point_3": "交付结果完全符合预期",
     "phase_3_phase": "阶段 03 / 03",
-    "phase_3_badge": "投产上线 · 100% 归您所有",
-    "phase_3_title": "系统上线与资产移交",
+    "phase_3_badge": "阶段 03 · 平滑扩展",
+    "phase_3_title": "零重写持续扩张",
     "phase_3_subtitle": "生产就绪的云端商业系统",
     "phase_3_desc": "以顶级 Core Web Vitals 指标全速上线部署。全盘移交所有权限，并培训您自主掌控订单与款项。",
     "phase_3_point_1": "毫秒级高速上线交付",
@@ -1755,7 +1762,7 @@
     "cta_quote_whatsapp": "通过 WhatsApp 报价",
     "cta_calculator": "报价计算器",
     "cta_view_demos": "查看演示",
-    "view_all_11": "查看全部 11 个",
+    "view_all_11": "查看全部 12 个",
     "try_live_system": "试用在线系统",
     "customize_plan": "自定义此方案",
     "own_code": "代码归你",
@@ -1913,10 +1920,10 @@
     "toast_light": "☀️ 浅色模式已开启"
   },
   "ownership": {
-    "badge": "AI 迷你审计 · 坦诚评估",
+    "badge": "理性投入 · 轻装起航与真实扩展",
     "badge_months": "36 个月",
-    "title": "围绕您的业务定制软件：何时适合租用，何时应该拥有？",
-    "subtitle": "如果您还在测试阶段且尚未验证销量，我们实话实说：先租个便宜方案试水。但如果您的业务已有稳定成交，看看交互图表您就知道租金损耗有多大，为什么拥有系统更划算。",
+    "title": "为企业量身打造的智能架构：如何 $0 固定成本起步并零重写扩展？",
+    "subtitle": "不必在卡顿模板和昂贵服务器之间妥协。看看以 $0/月固定云成本起步并拥有自主系统如何守住您的利润率。",
     "step1_label": "选择您当前的业务阶段：",
     "step2_label": "您的月销售额：",
     "capital_protected": "资产受保护 // 0% 利润流失",
@@ -1931,17 +1938,17 @@
     "own_platform_label": "使用 ExePaginasWeb",
     "your_control": "您的控制权",
     "seal_badge": "真实所有权保障 · 创立于 2025",
-    "seal_title": "与 Exequiel Echevarría 直接合作 — 无中间商、无隐藏租金",
-    "seal_desc": "GitHub 仓库过户至您的名下、独立 PostgreSQL 数据库、0% 销售佣金。",
+    "seal_title": "Exequiel Echevarría 直接陪伴 — 零外包中介，无多余固定月费",
+    "seal_desc": "$0/月 Free-First 云端起航、GitHub 源码归您名下、独立 PostgreSQL 数据库，业务扩张零重写。",
     "seal_cta": "定制我的专属系统报价",
     "scenarios": {
       "experimental": {
-        "badge": "实验阶段",
+        "badge": "阶段 01 · 验证与 MVP",
         "shortLabel": "刚刚起步",
-        "subtitle": "暂无稳定销量",
-        "aiVerdictTag": "坦诚建议 · AI 推荐",
-        "aiHeadline": "暂勿投资定制系统：先租用基础方案验证市场",
-        "aiExplanation": "如果您还在试水且尚未验证月度销量，先用 3 到 6 个月低成本模板是最明智的财务选择。"
+        "subtitle": "零固定成本验证首批订单",
+        "aiVerdictTag": "理性投入 · 轻装起航（$0/月）",
+        "aiHeadline": "以 $0/月固定云端架构快速上线专业级 MVP",
+        "aiExplanation": "无需迁就缓慢模板，也不必在产生营收前背负高额服务器月费。依托真实免费云层上线收单，待订单增长时直接在同一套代码上平滑扩展。"
       },
       "ecommerce": {
         "badge": "扩张阶段 · 活跃销售",
@@ -1995,9 +2002,9 @@
   "showcase": {
     "eyebrow": "透明工程",
     "badge": "4 个阶段",
-    "heading_prefix": "我们如何构建并扩展您的",
-    "heading_accent": "数字资产",
-    "subtitle": "四个阶段，一位负责工程师。没有中间商，也没有稀释决策的层级。",
+    "heading_prefix": "我们如何陪伴并扩展您的",
+    "heading_accent": "自主数字系统",
+    "subtitle": "面向中小企业与创业者的四大支柱：轻装起航、自主运营、业务增长无需推倒重来。",
     "auto_seq": "自动播放",
     "step_counter": "步骤",
     "pause": "暂停",

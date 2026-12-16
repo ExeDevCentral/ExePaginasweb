@@ -105,30 +105,30 @@ const QUICK_PLANS: readonly QuickPlan[] = [
   {
     id: 'landing',
     tab: 'Landing',
-    name: 'Landing & Web Profesional',
+    name: 'Landing & MVP Profesional',
     setupARS: '$450.000',
     setupUSD: 'u$s 380',
     monthlyARS: '$15.000/mes',
     monthlyUSD: 'u$s 25/mes',
     highlights: [
-      'Diseño a medida + carga ultrarrápida',
-      'WhatsApp directo, SEO técnico y dominio',
-      'Código fuente 100% de tu propiedad',
+      'Arrancás en nube costo fijo $0/mes · Carga < 1s',
+      'WhatsApp directo, SEO técnico y dominio propio',
+      'Código fuente 100% tuyo, listo para escalar',
     ],
     quoteHref: '/cotizador?plan=landing',
   },
   {
     id: 'ecommerce',
     tab: 'Tienda / App',
-    name: 'E-Commerce o Turnos',
+    name: 'E-Commerce, Turnos o QR',
     setupARS: '$850.000',
     setupUSD: 'u$s 780',
     monthlyARS: '$42.000/mes',
     monthlyUSD: 'u$s 48/mes',
     highlights: [
-      'Catálogo, carrito o agenda de turnos 24/7',
-      'Cobros Mercado Pago / transferencia (0% fee)',
-      'Panel de administración y base PostgreSQL',
+      'Catálogo, reservas o entradas QR en tiempo real',
+      'Mercado Pago, transferencia y WhatsApp (0% fee nuestro)',
+      'Panel autogestionable y base PostgreSQL propia',
     ],
     quoteHref: '/cotizador?plan=ecommerce',
   },
@@ -143,7 +143,7 @@ const QUICK_PLANS: readonly QuickPlan[] = [
     highlights: [
       'Revive PCs lentas de caja (arranque en 4.5s)',
       'Modo quiosco blindado · $0 en licencias',
-      'Impresoras térmicas ESC/POS + USB rescate',
+      'Impresoras térmicas ESC/POS + respaldo offline',
     ],
     quoteHref: '/cotizador?plan=linux',
   },
@@ -197,8 +197,8 @@ export default function MobileLandingView() {
 
           {/* Propuesta en 1 línea pragmática */}
           <p className="mt-2 text-[13px] text-muted-foreground leading-snug max-w-[300px]">
-            Código 100% tuyo · <span className="text-foreground font-semibold">1 solo pago</span> ·
-            Sin alquileres.
+            Arrancás en nube <span className="text-foreground font-semibold">$0/mes</span> · Código
+            100% tuyo · Escala sin reescribir.
           </p>
 
           {/* PLANETA 3D INTERACTIVO — PROTAGONISTA */}
@@ -444,7 +444,7 @@ export default function MobileLandingView() {
           </div>
 
           {/* Tarjeta del plan activo */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#0b101d] border border-slate-200/90 dark:border-white/10 space-y-4">
+          <div className="fx-sheen-card fx-subcard-float p-4 rounded-2xl bg-white dark:bg-[#0b101d] border border-slate-200/90 dark:border-white/10 space-y-4">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h3 className="text-sm font-bold text-foreground">{activePlan.name}</h3>
@@ -497,14 +497,14 @@ export default function MobileLandingView() {
       <section className="px-4 py-4">
         <div className="max-w-sm mx-auto space-y-3">
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="p-3.5 rounded-2xl bg-emerald-500/8 border border-emerald-500/25 space-y-2">
+            <div className="fx-subcard-float fx-sheen-card p-3.5 rounded-2xl bg-emerald-500/8 border border-emerald-500/25 space-y-2">
               <p className="text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">
                 ExePaginasWeb
               </p>
               <ul className="space-y-1.5 text-[11px] text-slate-700 dark:text-slate-200">
                 <li className="flex items-center gap-1.5">
                   <Check className="w-3 h-3 text-emerald-500 shrink-0" />
-                  <span>1 solo pago</span>
+                  <span>Nube $0/mes inicial</span>
                 </li>
                 <li className="flex items-center gap-1.5">
                   <Check className="w-3 h-3 text-emerald-500 shrink-0" />
@@ -512,12 +512,12 @@ export default function MobileLandingView() {
                 </li>
                 <li className="flex items-center gap-1.5">
                   <Check className="w-3 h-3 text-emerald-500 shrink-0" />
-                  <span>0% comisiones</span>
+                  <span>Escala sin migrar</span>
                 </li>
               </ul>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-rose-500/6 border border-rose-500/20 space-y-2">
+            <div className="fx-subcard-float p-3.5 rounded-2xl bg-rose-500/6 border border-rose-500/20 space-y-2">
               <p className="text-[11px] font-mono font-bold text-rose-600 dark:text-rose-400 uppercase">
                 Alquiler SaaS
               </p>

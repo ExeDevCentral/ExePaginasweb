@@ -42,7 +42,7 @@
     "compare_stat_carga": "carga",
     "compare_stat_tuyo": "seu",
     "compare_stat_duracion": "duração",
-    "eyebrow_plataforma": "Arquitetura Web & Sistemas Cloud · Europa · EUA · América do Sul · China · Austrália",
+    "eyebrow_plataforma": "Sistemas Web para PMEs & Negócios do Dia a Dia · Trato Direto",
     "titulo_prefijo": "Sistemas web sob medida",
     "palabras_rotativas": [
       "automatizar",
@@ -50,11 +50,11 @@
       "vender mais",
       "crescer"
     ],
-    "sub_part_1": "Sua solução completa para parar de improvisar com modelos lentos e taxas recorrentes. Criamos ",
-    "sub_phrase_1": "sites de alta conversão",
-    "sub_part_2": " e ",
-    "sub_phrase_2": "sistemas cloud sob medida",
-    "sub_part_3": " com 100% código próprio para multiplicar suas vendas.",
+    "sub_part_1": "Projetamos sistemas web, lojas, agendas e painéis pensados para a realidade da sua PME ou negócio. Comece profissional com nuvem de custo fixo $0/mês e cresça na mesma base: ",
+    "sub_phrase_1": "sem reescrever nada",
+    "sub_part_2": ", ",
+    "sub_phrase_2": "com autonomia real",
+    "sub_part_3": ".",
     "sub_replay": "Repetir animação & scanner",
     "sub_hover_hint": "Passe o mouse sobre as cápsulas para reescanear",
     "cta_comenzar": "Começar meu projeto",
@@ -63,12 +63,12 @@
     "trust_proyectos": "(+50 projetos)",
     "trust_sla": "SLA por contrato",
     "trust_entrega": "Entrega em 7-15 dias",
-    "metric_carga": "0.38s Carga",
-    "metric_carga_sub": "Edge CDN Global",
-    "metric_tuyo": "100% Próprio",
-    "metric_tuyo_sub": "Sem taxas ou licenças",
-    "metric_autonomo": "Autônomo 24/7",
-    "metric_autonomo_sub": "Gestão Cloud & Pagamentos",
+    "metric_carga": "Início $0/mês na nuvem",
+    "metric_carga_sub": "Profissional sem mensalidades fixas",
+    "metric_tuyo": "Escala sem reescrever",
+    "metric_tuyo_sub": "A mesma base cresce com você",
+    "metric_autonomo": "Autonomia real",
+    "metric_autonomo_sub": "Painel próprio · Código 100% seu",
     "ticker_turnos": "AGENDAMENTOS E PAGAMENTOS AUTOMÁTICOS",
     "ticker_senas": "SINAIS DIRETOS NA SUA CONTA",
     "ticker_codigo": "100% CÓDIGO PRÓPRIO SEM MODELOS",
@@ -104,8 +104,8 @@
     "titulo_conector": "para",
     "cta_cotizar": "Solicitar Orçamento sob Medida",
     "cta_casos": "Ver Portfólio em Produção",
-    "metric_velocidad": "0.38s Carga",
-    "metric_velocidad_sub": "100% Core Web Vitals",
+    "metric_velocidad": "Início $0/mês na nuvem",
+    "metric_velocidad_sub": "Profissional sem mensalidades fixas",
     "typewriter_hint": "Interaja com as cápsulas ou clique para reiniciar a digitação",
     "compare_warn_1": "Limite mensal de visitas",
     "compare_warn_2": "Comissões por venda",
@@ -115,28 +115,28 @@
     "network_metric": "MÉTRICA",
     "ticker": {
       "0": {
-        "label": "comissões por vendas",
-        "tag": "LUCRO 100% SEU"
+        "label": "custo fixo inicial na nuvem",
+        "tag": "COMECE LEVE"
       },
       "1": {
-        "label": "velocidade de carga móvel",
-        "tag": "ZERO CLIENTES PERDIDOS"
+        "label": "velocidade no celular",
+        "tag": "EXPERIÊNCIA FLUIDA"
       },
       "2": {
-        "label": "agendamentos e cobranças automáticos",
-        "tag": "SINAIS DIRETOS NO SEU BANCO"
+        "label": "comissão nossa por venda",
+        "tag": "PAGAMENTO DIRETO"
       },
       "3": {
-        "label": "código próprio sem templates",
-        "tag": "DESIGN EXCLUSIVO"
+        "label": "código próprio e portável",
+        "tag": "ESCALE SEM REESCREVER"
       },
       "4": {
-        "label": "mais consultas qualificadas",
-        "tag": "FECHAMENTOS POR WHATSAPP"
+        "label": "painel autogerenciável",
+        "tag": "AUTONOMIA REAL"
       },
       "5": {
-        "label": "dias para lançamento",
-        "tag": "ENTREGA CHAVE NA MÃO"
+        "label": "dias para ir ao ar",
+        "tag": "ACOMPANHAMENTO DIRETO"
       }
     }
   },
@@ -472,6 +472,13 @@
         "categoryLabel": "Agendamento & E-Commerce",
         "title": "Pelu Rosario — Barbearia Boutique & Visagismo IA",
         "description": "Plataforma completa para barbearia boutique: agendamentos com WhatsApp, catálogo interativo, loja online e assistente de visagismo com IA."
+      },
+      "cuarteto-arquus": {
+        "statusLabel": "EM PRODUÇÃO",
+        "categoryLabel": "Bilheteria & Ingressos QR",
+        "client": "Cuarteto Arquus · Posadas, Argentina",
+        "title": "Cuarteto Arquus — Plataforma Cultural & Bilheteria QR",
+        "description": "Plataforma completa para quarteto de cordas profissional: bilheteria própria sem comissões (Mercado Pago, transferência e WhatsApp), ingressos QR com assinatura HMAC-SHA256, controle de porta offline, Modo TV e painel 100% autogerenciável em Cloudflare Workers + Supabase ($0/mês inicial)."
       }
     },
     "real_production": "produção real",
@@ -1705,29 +1712,29 @@
   },
   "how_we_work": {
     "fig_badge": "FIG. 01 — PROTOCOLO DE DESENVOLVIMENTO // 2025",
-    "title_pre": "Como construímos: ",
-    "title_highlight": "3 fases sem atrito",
-    "subtitle": "Do primeiro levantamento de requisitos ao sistema em produção processando operações comerciais.",
+    "title_pre": "Como acompanhamos você: ",
+    "title_highlight": "3 etapas sem desperdiçar capital",
+    "subtitle": "Do primeiro MVP na nuvem com custo fixo $0 até uma operação em escala com cobranças, painel próprio e crescimento contínuo sem reescrever.",
     "phase_1_phase": "FASE 01 / 03",
-    "phase_1_badge": "15 MIN · DIAGNÓSTICO",
-    "phase_1_title": "Conversa técnica de 15 minutos",
-    "phase_1_subtitle": "Levantamento do modelo de negócio",
+    "phase_1_badge": "ETAPA 01 · $0/MÊS NUVEM",
+    "phase_1_title": "Validação e MVP profissional",
+    "phase_1_subtitle": "Entre no mercado leve e rápido",
     "phase_1_desc": "Sem jargões desnecessários. Analisamos sua oferta, perfil de cliente e metas de conversão para planejar a arquitetura exata do software.",
     "phase_1_point_1": "Diagnóstico profundo do negócio",
     "phase_1_point_2": "Proposta de arquitetura clara",
     "phase_1_point_3": "Zero compromisso inicial",
     "phase_2_phase": "FASE 02 / 03",
-    "phase_2_badge": "VALIDAÇÃO · PROTÓTIPO",
-    "phase_2_title": "Design e engenharia de interface",
-    "phase_2_subtitle": "Revisão interativa antes de publicar",
+    "phase_2_badge": "ETAPA 02 · AUTOGESTÃO",
+    "phase_2_title": "Operação real e cobranças automáticas",
+    "phase_2_subtitle": "Sua marca vendendo com autonomia",
     "phase_2_desc": "Construímos a estrutura otimizada para vendas e performance. Inspecionamos cada módulo e fluxo juntos para sua total tranquilidade.",
     "phase_2_point_1": "Entregas iterativas visíveis",
     "phase_2_point_2": "Ajustes guiados de precisão",
     "phase_2_point_3": "Sem surpresas na entrega",
     "phase_3_phase": "FASE 03 / 03",
-    "phase_3_badge": "PRODUÇÃO · 100% SEU",
-    "phase_3_title": "Lançamento e transferência",
-    "phase_3_subtitle": "Infraestrutura online pronta para faturar",
+    "phase_3_badge": "ETAPA 03 · ESCALA REAL",
+    "phase_3_title": "Crescimento sem reescrever nada",
+    "phase_3_subtitle": "O mesmo código acompanha sua expansão",
     "phase_3_desc": "Publicamos seu site com métricas Core Web Vitals otimizadas. Entregamos acesso total e capacitamos você para gerenciar pedidos e pagamentos.",
     "phase_3_point_1": "Publicação em alta velocidade",
     "phase_3_point_2": "Vídeo instrutivo personalizado",
@@ -1768,7 +1775,7 @@
     "cta_quote_whatsapp": "Orçar pelo WhatsApp",
     "cta_calculator": "Orçador",
     "cta_view_demos": "Ver Demos",
-    "view_all_11": "Ver os 11",
+    "view_all_11": "Ver os 12",
     "try_live_system": "Testar sistema ao vivo",
     "customize_plan": "Personalizar este plano",
     "own_code": "Código seu",
@@ -1926,10 +1933,10 @@
     "toast_light": "☀️ Modo Claro Ativado"
   },
   "ownership": {
-    "badge": "MINI-AUDITORIA COM IA · HONESTIDADE BRUTAL",
+    "badge": "CRITÉRIO FINANCEIRO · INÍCIO LEVE E ESCALA REAL",
     "badge_months": "36 MESES",
-    "title": "Software Feito Sob Medida para Seu Negócio: Quando Alugar e Quando Ser Dono?",
-    "subtitle": "Se você está testando sem vendas validadas, dizemos a verdade: alugue algo barato para testar. Mas se seu negócio já vende, veja no gráfico interativo quanto dinheiro você perde em aluguéis e por que vale ser dono.",
+    "title": "Arquitetura Inteligente para Seu Negócio: Como Começar Leve e Escalar Sem Reescrever?",
+    "subtitle": "Você não precisa escolher entre um template lento ou servidores caros antes de vender. Veja a diferença ao iniciar com nuvem de custo fixo $0 e construir um ativo próprio.",
     "step1_label": "Escolha o estágio atual do seu negócio:",
     "step2_label": "Suas vendas mensais:",
     "capital_protected": "CAPITAL PROTEGIDO // 0% PERDAS",
@@ -1944,33 +1951,33 @@
     "own_platform_label": "Com ExePaginasWeb",
     "your_control": "Seu controle",
     "seal_badge": "GARANTIA DE PROPRIEDADE REAL · ORIGEM 2025",
-    "seal_title": "Contato direto com Exequiel Echevarría — Sem agências ou aluguéis ocultos",
-    "seal_desc": "Transferência do repositório GitHub para seu nome, banco PostgreSQL dedicado e 0% de comissão por venda.",
+    "seal_title": "Acompanhamento direto de Exequiel Echevarría — Sem agências nem custos fixos",
+    "seal_desc": "Início leve na nuvem $0/mês, repositório GitHub em seu nome, PostgreSQL próprio e escala real sem reescritas.",
     "seal_cta": "Orçar Meu Próprio Sistema",
     "scenarios": {
       "experimental": {
-        "badge": "FASE EXPERIMENTAL",
-        "shortLabel": "Recém Começando",
-        "subtitle": "Ainda não tenho vendas fixas",
-        "aiVerdictTag": "HONESTIDADE BRUTAL · RECOMENDAÇÃO IA",
-        "aiHeadline": "Ainda NÃO invista em um sistema sob medida: alugue algo básico para testar",
-        "aiExplanation": "Se você está experimentando e ainda não validou vendas mensais, usar um modelo econômico por 3 a 6 meses é a decisão financeira certa."
+        "badge": "ETAPA 01 · VALIDAÇÃO E MVP",
+        "shortLabel": "Começando Agora",
+        "subtitle": "Validar vendas sem custo fixo",
+        "aiVerdictTag": "CRITÉRIO FINANCEIRO · INÍCIO LEVE ($0/MÊS)",
+        "aiHeadline": "Lance um MVP profissional com infraestrutura de custo fixo $0/mês",
+        "aiExplanation": "Não precisa ficar preso a templates lentos nem pagar servidores caros antes de faturar. Comece em nuvem gratuita real e escale na mesma base quando as vendas crescerem."
       },
       "ecommerce": {
-        "badge": "FASE ESCALA · VENDAS ATIVAS",
+        "badge": "ETAPA 02 · VENDAS EM CRESCIMENTO",
         "shortLabel": "Vendo Produtos",
-        "subtitle": "Descontam comissão em cada venda",
-        "aiVerdictTag": "ALERTA IA · VAZAMENTO DE LUCRO DETECTADO",
-        "aiHeadline": "Pagar aluguel + porcentagem por venda está consumindo um salário por ano",
-        "aiExplanation": "Quando seu negócio já vende, o aluguel com comissão age como um sócio silencioso que leva de 3% a 10% do seu esforço para sempre. Com sistema próprio você paga uma vez e 100% vai para sua conta."
+        "subtitle": "Cobrar online sem pedágio",
+        "aiVerdictTag": "DIAGNÓSTICO · PROTEJA SUA MARGEM",
+        "aiHeadline": "Aluguel + comissão por venda tiram capital que deveria ficar no seu caixa",
+        "aiExplanation": "Quando sua loja já vende todo mês, pagar porcentagem fixa por pedido freia o crescimento. Com sistema próprio você investe uma vez e fica com 100% da margem."
       },
       "servicios": {
-        "badge": "FASE ESCALA · SERVIÇOS E B2B",
-        "shortLabel": "Serviços / Agendamento / B2B",
-        "subtitle": "Quero velocidade, prestígio e zero mensalidades",
-        "aiVerdictTag": "DIAGNÓSTICO IA · ATIVO DIGITAL PRÓPRIO",
-        "aiHeadline": "Sua marca precisa de um ativo próprio que ninguém possa suspender ou limitar",
-        "aiExplanation": "Plataformas alugadas prendem você em modelos lentos e iguais aos da concorrência, retendo seus clientes. Com arquitetura própria, seu site voa no celular e é 100% seu para sempre."
+        "badge": "ETAPA 03 · ESCALA E AUTONOMIA",
+        "shortLabel": "Serviços / PME",
+        "subtitle": "Agenda, painel próprio e escala",
+        "aiVerdictTag": "DIAGNÓSTICO · ATIVO DIGITAL ESCALÁVEL",
+        "aiHeadline": "Sua operação merece um sistema próprio que cresça sem limites nem migrações",
+        "aiExplanation": "Plataformas fechadas limitam velocidade, design e acesso aos clientes. Com arquitetura própria (Edge ou Linux) você opera livre hoje e expande amanhã sem recomeçar."
       }
     },
     "pillars": {
@@ -2008,9 +2015,9 @@
   "showcase": {
     "eyebrow": "Engenharia Transparente",
     "badge": "4 ETAPAS",
-    "heading_prefix": "Como construímos e escalamos seu",
-    "heading_accent": "ativo digital",
-    "subtitle": "Quatro etapas, uma única pessoa responsável. Sem intermediários nem camadas que diluam decisões.",
+    "heading_prefix": "Como acompanhamos e escalamos seu",
+    "heading_accent": "sistema próprio",
+    "subtitle": "Quatro pilares feitos para PMEs e empreendedores: comece leve, opere com autonomia e cresça sem refazer sua tecnologia.",
     "auto_seq": "Sequência automática",
     "step_counter": "Passo",
     "pause": "Pausar",
@@ -2021,20 +2028,20 @@
     "diagnose_cta": "Diagnosticar Projeto",
     "steps": {
       "trato-directo": {
-        "title": "Contato Direto",
-        "subtitle": "Sem intermediários nem agências"
+        "title": "Acompanhamento Direto",
+        "subtitle": "Visão de negócio sem intermediários"
       },
       "arquitectura-viva": {
-        "title": "Arquitetura Viva",
-        "subtitle": "Stack moderna e escalável"
+        "title": "Arquitetura Free-First",
+        "subtitle": "Comece em $0/mês e escale real"
       },
       "rendimiento": {
-        "title": "Desempenho e Segurança",
-        "subtitle": "Velocidade e resiliência extrema"
+        "title": "Velocidade & Linux",
+        "subtitle": "Nuvem Edge, segurança e padrões abertos"
       },
       "conversion-escala": {
-        "title": "Conversão e Escala",
-        "subtitle": "Propriedade total e resultados"
+        "title": "Autonomia & Expansão",
+        "subtitle": "Painel próprio e crescimento contínuo"
       }
     },
     "verified_metric": "Métrica Verificada",
@@ -2088,8 +2095,8 @@
       "nextjs": {
         "label": "Next.js 16 SSR",
         "eyebrow": "PASSO 02 · CÓDIGO PURO",
-        "title": "Engenharia empresarial sem templates lentos",
-        "desc": "Desenvolvido em React 19 e Next.js 16. Sua plataforma compila no servidor para carregar instantaneamente em qualquer celular.",
+        "title": "Velocidade real no celular, sem templates lentos",
+        "desc": "Feito para comércios, estúdios e PMEs do dia a dia: abre na hora em qualquer celular e começa em nuvem custo fixo $0/mês.",
         "tag1": "Server-Side Rendering",
         "tag2": "0 Plugins Inúteis",
         "tag3": "TypeScript Estrito",

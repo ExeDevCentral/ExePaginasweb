@@ -42,7 +42,7 @@
     "compare_stat_carga": "chargement",
     "compare_stat_tuyo": "à vous",
     "compare_stat_duracion": "durée",
-    "eyebrow_plataforma": "Architecture Web & Systèmes Cloud · Europe · États-Unis · Amérique du Sud · Chine · Australie",
+    "eyebrow_plataforma": "Systèmes Web pour PME & Commerces du Quotidien · Contact Direct",
     "titulo_prefijo": "La plateforme pour",
     "palabras_rotativas": [
       "automatiser",
@@ -50,11 +50,11 @@
       "vendre plus",
       "grandir"
     ],
-    "sub_part_1": "Votre solution complète pour cesser d'improviser avec des modèles lents et captifs. Nous concevons des ",
-    "sub_phrase_1": "sites web à haute conversion",
-    "sub_part_2": " et des ",
-    "sub_phrase_2": "systèmes cloud sur mesure",
-    "sub_part_3": " avec 100% de code propriétaire pour multiplier vos ventes.",
+    "sub_part_1": "Nous concevons des systèmes web, boutiques, réservations et tableaux de bord adaptés à la réalité des PME et fondateurs. Démarrez avec un cloud à 0 $/mois fixe et grandissez sur la même base : ",
+    "sub_phrase_1": "sans rien réécrire",
+    "sub_part_2": ", ",
+    "sub_phrase_2": "en toute autonomie",
+    "sub_part_3": ".",
     "sub_replay": "Rejouer animation & scanner",
     "sub_hover_hint": "Survolez les capsules pour rescanner",
     "cta_comenzar": "Démarrer mon projet",
@@ -63,12 +63,12 @@
     "trust_proyectos": "(+50 projets)",
     "trust_sla": "SLA contractuel",
     "trust_entrega": "Livraison en 7-15 jours",
-    "metric_carga": "0.38s Chargement",
-    "metric_carga_sub": "Edge CDN Global",
-    "metric_tuyo": "100% À vous",
-    "metric_tuyo_sub": "Zéro abonnement mensuel",
-    "metric_autonomo": "Autonome 24/7",
-    "metric_autonomo_sub": "WhatsApp & Facturation",
+    "metric_carga": "Cloud 0 $/mois au départ",
+    "metric_carga_sub": "Pro sans frais fixes inutiles",
+    "metric_tuyo": "Évolution sans réécriture",
+    "metric_tuyo_sub": "La même base grandit avec vous",
+    "metric_autonomo": "Autonomie réelle",
+    "metric_autonomo_sub": "Panneau propre · Code 100 % à vous",
     "ticker_turnos": "RENDEZ-VOUS ET PAIEMENTS AUTOMATISÉS",
     "ticker_senas": "ACOMPTES DIRECTS SUR VOTRE COMPTE",
     "ticker_codigo": "100% CODE PROPRIÉTAIRE SANS MODÈLES",
@@ -111,34 +111,34 @@
     "network_metric": "MÉTRIQUE",
     "ticker": {
       "0": {
-        "label": "commissions sur ventes",
-        "tag": "100% DE VOTRE PROFIT"
+        "label": "coût fixe cloud initial",
+        "tag": "DÉMARRAGE LÉGER"
       },
       "1": {
-        "label": "vitesse de chargement mobile",
-        "tag": "ZÉRO CLIENT PERDU"
+        "label": "vitesse mobile",
+        "tag": "EXPÉRIENCE FLUIDE"
       },
       "2": {
-        "label": "réservations et paiements automatiques",
-        "tag": "ACOMPTES DIRECTS À VOTRE BANQUE"
+        "label": "commission de notre part",
+        "tag": "PAIEMENTS DIRECTS"
       },
       "3": {
-        "label": "code propre sans modèles",
-        "tag": "DESIGN EXCLUSIF"
+        "label": "code propre et portable",
+        "tag": "SANS RÉÉCRITURE"
       },
       "4": {
-        "label": "plus de demandes qualifiées",
-        "tag": "CONCLUSIONS PAR WHATSAPP"
+        "label": "panneau autonome",
+        "tag": "AUTONOMIE RÉELLE"
       },
       "5": {
-        "label": "jours avant le lancement",
-        "tag": "LIVRAISON CLÉ EN MAIN"
+        "label": "jours de mise en ligne",
+        "tag": "ACCOMPAGNEMENT DIRECT"
       }
     },
     "cta_cotizar": "Cotizar Proyecto a Medida",
     "cta_casos": "Ver Portafolio en Vivo",
-    "metric_velocidad": "0.38s Carga",
-    "metric_velocidad_sub": "100% Core Web Vitals"
+    "metric_velocidad": "Cloud 0 $/mois au départ",
+    "metric_velocidad_sub": "Pro sans frais fixes inutiles"
   },
   "features": {
     "seccion_titulo": "Pourquoi ExeSistemasWEB ?",
@@ -472,6 +472,13 @@
         "categoryLabel": "RDV & E-Commerce",
         "title": "Pelu Rosario — Barbier Boutique & Visagisme IA",
         "description": "Plateforme complète pour barbier boutique : réservation avec confirmation WhatsApp, catalogue interactif, boutique et assistant visagisme IA."
+      },
+      "cuarteto-arquus": {
+        "statusLabel": "EN PRODUCTION",
+        "categoryLabel": "Billetterie & Accès QR",
+        "client": "Cuarteto Arquus · Posadas, Argentine",
+        "title": "Cuarteto Arquus — Plateforme Culturelle & Billetterie QR",
+        "description": "Plateforme complète pour quatuor à cordes professionnel : billetterie sans commission, billets QR signés HMAC-SHA256 anti-fraude, contrôle d’accès hors ligne, Mode TV Foyer et tableau autonome sur Cloudflare Workers + Supabase (0 $/mois au départ)."
       }
     },
     "real_production": "production réelle",
@@ -1705,28 +1712,28 @@
   },
   "how_we_work": {
     "fig_badge": "FIG. 01 — PROTOCOLE DE DÉVELOPPEMENT // 2025",
-    "title_pre": "Comment nous construisons: ",
-    "title_highlight": "3 phases sans friction",
-    "subtitle": "Du premier cadrage des besoins au système en production générant des opérations commerciales.",
+    "title_pre": "Comment nous vous accompagnons : ",
+    "title_highlight": "3 étapes sans gaspiller votre capital",
+    "subtitle": "Du premier MVP sur cloud à 0 $/mois fixe jusqu’à une plateforme complète qui évolue avec vos ventes sans rien réécrire.",
     "phase_1_phase": "PHASE 01 / 03",
-    "phase_1_badge": "15 MIN · DIAGNOSTIC",
-    "phase_1_title": "Échange technique de 15 minutes",
+    "phase_1_badge": "ÉTAPE 01 · CLOUD 0 $/MOIS",
+    "phase_1_title": "Validation & MVP professionnel",
     "phase_1_subtitle": "Cadrage du modèle d'affaires",
     "phase_1_desc": "Sans jargon inutile. Nous analysons votre offre, profil client et objectifs pour concevoir l'architecture logicielle exacte.",
     "phase_1_point_1": "Diagnostic approfondi de votre activité",
     "phase_1_point_2": "Proposition d'architecture claire",
     "phase_1_point_3": "Zéro engagement initial",
     "phase_2_phase": "PHASE 02 / 03",
-    "phase_2_badge": "VALIDATION · PROTOTYPE",
-    "phase_2_title": "Design et ingénierie d'interface",
+    "phase_2_badge": "ÉTAPE 02 · AUTONOMIE",
+    "phase_2_title": "Exploitation & paiements réels",
     "phase_2_subtitle": "Revue interactive avant déploiement",
     "phase_2_desc": "Nous bâtissons la structure optimisée pour la conversion et la performance. Nous inspectons chaque flux ensemble.",
     "phase_2_point_1": "Livrables itératifs visibles",
     "phase_2_point_2": "Ajustements précis et guidés",
     "phase_2_point_3": "Aucune surprise à la livraison",
     "phase_3_phase": "PHASE 03 / 03",
-    "phase_3_badge": "PRODUCTION · 100% LE VÔTRE",
-    "phase_3_title": "Lancement et transfert complet",
+    "phase_3_badge": "ÉTAPE 03 · ÉCHELLE RÉELLE",
+    "phase_3_title": "Croissance sans réécriture",
     "phase_3_subtitle": "Infrastructure en ligne prête à facturer",
     "phase_3_desc": "Nous déployons votre site avec des métriques Core Web Vitals optimales. Nous vous remettons tous les accès et vous formons.",
     "phase_3_point_1": "Mise en ligne ultra-rapide",
@@ -1768,7 +1775,7 @@
     "cta_quote_whatsapp": "Devis via WhatsApp",
     "cta_calculator": "Calculateur",
     "cta_view_demos": "Voir les démos",
-    "view_all_11": "Voir les 11",
+    "view_all_11": "Voir les 12",
     "try_live_system": "Tester le système en direct",
     "customize_plan": "Personnaliser ce plan",
     "own_code": "Votre code",
@@ -1926,10 +1933,10 @@
     "toast_light": "☀️ Mode Clair Activé"
   },
   "ownership": {
-    "badge": "MINI-AUDIT IA · HONNÊTETÉ BRUTALE",
+    "badge": "CRITÈRE FINANCIER · DÉPART LÉGER & ÉVOLUTIVITÉ",
     "badge_months": "36 MOIS",
-    "title": "Logiciel Conçu Autour de Votre Entreprise : Quand Louer ou Devenir Propriétaire ?",
-    "subtitle": "Si vous expérimentez encore sans ventes validées, voici la vérité : louez un outil économique pour tester. Mais si vous vendez déjà, regardez le graphique interactif pour voir combien vous perdez en loyers.",
+    "title": "Architecture Intelligente : Comment Démarrer Léger et Évoluer Sans Réécrire ?",
+    "subtitle": "Plus besoin de choisir entre un modèle lent et des serveurs coûteux avant de vendre. Voyez l’impact d’un départ cloud à 0 $/mois fixe et d’un actif vraiment à vous.",
     "step1_label": "Choisissez le stade actuel de votre activité :",
     "step2_label": "Vos ventes mensuelles :",
     "capital_protected": "CAPITAL PROTÉGÉ // 0% FUITES",
@@ -1944,17 +1951,17 @@
     "own_platform_label": "Avec ExePaginasWeb",
     "your_control": "Votre contrôle",
     "seal_badge": "GARANTIE DE PROPRIÉTÉ RÉELLE · ORIGINE 2025",
-    "seal_title": "Contact direct avec Exequiel Echevarría — Sans agences ni loyers cachés",
-    "seal_desc": "Transfert du dépôt GitHub à votre nom, base PostgreSQL dédiée et 0 % de commission sur les ventes.",
+    "seal_title": "Accompagnement direct d’Exequiel Echevarría — Sans agence ni coûts fixes superflus",
+    "seal_desc": "Départ cloud 0 $/mois fixe, dépôt GitHub à votre nom, PostgreSQL dédié et croissance sans réécriture.",
     "seal_cta": "Chiffrer Mon Propre Système",
     "scenarios": {
       "experimental": {
-        "badge": "PHASE EXPÉRIMENTALE",
-        "shortLabel": "Je Débute",
-        "subtitle": "Pas encore de ventes régulières",
-        "aiVerdictTag": "HONNÊTETÉ BRUTALE · RECOMMANDATION IA",
-        "aiHeadline": "N’investissez PAS encore dans du sur-mesure : louez un outil basique pour tester",
-        "aiExplanation": "Si vous expérimentez sans ventes mensuelles validées, utiliser un modèle économique pendant 3 à 6 mois est la bonne décision financière."
+        "badge": "ÉTAPE 01 · VALIDATION & MVP",
+        "shortLabel": "Je Démarre",
+        "subtitle": "Valider sans frais fixes",
+        "aiVerdictTag": "CRITÈRE FINANCIER · DÉPART LÉGER (0 $/MOIS)",
+        "aiHeadline": "Lancez un MVP professionnel avec une infrastructure cloud à 0 $/mois fixe",
+        "aiExplanation": "Évitez les modèles lents et les serveurs surdimensionnés avant vos premières ventes. Démarrez sur un vrai cloud gratuit et faites évoluer le même code dès que le chiffre d’affaires grandit."
       },
       "ecommerce": {
         "badge": "PHASE CROISSANCE · VENTES ACTIVES",
@@ -2008,9 +2015,9 @@
   "showcase": {
     "eyebrow": "Ingénierie transparente",
     "badge": "4 ÉTAPES",
-    "heading_prefix": "Comment nous construisons et faisons évoluer votre",
-    "heading_accent": "actif numérique",
-    "subtitle": "Quatre étapes, un ingénieur responsable. Aucun intermédiaire ni couche diluant les décisions.",
+    "heading_prefix": "Comment nous accompagnons votre",
+    "heading_accent": "système propriétaire",
+    "subtitle": "Quatre piliers pour PME et entrepreneurs : démarrer léger, gérer en autonomie et grandir sans tout reconstruire.",
     "auto_seq": "Séquence automatique",
     "step_counter": "Étape",
     "pause": "Pause",

@@ -339,10 +339,12 @@ export const PremiumBackground: React.FC = () => {
       !pathname?.startsWith('/login') &&
       !pathname?.startsWith('/cotizador'))
 
+  // guardrail-ok(useEffect): sync theme ref without restarting canvas rAF loop
   useEffect(() => {
     isDarkRef.current = isDark
   }, [isDark])
 
+  // guardrail-ok(useEffect): HTML5 canvas 60fps cosmic constellation simulation + mouse/resize listeners
   useEffect(() => {
     if (!shouldRender) return
 
@@ -422,29 +424,54 @@ export const PremiumBackground: React.FC = () => {
       }
       ctx.globalAlpha = 1
 
-      // 2. Distribución en grilla celeste de las 12 Casas del Zodíaco (4x3 en desktop, 3x4 en mobile)
+      // 2. Viaje cósmico de las 12 Casas del Zodíaco: traslación continua + rotación propia + parallax de profundidad
       const isPortrait = width < 768
       const cols = isPortrait ? 3 : 4
       const rows = isPortrait ? 4 : 3
       const cellW = width / cols
       const cellH = height / rows
-      const scaleRadius = Math.min(cellW, cellH) * (isPortrait ? 0.31 : 0.34)
+      const baseScaleRadius = Math.min(cellW, cellH) * (isPortrait ? 0.31 : 0.34)
+      const wrapMargin = baseScaleRadius * 1.45
+      const spanW = width + wrapMargin * 2
+      const spanH = height + wrapMargin * 2
 
       for (let idx = 0; idx < ZODIAC_CONSTELLATIONS.length; idx++) {
         const constellation = ZODIAC_CONSTELLATIONS[idx]!
         const col = idx % cols
         const row = Math.floor(idx / cols)
 
-        // Desplazamiento orgánico por celda para que no parezca una tabla rígida
-        const jitterX = Math.sin(idx * 2.1 + 0.5) * (cellW * 0.08)
-        const jitterY = Math.cos(idx * 1.7 + 0.3) * (cellH * 0.08)
+        // Capa de profundidad (parallax 3D: cercanas viajan un poco más rápido y se ven levemente mayores)
+        const depth = 0.78 + ((idx * 37) % 10) * 0.042
+        const scaleRadius = baseScaleRadius * depth
 
-        // Deriva celeste suave
-        const driftX = Math.sin(time * 0.7 + idx * 0.9) * 8
-        const driftY = Math.cos(time * 0.55 + idx * 1.1) * 7
+        // Posición inicial distribuida orgánicamente
+        const jitterX = Math.sin(idx * 2.1 + 0.5) * (cellW * 0.1)
+        const jitterY = Math.cos(idx * 1.7 + 0.3) * (cellH * 0.1)
+        const baseX = (col + 0.5) * cellW + jitterX
+        const baseY = (row + 0.5) * cellH + jitterY
 
-        const centerX = (col + 0.5) * cellW + jitterX + driftX
-        const centerY = (row + 0.5) * cellH + jitterY + driftY
+        // Traslación continua por el cosmos (flujo diagonal sereno con wrap-around suave)
+        const travelSpeedX = (11 + (idx % 4) * 3.2) * depth
+        const travelSpeedY = (-6.5 - (idx % 3) * 2.4) * depth
+        const orbitalWaveX = Math.sin(time * 0.45 + idx * 0.9) * 14 * depth
+        const orbitalWaveY = Math.cos(time * 0.38 + idx * 1.15) * 11 * depth
+
+        const rawX = baseX + time * travelSpeedX + orbitalWaveX + wrapMargin
+        const rawY = baseY + time * travelSpeedY + orbitalWaveY + wrapMargin
+        const centerX = (((rawX % spanW) + spanW) % spanW) - wrapMargin
+        const centerY = (((rawY % spanH) + spanH) % spanH) - wrapMargin
+
+        // Fundido suave al entrar/salir por los bordes del cielo
+        const edgeDistX = Math.min(centerX + wrapMargin, width + wrapMargin - centerX)
+        const edgeDistY = Math.min(centerY + wrapMargin, height + wrapMargin - centerY)
+        const edgeFade = Math.min(1, Math.max(0, Math.min(edgeDistX, edgeDistY) / wrapMargin))
+
+        // Rotación astronómica continua alrededor del baricentro de cada constelación
+        const rotDir = idx % 2 === 0 ? 1 : -1
+        const rotSpeed = (0.055 + (idx % 5) * 0.014) * rotDir
+        const angle = prefersReducedMotion ? 0 : time * rotSpeed + idx * 0.42
+        const cosA = Math.cos(angle)
+        const sinA = Math.sin(angle)
 
         // Proximidad del mouse al centro de la constelación
         const dxCenter = centerX - mouse.x
@@ -455,16 +482,19 @@ export const PremiumBackground: React.FC = () => {
 
         const baseColor = dark ? constellation.colorDark : constellation.colorLight
 
-        // Calcular posiciones en pantalla de cada estrella de la constelación
+        // Calcular posiciones en pantalla de cada estrella aplicando rotación 2D + micro-respiración
         const screenStars: Array<{ x: number; y: number; mag: number }> = []
         for (let sIdx = 0; sIdx < constellation.stars.length; sIdx++) {
           const [nx, ny, mag] = constellation.stars[sIdx]!
-          // Respiración micro-orbital de cada estrella
-          const microX = Math.sin(time * 1.3 + idx + sIdx * 1.9) * 1.6
-          const microY = Math.cos(time * 1.1 + idx + sIdx * 2.3) * 1.6
+          const rx = nx * cosA - ny * sinA
+          const ry = nx * sinA + ny * cosA
 
-          let sx = centerX + nx * scaleRadius + microX
-          let sy = centerY + ny * scaleRadius + microY
+          // Respiración micro-orbital de cada estrella
+          const microX = Math.sin(time * 1.3 + idx + sIdx * 1.9) * 1.4
+          const microY = Math.cos(time * 1.1 + idx + sIdx * 2.3) * 1.4
+
+          let sx = centerX + rx * scaleRadius + microX
+          let sy = centerY + ry * scaleRadius + microY
 
           // Sutil atracción/interacción magnética cuando el cursor pasa cerca
           const sdx = sx - mouse.x
@@ -483,7 +513,7 @@ export const PremiumBackground: React.FC = () => {
         ctx.save()
         ctx.strokeStyle = baseColor
         ctx.lineWidth = (dark ? 0.75 : 0.7) + hoverFactor * 0.85
-        ctx.globalAlpha = (dark ? 0.11 : 0.08) + hoverFactor * 0.45
+        ctx.globalAlpha = ((dark ? 0.12 : 0.085) + hoverFactor * 0.45) * edgeFade
         ctx.beginPath()
         for (let eIdx = 0; eIdx < constellation.edges.length; eIdx++) {
           const [a, b] = constellation.edges[eIdx]!
@@ -501,13 +531,13 @@ export const PremiumBackground: React.FC = () => {
         for (let sIdx = 0; sIdx < screenStars.length; sIdx++) {
           const st = screenStars[sIdx]!
           const twinkle = 0.78 + 0.22 * Math.sin(time * 2.8 + idx * 1.3 + sIdx * 2.1)
-          const radius = (1.35 + st.mag * 1.45) * (1 + hoverFactor * 0.22)
+          const radius = (1.35 + st.mag * 1.45) * (0.9 + depth * 0.12) * (1 + hoverFactor * 0.22)
 
           // Halo suave para las estrellas principales (Alfa/Beta) o al acercar el mouse
           if (st.mag >= 0.88 || hoverFactor > 0.15) {
             ctx.save()
             ctx.fillStyle = baseColor
-            ctx.globalAlpha = ((dark ? 0.18 : 0.12) + hoverFactor * 0.25) * twinkle
+            ctx.globalAlpha = ((dark ? 0.18 : 0.12) + hoverFactor * 0.25) * twinkle * edgeFade
             ctx.beginPath()
             ctx.arc(st.x, st.y, radius * 2.9, 0, Math.PI * 2)
             ctx.fill()
@@ -517,7 +547,7 @@ export const PremiumBackground: React.FC = () => {
           // Núcleo de la estrella
           ctx.save()
           ctx.fillStyle = st.mag >= 0.92 && dark ? '#f8fafc' : baseColor
-          ctx.globalAlpha = ((dark ? 0.48 : 0.38) + hoverFactor * 0.42) * twinkle
+          ctx.globalAlpha = ((dark ? 0.5 : 0.38) + hoverFactor * 0.42) * twinkle * edgeFade
           ctx.beginPath()
           ctx.arc(st.x, st.y, radius, 0, Math.PI * 2)
           ctx.fill()
@@ -525,7 +555,7 @@ export const PremiumBackground: React.FC = () => {
         }
 
         // 2C. Etiqueta astronómica discreta (Glifo + Nombre de la Casa del Zodíaco)
-        const labelAlpha = (dark ? 0.08 : 0.09) + hoverFactor * 0.55
+        const labelAlpha = ((dark ? 0.085 : 0.09) + hoverFactor * 0.55) * edgeFade
         ctx.save()
         ctx.font = '600 9px "JetBrains Mono", monospace'
         ctx.fillStyle = dark ? '#cbd5e1' : '#475569'

@@ -511,7 +511,7 @@ export default function GatewayScreen() {
               handlePrefetch('classic')
             }}
             disabled={navigatingTo !== null}
-            className="group relative flex min-h-[240px] cursor-pointer flex-col justify-between border-b border-white/[0.11] bg-transparent py-6 text-start transition-colors duration-300 hover:bg-white/[0.025] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-400 active:scale-[0.998] disabled:opacity-50 md:border-b-0 md:px-7"
+            className="fx-sheen-card group relative flex min-h-[240px] cursor-pointer flex-col justify-between border-b border-white/[0.11] bg-transparent py-6 text-start transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/[0.025] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-400 active:scale-[0.998] disabled:opacity-50 md:border-b-0 md:px-7"
           >
             <div>
               <div className="flex items-center justify-between gap-4 font-mono text-xs tabular-nums text-zinc-500">
@@ -559,7 +559,7 @@ export default function GatewayScreen() {
               handlePrefetch('v2')
             }}
             disabled={navigatingTo !== null}
-            className="group relative flex min-h-[240px] cursor-pointer flex-col justify-between bg-transparent py-6 text-start transition-colors duration-300 hover:bg-white/[0.025] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-400 active:scale-[0.998] disabled:opacity-50 md:px-7"
+            className="fx-sheen-card group relative flex min-h-[240px] cursor-pointer flex-col justify-between bg-transparent py-6 text-start transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/[0.025] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-400 active:scale-[0.998] disabled:opacity-50 md:px-7"
           >
             <div>
               <div className="flex items-center justify-between gap-4 font-mono text-xs tabular-nums text-zinc-500">

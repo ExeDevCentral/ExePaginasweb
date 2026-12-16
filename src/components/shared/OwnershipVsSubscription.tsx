@@ -40,7 +40,7 @@ import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import { trackEvent } from '@/core/analytics/trackEvent'
 
 const AUDIT_TITLE =
-  'Software Diseñado Alrededor de Tu Negocio: ¿Cuándo Conviene Alquilar y Cuándo Ser Dueño?'
+  'Arquitectura Inteligente para Tu Negocio: ¿Cómo Arrancar Liviano y Escalar Sin Reescribir?'
 
 type DecisionPhase = 'experimental' | 'escala'
 type BusinessScenarioId = 'experimental' | 'ecommerce' | 'servicios'
@@ -63,41 +63,43 @@ const SCENARIOS: readonly [BusinessScenario, ...BusinessScenario[]] = [
   {
     id: 'experimental',
     phase: 'experimental',
-    badge: 'FASE EXPERIMENTAL',
+    badge: 'ETAPA 01 · VALIDACIÓN Y MVP',
     shortLabel: 'Recién Empiezo',
-    subtitle: 'Sin ventas fijas aún',
+    subtitle: 'Validar ventas sin costo fijo',
     defaultMonthlyArs: 1_000_000,
     defaultFeePct: 3n,
-    aiVerdictTag: 'HONESTIDAD BRUTAL · RECOMENDACIÓN IA',
-    aiHeadline: 'Todavía NO inviertas en software a medida: alquilá algo básico para validar',
+    aiVerdictTag: 'CRITERIO FINANCIERO · INICIO LIVIANO ($0/MES)',
+    aiHeadline: 'Lanzá un MVP profesional con infraestructura en costo fijo $0/mes',
     aiExplanation:
-      'Si estás experimentando y aún no validaste ventas todos los meses, usar una plantilla económica por 3 a 6 meses es la decisión financiera correcta.',
+      'No tenés que elegir entre una plantilla lenta o pagar servidores caros en dólares antes de vender. Arrancás en nube gratuita real cobrando por transferencia, WhatsApp o Mercado Pago, y cuando crecen tus ventas escalás sobre el mismo sistema.',
   },
   {
     id: 'ecommerce',
     phase: 'escala',
-    badge: 'FASE ESCALA · VENTAS ACTIVAS',
+    badge: 'ETAPA 02 · VENTAS EN CRECIMIENTO',
     shortLabel: 'Vendo Productos',
-    subtitle: 'Me cobran por cada venta',
+    subtitle: 'Cobrar online sin peajes',
     defaultMonthlyArs: 5_000_000,
     defaultFeePct: 5n,
-    aiVerdictTag: 'ALERTA IA · FUGA DE GANANCIA DETECTADA',
-    aiHeadline: 'Alquiler + comisión por venta te está comiendo un sueldo entero al año',
+    aiVerdictTag: 'DIAGNÓSTICO · PROTEGÉ TU MARGEN',
+    aiHeadline:
+      'Alquiler + comisión por cada venta te quita capital que debería quedar en tu negocio',
     aiExplanation:
-      'Cuando tu tienda ya vende, el alquiler con comisión se lleva entre el 3% y el 10% de tu facturación para siempre. Con sistema propio pagás una vez y el 100% es tuyo.',
+      'Cuando tu tienda ya factura todos los meses, pagar un porcentaje fijo sobre cada ticket frena tu crecimiento. Con plataforma propia invertís una sola vez, cobrás directo y el 100% del margen queda en tu cuenta.',
   },
   {
     id: 'servicios',
     phase: 'escala',
-    badge: 'FASE ESCALA · SERVICIOS & B2B',
-    shortLabel: 'Servicios / B2B',
-    subtitle: 'Turnos, velocidad y prestigio',
+    badge: 'ETAPA 03 · ESCALA Y AUTONOMÍA',
+    shortLabel: 'Servicios / PyME',
+    subtitle: 'Turnos, panel propio y escala',
     defaultMonthlyArs: 8_000_000,
     defaultFeePct: 5n,
-    aiVerdictTag: 'DIAGNÓSTICO IA · ACTIVO DIGITAL PROPIO',
-    aiHeadline: 'Tu marca necesita un activo propio que nadie pueda suspender ni limitar',
+    aiVerdictTag: 'DIAGNÓSTICO · ACTIVO DIGITAL ESCALABLE',
+    aiHeadline:
+      'Tu operación merece un sistema propio que crezca con vos sin límites ni migraciones',
     aiExplanation:
-      'Las plataformas alquiladas te encasillan en plantillas lentas y retienen tu base de clientes. Con arquitectura propia tu web vuela y es 100% tuya de por vida.',
+      'Las plataformas cerradas te limitan en velocidad, diseño y acceso a tus clientes. Con arquitectura propia (nube Edge o Linux) operás con autonomía real hoy y sumás sucursales, QR o integraciones mañana sin empezar de cero.',
   },
 ] as const
 
@@ -120,61 +122,61 @@ const QUESTION_PILLARS: readonly [QuestionPillar, ...QuestionPillar[]] = [
     id: 'codigo',
     number: '01',
     tabLabel: 'Código',
-    question: '¿De quién es la web cuando terminás de pagarla?',
-    axisTitle: 'Propiedad del Código Fuente',
+    question: '¿El sistema queda realmente a mi nombre?',
+    axisTitle: 'Propiedad e Independencia Tecnológica',
     rentPain:
-      'En plataformas de alquiler nunca sos dueño de nada. Aunque pagues 5 años, si dejás de pagar te quedás sin sistema.',
+      'En plataformas cerradas pagás todos los meses sin construir patrimonio: si decidís cambiar o crecer fuera de sus límites, tenés que empezar de cero.',
     ownGain:
-      'Recibís la escritura digital completa (Repositorio GitHub a tu nombre). Lo pagás una vez y es tuyo para siempre.',
+      'Recibís tu repositorio Git limpio y portable (corre en nube Edge gratuita o en tu propio servidor Linux). Lo pagás una vez y te acompaña en cada etapa.',
     rentControlPct: 0,
     terminalCmd: '$ git clone https://github.com/tu-empresa/sistema-web.git',
     terminalRentOut: '✗ 402 Payment Required · Código cerrado cautivo en servidor ajeno',
-    terminalOwnOut: '✓ Repositorio transferido a tu nombre — 100% propiedad legal y técnica',
+    terminalOwnOut: '✓ Repositorio a tu nombre — portable a nube Edge o servidor Linux propio',
   },
   {
     id: 'comisiones',
     number: '02',
     tabLabel: 'Comisiones',
-    question: '¿Cuánto me descuentan cada vez que vendo algo?',
-    axisTitle: 'Comisiones de Venta y Pasarelas',
+    question: '¿Cuánto me queda limpio de cada venta?',
+    axisTitle: 'Cobros Directos Sin Intermediarios',
     rentPain:
-      'Pagás cuota mensual fija más un peaje del 3% al 10% por venta. Cuanto mejor te va, más plata te sacan.',
+      'Sumás abono mensual fijo más un 3% a 10% de comisión de plataforma sobre cada operación. A medida que vendés más, el costo se multiplica.',
     ownGain:
-      '0% de comisiones por venta para siempre. Tus cobros entran limpios directo a tu cuenta.',
+      '0% de comisión nuestra por venta. Cobrás por Mercado Pago, transferencia o WhatsApp y el dinero entra directo a tu cuenta.',
     rentControlPct: 10,
     terminalCmd: '$ audit-checkout --commission-fee',
     terminalRentOut: '✗ Descuento automático del 3% al 10% sobre cada ticket de venta',
-    terminalOwnOut: '✓ 0.0% comisión ExePaginasWeb · 100% del dinero directo a tu cuenta',
+    terminalOwnOut: '✓ 0.0% comisión ExePaginasWeb · 100% del margen directo a tu cuenta',
   },
   {
     id: 'datos',
     number: '03',
     tabLabel: 'Base de Datos',
-    question: '¿Mis clientes e historial quedan en mis manos?',
-    axisTitle: 'Base de Datos y Tus Clientes',
+    question: '¿Tengo control real de mis clientes e historial?',
+    axisTitle: 'Base de Datos Propia y Autogestión',
     rentPain:
-      'Tus clientes, pedidos y métricas están encerrados en el sistema de ellos. Mudarse implica perder historial.',
+      'Tus clientes, pedidos y métricas quedan encerrados en la plataforma. Exportar o migrar suele implicar perder historial y trazabilidad.',
     ownGain:
-      'Base de datos PostgreSQL propia y dedicada. Tus clientes, ventas y estadísticas están bajo tu llave exclusiva.',
+      'Base PostgreSQL propia (arranca en plan gratuito real y escala con vos) más panel autogestionable para editar precios, stock y contenidos sin depender de nadie.',
     rentControlPct: 15,
     terminalCmd: '$ pg_dump --schema=public --verify-ownership',
     terminalRentOut: '✗ Acceso denegado: Base de datos compartida bajo llave del proveedor',
-    terminalOwnOut: '✓ PostgreSQL dedicada (Supabase) con acceso total y backups tuyos',
+    terminalOwnOut: '✓ PostgreSQL propia (Supabase) con acceso total, roles y backups tuyos',
   },
   {
     id: 'continuidad',
     number: '04',
     tabLabel: 'Continuidad',
-    question: '¿Me pueden apagar la página de un día para el otro?',
-    axisTitle: 'Continuidad Operativa',
+    question: '¿Puedo escalar sin que me frenen ni reescribir nada?',
+    axisTitle: 'Crecimiento Progresivo Sin Cortes',
     rentPain:
-      'Si vence una tarjeta o suben la cuota en dólares, un robot suspende tu tienda en 24 hs y perdés tus ventas.',
+      'Si vence una tarjeta, sube el abono en dólares o necesitás una función fuera de plantilla, tu operación se frena o queda suspendida.',
     ownGain:
-      'Nadie tiene un botón para apagarte el negocio. Tu web sigue online 24/7 sin cuotas extorsivas.',
+      'Arrancás en costo fijo $0/mes en nube y, cuando llega el crecimiento, sumás capacidad, QR, sucursales o integraciones sobre la misma base.',
     rentControlPct: 20,
     terminalCmd: '$ curl -I https://tu-negocio.com/status',
     terminalRentOut: '✗ HTTP 402 Payment Required — Tienda suspendida automáticamente',
-    terminalOwnOut: '✓ HTTP 200 OK — Sistema 100% activo sin vencimientos ni bloqueos',
+    terminalOwnOut: '✓ HTTP 200 OK — Operación continua 24/7 sin bloqueos ni migraciones',
   },
 ] as const
 
@@ -288,10 +290,10 @@ export const OwnershipVsSubscription: React.FC = () => {
       aria-labelledby="honest-audit-heading"
       className="relative py-20 lg:py-28 px-4 sm:px-6 lg:px-8 overflow-hidden select-none"
     >
-      {/* Aura estática muy sutil detrás de la estación (opacity <= 0.12, sin blur animado) */}
+      {/* Aura ambiental con respiración ultra-lenta 14s (solo transform/opacity, sin blur animado) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-12 mx-auto h-[380px] max-w-4xl opacity-[0.09] dark:opacity-[0.12]"
+        className="fx-ambient-breathe pointer-events-none absolute inset-x-0 top-12 mx-auto h-[380px] max-w-4xl opacity-[0.09] dark:opacity-[0.12]"
         style={{
           background:
             'radial-gradient(ellipse 68% 55% at 50% 35%, rgba(16, 185, 129, 0.55), transparent 72%)',
@@ -781,7 +783,7 @@ export const OwnershipVsSubscription: React.FC = () => {
               {/* Dos métricas ejecutivas finales cara a cara */}
               <div className="grid grid-cols-2 gap-3">
                 <div
-                  className={`rounded-2xl p-4 border transition-colors ${
+                  className={`fx-subcard-float fx-sheen-card rounded-2xl p-4 border ${
                     stressCutActive
                       ? 'bg-rose-500/10 border-rose-500/50'
                       : 'bg-white dark:bg-white/[0.025] border-slate-200/85 dark:border-white/[0.07]'
@@ -800,7 +802,7 @@ export const OwnershipVsSubscription: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl p-4 bg-emerald-500/[0.06] dark:bg-emerald-500/[0.08] border border-emerald-600/30 dark:border-emerald-400/30">
+                <div className="fx-subcard-float fx-sheen-card rounded-2xl p-4 bg-emerald-500/[0.06] dark:bg-emerald-500/[0.08] border border-emerald-600/30 dark:border-emerald-400/30">
                   <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                     {t('ownership.own_3y')}
                   </div>
@@ -879,7 +881,7 @@ export const OwnershipVsSubscription: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Plataforma Alquilada */}
-                  <div className="rounded-2xl p-4 sm:p-5 bg-slate-50/90 dark:bg-white/[0.02] border border-slate-200/85 dark:border-white/[0.07] space-y-3">
+                  <div className="fx-subcard-float rounded-2xl p-4 sm:p-5 bg-slate-50/90 dark:bg-white/[0.02] border border-slate-200/85 dark:border-white/[0.07] space-y-3">
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="inline-flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
                         <X className="w-3.5 h-3.5 text-rose-500" />
@@ -905,7 +907,7 @@ export const OwnershipVsSubscription: React.FC = () => {
                   </div>
 
                   {/* Sistema Propio ExePaginasWeb */}
-                  <div className="rounded-2xl p-4 sm:p-5 bg-emerald-500/[0.04] dark:bg-emerald-500/[0.05] border border-emerald-600/25 dark:border-emerald-400/25 space-y-3">
+                  <div className="fx-subcard-float fx-sheen-card rounded-2xl p-4 sm:p-5 bg-emerald-500/[0.04] dark:bg-emerald-500/[0.05] border border-emerald-600/25 dark:border-emerald-400/25 space-y-3">
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="inline-flex items-center gap-1.5 font-medium text-slate-900 dark:text-white">
                         <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -954,7 +956,7 @@ export const OwnershipVsSubscription: React.FC = () => {
         <div
           data-notarial-seal="true"
           data-deliverable="Transferencia de Repositorio GitHub"
-          className="rounded-2xl bg-white/90 dark:bg-[#080c15]/90 border border-slate-200/85 dark:border-white/[0.08] fx-inner-highlight px-6 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
+          className="fx-sheen-card fx-inner-highlight rounded-2xl bg-white/90 dark:bg-[#080c15]/90 border border-slate-200/85 dark:border-white/[0.08] px-6 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
         >
           <div className="flex items-start sm:items-center gap-4">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0">

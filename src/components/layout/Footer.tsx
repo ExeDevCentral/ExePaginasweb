@@ -2,14 +2,21 @@
  * © 2025 Exequiel Echevarría — ExePaginasWeb
  * Todos los derechos reservados.
  * Prohibida su reproducción total o parcial sin autorización.
+ *
+ * Footer V1 — Studio Minimalist (Aerospace / xSpace precision):
+ * - Ultra-compacto, silencioso y geométrico
+ * - Horizonte láser 1px (.fx-footer-horizon), dot-grid sutil, enlaces mono con .fx-underline-glide
+ * - Placa central EXEPAGINASWEB.COM con efecto Matrix scramble al pasar el cursor
  */
 'use client'
 
 import { useTranslation } from 'react-i18next'
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 
 import Logo from './Logo'
 import LanguageSwitcher from './LanguageSwitcher'
+import { MatrixScramble } from '@/components/Effects/MatrixText'
 import { getWhatsAppUrl, DISPLAY_WHATSAPP_NUMBER } from '@/core/utils/whatsappUtils'
 
 interface SocialIconProps {
@@ -17,7 +24,7 @@ interface SocialIconProps {
   size?: number
 }
 
-const GithubIcon = ({ className = 'w-4 h-4', size = 16 }: SocialIconProps) => (
+const GithubIcon = ({ className = 'w-3.5 h-3.5', size = 13 }: SocialIconProps) => (
   <svg
     role="img"
     viewBox="0 0 24 24"
@@ -36,7 +43,7 @@ const GithubIcon = ({ className = 'w-4 h-4', size = 16 }: SocialIconProps) => (
   </svg>
 )
 
-const LinkedinIcon = ({ className = 'w-4 h-4', size = 16 }: SocialIconProps) => (
+const LinkedinIcon = ({ className = 'w-3.5 h-3.5', size = 13 }: SocialIconProps) => (
   <svg
     role="img"
     viewBox="0 0 24 24"
@@ -56,7 +63,7 @@ const LinkedinIcon = ({ className = 'w-4 h-4', size = 16 }: SocialIconProps) => 
   </svg>
 )
 
-const InstagramIcon = ({ className = 'w-4 h-4', size = 16 }: SocialIconProps) => (
+const InstagramIcon = ({ className = 'w-3.5 h-3.5', size = 13 }: SocialIconProps) => (
   <svg
     role="img"
     viewBox="0 0 24 24"
@@ -83,232 +90,167 @@ const Footer = () => {
     return !res || res === key || res.startsWith('footer.') ? fallback : res
   }
 
+  const navLinks = [
+    { href: '/portafolio', label: safeT('footer.nav_portafolio', 'Portafolio') },
+    { href: '/cotizador', label: safeT('footer.nav_cotizador', 'Cotizador') },
+    { href: '/linux', label: safeT('footer.nav_linux', 'Linux POS') },
+    { href: '/dashboard', label: safeT('footer.nav_dashboard', 'Panel') },
+  ]
+
   return (
-    <footer className="relative z-10 mt-14 border-t border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-[#070b14]/92 backdrop-blur-md fx-inner-highlight">
-      <div className="mx-auto max-w-6xl px-6 pt-11 pb-10 sm:px-8 sm:pt-12 sm:pb-11">
-        {/* Grilla balanceada 4 + 3 + 2 + 3: cero quiebres de 2 líneas y proporciones compactas */}
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* Columna 1: Marca, Autoría Directa y Redes (4 cols) */}
-          <div className="space-y-4 lg:col-span-4 lg:pr-4">
+    <footer className="fx-footer-horizon relative z-10 mt-10 border-t border-slate-200/80 dark:border-white/[0.08] bg-white/95 dark:bg-[#03050a]/96 backdrop-blur-xl overflow-clip">
+      {/* Textura dot-grid ultra-sutil */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 fx-dot-grid text-slate-400/15 dark:text-white/[0.04]"
+      />
+
+      {/* Aura ambiental discreta en el horizonte */}
+      <div
+        aria-hidden="true"
+        className="fx-ambient-breathe pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 h-40 w-[min(640px,88vw)] rounded-full opacity-[0.07] dark:opacity-[0.11]"
+        style={{
+          background:
+            'radial-gradient(ellipse 65% 55% at 50% 60%, rgba(16, 185, 129, 0.55), transparent 72%)',
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-6 pt-6 pb-5 sm:px-8 sm:pt-7 sm:pb-6">
+        {/* ============================================================
+            1. FILA DE ESTUDIO COMPACTA (1 SOLA LÍNEA EN DESKTOP)
+           ============================================================ */}
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          {/* Izquierda: Firma mínima de estudio */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 rounded-md"
+              className="inline-flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-md"
             >
               <span className="sr-only">ExePaginasWeb, inicio</span>
-              <Logo size={34} className="shrink-0" />
+              <Logo size={24} className="shrink-0" />
               <span
                 aria-hidden="true"
-                className="font-display text-base font-semibold tracking-tight text-slate-950 dark:text-white"
+                className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-slate-950 dark:text-white"
               >
-                ExePaginas
-                <span className="font-normal text-slate-500 dark:text-slate-400">Web</span>
+                ExePaginasWeb
               </span>
             </Link>
+            <span aria-hidden="true" className="hidden sm:inline text-slate-300 dark:text-white/15">
+              /
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+              PyMEs · Nube $0/mes · Rosario, AR
+            </span>
+          </div>
 
-            <p className="max-w-[34ch] text-[13px] leading-relaxed text-slate-600 dark:text-slate-400">
-              {t('footer.descripcion') ||
-                'Arquitectura web, sistemas a medida y software con 100% código propio para empresas que buscan control total y cero dependencias.'}
-            </p>
+          {/* Derecha: 5 accesos en mono uppercase + WhatsApp pill + redes */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+            <nav
+              aria-label="Navegación de pie de página"
+              className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em]"
+            >
+              {navLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="fx-underline-glide text-slate-600 dark:text-slate-400 transition-colors duration-300 hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                href="/classic#contact"
+                className="fx-underline-glide text-slate-600 dark:text-slate-400 transition-colors duration-300 hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
+              >
+                {safeT('nav.contacto', 'Contacto')}
+              </Link>
+            </nav>
 
-            <p className="text-[11px] font-mono text-slate-500 dark:text-slate-500">
-              Exequiel Echevarría · Architect · Rosario, AR
-            </p>
+            <div className="flex items-center gap-1.5">
+              <a
+                href={getWhatsAppUrl('¡Hola Exequiel! Quiero consultar por un proyecto web.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fx-subcard-float fx-sheen-card inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/[0.07] px-2.5 py-1 font-mono text-[10.5px] font-medium text-emerald-700 dark:text-emerald-300 hover:border-emerald-400/70"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span>{DISPLAY_WHATSAPP_NUMBER}</span>
+                <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+              </a>
 
-            <div className="flex items-center gap-2 pt-0.5">
               <a
                 href="https://github.com/ExeDevCentral"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200/85 dark:border-white/[0.08] text-slate-500 dark:text-slate-400 transition-colors hover:border-slate-400 dark:hover:border-white/25 hover:text-slate-900 dark:hover:text-white"
+                className="fx-subcard-float inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200/90 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.02] text-slate-500 dark:text-slate-400 hover:border-white/30 hover:text-slate-950 dark:hover:text-white"
                 aria-label="GitHub"
                 title="GitHub ExeDevCentral"
               >
-                <GithubIcon size={14} />
+                <GithubIcon size={13} />
               </a>
               <a
                 href="https://www.linkedin.com/in/exequiel-echevarria/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200/85 dark:border-white/[0.08] text-slate-500 dark:text-slate-400 transition-colors hover:border-slate-400 dark:hover:border-white/25 hover:text-slate-900 dark:hover:text-white"
+                className="fx-subcard-float inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200/90 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.02] text-slate-500 dark:text-slate-400 hover:border-white/30 hover:text-slate-950 dark:hover:text-white"
                 aria-label="LinkedIn"
                 title="LinkedIn Exequiel Echevarría"
               >
-                <LinkedinIcon size={14} />
+                <LinkedinIcon size={13} />
               </a>
               <a
                 href="https://www.instagram.com/exequiel.echevarria/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200/85 dark:border-white/[0.08] text-slate-500 dark:text-slate-400 transition-colors hover:border-slate-400 dark:hover:border-white/25 hover:text-slate-900 dark:hover:text-white"
+                className="fx-subcard-float inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200/90 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.02] text-slate-500 dark:text-slate-400 hover:border-white/30 hover:text-slate-950 dark:hover:text-white"
                 aria-label="Instagram"
                 title="Instagram @exequiel.echevarria"
               >
-                <InstagramIcon size={14} />
+                <InstagramIcon size={13} />
               </a>
             </div>
           </div>
+        </div>
 
-          {/* Columna 2: Soluciones (3 cols para que cada ítem viva limpio en 1 sola línea) */}
-          <div className="lg:col-span-3">
-            <h3 className="mb-3 text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-slate-900 dark:text-slate-200">
-              {t('footer.soluciones_saas') || 'Soluciones'}
-            </h3>
-            <ul className="space-y-2 text-[13px]">
-              <li>
-                <Link
-                  href="/soluciones"
-                  className="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
-                >
-                  {t('footer.nav_sistemas') || 'Sistemas a Medida'}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/tienda"
-                  className="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
-                >
-                  {t('footer.nav_tienda') || 'Tienda & E-Commerce'}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/soluciones#peluqueria"
-                  className="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
-                >
-                  {t('footer.nav_turnos') || 'Turnos & Reservas'}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/soluciones#canchas"
-                  className="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
-                >
-                  {t('footer.nav_canchas') || 'Canchas & Clubes'}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/linux"
-                  className="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
-                >
-                  {t('footer.nav_linux') || 'Linux POS & Nodos'}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Columna 3: Plataforma (2 cols) */}
-          <div className="lg:col-span-2">
-            <h3 className="mb-3 text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-slate-900 dark:text-slate-200">
-              {t('footer.plataforma') || 'Plataforma'}
-            </h3>
-            <ul className="space-y-2 text-[13px]">
-              <li>
-                <Link
-                  href="/dashboard"
-                  className="font-medium text-slate-900 dark:text-slate-100 transition-colors hover:text-emerald-700 dark:hover:text-emerald-400 whitespace-nowrap"
-                >
-                  {safeT('footer.nav_dashboard', 'Panel de Clientes')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/cotizador"
-                  className="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
-                >
-                  {t('footer.nav_cotizador') || 'Cotizador'}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/demos"
-                  className="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
-                >
-                  {t('footer.nav_demo') || 'Demos'}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/portafolio"
-                  className="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
-                >
-                  {t('footer.nav_portafolio') || 'Portafolio'}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/precios"
-                  className="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
-                >
-                  {t('footer.nav_precios') || 'Precios & Planes'}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Columna 4: Contacto Directo (3 cols) */}
-          <div className="lg:col-span-3">
-            <h3 className="mb-3 text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-slate-900 dark:text-slate-200">
-              {t('footer.canales_legal') || 'Contacto'}
-            </h3>
-            <ul className="space-y-2 text-[13px]">
-              <li>
-                <a
-                  href="mailto:Exemetal@hotmail.com?subject=Contacto%20ExePaginasWeb"
-                  className="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white"
-                >
-                  Contacto@exepaginasweb.com
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:Exemetal@hotmail.com?subject=Ventas%20y%20Cotizaciones%20ExePaginasWeb"
-                  className="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white"
-                >
-                  Ventas@exepaginasweb.com
-                </a>
-              </li>
-              <li>
-                <a
-                  href={getWhatsAppUrl('¡Hola! Me gustaría cotizar un sistema a medida.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
-                >
-                  WhatsApp {DISPLAY_WHATSAPP_NUMBER}
-                </a>
-              </li>
-              <li>
-                <Link
-                  href="/classic#contact"
-                  className="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
-                >
-                  {t('footer.nav_auditoria') || 'Auditoría Técnica'}
-                </Link>
-              </li>
-            </ul>
+        {/* ============================================================
+            2. PLACA CENTRAL ESTILO ESTUDIO: EXEPAGINASWEB.COM (MATRIX HOVER)
+           ============================================================ */}
+        <div className="my-4 sm:my-5 py-3.5 sm:py-4 border-y border-slate-200/75 dark:border-white/[0.06] flex items-center justify-center">
+          <div
+            aria-label="Exepaginasweb.com"
+            className="group inline-flex items-center justify-center px-2 py-0.5"
+          >
+            <MatrixScramble
+              text="EXEPAGINASWEB.COM"
+              palette="matrix"
+              glow="strong"
+              cascade
+              cascadeMs={40}
+              className="text-[clamp(1.15rem,3.4vw,2.55rem)] font-semibold tracking-[0.22em] leading-none text-slate-900/22 dark:text-white/18 group-hover:text-emerald-600/85 dark:group-hover:text-emerald-300/90 transition-colors duration-500"
+            />
           </div>
         </div>
 
-        {/* Barra Legal Compacta: reserva lateral derecha para despejar el FAB flotante sin estirar la altura */}
-        <div className="mt-9 flex flex-col items-start justify-between gap-3 border-t border-slate-200/75 dark:border-white/[0.07] pt-5 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:items-center md:pr-60 xl:pr-44">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-            <p className="select-none">
-              © 2025 Exequiel Echevarría —{' '}
-              <span className="font-medium text-slate-800 dark:text-slate-200">ExePaginasWeb</span>
+        {/* ============================================================
+            3. BARRA LEGAL TELEMÉTRICA COMPACTA
+           ============================================================ */}
+        <div className="flex flex-col items-start justify-between gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-500 sm:flex-row sm:items-center md:pl-32 md:pr-56 xl:pl-16 xl:pr-44">
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+            <p className="select-none text-slate-600 dark:text-slate-400">
+              © 2025 Exequiel Echevarría
             </p>
             <span aria-hidden="true" className="hidden sm:inline text-slate-300 dark:text-white/15">
               ·
             </span>
             <Link
               href="/terminos"
-              className="transition-colors hover:text-slate-900 dark:hover:text-white"
+              className="fx-underline-glide transition-colors hover:text-slate-950 dark:hover:text-white"
             >
               {safeT('footer.terminos', 'Términos')}
             </Link>
             <Link
               href="/privacidad"
-              className="transition-colors hover:text-slate-900 dark:hover:text-white"
+              className="fx-underline-glide transition-colors hover:text-slate-950 dark:hover:text-white"
             >
               {safeT('footer.privacidad', 'Privacidad')}
             </Link>
@@ -316,14 +258,12 @@ const Footer = () => {
 
           <div className="flex items-center gap-3">
             <a
-              href="https://github.com/ExeDevCentral"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-[11px] text-slate-500 dark:text-slate-400 transition-colors hover:text-slate-900 dark:hover:text-white"
+              href="mailto:Exemetal@hotmail.com?subject=Contacto%20ExePaginasWeb"
+              className="fx-underline-glide normal-case tracking-normal text-[11px] text-slate-500 dark:text-slate-400 transition-colors hover:text-slate-950 dark:hover:text-white"
             >
-              ExeDevCentral
+              Contacto@exepaginasweb.com
             </a>
-            <div className="flex items-center rounded-md border border-slate-200/80 dark:border-white/[0.08] px-1.5 py-0.5">
+            <div className="flex items-center rounded border border-slate-200/80 dark:border-white/[0.08] px-1.5 py-0.5 normal-case tracking-normal">
               <LanguageSwitcher direction="up" />
             </div>
           </div>

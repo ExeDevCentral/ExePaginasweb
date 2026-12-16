@@ -121,7 +121,7 @@ const PricingCard = ({
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`group relative rounded-2xl bg-card border overflow-hidden transition-all duration-300 hover:-translate-y-1.5 p-5 sm:p-8 md:p-10 flex flex-col ${
+      className={`fx-card-lift fx-sheen-card group relative rounded-2xl bg-card border overflow-hidden p-5 sm:p-8 md:p-10 flex flex-col ${
         plan.popular
           ? 'border-accent-magenta/60 dark:border-emerald-400/60 shadow-xl shadow-accent-magenta/10 dark:shadow-[0_0_35px_rgba(16,185,129,0.18)] hover:shadow-accent-magenta/20 dark:hover:border-emerald-300'
           : 'border-border dark:border-emerald-500/35 dark:shadow-[0_0_20px_rgba(16,185,129,0.08)] hover:border-border dark:hover:border-emerald-400/60 dark:hover:shadow-[0_0_30px_rgba(16,185,129,0.18)]'
@@ -161,7 +161,7 @@ const PricingCard = ({
           {ti(t, `pricing.${plan.tKey}_desc`)}
         </p>
 
-        <div className="mb-6 sm:mb-8 p-4 sm:p-6 rounded-2xl bg-muted/60 dark:bg-emerald-950/20 border border-border dark:border-emerald-500/30">
+        <div className="fx-subcard-float mb-6 sm:mb-8 p-4 sm:p-6 rounded-2xl bg-muted/60 dark:bg-emerald-950/20 border border-border dark:border-emerald-500/30">
           <div className="mb-3 sm:mb-4 pb-3 sm:pb-4 border-b border-border dark:border-emerald-500/20">
             <div className="flex items-center justify-between gap-2 mb-1">
               <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">

@@ -192,7 +192,7 @@ export default function HowWeWorkSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.4, delay: idx * 0.1 }}
-              className={`group relative rounded-2xl p-6 sm:p-7 bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border ${item.border} shadow-[0_12px_32px_-10px_rgba(0,0,0,0.06),0_4px_16px_rgba(0,0,0,0.02)] ${item.hoverShadow} transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden`}
+              className={`fx-card-lift fx-sheen-card group relative rounded-2xl p-6 sm:p-7 bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border ${item.border} shadow-[0_12px_32px_-10px_rgba(0,0,0,0.06),0_4px_16px_rgba(0,0,0,0.02)] ${item.hoverShadow} flex flex-col justify-between overflow-hidden`}
             >
               {/* Haz láser perimetral superior (efecto visual holográfico continuo) */}
               <div
@@ -334,7 +334,7 @@ export default function HowWeWorkSection() {
       {/* MÓDULOS DE ACCESO RÁPIDO */}
       <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Opción 1: Auditoría en video */}
-        <div className="group relative p-5.5 rounded-2xl bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 hover:border-emerald-500/50 shadow-lg shadow-slate-900/5 hover:shadow-[0_16px_36px_-10px_rgba(16,185,129,0.18)] transition-all duration-300 flex items-center justify-between gap-4 overflow-hidden">
+        <div className="fx-subcard-float fx-sheen-card group relative p-5.5 rounded-2xl bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 hover:border-emerald-500/50 shadow-lg shadow-slate-900/5 hover:shadow-[0_16px_36px_-10px_rgba(16,185,129,0.18)] flex items-center justify-between gap-4 overflow-hidden">
           <div className="pointer-events-none absolute top-0 inset-x-0 h-0.5 bg-linear-to-r from-transparent via-emerald-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">
@@ -364,7 +364,7 @@ export default function HowWeWorkSection() {
         </div>
 
         {/* Opción 2: Cotizador en 30 segundos */}
-        <div className="group relative p-5.5 rounded-2xl bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 hover:border-cyan-500/50 shadow-lg shadow-slate-900/5 hover:shadow-[0_16px_36px_-10px_rgba(6,182,212,0.18)] transition-all duration-300 flex items-center justify-between gap-4 overflow-hidden">
+        <div className="fx-subcard-float fx-sheen-card group relative p-5.5 rounded-2xl bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 hover:border-cyan-500/50 shadow-lg shadow-slate-900/5 hover:shadow-[0_16px_36px_-10px_rgba(6,182,212,0.18)] flex items-center justify-between gap-4 overflow-hidden">
           <div className="pointer-events-none absolute top-0 inset-x-0 h-0.5 bg-linear-to-r from-transparent via-cyan-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-500/30 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">

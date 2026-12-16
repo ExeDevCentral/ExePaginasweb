@@ -32,46 +32,46 @@ const ROTATING_WORDS = ['escalar', 'vender 24/7', 'automatizar', 'innovar']
 
 const TICKER_BASE = [
   {
-    value: '0%',
+    value: '$0/mes',
     labelKey: 'hero.ticker.0.label',
-    label: 'comisiones por ventas',
+    label: 'costo fijo inicial en nube',
     tagKey: 'hero.ticker.0.tag',
-    tag: 'GANANCIA 100% TUYA',
+    tag: 'ARRANCÁS LIVIANO',
   },
   {
     value: '< 1s',
     labelKey: 'hero.ticker.1.label',
     label: 'velocidad de carga móvil',
     tagKey: 'hero.ticker.1.tag',
-    tag: 'CERO CLIENTES PERDIDOS',
+    tag: 'EXPERIENCIA FLUIDA',
   },
   {
-    value: '24/7',
+    value: '0%',
     labelKey: 'hero.ticker.2.label',
-    label: 'turnos y cobros automáticos',
+    label: 'comisión nuestra por venta',
     tagKey: 'hero.ticker.2.tag',
-    tag: 'SEÑAS DIRECTAS A TU BANCO',
+    tag: 'MP · CBU · WHATSAPP',
   },
   {
     value: '100%',
     labelKey: 'hero.ticker.3.label',
-    label: 'código propio sin plantillas',
+    label: 'código propio y portable',
     tagKey: 'hero.ticker.3.tag',
-    tag: 'DISEÑO EXCLUSIVO',
+    tag: 'ESCALA SIN REESCRIBIR',
   },
   {
-    value: '+85%',
+    value: '24/7',
     labelKey: 'hero.ticker.4.label',
-    label: 'más consultas calificadas',
+    label: 'panel autogestionable',
     tagKey: 'hero.ticker.4.tag',
-    tag: 'CIERRES POR WHATSAPP',
+    tag: 'AUTONOMÍA REAL',
   },
   {
     value: '7 a 15',
     labelKey: 'hero.ticker.5.label',
-    label: 'días puesta en marcha',
+    label: 'días de puesta en marcha',
     tagKey: 'hero.ticker.5.tag',
-    tag: 'ENTREGA LLAVE EN MANO',
+    tag: 'ACOMPAÑAMIENTO DIRECTO',
   },
 ]
 
@@ -225,7 +225,7 @@ export const OptimusScaleHero: React.FC = () => {
 
         {/* MÉTRICAS DE PIE DE HERO (Banda de especificación limpia) */}
         <div className="relative z-10 mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12 mt-10 sm:mt-14">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-white/[0.02] backdrop-blur-md px-5 py-4 md:px-6 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.06)]">
+          <div className="fx-sheen-card fx-inner-highlight grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/65 dark:bg-white/[0.02] backdrop-blur-md px-5 py-4 md:px-6 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.06)]">
             <div className="flex items-center gap-3 md:px-6 first:md:pl-0">
               <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0">
                 <CyberMetricLightning
@@ -235,10 +235,10 @@ export const OptimusScaleHero: React.FC = () => {
               </div>
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span className="text-sm font-semibold text-foreground">
-                  {safeT('hero.metric_velocidad', '0.38s Carga')}
+                  {safeT('hero.metric_velocidad', 'Inicio $0/mes en nube')}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  {safeT('hero.metric_velocidad_sub', '100% Core Web Vitals')}
+                  {safeT('hero.metric_velocidad_sub', 'Profesional sin abonos fijos')}
                 </span>
               </div>
             </div>
@@ -251,10 +251,10 @@ export const OptimusScaleHero: React.FC = () => {
               </div>
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span className="text-sm font-semibold text-foreground">
-                  {safeT('hero.metric_tuyo', '100% Tuyo')}
+                  {safeT('hero.metric_tuyo', 'Escala sin reescribir')}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  {safeT('hero.metric_tuyo_sub', 'Cero ataduras o cuotas')}
+                  {safeT('hero.metric_tuyo_sub', 'La misma base crece con vos')}
                 </span>
               </div>
             </div>
@@ -267,10 +267,10 @@ export const OptimusScaleHero: React.FC = () => {
               </div>
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span className="text-sm font-semibold text-foreground">
-                  {safeT('hero.metric_autonomo', 'Autónomo 24/7')}
+                  {safeT('hero.metric_autonomo', 'Autonomía real')}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  {safeT('hero.metric_autonomo_sub', 'Gestión Cloud & Pagos')}
+                  {safeT('hero.metric_autonomo_sub', 'Panel propio · Código 100% tuyo')}
                 </span>
               </div>
             </div>

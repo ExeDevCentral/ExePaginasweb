@@ -53,7 +53,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
     activeCategory === 'all'
       ? INITIAL_PROJECTS
       : INITIAL_PROJECTS.filter((p) => p.category === activeCategory)
-  const FEATURED_IDS = ['restoai', 'sportmanager', 'celstore']
+  const FEATURED_IDS = ['cuarteto-arquus', 'restoai', 'celstore']
   const visibleProjects = featuredOnly
     ? FEATURED_IDS.map((id) => INITIAL_PROJECTS.find((p) => p.id === id)).filter(
         (p): p is Project => Boolean(p)
@@ -195,7 +195,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                   <div key={project.id} className="h-full flex flex-col">
                     {/* Tarjeta limpia estilo Astryx Editorial */}
                     <div
-                      className={`relative h-full flex flex-col justify-between bg-white/95 dark:bg-[#090e1a]/95 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.08] rounded-2xl shadow-[0_10px_30px_-12px_rgba(15,23,42,0.08)] ${projectHoverShadow} hover:-translate-y-1 transition-all duration-300 overflow-hidden group`}
+                      className={`fx-card-lift fx-sheen-card relative h-full flex flex-col justify-between bg-white/95 dark:bg-[#090e1a]/95 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.08] rounded-2xl shadow-[0_10px_30px_-12px_rgba(15,23,42,0.08)] ${projectHoverShadow} overflow-hidden group`}
                     >
                       {/* Haz láser perimetral superior de 1px */}
                       <div

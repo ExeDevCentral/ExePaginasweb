@@ -24,6 +24,18 @@
   --fx-inner-hl: rgba(255, 255, 255, 0.7);
   --fx-spotlight-inner: oklch(0.69 0.16 162 / 0.09);
   --fx-spotlight-border: oklch(0.69 0.16 162 / 0.42);
+  --fx-sheen-gradient: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(16, 185, 129, 0.065) 46%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(16, 185, 129, 0.04) 54%,
+    transparent 80%
+  );
+  --fx-lift-shadow:
+    0 18px 40px -22px rgba(15, 23, 42, 0.16),
+    0 6px 16px -10px rgba(16, 185, 129, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .dark,
@@ -33,6 +45,18 @@
   --fx-inner-hl: rgba(255, 255, 255, 0.06);
   --fx-spotlight-inner: oklch(0.75 0.14 162 / 0.11);
   --fx-spotlight-border: oklch(0.75 0.14 162 / 0.48);
+  --fx-sheen-gradient: linear-gradient(
+    115deg,
+    transparent 22%,
+    rgba(255, 255, 255, 0.045) 47%,
+    rgba(52, 211, 153, 0.09) 50%,
+    rgba(255, 255, 255, 0.03) 53%,
+    transparent 78%
+  );
+  --fx-lift-shadow:
+    0 24px 48px -24px rgba(0, 0, 0, 0.72),
+    0 8px 22px -12px rgba(16, 185, 129, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 @media (max-width: 767px) {
@@ -315,6 +339,142 @@ h2 {
   animation-delay: var(--fx-laser-delay, 0s);
 }
 
+/* ============================================================================
+   6. MICRO-ELEVACIÓN LENTA, SHEEN ESPECULAR Y RESPIRACIÓN AMBIENTAL
+   Precisión minimalista (Linear / Vercel / Rauno): lentos, suaves y 100% GPU
+   ============================================================================ */
+
+/* Card Lift: elevación aterciopelada + hairline inner highlight en 420ms */
+.fx-card-lift {
+  transition:
+    transform 420ms var(--fx-ease-out),
+    box-shadow 480ms var(--fx-ease-out),
+    border-color 360ms var(--fx-ease-out),
+    background-color 360ms var(--fx-ease-out);
+  will-change: transform;
+}
+
+.fx-card-lift:hover {
+  transform: translate3d(0, -2.5px, 0);
+  box-shadow: var(--fx-lift-shadow);
+}
+
+/* Sub-card Float: micro-respuesta táctil para tarjetas internas y módulos */
+.fx-subcard-float {
+  transition:
+    transform 360ms var(--fx-ease-out),
+    border-color 320ms var(--fx-ease-out),
+    background-color 320ms var(--fx-ease-out),
+    box-shadow 380ms var(--fx-ease-out);
+}
+
+.fx-subcard-float:hover {
+  transform: translate3d(0, -1.5px, 0);
+}
+
+/* Specular Sheen Card: barrido de luz diagonal ultra-sutil (1.05s) al pasar el cursor */
+.fx-sheen-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-sheen-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--fx-sheen-gradient);
+  transform: translate3d(-115%, 0, 0);
+  transition: transform 1.05s var(--fx-ease-out);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fx-sheen-card:hover::after {
+  transform: translate3d(115%, 0, 0);
+}
+
+/* Ambient Breathe: respiración orgánica ultra-lenta (14s) SOLO transform (respeta la opacidad propia de cada aura) */
+@keyframes fxAmbientBreathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.045);
+  }
+}
+
+.fx-ambient-breathe {
+  animation: fxAmbientBreathe 14s var(--fx-ease-in-out) infinite;
+  will-change: transform;
+}
+
+/* Precision Underline Glide: línea de 1px que se desliza limpia al hover */
+.fx-underline-glide {
+  position: relative;
+}
+
+.fx-underline-glide::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--fx-ease-out);
+  opacity: 0.6;
+}
+
+.fx-underline-glide:hover::after {
+  transform: scaleX(1);
+}
+
+/* Footer Horizon Beam: haz de luz horizontal lento (10s) recorriendo el borde superior 1px */
+@keyframes fxHorizonGlide {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(200%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.fx-footer-horizon {
+  position: relative;
+  overflow: clip;
+}
+
+.fx-footer-horizon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16, 185, 129, 0.75) 50%,
+    rgba(34, 211, 238, 0.55) 75%,
+    transparent 100%
+  );
+  animation: fxHorizonGlide 10s var(--fx-ease-in-out) infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fx-border-beam,
   .fx-blur-word,
@@ -322,14 +482,23 @@ h2 {
   .fx-laser-loop-rev,
   .fx-seam-flow-x,
   .fx-seam-flow-x-rev,
-  .fx-seam-flow-y {
+  .fx-seam-flow-y,
+  .fx-ambient-breathe,
+  .fx-footer-horizon::before {
     animation: none !important;
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
   }
 
-  .fx-spotlight:hover {
+  .fx-spotlight:hover,
+  .fx-card-lift:hover,
+  .fx-subcard-float:hover {
     transform: none;
+  }
+
+  .fx-sheen-card::after,
+  .fx-underline-glide::after {
+    transition: none !important;
   }
 }

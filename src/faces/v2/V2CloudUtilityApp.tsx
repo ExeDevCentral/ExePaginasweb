@@ -714,7 +714,7 @@ export default function V2CloudUtilityApp() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => focusMatrixColumn(plan.id, true)}
-                    className={`v2-hover-lift group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-4 text-start transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                    className={`v2-hover-lift fx-sheen-card fx-card-lift group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-4 text-start focus-visible:outline-2 focus-visible:outline-offset-2 ${
                       isLinux
                         ? isSelected
                           ? '-translate-y-1.5 border-[#f59e0b] bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#1e1b4b] text-white shadow-[0_14px_30px_-8px_rgba(245,158,11,0.45)] ring-2 ring-[#f59e0b] focus-visible:outline-[#f59e0b]'

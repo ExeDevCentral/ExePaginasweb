@@ -27,10 +27,10 @@ export const ConvergentTypewriterSubtitle: React.FC<ConvergentTypewriterSubtitle
 
   const PART_1 =
     t('hero.sub_part_1') ||
-    'Construimos software a medida, plataformas cloud y sistemas web para empresas que no pueden permitirse fallar. Seguridad máxima, privacidad blindada y código 100% tuyo: '
-  const PHRASE_1 = t('hero.sub_phrase_1') || 'control total'
+    'Diseñamos sistemas web, tiendas, turnos y paneles pensados para la realidad de tu PyME o emprendimiento. Arrancás profesional con infraestructura en costo fijo $0/mes y crecés sobre la misma base: '
+  const PHRASE_1 = t('hero.sub_phrase_1') || 'sin reescribir nada'
   const PART_2 = t('hero.sub_part_2') || ', '
-  const PHRASE_2 = t('hero.sub_phrase_2') || 'cero dependencias'
+  const PHRASE_2 = t('hero.sub_phrase_2') || 'con autonomía real'
   const PART_3 = t('hero.sub_part_3') || '.'
 
   const fullText = `${PART_1}${PHRASE_1}${PART_2}${PHRASE_2}${PART_3}`

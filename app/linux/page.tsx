@@ -5,11 +5,15 @@
  */
 import type { Metadata } from 'next'
 import LinuxPage from '@/components/linux/LinuxPage'
+import { buildSocialMetadata } from '@/shared/seo/socialMetadata'
 
-export const metadata: Metadata = {
-  title: 'Servicios Linux Empresariales | Terminales POS, Migración de PCs y Servidores Locales',
+export const metadata: Metadata = buildSocialMetadata({
+  title: 'Servicios Linux Empresariales | Terminales POS y Servidores Locales',
+  socialTitle: 'Servicios Linux Empresariales | Terminales POS y Servidores Locales',
   description:
-    'Aprovisionamiento de terminales Linux POS en modo quiosco (arranque en 4.5s), rescate de flotas de PCs lentas con $0 en licencias y nodos servidores locales PostgreSQL Offline-First.',
+    'Terminales Linux POS en modo quiosco (arranque en 4.5s), rescate de flotas de PCs con $0 en licencias y servidores locales PostgreSQL Offline-First.',
+  canonical: '/linux',
+  imageAlt: 'Exe Páginas Web — Servicios Linux Empresariales y Terminales POS',
   keywords: [
     'servicios linux empresariales',
     'terminales linux pos',
@@ -21,32 +25,7 @@ export const metadata: Metadata = {
     'migracion linux empresas argentina',
     'exepaginasweb linux',
   ],
-  alternates: { canonical: '/linux' },
-  openGraph: {
-    type: 'website',
-    locale: 'es_AR',
-    url: 'https://exepaginasweb.com/linux',
-    siteName: 'Exe Páginas Web',
-    title: 'Servicios Linux Empresariales | Terminales POS y Servidores Locales',
-    description:
-      'Terminales Linux POS en modo quiosco, rescate de flotas de PCs con $0 en licencias y nodos servidores locales PostgreSQL Offline-First.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Exe Páginas Web — Servicios Linux Empresariales y Terminales POS',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Servicios Linux Empresariales | Terminales POS y Servidores Locales',
-    description:
-      'Terminales Linux POS en modo quiosco (4.5s), rescate de PCs con $0 en licencias y servidores locales PostgreSQL Offline-First.',
-    images: ['/og-image.png'],
-  },
-}
+})
 
 const linuxJsonLd = {
   '@context': 'https://schema.org',

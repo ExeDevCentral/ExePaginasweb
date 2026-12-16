@@ -8,13 +8,14 @@ import type { Metadata } from 'next'
 import SiteHeader from '@/components/layout/SiteHeader'
 import Footer from '@/components/layout/Footer'
 import MobileDemosView from '@/components/mobile/MobileDemosView'
+import { buildSocialMetadata } from '@/shared/seo/socialMetadata'
 
-export const metadata: Metadata = {
-  title: 'Demos Interactivas',
+export const metadata: Metadata = buildSocialMetadata({
+  title: 'Demos Interactivas en Vivo',
   description:
-    'Explorá demos interactivas de sitios para salones, gimnasios, inmobiliarias y cafeterías creadas por Exe Paginas Web.',
-  alternates: { canonical: '/demos' },
-}
+    'Probá demos reales de sitios y sistemas para salones, gimnasios, inmobiliarias y cafeterías creados por Exe Páginas Web.',
+  canonical: '/demos',
+})
 
 const DemoZone = dynamic(() => import('@/components/DemoZone/DemoZone'), {
   loading: () => (

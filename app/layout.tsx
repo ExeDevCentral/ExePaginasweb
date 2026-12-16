@@ -267,7 +267,11 @@ export default function RootLayout({
           name: 'Global',
         },
         priceRange: '$$',
-        sameAs: ['https://github.com/ExeDevCentral'],
+        sameAs: [
+          'https://github.com/ExeDevCentral',
+          'https://www.linkedin.com/in/exequiel-echevarria/',
+          'https://www.instagram.com/exequiel.echevarria/',
+        ],
         knowsAbout: [
           'Desarrollo web a medida',
           'Páginas web',

@@ -171,11 +171,14 @@ const Footer = () => {
                 href={getWhatsAppUrl('¡Hola Exequiel! Quiero consultar por un proyecto web.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="fx-subcard-float fx-sheen-card inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/[0.07] px-2.5 py-1 font-mono text-[10.5px] font-medium text-emerald-700 dark:text-emerald-300 hover:border-emerald-400/70"
+                className="fx-subcard-float fx-sheen-card inline-flex items-center gap-2 rounded-[6px] border border-slate-900/[0.1] dark:border-white/[0.11] bg-slate-950/[0.03] dark:bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] px-2.5 py-1 font-mono text-[10.5px] font-medium text-slate-800 dark:text-slate-200 hover:border-slate-900/[0.2] dark:hover:border-white/[0.22] hover:text-slate-950 dark:hover:text-white"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>{DISPLAY_WHATSAPP_NUMBER}</span>
-                <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                <span
+                  aria-hidden="true"
+                  className="w-[2.5px] h-2.5 rounded-[1px] bg-emerald-500 dark:bg-emerald-400 shrink-0"
+                />
+                <span className="tabular-nums">{DISPLAY_WHATSAPP_NUMBER}</span>
+                <ArrowUpRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
               </a>
 
               <a

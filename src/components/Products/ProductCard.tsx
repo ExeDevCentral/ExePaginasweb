@@ -138,12 +138,11 @@ export default function ProductCard({
               </div>
             </div>
 
-            {/* ROI Badge serio con indicador de pulso (sin emojis informales) */}
-            <span
-              className={`inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono font-bold px-2.5 sm:px-3 py-1 rounded-full border backdrop-blur-md shadow-xs ${roi.color}`}
-            >
+            {/* ROI Badge arquitectónico (sin pill de neón ni pulso) */}
+            <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.1em] px-2.5 py-1 rounded-[6px] border border-slate-900/[0.1] dark:border-white/[0.11] bg-slate-950/[0.03] dark:bg-white/[0.04] text-slate-900 dark:text-slate-100 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
               <span
-                className={`w-1.5 h-1.5 rounded-full ${roi.dotColor || 'bg-cyan-400'} animate-pulse`}
+                aria-hidden="true"
+                className={`w-[2.5px] h-2.5 rounded-[1px] shrink-0 ${roi.dotColor || 'bg-cyan-400'}`}
               />
               {ti(t, `products.${product.tKey}_roi`, roi.label)}
             </span>

@@ -727,15 +727,18 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
       {/* CABECERA EDITORIAL ASIMÉTRICA */}
       <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2.5 pl-3 pr-1.5 py-1 rounded-full border border-slate-200/85 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.03] backdrop-blur-md font-mono text-[11px] uppercase tracking-widest mb-3 shadow-2xs fx-inner-highlight transition-colors duration-300">
+          <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] border border-slate-900/[0.1] dark:border-white/[0.11] bg-slate-950/[0.03] dark:bg-white/[0.04] backdrop-blur-md font-mono text-[11px] uppercase tracking-[0.14em] mb-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors duration-300 select-none">
             <ShieldCheck
               className={`w-3.5 h-3.5 transition-colors duration-300 ${theme.checkIcon}`}
             />
-            <span className="text-slate-700 dark:text-neutral-300 font-medium">
+            <span className="text-slate-600 dark:text-neutral-300 font-medium">
               {ti(t, 'showcase.eyebrow')}
             </span>
-            <span aria-hidden="true" className="h-3 w-px bg-slate-200 dark:bg-white/15 shrink-0" />
-            <span className="inline-flex items-center rounded-full bg-cyan-500/10 border border-cyan-500/25 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.12em] text-cyan-700 dark:text-cyan-300 tabular-nums">
+            <span
+              aria-hidden="true"
+              className="h-3 w-px bg-slate-900/12 dark:bg-white/15 shrink-0"
+            />
+            <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] text-slate-950 dark:text-white tabular-nums">
               {ti(t, 'showcase.badge')}
             </span>
           </div>

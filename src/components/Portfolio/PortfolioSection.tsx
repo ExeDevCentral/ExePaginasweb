@@ -85,17 +85,20 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2.5 pl-3.5 pr-1.5 py-1 rounded-full border border-slate-200/85 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.03] backdrop-blur-md mb-4 shadow-2xs fx-inner-highlight"
+            className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] border border-slate-900/[0.1] dark:border-white/[0.11] bg-slate-950/[0.03] dark:bg-white/[0.04] backdrop-blur-md mb-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] select-none"
           >
+            <span
+              aria-hidden="true"
+              className="w-[2.5px] h-3 rounded-[1px] bg-emerald-500 dark:bg-emerald-400 shrink-0"
+            />
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-600 dark:text-slate-300">
               {t('portfolio.fig_badge')}
             </span>
-            <span aria-hidden="true" className="h-3 w-px bg-slate-200 dark:bg-white/15 shrink-0" />
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">
-              <span className="relative flex h-1.5 w-1.5 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-              </span>
+            <span
+              aria-hidden="true"
+              className="h-3 w-px bg-slate-900/12 dark:bg-white/15 shrink-0"
+            />
+            <span className="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-950 dark:text-white">
               LIVE
             </span>
           </motion.div>
@@ -213,10 +216,13 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                         />
                         <div className="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/35 to-transparent opacity-90 group-hover:opacity-75 transition-opacity" />
 
-                        {/* Único badge de estado discreto */}
+                        {/* Único badge de estado arquitectónico sobre imagen */}
                         <div className="absolute top-3.5 left-3.5">
-                          <span className="px-2.5 py-0.5 rounded-full bg-slate-950/75 backdrop-blur-md border border-emerald-400/35 text-[10px] font-mono text-emerald-300 flex items-center gap-1.5 font-medium">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                          <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[6px] bg-slate-950/75 backdrop-blur-md border border-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_12px_rgba(0,0,0,0.3)] text-[10px] font-mono uppercase tracking-[0.11em] text-slate-100 font-semibold">
+                            <span
+                              aria-hidden="true"
+                              className="w-[2.5px] h-2.5 rounded-[1px] bg-emerald-400 shrink-0"
+                            />
                             {ti(
                               t,
                               `portfolio.items.${project.id}.statusLabel`,

@@ -129,8 +129,12 @@ export default function LinuxBusinessSection({
       />
       {/* Cabecera Editorial Sobria y Técnica */}
       <div className="max-w-3xl mx-auto text-center mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xs bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 font-mono text-[11px] uppercase tracking-widest font-bold mb-4">
-          <Terminal className="w-3.5 h-3.5" />
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] bg-slate-950/[0.03] dark:bg-white/[0.04] border border-slate-900/[0.1] dark:border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-slate-800 dark:text-slate-100 font-mono text-[11px] uppercase tracking-[0.14em] font-semibold mb-4 select-none">
+          <span
+            aria-hidden="true"
+            className="w-[2.5px] h-3 rounded-[1px] bg-emerald-500 dark:bg-emerald-400 shrink-0"
+          />
+          <Terminal className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
           <span>{t('linux_pos.eyebrow')}</span>
         </div>
 

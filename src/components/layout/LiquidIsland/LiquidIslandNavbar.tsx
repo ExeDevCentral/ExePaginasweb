@@ -253,9 +253,12 @@ export default function LiquidIslandNavbar({
 
           {/* DERECHA: Badge de Disponibilidad + Idioma + Tema + Menú + CTA Dominante */}
           <motion.div layout="position" className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Disponibilidad en tiempo real (visible solo en 2xl para no comprimir la píldora) */}
-            <div className="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 dark:border-amber-400/30 text-[9px] font-mono font-semibold tracking-wider text-amber-800 dark:text-amber-300 select-none shrink-0">
-              <span className="w-2 h-2 rounded-full bg-amber-500 dark:bg-amber-400 animate-pulse shrink-0" />
+            {/* Disponibilidad en tiempo real (visible solo en 2xl para no comprimir la barra) */}
+            <div className="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded-[6px] bg-slate-950/[0.03] dark:bg-white/[0.04] border border-slate-900/[0.1] dark:border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-[9px] font-mono font-semibold tracking-[0.1em] text-slate-700 dark:text-slate-200 select-none shrink-0">
+              <span
+                aria-hidden="true"
+                className="w-[2.5px] h-2.5 rounded-[1px] bg-amber-500 dark:bg-amber-400 shrink-0"
+              />
               <span className="whitespace-nowrap">
                 {getNavLabel('nav.disponible_badge', 'NO DISPONIBLE HASTA MARZO · Q1 2027')}
               </span>

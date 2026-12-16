@@ -23,6 +23,7 @@ import { trackEvent } from '@/core/analytics/trackEvent'
 import { CyberKineticArrowIcon, CyberPitchRadarIcon } from '@/components/ui/MagnificentIcons'
 import HudButton from '@/components/HudButton'
 import LiveSystemLauncherButton from '@/components/ui/LiveSystemLauncherButton'
+import ArchitecturalTag from '@/components/ui/ArchitecturalTag'
 
 interface StepItem {
   step: string
@@ -40,8 +41,6 @@ interface StepItem {
   cornerHover: string
   numColor: string
   iconStyle: string
-  badgeStyle: string
-  dotColor: string
   checkColor: string
   points: string[]
 }
@@ -66,9 +65,6 @@ const getSteps = (t: TFunction): StepItem[] => [
     numColor: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-400',
     iconStyle:
       'bg-linear-to-b from-emerald-50 to-emerald-100/80 dark:from-emerald-950/40 dark:to-emerald-900/20 border-emerald-300 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-400 shadow-[0_4px_14px_rgba(16,185,129,0.18)]',
-    badgeStyle:
-      'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/40',
-    dotColor: 'bg-emerald-500',
     checkColor: 'text-emerald-600 dark:text-emerald-400',
     points: [
       t('how_we_work.phase_1_point_1'),
@@ -95,9 +91,6 @@ const getSteps = (t: TFunction): StepItem[] => [
     numColor: 'group-hover:text-amber-600 dark:group-hover:text-amber-400',
     iconStyle:
       'bg-linear-to-b from-amber-50 to-amber-100/80 dark:from-amber-950/40 dark:to-amber-900/20 border-amber-300 dark:border-amber-500/40 text-amber-700 dark:text-amber-400 shadow-[0_4px_14px_rgba(245,158,11,0.18)]',
-    badgeStyle:
-      'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-500/40',
-    dotColor: 'bg-amber-500',
     checkColor: 'text-amber-600 dark:text-amber-400',
     points: [
       t('how_we_work.phase_2_point_1'),
@@ -124,9 +117,6 @@ const getSteps = (t: TFunction): StepItem[] => [
     numColor: 'group-hover:text-cyan-600 dark:group-hover:text-cyan-400',
     iconStyle:
       'bg-linear-to-b from-cyan-50 to-cyan-100/80 dark:from-cyan-950/40 dark:to-cyan-900/20 border-cyan-300 dark:border-cyan-500/40 text-cyan-700 dark:text-cyan-400 shadow-[0_4px_14px_rgba(6,182,212,0.18)]',
-    badgeStyle:
-      'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border-cyan-200 dark:border-cyan-500/40',
-    dotColor: 'bg-cyan-500',
     checkColor: 'text-cyan-600 dark:text-cyan-400',
     points: [
       t('how_we_work.phase_3_point_1'),
@@ -165,10 +155,7 @@ export default function HowWeWorkSection() {
       />
       {/* Encabezado Editorial / Plano */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-brand/10 border border-brand/25 text-brand dark:text-emerald-400 font-mono text-[11px] uppercase tracking-widest font-semibold mb-4">
-          <span className="w-1.5 h-1.5 rounded-full bg-brand dark:bg-emerald-400 animate-pulse" />
-          <span>{t('how_we_work.fig_badge')}</span>
-        </div>
+        <ArchitecturalTag label={t('how_we_work.fig_badge')} tone="emerald" className="mb-4" />
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-tight font-display">
           {t('how_we_work.title_pre')}
           <span className="font-serif italic font-normal text-brand dark:text-emerald-400">
@@ -242,14 +229,7 @@ export default function HowWeWorkSection() {
                       {item.phase}
                     </span>
                   </div>
-                  <span
-                    className={`inline-flex items-center text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border shadow-2xs ${item.badgeStyle}`}
-                  >
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full mr-1.5 animate-pulse ${item.dotColor}`}
-                    />
-                    {item.badge}
-                  </span>
+                  <ArchitecturalTag label={item.badge} tone={item.tone} />
                 </div>
 
                 {/* Ícono de cota */}

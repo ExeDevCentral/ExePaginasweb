@@ -24,6 +24,7 @@ import type { Cliente } from '../../core/domain/entities/Cliente'
 import type { IAuthRepository } from '../../core/domain/repositories/IAuthRepository'
 import { authRepository } from '../../hooks/useAuthRepository'
 import { firstPasswordRuleFailed } from '../../core/domain/auth/passwordPolicy'
+import TotpSecurityPanel from '../auth/TotpSecurityPanel'
 
 interface SettingsPanelProps {
   cliente: Cliente | null
@@ -330,6 +331,9 @@ export default function SettingsPanel({
           </div>
         </div>
       </div>
+
+      {/* 5. Seguridad Extra: Verificación en 2 Pasos (TOTP — Apple Passwords / Google Authenticator) */}
+      <TotpSecurityPanel />
     </div>
   )
 }

@@ -154,18 +154,21 @@ export const OptimusScaleHero: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center w-full my-auto">
             {/* COLUMNA IZQUIERDA: CONTENIDO EDITORIAL */}
             <div className="lg:col-span-6 min-w-0 flex flex-col items-start text-left z-20">
-              {/* Eyebrow editorial sobrio con hairline + sello de origen */}
-              <div className="inline-flex items-center gap-2.5 pl-3 pr-1.5 py-1 rounded-full border border-slate-200/85 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.03] backdrop-blur-md shadow-2xs fx-inner-highlight select-none">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.15em] text-slate-600 dark:text-slate-300 font-medium">
+              {/* Eyebrow arquitectónico sobrio con hairline especular + sello de origen */}
+              <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] border border-slate-900/[0.1] dark:border-white/[0.11] bg-slate-950/[0.03] dark:bg-white/[0.04] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] select-none">
+                <span
+                  aria-hidden="true"
+                  className="w-[2.5px] h-3 rounded-[1px] bg-emerald-500 dark:bg-emerald-400 shrink-0"
+                />
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-slate-600 dark:text-slate-300 font-medium">
                   {t('hero.eyebrow_plataforma') ||
                     'ESTUDIO DE DESARROLLO WEB // ATENCIÓN DIRECTA CON EXEQUIEL'}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="h-3 w-px bg-slate-200 dark:bg-white/15 shrink-0"
+                  className="h-3 w-px bg-slate-900/12 dark:bg-white/15 shrink-0"
                 />
-                <span className="inline-flex items-center rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.12em] text-emerald-700 dark:text-emerald-300 tabular-nums">
+                <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] text-slate-950 dark:text-white tabular-nums">
                   2025
                 </span>
               </div>

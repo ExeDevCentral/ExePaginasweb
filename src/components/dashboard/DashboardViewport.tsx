@@ -27,6 +27,7 @@ import { useSupportTickets } from '../../hooks/useSupportTickets'
 import { getLocalizedPlanTheme } from './planDashboardConfig'
 import ClientDashboard from './ClientDashboard'
 import AdminDashboardView from './AdminDashboardView'
+import AdminMfaGate from './AdminMfaGate'
 import OnboardingWizard from './OnboardingWizard'
 import DashboardHeader from './DashboardHeader'
 import PanelErrorBoundary from './PanelErrorBoundary'
@@ -152,15 +153,21 @@ export function DashboardViewport({
 
   const adminPanel = (
     <PanelErrorBoundary panelName={t('dashboard.panel_admin')}>
-      <AdminDashboardView
-        clientes={adminClientes}
-        suscripciones={adminSuscripciones}
-        pagos={adminPagos}
-        tickets={adminTickets}
-        stats={adminStats}
-        onRefresh={onRefreshAdmin}
-        refreshing={adminLoading}
-      />
+      <AdminMfaGate
+        bypass={isPreview}
+        onVerified={onRefreshAdmin}
+        onSwitchToClientView={() => onToggleViewMode('client')}
+      >
+        <AdminDashboardView
+          clientes={adminClientes}
+          suscripciones={adminSuscripciones}
+          pagos={adminPagos}
+          tickets={adminTickets}
+          stats={adminStats}
+          onRefresh={onRefreshAdmin}
+          refreshing={adminLoading}
+        />
+      </AdminMfaGate>
     </PanelErrorBoundary>
   )
 

@@ -184,9 +184,12 @@ export default function MobileLandingView() {
         />
 
         <div className="relative z-10 flex flex-col items-center text-center max-w-sm mx-auto w-full">
-          {/* Eyebrow único y limpio (sin duplicar 2025) */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 text-[10px] font-mono font-semibold tracking-wider text-slate-700 dark:text-slate-300 uppercase mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+          {/* Eyebrow arquitectónico único y limpio */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-slate-950/[0.03] dark:bg-white/[0.04] border border-slate-900/[0.1] dark:border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-[10px] font-mono font-semibold tracking-[0.12em] text-slate-800 dark:text-slate-200 uppercase mb-3">
+            <span
+              aria-hidden="true"
+              className="w-[2.5px] h-2.5 rounded-[1px] bg-emerald-500 dark:bg-emerald-400 shrink-0"
+            />
             <span>{t('mobile.architect_badge')}</span>
           </div>
 
@@ -346,8 +349,11 @@ export default function MobileLandingView() {
                   className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-[#090e1a]/85 via-transparent to-transparent" />
-                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/12 text-[10px] font-mono font-semibold text-emerald-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-slate-950/80 backdrop-blur-md border border-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] text-[10px] font-mono font-semibold tracking-[0.12em] text-slate-100">
+                  <span
+                    aria-hidden="true"
+                    className="w-[2.5px] h-2.5 rounded-[1px] bg-emerald-400 shrink-0"
+                  />
                   LIVE
                 </span>
                 <div className="absolute bottom-3 left-3 right-3 flex items-center gap-1.5">

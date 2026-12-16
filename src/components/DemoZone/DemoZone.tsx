@@ -354,9 +354,11 @@ const TiltCard = ({
             >
               <IconComponent className={`w-5 h-5 ${project.iconColor}`} />
             </div>
-            <span
-              className={`text-[11px] uppercase tracking-wider font-extrabold px-3 py-1 rounded-full border transition-all duration-300 ${project.badgeClasses}`}
-            >
+            <span className="inline-flex items-center gap-2 text-[10.5px] font-mono uppercase tracking-[0.12em] font-semibold px-2.5 py-1 rounded-[6px] border border-slate-900/[0.1] dark:border-white/[0.11] bg-slate-950/[0.03] dark:bg-white/[0.04] text-slate-900 dark:text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors duration-200">
+              <span
+                aria-hidden="true"
+                className="w-[2.5px] h-2.5 rounded-[1px] bg-current opacity-60 shrink-0"
+              />
               {category}
             </span>
           </div>

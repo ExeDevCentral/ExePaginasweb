@@ -549,7 +549,7 @@ export default function MobileLandingView() {
             className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white dark:bg-[#0b101d] border border-slate-200/90 dark:border-white/10 active:scale-[0.98] transition-transform"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-cyan-500/12 border border-cyan-500/25 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-cyan-600 dark:bg-cyan-500/12 border border-cyan-700/20 dark:border-cyan-500/25 text-white flex items-center justify-center shrink-0">
                 <Terminal className="w-4 h-4" />
               </div>
               <div className="min-w-0">

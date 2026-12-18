@@ -76,8 +76,8 @@ const PROJECTS: ProjectConfig[] = [
       'bg-pink-100 dark:bg-pink-950/80 text-pink-700 dark:text-pink-300 border-pink-300 dark:border-pink-500/40',
     cardBorder: 'border-pink-500/30 dark:border-pink-500/40',
     cardHoverBorder: 'hover:border-pink-500/80 hover:shadow-[0_0_35px_rgba(244,63,94,0.25)]',
-    iconBg: 'bg-pink-100 dark:bg-pink-500/20 border-pink-300 dark:border-pink-500/40',
-    iconColor: 'text-pink-600 dark:text-pink-400',
+    iconBg: 'bg-pink-600 dark:bg-pink-500/20 border-pink-700/20 dark:border-pink-500/40',
+    iconColor: 'text-white',
     buttonClasses:
       'bg-gradient-to-r from-pink-500 to-rose-600 text-slate-900 font-black shadow-lg shadow-pink-500/25 hover:shadow-pink-500/40 hover:scale-[1.02]',
   },
@@ -99,8 +99,9 @@ const PROJECTS: ProjectConfig[] = [
       'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/40',
     cardBorder: 'border-emerald-500/30 dark:border-emerald-500/40',
     cardHoverBorder: 'hover:border-emerald-500/80 hover:shadow-[0_0_35px_rgba(16,185,129,0.25)]',
-    iconBg: 'bg-emerald-100 dark:bg-emerald-500/20 border-emerald-300 dark:border-emerald-500/40',
-    iconColor: 'text-emerald-600 dark:text-emerald-400',
+    iconBg:
+      'bg-emerald-600 dark:bg-emerald-500/20 border-emerald-700/20 dark:border-emerald-500/40',
+    iconColor: 'text-white',
     buttonClasses:
       'bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-900 font-black shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-[1.02]',
   },
@@ -122,8 +123,8 @@ const PROJECTS: ProjectConfig[] = [
       'bg-sky-100 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border-sky-300 dark:border-sky-500/40',
     cardBorder: 'border-sky-500/30 dark:border-sky-500/40',
     cardHoverBorder: 'hover:border-sky-500/80 hover:shadow-[0_0_35px_rgba(56,189,248,0.25)]',
-    iconBg: 'bg-sky-100 dark:bg-sky-500/20 border-sky-300 dark:border-sky-500/40',
-    iconColor: 'text-sky-600 dark:text-sky-400',
+    iconBg: 'bg-sky-600 dark:bg-sky-500/20 border-sky-700/20 dark:border-sky-500/40',
+    iconColor: 'text-white',
     buttonClasses:
       'bg-gradient-to-r from-sky-500 to-blue-600 text-slate-900 font-black shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 hover:scale-[1.02]',
   },
@@ -145,8 +146,8 @@ const PROJECTS: ProjectConfig[] = [
       'bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-500/40',
     cardBorder: 'border-amber-500/30 dark:border-amber-500/40',
     cardHoverBorder: 'hover:border-amber-500/80 hover:shadow-[0_0_35px_rgba(245,158,11,0.25)]',
-    iconBg: 'bg-amber-100 dark:bg-amber-500/20 border-amber-300 dark:border-amber-500/40',
-    iconColor: 'text-amber-600 dark:text-amber-400',
+    iconBg: 'bg-amber-600 dark:bg-amber-500/20 border-amber-700/20 dark:border-amber-500/40',
+    iconColor: 'text-white',
     buttonClasses:
       'bg-gradient-to-r from-amber-500 to-orange-600 text-slate-900 font-black shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 hover:scale-[1.02]',
   },

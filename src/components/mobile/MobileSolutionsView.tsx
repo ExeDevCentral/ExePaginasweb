@@ -149,6 +149,7 @@ const SOLUTIONS: readonly RubroSolution[] = [
 export default function MobileSolutionsView() {
   const [activeId, setActiveId] = useState<string>('peluqueria')
 
+  // guardrail-ok(useEffect): sync initial active solution from window.location.hash on mount
   useEffect(() => {
     if (typeof window === 'undefined') return
     const hash = window.location.hash.replace('#', '')
@@ -207,7 +208,7 @@ export default function MobileSolutionsView() {
             className="p-4 rounded-2xl bg-white dark:bg-[#0b101d] border border-slate-200/90 dark:border-white/10 space-y-4 shadow-xs"
           >
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-emerald-600 dark:bg-emerald-500/12 border border-emerald-700/20 dark:border-emerald-500/25 text-white flex items-center justify-center shrink-0">
                 <Icon className="w-5 h-5" />
               </div>
               <div className="min-w-0">

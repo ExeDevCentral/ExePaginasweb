@@ -29,7 +29,7 @@ export function AdminStatsCards({ stats }: AdminStatsCardsProps) {
               <KineticNumber formatted={String(stats.totalClientes)} />
             </h3>
           </div>
-          <div className="w-12 h-12 rounded-lg bg-accent-cyan/10 border border-accent-cyan/20 flex items-center justify-center text-accent-cyan group-hover:scale-105 transition-transform">
+          <div className="w-12 h-12 rounded-lg bg-cyan-600 dark:bg-accent-cyan/10 border border-cyan-700/20 dark:border-accent-cyan/20 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
             <Users className="w-6 h-6" />
           </div>
         </div>
@@ -53,7 +53,7 @@ export function AdminStatsCards({ stats }: AdminStatsCardsProps) {
               />
             </h3>
           </div>
-          <div className="w-12 h-12 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-yellow-400 group-hover:scale-105 transition-transform">
+          <div className="w-12 h-12 rounded-lg bg-amber-600 dark:bg-amber-500/10 border border-amber-700/20 dark:border-amber-500/20 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
             <TrendingUp className="w-6 h-6" />
           </div>
         </div>
@@ -77,7 +77,7 @@ export function AdminStatsCards({ stats }: AdminStatsCardsProps) {
               <KineticNumber formatted={String(stats.ticketsAbiertos)} />
             </h3>
           </div>
-          <div className="w-12 h-12 rounded-lg bg-accent-magenta/10 border border-accent-magenta/20 flex items-center justify-center text-accent-magenta group-hover:scale-105 transition-transform">
+          <div className="w-12 h-12 rounded-lg bg-fuchsia-600 dark:bg-accent-magenta/10 border border-fuchsia-700/20 dark:border-accent-magenta/20 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
             <Ticket className="w-6 h-6" />
           </div>
         </div>
@@ -114,7 +114,7 @@ export function AdminStatsCards({ stats }: AdminStatsCardsProps) {
               <span className="text-[10px] text-muted-foreground">USD</span>
             </h3>
           </div>
-          <div className="w-12 h-12 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform">
+          <div className="w-12 h-12 rounded-lg bg-emerald-600 dark:bg-emerald-500/10 border border-emerald-700/20 dark:border-emerald-500/20 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
             <DollarSign className="w-6 h-6" />
           </div>
         </div>

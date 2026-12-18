@@ -525,12 +525,12 @@ function PlanCard({
 
       <div className="relative z-10 flex-1 flex flex-col" style={{ transform: 'translateZ(32px)' }}>
         <motion.div
-          className="w-14 h-14 rounded-xl bg-linear-to-br from-accent-cyan/20 to-accent-magenta/20 flex items-center justify-center mb-4 relative overflow-hidden"
+          className="w-14 h-14 rounded-xl bg-cyan-600 dark:bg-transparent dark:bg-linear-to-br dark:from-accent-cyan/20 dark:to-accent-magenta/20 flex items-center justify-center mb-4 relative overflow-hidden"
           whileHover={{ scale: 1.1, rotate: [0, -5, 5, 0] }}
           transition={{ duration: 0.5 }}
         >
           <div className="absolute inset-0 bg-linear-to-r from-accent-cyan/10 via-accent-magenta/10 to-accent-cyan/10 bg-size-[200%_200%] animate-gradient-shift" />
-          <Icon className="w-7 h-7 text-accent-cyan relative z-10" />
+          <Icon className="w-7 h-7 text-white relative z-10" />
         </motion.div>
 
         <h3 className="text-2xl font-montserrat font-black text-foreground mb-2">{plan.name}</h3>
@@ -1075,8 +1075,8 @@ export default function QuoteBuilder() {
 
                     {/* Banner de Transparencia y Respaldo Mutuo */}
                     <div className="mb-10 p-4 rounded-2xl bg-muted/40 border border-border/80 flex items-start gap-3.5 shadow-sm">
-                      <div className="w-8 h-8 rounded-xl bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center shrink-0 mt-0.5">
-                        <ShieldCheck className="w-4 h-4 text-accent-cyan" />
+                      <div className="w-8 h-8 rounded-xl bg-cyan-600 dark:bg-accent-cyan/10 border border-cyan-700/20 dark:border-accent-cyan/30 flex items-center justify-center shrink-0 mt-0.5 text-white">
+                        <ShieldCheck className="w-4 h-4 text-white" />
                       </div>
                       <div className="space-y-1">
                         <h4 className="text-xs font-bold uppercase tracking-wider text-accent-cyan flex items-center gap-2">

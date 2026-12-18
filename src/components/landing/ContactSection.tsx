@@ -23,7 +23,7 @@ function getChannelStyles(tone: string) {
       hoverShadow: 'hover:shadow-[0_16px_36px_-10px_rgba(16,185,129,0.22)]',
       cornerHover: 'group-hover:text-emerald-500',
       iconBox:
-        'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/30',
+        'bg-emerald-600 dark:bg-emerald-950/40 text-white border-emerald-700/20 dark:border-emerald-500/30',
     }
   }
   if (tone === 'signal') {
@@ -33,7 +33,7 @@ function getChannelStyles(tone: string) {
       hoverShadow: 'hover:shadow-[0_16px_36px_-10px_rgba(245,158,11,0.22)]',
       cornerHover: 'group-hover:text-amber-500',
       iconBox:
-        'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-500/30',
+        'bg-amber-600 dark:bg-amber-950/40 text-white border-amber-700/20 dark:border-amber-500/30',
     }
   }
   return {
@@ -42,7 +42,7 @@ function getChannelStyles(tone: string) {
     hoverShadow: 'hover:shadow-[0_16px_36px_-10px_rgba(6,182,212,0.22)]',
     cornerHover: 'group-hover:text-cyan-500',
     iconBox:
-      'bg-cyan-50 dark:bg-cyan-950/40 text-cyan-600 dark:text-cyan-400 border-cyan-200 dark:border-cyan-500/30',
+      'bg-cyan-600 dark:bg-cyan-950/40 text-white border-cyan-700/20 dark:border-cyan-500/30',
   }
 }
 

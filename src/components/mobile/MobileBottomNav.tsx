@@ -44,10 +44,12 @@ export default function MobileBottomNav() {
   const pathname = usePathname() || '/'
   const [sheetOpen, setSheetOpen] = useState(false)
 
+  // guardrail-ok(useEffect): close bottom sheet when route pathname changes
   useEffect(() => {
     setSheetOpen(false)
   }, [pathname])
 
+  // guardrail-ok(useEffect): bind window keydown Escape listener while sheet is open
   useEffect(() => {
     if (!sheetOpen) return
     const onKeyDown = (e: KeyboardEvent) => {
@@ -169,7 +171,7 @@ export default function MobileBottomNav() {
                     className="flex items-center justify-between gap-3 w-full p-3.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white active:scale-[0.98] transition-transform cursor-pointer"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/25 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-cyan-600 dark:bg-cyan-500/15 border border-cyan-700/20 dark:border-cyan-500/25 text-white flex items-center justify-center shrink-0">
                         <Bot className="w-5 h-5" />
                       </div>
                       <div className="text-left min-w-0">

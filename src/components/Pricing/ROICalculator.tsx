@@ -29,7 +29,7 @@ export default function ROICalculator({ currency }: ROICalculatorProps) {
 
   const [hourlyCost, setHourlyCost] = useState(defaultHourlyCost)
 
-  // Ajustar costo por hora automáticamente si cambia la moneda
+  // guardrail-ok(useEffect): reset hourlyCost default when currency prop changes
   React.useEffect(() => {
     setHourlyCost(currency === 'ARS' ? 3500 : 30)
   }, [currency])
@@ -164,7 +164,7 @@ export default function ROICalculator({ currency }: ROICalculatorProps) {
             {/* Retorno de inversión (ROI) */}
             {netSavings > 0 && (
               <div className="pt-4 border-t border-border flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-accent-magenta/15 border border-accent-magenta/20 flex items-center justify-center text-accent-magenta">
+                <div className="w-10 h-10 rounded-xl bg-fuchsia-600 dark:bg-accent-magenta/15 border border-fuchsia-700/20 dark:border-accent-magenta/20 flex items-center justify-center text-white">
                   <CyberSparkleIcon size={18} />
                 </div>
                 <div>

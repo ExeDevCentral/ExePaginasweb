@@ -52,7 +52,7 @@ const COLOR_MAP = {
     led: 'bg-cyan-500 dark:bg-cyan-400 shadow-[0_0_8px_#22d3ee]',
     line: 'from-cyan-500/60 to-transparent',
     iconStyle:
-      'bg-linear-to-b from-cyan-50 to-cyan-100/80 dark:from-cyan-950/40 dark:to-cyan-900/20 border-cyan-300 dark:border-cyan-500/40 text-cyan-700 dark:text-cyan-400 shadow-[0_4px_14px_rgba(6,182,212,0.18)]',
+      'bg-cyan-600 dark:bg-linear-to-b dark:from-cyan-950/40 dark:to-cyan-900/20 border-cyan-700/20 dark:border-cyan-500/40 text-white shadow-[0_4px_14px_rgba(6,182,212,0.18)]',
   },
   fuchsia: {
     border:
@@ -68,7 +68,7 @@ const COLOR_MAP = {
     led: 'bg-fuchsia-500 dark:bg-fuchsia-400 shadow-[0_0_8px_#e879f9]',
     line: 'from-fuchsia-500/60 to-transparent',
     iconStyle:
-      'bg-linear-to-b from-fuchsia-50 to-fuchsia-100/80 dark:from-fuchsia-950/40 dark:to-fuchsia-900/20 border-fuchsia-300 dark:border-fuchsia-500/40 text-fuchsia-700 dark:text-fuchsia-400 shadow-[0_4px_14px_rgba(217,70,239,0.18)]',
+      'bg-fuchsia-600 dark:bg-linear-to-b dark:from-fuchsia-950/40 dark:to-fuchsia-900/20 border-fuchsia-700/20 dark:border-fuchsia-500/40 text-white shadow-[0_4px_14px_rgba(217,70,239,0.18)]',
   },
   amber: {
     border:
@@ -84,7 +84,7 @@ const COLOR_MAP = {
     led: 'bg-amber-500 dark:bg-amber-400 shadow-[0_0_8px_#fbbf24]',
     line: 'from-amber-500/60 to-transparent',
     iconStyle:
-      'bg-linear-to-b from-amber-50 to-amber-100/80 dark:from-amber-950/40 dark:to-amber-900/20 border-amber-300 dark:border-amber-500/40 text-amber-700 dark:text-amber-400 shadow-[0_4px_14px_rgba(245,158,11,0.18)]',
+      'bg-amber-600 dark:bg-linear-to-b dark:from-amber-950/40 dark:to-amber-900/20 border-amber-700/20 dark:border-amber-500/40 text-white shadow-[0_4px_14px_rgba(245,158,11,0.18)]',
   },
   emerald: {
     border:
@@ -100,7 +100,7 @@ const COLOR_MAP = {
     led: 'bg-emerald-500 dark:bg-emerald-400 shadow-[0_0_8px_#34d399]',
     line: 'from-emerald-500/60 to-transparent',
     iconStyle:
-      'bg-linear-to-b from-emerald-50 to-emerald-100/80 dark:from-emerald-950/40 dark:to-emerald-900/20 border-emerald-300 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-400 shadow-[0_4px_14px_rgba(16,185,129,0.18)]',
+      'bg-emerald-600 dark:bg-linear-to-b dark:from-emerald-950/40 dark:to-emerald-900/20 border-emerald-700/20 dark:border-emerald-500/40 text-white shadow-[0_4px_14px_rgba(16,185,129,0.18)]',
   },
 }
 

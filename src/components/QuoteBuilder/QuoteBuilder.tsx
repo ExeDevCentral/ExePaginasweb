@@ -1075,8 +1075,8 @@ export default function QuoteBuilder() {
 
                     {/* Banner de Transparencia y Respaldo Mutuo */}
                     <div className="mb-10 p-4 rounded-2xl bg-muted/40 border border-border/80 flex items-start gap-3.5 shadow-sm">
-                      <div className="w-8 h-8 rounded-xl bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center shrink-0 mt-0.5">
-                        <ShieldCheck className="w-4 h-4 text-accent-cyan" />
+                      <div className="w-8 h-8 rounded-xl bg-cyan-600 dark:bg-accent-cyan/10 border border-cyan-700/20 dark:border-accent-cyan/30 flex items-center justify-center shrink-0 mt-0.5 text-white">
+                        <ShieldCheck className="w-4 h-4 text-white" />
                       </div>
                       <div className="space-y-1">
                         <h4 className="text-xs font-bold uppercase tracking-wider text-accent-cyan flex items-center gap-2">

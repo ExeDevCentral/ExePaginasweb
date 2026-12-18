@@ -961,8 +961,8 @@ export const OwnershipVsSubscription: React.FC = () => {
           className="fx-sheen-card fx-inner-highlight rounded-2xl bg-white/90 dark:bg-[#080c15]/90 border border-slate-200/85 dark:border-white/[0.08] px-6 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
         >
           <div className="flex items-start sm:items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            <div className="w-10 h-10 rounded-xl bg-emerald-600 dark:bg-emerald-500/10 border border-emerald-700/20 dark:border-emerald-500/25 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5 text-white" />
             </div>
             <div className="space-y-0.5">
               <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-400">

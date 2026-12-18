@@ -390,7 +390,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                   +
                 </span>
 
-                <div className="w-10 h-10 rounded-[2px] bg-brand/10 border border-brand/30 flex items-center justify-center text-brand">
+                <div className="w-10 h-10 rounded-[2px] bg-emerald-600 dark:bg-brand/10 border border-emerald-700/20 dark:border-brand/30 flex items-center justify-center text-white">
                   <PlusCircle className="w-5 h-5" />
                 </div>
 

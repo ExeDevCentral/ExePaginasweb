@@ -64,7 +64,7 @@ const getSteps = (t: TFunction): StepItem[] => [
     cornerHover: 'group-hover:text-emerald-500',
     numColor: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-400',
     iconStyle:
-      'bg-linear-to-b from-emerald-50 to-emerald-100/80 dark:from-emerald-950/40 dark:to-emerald-900/20 border-emerald-300 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-400 shadow-[0_4px_14px_rgba(16,185,129,0.18)]',
+      'bg-emerald-600 dark:bg-linear-to-b dark:from-emerald-950/40 dark:to-emerald-900/20 border-emerald-700/20 dark:border-emerald-500/40 text-white shadow-[0_4px_14px_rgba(16,185,129,0.18)]',
     checkColor: 'text-emerald-600 dark:text-emerald-400',
     points: [
       t('how_we_work.phase_1_point_1'),
@@ -90,7 +90,7 @@ const getSteps = (t: TFunction): StepItem[] => [
     cornerHover: 'group-hover:text-amber-500',
     numColor: 'group-hover:text-amber-600 dark:group-hover:text-amber-400',
     iconStyle:
-      'bg-linear-to-b from-amber-50 to-amber-100/80 dark:from-amber-950/40 dark:to-amber-900/20 border-amber-300 dark:border-amber-500/40 text-amber-700 dark:text-amber-400 shadow-[0_4px_14px_rgba(245,158,11,0.18)]',
+      'bg-amber-600 dark:bg-linear-to-b dark:from-amber-950/40 dark:to-amber-900/20 border-amber-700/20 dark:border-amber-500/40 text-white shadow-[0_4px_14px_rgba(245,158,11,0.18)]',
     checkColor: 'text-amber-600 dark:text-amber-400',
     points: [
       t('how_we_work.phase_2_point_1'),
@@ -116,7 +116,7 @@ const getSteps = (t: TFunction): StepItem[] => [
     cornerHover: 'group-hover:text-cyan-500',
     numColor: 'group-hover:text-cyan-600 dark:group-hover:text-cyan-400',
     iconStyle:
-      'bg-linear-to-b from-cyan-50 to-cyan-100/80 dark:from-cyan-950/40 dark:to-cyan-900/20 border-cyan-300 dark:border-cyan-500/40 text-cyan-700 dark:text-cyan-400 shadow-[0_4px_14px_rgba(6,182,212,0.18)]',
+      'bg-cyan-600 dark:bg-linear-to-b dark:from-cyan-950/40 dark:to-cyan-900/20 border-cyan-700/20 dark:border-cyan-500/40 text-white shadow-[0_4px_14px_rgba(6,182,212,0.18)]',
     checkColor: 'text-cyan-600 dark:text-cyan-400',
     points: [
       t('how_we_work.phase_3_point_1'),
@@ -317,7 +317,7 @@ export default function HowWeWorkSection() {
         <div className="fx-subcard-float fx-sheen-card group relative p-5.5 rounded-2xl bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 hover:border-emerald-500/50 shadow-lg shadow-slate-900/5 hover:shadow-[0_16px_36px_-10px_rgba(16,185,129,0.18)] flex items-center justify-between gap-4 overflow-hidden">
           <div className="pointer-events-none absolute top-0 inset-x-0 h-0.5 bg-linear-to-r from-transparent via-emerald-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">
+            <div className="w-11 h-11 rounded-xl bg-emerald-600 dark:bg-emerald-950/40 border border-emerald-700/20 dark:border-emerald-500/30 text-white flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">
               <Video className="w-5 h-5" />
             </div>
             <div>
@@ -347,7 +347,7 @@ export default function HowWeWorkSection() {
         <div className="fx-subcard-float fx-sheen-card group relative p-5.5 rounded-2xl bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 hover:border-cyan-500/50 shadow-lg shadow-slate-900/5 hover:shadow-[0_16px_36px_-10px_rgba(6,182,212,0.18)] flex items-center justify-between gap-4 overflow-hidden">
           <div className="pointer-events-none absolute top-0 inset-x-0 h-0.5 bg-linear-to-r from-transparent via-cyan-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-500/30 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">
+            <div className="w-11 h-11 rounded-xl bg-cyan-600 dark:bg-cyan-950/40 border border-cyan-700/20 dark:border-cyan-500/30 text-white flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">
               <Calculator className="w-5 h-5" />
             </div>
             <div>

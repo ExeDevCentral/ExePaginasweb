@@ -2,9 +2,8 @@
  * © 2025 Exequiel Echevarria — ExePaginasWeb
  * Todos los derechos reservados.
  *
- * LiveSystemLauncherButton: Botón futurista, minimalista y táctil para lanzar
- * aplicaciones y sistemas reales en producción directamente (sin pasar por el portafolio).
- * Estética: Cyber-HUD de precisión, cápsula de telemetría limpia, micro-diodo láser y feedback háptico.
+ * LiveSystemLauncherButton: Botón arquitectónico de precisión (vidrio obsidiana/alabastro +
+ * hairline especular 1px + micro-haz inferior en hover) para lanzar sistemas reales en producción.
  */
 'use client'
 
@@ -24,38 +23,30 @@ export interface LiveSystemLauncherButtonProps {
   variant?: ('tactical' | 'pill' | 'arcade') | undefined
 }
 
-const COLOR_STYLES = {
+const TONE_ACCENT = {
   emerald: {
-    border:
-      'border-emerald-500/50 dark:border-emerald-400/40 hover:border-emerald-500 dark:hover:border-emerald-300',
-    bg: 'bg-white/95 dark:bg-emerald-950/50 hover:bg-emerald-50/90 dark:hover:bg-emerald-900/60',
-    glow: 'shadow-[0_4px_14px_rgba(16,185,129,0.18)] hover:shadow-[0_6px_22px_rgba(16,185,129,0.35)]',
-    text: 'text-emerald-700 dark:text-emerald-300',
-    dot: 'bg-emerald-500 shadow-[0_0_8px_#10b981]',
+    beam: 'via-emerald-500/80 dark:via-emerald-400/80',
+    iconText: 'text-emerald-600 dark:text-emerald-400',
+    iconSlotHover: 'group-hover:border-emerald-500/35 dark:group-hover:border-emerald-400/35',
+    arrowHover: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-300',
   },
   cyan: {
-    border:
-      'border-cyan-500/50 dark:border-cyan-400/40 hover:border-cyan-500 dark:hover:border-cyan-300',
-    bg: 'bg-white/95 dark:bg-cyan-950/50 hover:bg-cyan-50/90 dark:hover:bg-cyan-900/60',
-    glow: 'shadow-[0_4px_14px_rgba(6,182,212,0.18)] hover:shadow-[0_6px_22px_rgba(6,182,212,0.35)]',
-    text: 'text-cyan-700 dark:text-cyan-300',
-    dot: 'bg-cyan-500 shadow-[0_0_8px_#22d3ee]',
+    beam: 'via-cyan-500/80 dark:via-cyan-400/80',
+    iconText: 'text-cyan-600 dark:text-cyan-400',
+    iconSlotHover: 'group-hover:border-cyan-500/35 dark:group-hover:border-cyan-400/35',
+    arrowHover: 'group-hover:text-cyan-600 dark:group-hover:text-cyan-300',
   },
   amber: {
-    border:
-      'border-amber-500/50 dark:border-amber-400/40 hover:border-amber-500 dark:hover:border-amber-300',
-    bg: 'bg-white/95 dark:bg-amber-950/50 hover:bg-amber-50/90 dark:hover:bg-amber-900/60',
-    glow: 'shadow-[0_4px_14px_rgba(245,158,11,0.18)] hover:shadow-[0_6px_22px_rgba(245,158,11,0.35)]',
-    text: 'text-amber-700 dark:text-amber-300',
-    dot: 'bg-amber-500 shadow-[0_0_8px_#f59e0b]',
+    beam: 'via-amber-500/80 dark:via-amber-400/80',
+    iconText: 'text-amber-600 dark:text-amber-400',
+    iconSlotHover: 'group-hover:border-amber-500/35 dark:group-hover:border-amber-400/35',
+    arrowHover: 'group-hover:text-amber-600 dark:group-hover:text-amber-300',
   },
   fuchsia: {
-    border:
-      'border-fuchsia-500/50 dark:border-fuchsia-400/40 hover:border-fuchsia-500 dark:hover:border-fuchsia-300',
-    bg: 'bg-white/95 dark:bg-fuchsia-950/50 hover:bg-fuchsia-50/90 dark:hover:bg-fuchsia-900/60',
-    glow: 'shadow-[0_4px_14px_rgba(217,70,239,0.18)] hover:shadow-[0_6px_22px_rgba(217,70,239,0.35)]',
-    text: 'text-fuchsia-700 dark:text-fuchsia-300',
-    dot: 'bg-fuchsia-500 shadow-[0_0_8px_#d946ef]',
+    beam: 'via-fuchsia-500/80 dark:via-fuchsia-400/80',
+    iconText: 'text-fuchsia-600 dark:text-fuchsia-400',
+    iconSlotHover: 'group-hover:border-fuchsia-500/35 dark:group-hover:border-fuchsia-400/35',
+    arrowHover: 'group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-300',
   },
 }
 
@@ -68,7 +59,7 @@ export default function LiveSystemLauncherButton({
   className = '',
   compact = false,
 }: Readonly<LiveSystemLauncherButtonProps>) {
-  const theme = COLOR_STYLES[color] ?? COLOR_STYLES.cyan
+  const theme = TONE_ACCENT[color] ?? TONE_ACCENT.cyan
 
   // Micro-audio sintetizado háptico (cero archivos externos, oscilador Web Audio puro)
   const playTactileBeep = useCallback((freq = 1050) => {
@@ -105,35 +96,39 @@ export default function LiveSystemLauncherButton({
       title={sublabel ?? label}
       onMouseEnter={() => playTactileBeep(1100)}
       onClick={() => playTactileBeep(1350)}
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      className={`group relative inline-flex items-center gap-2.5 rounded-lg border ${theme.border} ${theme.bg} ${theme.glow} backdrop-blur-xl transition-all duration-300 cursor-pointer select-none overflow-hidden ${
-        compact ? 'px-3 py-1.5' : 'px-4 py-2'
+      whileTap={{ scale: 0.985 }}
+      className={`group relative inline-flex items-center gap-2.5 rounded-[10px] border border-slate-900/[0.1] dark:border-white/[0.11] hover:border-slate-900/[0.2] dark:hover:border-white/[0.22] bg-slate-950/[0.025] hover:bg-slate-950/[0.05] dark:bg-white/[0.035] dark:hover:bg-white/[0.075] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(15,23,42,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.09),0_8px_20px_-10px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all duration-200 cursor-pointer select-none overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 ${
+        compact ? 'px-3 py-2' : 'px-4 py-2.5'
       } ${className}`}
     >
-      {/* 1. Micro-haz láser de barrido cinético al hover */}
-      <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-linear-to-r from-transparent via-white/15 to-transparent" />
+      {/* Barrido especular diagonal ultra-sutil al hover */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-linear-to-r from-transparent via-white/25 dark:via-white/[0.08] to-transparent"
+      />
 
-      {/* 2. Micro-diodo de telemetría activa */}
-      <span className="relative flex h-2 w-2 shrink-0">
+      {/* Hairline inferior de precisión (revela el acento sin teñir toda la caja) */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute bottom-0 inset-x-3 h-px bg-linear-to-r from-transparent ${theme.beam} to-transparent opacity-35 group-hover:opacity-100 transition-opacity duration-300`}
+      />
+
+      {/* Bloque izquierdo: micro-housing de ícono + etiqueta limpia */}
+      <span className="relative z-10 flex items-center gap-2.5 min-w-0">
         <span
-          className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${theme.dot}`}
-        />
-        <span className={`relative inline-flex rounded-full h-2 w-2 ${theme.dot}`} />
+          className={`flex h-6 w-6 items-center justify-center rounded-[6px] bg-white/80 dark:bg-white/[0.05] border border-slate-900/[0.08] dark:border-white/[0.09] transition-colors duration-200 shrink-0 ${theme.iconSlotHover}`}
+        >
+          {icon ?? <CyberRocketLaunch size={13} className={theme.iconText} />}
+        </span>
+        <span className="font-mono text-[11px] sm:text-xs font-semibold tracking-[0.09em] uppercase text-slate-900 dark:text-slate-100 group-hover:text-slate-950 dark:group-hover:text-white transition-colors truncate">
+          {label}
+        </span>
       </span>
 
-      {/* 3. Icono vectorial temático */}
-      <span className="flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110">
-        {icon ?? <CyberRocketLaunch size={14} className={theme.text} />}
-      </span>
-
-      {/* 4. Etiqueta limpia y técnica en tipografía mono */}
-      <span className="font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase text-slate-900 dark:text-white/95 group-hover:text-slate-950 dark:group-hover:text-white transition-colors truncate">
-        {label}
-      </span>
-
-      {/* 5. Micro-flecha HUD de acceso exterior */}
-      <ArrowUpRight className="w-3.5 h-3.5 text-slate-700 dark:text-white/70 group-hover:text-slate-950 dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+      {/* Flecha direccional de acceso exterior */}
+      <ArrowUpRight
+        className={`relative z-10 w-3.5 h-3.5 text-slate-500 dark:text-slate-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 shrink-0 ${theme.arrowHover}`}
+      />
     </motion.a>
   )
 }

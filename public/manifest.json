@@ -1,12 +1,12 @@
 {
   "name": "Exe Páginas Web",
   "short_name": "ExePaginas",
-  "description": "Arquitectura de software de alto perfil, plataformas cloud y sistemas web a medida.",
+  "description": "Páginas web, tiendas online y sistemas a medida con 100% código propio.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#050508",
-  "theme_color": "#00d4ff",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
   "lang": "es-AR",
   "scope": "/",
   "icons": [

@@ -61,8 +61,12 @@ export async function GET(req: NextRequest) {
   }
 
   const isAdmin = role?.role === 'admin'
+  const hasTotpEnrolled = Array.isArray(user.factors)
+    ? user.factors.some((f) => f.factor_type === 'totp' && f.status === 'verified')
+    : false
+
   return NextResponse.json(
-    { admin: isAdmin },
+    { admin: isAdmin, hasTotpEnrolled },
     { headers: { 'Cache-Control': 'private, no-store' } }
   )
 }

@@ -42,7 +42,7 @@
     "compare_stat_carga": "speed",
     "compare_stat_tuyo": "yours",
     "compare_stat_duracion": "ownership",
-    "eyebrow_plataforma": "Software Architecture & Cloud Systems · Global Scale",
+    "eyebrow_plataforma": "Web Systems for Everyday SMBs & Founders · Direct Support",
     "titulo_prefijo": "Custom web platforms",
     "palabras_rotativas": [
       "automate",
@@ -50,10 +50,10 @@
       "sell more",
       "grow"
     ],
-    "sub_part_1": "We build bespoke software, cloud platforms, and web systems for enterprises that cannot afford to fail. Maximum security, hardened privacy, and 100% code ownership: ",
-    "sub_phrase_1": "total control",
+    "sub_part_1": "We build custom web systems, stores, booking platforms, and dashboards tailored for real SMBs and founders. Launch lean on $0/mo fixed cloud infrastructure and grow on the same codebase: ",
+    "sub_phrase_1": "zero rewrites",
     "sub_part_2": ", ",
-    "sub_phrase_2": "zero dependencies",
+    "sub_phrase_2": "real autonomy",
     "sub_part_3": ".",
     "sub_replay": "Replay animation & scanner",
     "sub_hover_hint": "Hover over capsules to re-scan",
@@ -63,12 +63,12 @@
     "trust_proyectos": "(+50 projects)",
     "trust_sla": "Contract SLA",
     "trust_entrega": "Delivery in 7-15 days",
-    "metric_carga": "0.38s Load",
-    "metric_carga_sub": "Global Edge CDN",
-    "metric_tuyo": "100% Yours",
-    "metric_tuyo_sub": "Zero vendor lock-in",
-    "metric_autonomo": "Autonomous 24/7",
-    "metric_autonomo_sub": "Cloud & Payment Systems",
+    "metric_carga": "$0/mo Cloud Start",
+    "metric_carga_sub": "Pro quality, zero fixed overhead",
+    "metric_tuyo": "Zero-Rewrite Scale",
+    "metric_tuyo_sub": "The same base grows with you",
+    "metric_autonomo": "Real Autonomy",
+    "metric_autonomo_sub": "Self-managed panel · 100% yours",
     "ticker_turnos": "AUTOMATED APPOINTMENTS & BILLING",
     "ticker_senas": "DEPOSITS DIRECT TO YOUR BANK",
     "ticker_codigo": "100% OWNED CODE WITHOUT TEMPLATES",
@@ -84,12 +84,12 @@
     "capacidades_eyebrow": "CAPABILITIES",
     "capacidades_titulo": "Everything your business needs.",
     "capacidades_subtitulo": "No generic templates.",
-    "card_1_titulo": "High-Conversion Websites",
-    "card_1_desc": "Instant load in 0.38s on global Edge CDN, responsive design, and 100/100 Google SEO rating.",
-    "card_2_titulo": "Cloud Systems & Dashboards",
-    "card_2_desc": "Total control of sales, inventory, customers, and electronic invoicing tailored to your daily operations.",
-    "card_3_titulo": "WhatsApp & Billing 24/7",
-    "card_3_desc": "Direct webhook connection to notify orders, collect card payments, and issue invoices without manual work.",
+    "card_1_titulo": "High-Impact Web & Lean MVP",
+    "card_1_desc": "Sub-second mobile performance, technical SEO, and Free-First cloud infrastructure ($0/mo fixed start) to validate and sell from week one.",
+    "card_2_titulo": "True Self-Managed Dashboard",
+    "card_2_desc": "Update prices, products, schedules, and content from your phone or laptop without waiting on a developer for daily changes.",
+    "card_3_titulo": "Direct Payments & Anti-Fraud QR",
+    "card_3_desc": "Mercado Pago, bank transfers, WhatsApp, and cryptographically signed QR passes. Pay fees only when you sell—zero middleman tax.",
     "card_4_titulo": "Linux POS Terminals & Systems Architecture",
     "card_4_desc": "We turn your existing counter or cashier PCs into dedicated Linux stations: 4s boot time, zero viruses, locked kiosk mode, and $0 in license fees.",
     "card_4_code": "04 // LINUX POS & TERMINALS",
@@ -104,8 +104,8 @@
     "titulo_conector": "to",
     "cta_cotizar": "Request Custom Quote",
     "cta_casos": "View Live Portfolio",
-    "metric_velocidad": "0.38s Load",
-    "metric_velocidad_sub": "100% Core Web Vitals",
+    "metric_velocidad": "$0/mo Cloud Start",
+    "metric_velocidad_sub": "Pro quality, zero fixed overhead",
     "typewriter_hint": "Interact with the capsules or click to restart typing",
     "compare_warn_1": "Monthly visit limit",
     "compare_warn_2": "Sales commissions",
@@ -115,52 +115,52 @@
     "network_metric": "METRIC",
     "ticker": {
       "0": {
-        "label": "sales commissions",
-        "tag": "100% YOUR PROFIT"
+        "label": "initial fixed cloud cost",
+        "tag": "LAUNCH LEAN"
       },
       "1": {
         "label": "mobile load speed",
-        "tag": "ZERO LOST CUSTOMERS"
+        "tag": "FLUID EXPERIENCE"
       },
       "2": {
-        "label": "automatic bookings and payments",
-        "tag": "DEPOSITS TO YOUR BANK"
+        "label": "platform sales fee",
+        "tag": "DIRECT PAYMENTS"
       },
       "3": {
-        "label": "custom code, no templates",
-        "tag": "EXCLUSIVE DESIGN"
+        "label": "owned portable code",
+        "tag": "SCALE WITHOUT REWRITES"
       },
       "4": {
-        "label": "more qualified leads",
-        "tag": "WHATSAPP CLOSINGS"
+        "label": "self-managed dashboard",
+        "tag": "REAL AUTONOMY"
       },
       "5": {
         "label": "days to launch",
-        "tag": "TURNKEY DELIVERY"
+        "tag": "DIRECT GUIDANCE"
       }
     }
   },
   "features": {
     "seccion_titulo": "2026 TECHNOLOGY PILLARS",
-    "heading_1": "We don't fit your business into a template.",
-    "heading_2": "We build the tool for your business.",
-    "descripcion": "We combine modern design, user experience, sales optimization, automation, and AI where it adds tangible value.",
+    "heading_1": "No sluggish templates or overpriced servers.",
+    "heading_2": "Architecture that grows with your business.",
+    "descripcion": "We guide every stage of your SMB: launch lean with $0 fixed cloud cost and scale smoothly on the exact same clean codebase as revenue grows.",
     "dashboard_status": "Global Status",
     "dashboard_titulo": "Operations Dashboard",
     "dashboard_online": "Systems Online",
     "dashboard_consultas": "Inquiries Today",
     "dashboard_clientes": "New Clients",
     "dashboard_crecimiento": "Growth",
-    "card_1_titulo": "Total Customization",
-    "card_1_desc": "Technology adapts to your business model, brand identity, and workflows.",
-    "card_2_titulo": "Absolute Ownership",
-    "card_2_desc": "The project is yours. We deliver complete source code, assets, and documentation.",
-    "card_3_titulo": "Compete for Attention",
-    "card_3_desc": "Cutting-edge design and user experience optimized for conversion and visual impact.",
-    "card_4_titulo": "Automation & Integrations",
-    "card_4_desc": "Seamless payment gateways, analytics, and operational process optimizations.",
-    "card_5_titulo": "AI with Real Value",
-    "card_5_desc": "Integrating AI models and assistants where they provide clear ROI.",
+    "card_1_titulo": "Lean Launch ($0/mo Cloud)",
+    "card_1_desc": "Go live with corporate-grade speed, visuals, and security without burning monthly server bills before validating sales.",
+    "card_2_titulo": "Full Ownership & Portability",
+    "card_2_desc": "Clean code in your name, portable to Edge cloud or your own Linux server. Never locked into a single platform.",
+    "card_3_titulo": "Scale Without Rewrites",
+    "card_3_desc": "The same system validating your MVP today handles traffic spikes, branches, QR access, or integrations tomorrow without starting over.",
+    "card_4_titulo": "Real-World Payment Flows",
+    "card_4_desc": "Card gateways, audited bank transfers, WhatsApp checkout, and admin panels built around how your team actually operates.",
+    "card_5_titulo": "Autonomy & Practical AI",
+    "card_5_desc": "Clear daily control plus automation or AI assistants only where they save measurable operational hours.",
     "cta": "Explore Capabilities",
     "badge": "ExePaginasweb"
   },
@@ -411,76 +411,145 @@
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "FoodTech SaaS",
         "title": "RESTOia — Smart Restaurant Suite & KOBE Engine",
-        "description": "Mission-critical suite for restaurants and fine-dining bistros: interactive floor map (POS), live kitchen KDS with prep timers, 100% offline order sync, PIN-protected blind cash closing, AI sommelier, and immutable SHA-256 cryptographic audit."
+        "description": "Mission-critical suite for restaurants and fine-dining bistros: interactive floor map (POS), live kitchen KDS with prep timers, 100% offline order sync, PIN-protected blind cash closing, AI sommelier, and immutable SHA-256 cryptographic audit.",
+        "metric_0_label": "Resilience",
+        "metric_0_value": "100% Offline",
+        "metric_1_label": "Audit",
+        "metric_1_value": "SHA-256",
+        "client": "RESTOia · Precision Gastronomy"
       },
       "chispa32": {
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "Landing & Web",
         "title": "Chispa32 — ESP32 Hardware Lab",
-        "description": "High-conversion landing page for an ESP32 board repair and reflashing lab. Technical premium design with clear value proposition, services, and direct contact."
+        "description": "High-conversion landing page for an ESP32 board repair and reflashing lab. Technical premium design with clear value proposition, services, and direct contact.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Next.js",
+        "metric_1_label": "Type",
+        "metric_1_value": "Landing"
       },
       "gam": {
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "Landing & Web",
         "title": "GAM Artisan Workshop",
-        "description": "Website dedicated to artisan typewriter restoration. Vintage-premium aesthetic showcasing the craft, workshop, and direct restoration inquiries."
+        "description": "Website dedicated to artisan typewriter restoration. Vintage-premium aesthetic showcasing the craft, workshop, and direct restoration inquiries.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Vite",
+        "metric_1_label": "Type",
+        "metric_1_value": "Landing"
       },
       "noema": {
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "Landing & Web",
         "title": "Noema — Market Research",
-        "description": "Executive corporate site for a qualitative and quantitative market research consultancy. Interactive methodological diagnostic calculator, Chart.js Data Insights dashboard, and glassmorphism design."
+        "description": "Executive corporate site for a qualitative and quantitative market research consultancy. Interactive methodological diagnostic calculator, Chart.js Data Insights dashboard, and glassmorphism design.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Features",
+        "metric_1_value": "Calculator + Charts"
       },
       "celstore": {
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "E-Commerce",
         "title": "CelStore — Smartphones & Hardware Flagship Store",
-        "description": "High-end e-commerce for smartphones and precision hardware. Features interactive Three.js 3D viewer, multi-boutique catalog, finish configurator, MercadoPago checkout, and atomic stock with Supabase."
+        "description": "High-end e-commerce for smartphones and precision hardware. Features interactive Three.js 3D viewer, multi-boutique catalog, finish configurator, MercadoPago checkout, and atomic stock with Supabase.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Next.js + 3D",
+        "metric_1_label": "Payments",
+        "metric_1_value": "MercadoPago"
       },
       "coleccion-patrimonial": {
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "Landing & Web",
         "title": "Heritage Collection & Historical Archive",
-        "description": "Digital museum of a Chilean historical collection for museum donation: curatorial catalog of antique books, colonial ceramics, republican manuscripts, and vintage typewriters."
+        "description": "Digital museum of a Chilean historical collection for museum donation: curatorial catalog of antique books, colonial ceramics, republican manuscripts, and vintage typewriters.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Vite",
+        "metric_1_label": "Type",
+        "metric_1_value": "Digital Museum"
       },
       "bilex": {
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "Web Tool",
         "title": "Bilex — PDF & Image Translator",
-        "description": "Web app to translate full documents (PDFs & images) with synchronized bilingual dual view, Tesseract.js OCR, multiple AI engines, and PDF/TXT/Markdown export."
+        "description": "Web app to translate full documents (PDFs & images) with synchronized bilingual dual view, Tesseract.js OCR, multiple AI engines, and PDF/TXT/Markdown export.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Type",
+        "metric_1_value": "OCR/AI Tool"
       },
       "owleye": {
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "SaaS & Cloud",
         "title": "OwlEyeEngine — Cybersecurity & Active Defense",
-        "description": "Real-time cybersecurity monitoring platform: low-level process & network inspection, heuristic threat scoring (0-100), active mitigation, and live WebSocket dashboard."
+        "description": "Real-time cybersecurity monitoring platform: low-level process & network inspection, heuristic threat scoring (0-100), active mitigation, and live WebSocket dashboard.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Python + FastAPI",
+        "metric_1_label": "Type",
+        "metric_1_value": "Security / EDR"
       },
       "fixi": {
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "Marketplace",
         "title": "FIXI — Local Services Marketplace",
-        "description": "Smart platform connecting skilled tradespeople with clients in real time. Direct WhatsApp contact, geolocation alerts, rated profiles, and 3D experience."
+        "description": "Smart platform connecting skilled tradespeople with clients in real time. Direct WhatsApp contact, geolocation alerts, rated profiles, and 3D experience.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Services",
+        "metric_1_value": "Marketplace + GPS"
       },
       "sportmanager": {
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "Booking & Scheduling",
         "title": "SportManager / PlayHub — Sports Venue SaaS",
-        "description": "Complete SaaS platform for sports complexes: multi-court booking, MercadoPago webhook payments, CRM, Excel import, WhatsApp/email alerts, and multi-tenant Supabase architecture."
+        "description": "Complete SaaS platform for sports complexes: multi-court booking, MercadoPago webhook payments, CRM, Excel import, WhatsApp/email alerts, and multi-tenant Supabase architecture.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Next.js + Supabase",
+        "metric_1_label": "Type",
+        "metric_1_value": "Multi-Tenant SaaS"
       },
       "pelu-rosario": {
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "Booking & E-Commerce",
         "title": "Pelu Rosario — Boutique Barbershop & AI Visagism",
-        "description": "All-in-one platform for a classic barbershop & hair boutique: online booking with WhatsApp confirmation, interactive style catalog, boutique store, and AI biometric visagism assistant."
+        "description": "All-in-one platform for a classic barbershop & hair boutique: online booking with WhatsApp confirmation, interactive style catalog, boutique store, and AI biometric visagism assistant.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Innovation",
+        "metric_1_value": "AI Visagism"
+      },
+      "cuarteto-arquus": {
+        "statusLabel": "IN PRODUCTION",
+        "categoryLabel": "Ticketing & QR Access",
+        "client": "Cuarteto Arquus · Posadas, Argentina",
+        "title": "Cuarteto Arquus — Cultural Platform & QR Ticketing",
+        "description": "End-to-end platform for a professional chamber string quartet: commission-free box office (Mercado Pago webhooks, bank transfer & WhatsApp), HMAC-SHA256 signed anti-fraud QR tickets, offline-resilient door scanner, Foyer TV Mode, and self-managed dashboard on Free-First Cloudflare Workers + Supabase.",
+        "metric_0_label": "Initial Infra",
+        "metric_0_value": "$0/mo Edge",
+        "metric_1_label": "Tickets",
+        "metric_1_value": "QR HMAC-256"
       }
     },
     "real_production": "real production",
-    "ver_todos": "Ver todos los proyectos"
+    "ver_todos": "View all projects",
+    "heading_prefix": "Software Architecture in",
+    "launch_padel": "TRY PADEL LIVE",
+    "launch_celstore": "TRY 3D STORE",
+    "launch_restoai": "TRY RESTOIA",
+    "launch_owleye": "TEST RADAR",
+    "launch_default": "LAUNCH LIVE APP",
+    "launch_sublabel": "PRODUCTION · DIRECT",
+    "custom_card_badge": "CUSTOM BUILD // 2025",
+    "modal_open_sportmanager": "OPEN SPORTMANAGER LIVE",
+    "modal_open_celstore": "OPEN CELSTORE 3D STORE",
+    "modal_open_restoai": "OPEN RESTOIA LIVE",
+    "modal_open_default": "OPEN PRODUCTION SYSTEM",
+    "modal_open_sublabel": "DIRECT ACCESS · DEPLOYED ON EDGE"
   },
   "pricing": {
     "seccion_titulo": "Transparent Investment",
     "heading": "DEVELOPMENT PLANS",
-    "descripcion": "One-time investment: Your website and source code are 100% yours. No mandatory monthly fees or commissions. Ongoing support is 100% optional only if needed.",
+    "descripcion": "Clear one-time investment built for real SMBs: start on $0/mo fixed cloud infrastructure, keep 100% of your code, and choose support only if you need it.",
     "popular": "Most Popular",
     "solicitar_pesos": "Request Quotation",
     "request_quotation": "Request Quotation",
@@ -489,7 +558,7 @@
     "setup_label_en": "One-time setup fee",
     "monthly_label_en": "Monthly maintenance",
     "landing_nombre": "Landing Page",
-    "landing_desc": "Perfect for validating ideas and capturing leads.",
+    "landing_desc": "Ideal to validate your offer, look corporate-grade, and capture leads with $0 fixed server costs.",
     "landing_desc_en": "Perfect for validating ideas and capturing leads.",
     "landing_feat_1": "Custom design (One-Page)",
     "landing_feat_1_en": "Custom design (One-Page)",
@@ -505,7 +574,7 @@
     "landing_feat_6_en": "Self-manageable panel",
     "ecommerce_nombre": "E-Commerce / Bookings",
     "ecommerce_nombre_en": "E-Commerce / Bookings",
-    "ecommerce_desc": "For businesses that need to sell or manage on autopilot.",
+    "ecommerce_desc": "For SMBs ready to sell online, issue QR passes, or manage bookings autonomously with 0% middleman fees.",
     "ecommerce_desc_en": "For businesses that need to sell or manage on autopilot.",
     "ecommerce_feat_1": "Multiple sections",
     "ecommerce_feat_1_en": "Multiple sections",
@@ -546,14 +615,14 @@
     "heading": "Tech Stack",
     "badge_1": "Global Deployment on",
     "badge_2": "Vercel",
-    "heading_1": "Enterprise Technology for",
-    "heading_2": "your local business",
-    "card_1_titulo": "Extreme Performance",
-    "card_1_desc": "Score 99+ on Google Lighthouse. Millisecond load times that keep your customers on the page.",
+    "heading_1": "Modern Free-First stack built to",
+    "heading_2": "scale without rewrites",
+    "card_1_titulo": "Instant Mobile Speed",
+    "card_1_desc": "Sub-second mobile load on a global Edge network starting at $0/mo fixed cost so visitors never bounce.",
     "card_2_titulo": "Modern Stack",
     "card_2_desc": "Built with React and TypeScript. Dynamic, fluid interfaces with zero page reloads.",
-    "card_3_titulo": "Secure Infrastructure",
-    "card_3_desc": "Cloud deployment (Edge Computing). SSL certificates and attack protection.",
+    "card_3_titulo": "Security & Linux Stability",
+    "card_3_desc": "Automatic SSL, strict validation, cryptographic signatures, and Linux-reproducible builds—portable anywhere.",
     "card_4_titulo": "Technical SEO",
     "card_4_desc": "Semantic structure and optimized Core Web Vitals to rank organically on Google.",
     "card_5_titulo": "Supabase Database & Auth",
@@ -827,7 +896,20 @@
     "whatsapp_label": "WhatsApp",
     "web_label": "Web",
     "abrir": "Open",
-    "response_time_value": "< 2 BUSINESS HOURS"
+    "response_time_value": "< 2 BUSINESS HOURS",
+    "fig_badge": "FIG. 04 — PROJECT REQUIREMENTS INTAKE // 2025",
+    "form_sheet_header": "PROJECT BRIEF · TECHNICAL SPECIFICATION",
+    "channel_whatsapp": "DIRECT WHATSAPP",
+    "channel_support": "CONTACT & SUPPORT",
+    "channel_sales": "SALES & PROJECTS",
+    "chip_web_saas": "Custom Web / SaaS",
+    "chip_ecommerce": "E-Commerce / Bookings",
+    "chip_linux_pos": "Linux POS / PC Rescue",
+    "chip_lan_server": "Local LAN Server",
+    "status_label": "STATUS:",
+    "status_registered": "RECEIVED & LOGGED",
+    "estimated_response": "ESTIMATED RESPONSE:",
+    "open_whatsapp_chat": "Open Direct WhatsApp Chat"
   },
   "privacypolicy": {
     "titulo_main": "Privacy",
@@ -954,7 +1036,9 @@
     "built_by": "Built & maintained by",
     "nav_linux": "Linux POS Terminals & Nodes",
     "own_code_sla": "100% Owned Code · SLA <2h",
-    "architect_location": "Exequiel Echevarría — Architect (Rosario, AR)"
+    "architect_location": "Exequiel Echevarría — Architect (Rosario, AR)",
+    "tagline_studio": "SMBs · $0/mo Cloud · Rosario, AR",
+    "nav_dashboard": "Dashboard"
   },
   "socialproof": {
     "texto": "Scalable systems trusted across multiple industries",
@@ -1705,42 +1789,54 @@
   },
   "how_we_work": {
     "fig_badge": "FIG. 01 — DEVELOPMENT PROTOCOL // 2025",
-    "title_pre": "How we build: ",
-    "title_highlight": "3 friction-free phases",
-    "subtitle": "From initial discovery call to live production system processing business transactions.",
+    "title_pre": "How we grow with you: ",
+    "title_highlight": "3 stages without wasting capital",
+    "subtitle": "From a $0/mo fixed-cost cloud MVP to a scaled operation with automated payments, full self-management, and zero rewrites.",
     "phase_1_phase": "PHASE 01 / 03",
-    "phase_1_badge": "15 MIN · DIAGNOSIS",
-    "phase_1_title": "15-minute technical discovery call",
-    "phase_1_subtitle": "Business model & requirements overview",
-    "phase_1_desc": "No unnecessary jargon. We analyze your product offer, customer profile, and conversion goals to architect the exact software solution.",
-    "phase_1_point_1": "In-depth business diagnosis",
-    "phase_1_point_2": "Clear architecture blueprint",
-    "phase_1_point_3": "Zero initial commitment",
+    "phase_1_badge": "STAGE 01 · $0/MO CLOUD",
+    "phase_1_title": "Validation & Lean MVP",
+    "phase_1_subtitle": "Go live fast without fixed overhead",
+    "phase_1_desc": "In 15 minutes we map your workflow and ship what matters on modern Free-First cloud infrastructure ($0/mo fixed)—no oversized servers.",
+    "phase_1_point_1": "Clear business & workflow diagnosis",
+    "phase_1_point_2": "Deployed on real Free-Tier Edge cloud",
+    "phase_1_point_3": "Start selling via transfers or WhatsApp",
     "phase_2_phase": "PHASE 02 / 03",
-    "phase_2_badge": "VALIDATION · PROTOTYPE",
-    "phase_2_title": "Interface design & engineering",
-    "phase_2_subtitle": "Interactive review before deployment",
-    "phase_2_desc": "We construct the layout optimized for conversion and performance. We inspect every module and flow together for total confidence.",
-    "phase_2_point_1": "Visible iterative deliverables",
-    "phase_2_point_2": "Guided precision adjustments",
-    "phase_2_point_3": "No surprises upon delivery",
+    "phase_2_badge": "STAGE 02 · AUTONOMY",
+    "phase_2_title": "Live Operations & Payments",
+    "phase_2_subtitle": "Your brand selling independently",
+    "phase_2_desc": "We connect your custom domain, live payment webhooks (fees only on real sales), and a clean panel to run your daily operations.",
+    "phase_2_point_1": "Custom domain, SSL & branded emails",
+    "phase_2_point_2": "Self-managed dashboard with zero lock-in",
+    "phase_2_point_3": "Visible milestones & hands-on training",
     "phase_3_phase": "PHASE 03 / 03",
-    "phase_3_badge": "PRODUCTION · 100% YOURS",
-    "phase_3_title": "Go-live & full handover",
-    "phase_3_subtitle": "Online infrastructure ready to bill",
-    "phase_3_desc": "We deploy your site with top-tier Core Web Vitals. We grant you complete code ownership and train you to manage payments and orders.",
-    "phase_3_point_1": "High-speed edge deployment",
-    "phase_3_point_2": "Custom walkthrough video tutorial",
-    "phase_3_point_3": "Post-launch software architecture support",
+    "phase_3_badge": "STAGE 03 · REAL SCALE",
+    "phase_3_title": "Expand Without Rewriting",
+    "phase_3_subtitle": "One clean codebase for every stage",
+    "phase_3_desc": "When traffic, branches, or needs grow (QR access control, invoicing, CRM, or Linux nodes), we expand the exact same typed codebase.",
+    "phase_3_point_1": "Upgrade capacity only as revenue grows",
+    "phase_3_point_2": "100% owned, documented, portable code",
+    "phase_3_point_3": "Zero traumatic platform migrations",
     "cta_charla": "Book 15-min Technical Call",
     "cta_charla_sub": "No commitment · Directly with Exequiel",
     "cta_auditoria": "Request 5-min Video Audit",
     "cta_auditoria_sub": "100% Free · Analysis of your web or Instagram",
-    "audit_cta": "Request video"
+    "audit_cta": "Request video",
+    "step1_btn_label": "15M DIRECT CALL",
+    "step1_btn_sublabel": "DIAGNOSIS WITH EXEQUIEL",
+    "step2_btn_label": "VIEW CELSTORE 3D",
+    "step2_btn_sublabel": "LIVE VALIDATION",
+    "step3_btn_label": "TRY PADEL LIVE",
+    "step3_btn_sublabel": "DELIVERED SYSTEM",
+    "quick_audit_badge": "PRECISION AUDIT · 5 MINUTES",
+    "quick_audit_title": "Video diagnosis of your website or profile",
+    "quick_quote_badge": "INSTANT PARAMETRIC QUOTE",
+    "quick_quote_title": "Estimate your investment in 30 seconds",
+    "quick_quote_cta": "Get Quote"
   },
   "mobile": {
     "eyebrow": "EXEQUIEL ECHEVARRÍA · ARCHITECT · 2025",
-    "h1": "Custom Web & Software Development",
+    "h1": "Websites and systems that work for your business",
+    "value_prop": "Take orders, manage bookings, and answer inquiries with a website built around your business. The code is yours.",
     "desc_1": "100% your code · ",
     "desc_bold": "One Single Payment",
     "desc_2": ". No software rentals, recurring lock-in fees, or middlemen.",
@@ -1768,7 +1864,7 @@
     "cta_quote_whatsapp": "Quote via WhatsApp",
     "cta_calculator": "Calculator",
     "cta_view_demos": "View Demos",
-    "view_all_11": "View all 11",
+    "view_all_11": "View all 12",
     "try_live_system": "Try live system",
     "customize_plan": "Customize this plan",
     "own_code": "Your code",
@@ -1926,10 +2022,10 @@
     "toast_light": "☀️ Light Mode Enabled"
   },
   "ownership": {
-    "badge": "AI MINI-AUDIT · BRUTAL HONESTY",
+    "badge": "SMART CAPITAL · LEAN START & REAL SCALE",
     "badge_months": "36 MONTHS",
-    "title": "Software Built Around Your Business: When Should You Rent vs. Own?",
-    "subtitle": "If you are still experimenting without validated sales, we tell you the truth: rent something cheap to test. But if your business already sells, check the interactive chart to see how much money you lose in rent and why owning pays off.",
+    "title": "Smart Architecture for Your Business: How to Start Lean and Scale Without Rewrites",
+    "subtitle": "You do not have to choose between a slow template or expensive servers before your first sales. See how your margin changes when you start at $0/mo fixed cloud cost and own your asset.",
     "step1_label": "Choose your business stage today:",
     "step2_label": "Your monthly sales:",
     "capital_protected": "PROTECTED CAPITAL // 0% LEAKAGE",
@@ -1944,51 +2040,59 @@
     "own_platform_label": "With ExePaginasWeb",
     "your_control": "Your control",
     "seal_badge": "REAL OWNERSHIP GUARANTEE · EST. 2025",
-    "seal_title": "Direct work with Exequiel Echevarría — No agencies or hidden rentals",
-    "seal_desc": "GitHub repository transferred to your name, dedicated PostgreSQL database, and 0% sales commission.",
+    "seal_title": "Direct partnership with Exequiel Echevarría — Zero agencies or unnecessary bills",
+    "seal_desc": "$0/mo Free-First cloud start, GitHub repo in your name, dedicated PostgreSQL, and zero-rewrite scalability.",
     "seal_cta": "Quote My Own System",
     "scenarios": {
       "experimental": {
-        "badge": "EXPERIMENTAL PHASE",
+        "badge": "STAGE 01 · VALIDATION & MVP",
         "shortLabel": "Just Starting",
-        "subtitle": "No steady sales yet",
-        "aiVerdictTag": "BRUTAL HONESTY · AI RECOMMENDATION",
-        "aiHeadline": "Do NOT invest in custom software yet: rent a basic tool to validate first",
-        "aiExplanation": "If you are experimenting and have not validated monthly sales yet, using an inexpensive template for 3 to 6 months is the smartest financial move."
+        "subtitle": "Validate sales with $0 fixed cost",
+        "aiVerdictTag": "SMART CAPITAL · LEAN LAUNCH ($0/MO)",
+        "aiHeadline": "Launch a professional MVP on $0/mo fixed cloud infrastructure",
+        "aiExplanation": "Skip sluggish templates and premature server bills. Start on real Free-Tier cloud taking transfers, WhatsApp, or card payments, and scale on the exact same codebase when sales take off."
       },
       "ecommerce": {
-        "badge": "SCALE PHASE · ACTIVE SALES",
+        "badge": "STAGE 02 · GROWING SALES",
         "shortLabel": "Selling Products",
-        "subtitle": "They take a cut on every sale",
-        "aiVerdictTag": "AI ALERT · PROFIT LEAKAGE DETECTED",
-        "aiHeadline": "Paying rent + a percentage per sale is costing you a full salary every year",
-        "aiExplanation": "Once your store sells steadily, commission-based rent acts like a silent partner taking 3% to 10% of your revenue forever. With your own system, you pay once and keep 100% of every sale."
+        "subtitle": "Sell online with 0% platform tax",
+        "aiVerdictTag": "DIAGNOSIS · PROTECT YOUR MARGIN",
+        "aiHeadline": "Monthly rent + per-sale fees drain capital that belongs in your business",
+        "aiExplanation": "Once your store sells consistently, paying a permanent percentage on every ticket slows growth. With an owned platform, you invest once and keep 100% of your margin."
       },
       "servicios": {
-        "badge": "SCALE PHASE · SERVICES & B2B",
-        "shortLabel": "Services / Booking / B2B",
-        "subtitle": "I want speed, prestige, and zero fees",
-        "aiVerdictTag": "AI DIAGNOSIS · OWNED DIGITAL ASSET",
-        "aiHeadline": "Your brand needs an asset you own that nobody can suspend or throttle",
-        "aiExplanation": "Rented platforms trap you in slow, generic templates identical to your competitors and lock in your client list. With custom architecture, your site flies on mobile and belongs 100% to you for life."
+        "badge": "STAGE 03 · SCALE & AUTONOMY",
+        "shortLabel": "Services / SMB",
+        "subtitle": "Bookings, own panel & real scale",
+        "aiVerdictTag": "DIAGNOSIS · SCALABLE DIGITAL ASSET",
+        "aiHeadline": "Your operation deserves an owned system that grows with zero ceiling",
+        "aiExplanation": "Closed platforms cap your speed, design, and customer access. With owned architecture (Edge cloud or Linux), you operate freely today and add branches, QR, or integrations tomorrow."
       }
     },
     "pillars": {
       "codigo": {
-        "question": "Who owns the website once you finish paying?",
-        "axisTitle": "Source Code Ownership"
+        "question": "Is the system truly registered in my name?",
+        "axisTitle": "Ownership & Portability",
+        "rentPain": "On closed platforms you pay forever without building equity: outgrowing their limits forces you to start from scratch.",
+        "ownGain": "You receive a clean, portable Git repository (runs on Free-Tier Edge cloud or your own Linux server). Pay once, grow at every stage."
       },
       "comisiones": {
-        "question": "How much do they deduct every time I make a sale?",
-        "axisTitle": "Sales & Gateway Commissions"
+        "question": "How much of every sale stays in my account?",
+        "axisTitle": "Direct Payments (0% Fee)",
+        "rentPain": "Monthly rent plus 3%–10% platform commission per order. The more you sell, the more you pay.",
+        "ownGain": "0% platform fee from us. Collect via Mercado Pago, Stripe, PayPal, transfers, or WhatsApp straight to your account."
       },
       "datos": {
-        "question": "Do my customers and history stay in my hands?",
-        "axisTitle": "Database & Your Clients"
+        "question": "Do I have real control over my customers and history?",
+        "axisTitle": "Owned DB & Self-Service",
+        "rentPain": "Your customers, orders, and metrics stay locked inside someone else’s system. Leaving means losing history.",
+        "ownGain": "Your own PostgreSQL database (starts on real Free Tier and scales with you) plus a self-managed panel for daily control."
       },
       "continuidad": {
-        "question": "Can they shut down my site overnight?",
-        "axisTitle": "Operational Continuity"
+        "question": "Can I scale without being blocked or rewriting?",
+        "axisTitle": "Zero-Rewrite Growth",
+        "rentPain": "An expired card, price hike, or out-of-template feature can freeze or suspend your entire storefront.",
+        "ownGain": "Start at $0/mo fixed cloud cost and add capacity, QR passes, branches, or integrations on the exact same codebase."
       }
     },
     "projection_eyebrow": "36-MONTH PROJECTION",
@@ -2003,14 +2107,21 @@
     "rent_suspended": "Store suspended",
     "month_abbr": "mo",
     "own_3y": "OWNED SYSTEM",
-    "own_zero_fee": "$0/mo · HTTP 200 OK"
+    "own_zero_fee": "$0/mo · HTTP 200 OK",
+    "brutal_honesty": "BRUTAL HONESTY",
+    "commission_label": "Fee",
+    "chart_rent": "Rent",
+    "chart_own": "Owned System ($0/mo)",
+    "status_cut_active": "HTTP 402 · CUTOFF ACTIVE",
+    "chart_suspended": "402 · SUSPENDED",
+    "month_0": "MONTH 0"
   },
   "showcase": {
     "eyebrow": "Transparent Engineering",
     "badge": "4 STAGES",
-    "heading_prefix": "How we build and scale your",
-    "heading_accent": "digital asset",
-    "subtitle": "Four stages, one accountable engineer. No middlemen or layers diluting decisions.",
+    "heading_prefix": "How we guide and scale your",
+    "heading_accent": "owned system",
+    "subtitle": "Four pillars built for SMBs and founders: launch lean, operate autonomously, and expand without rebuilding.",
     "auto_seq": "Auto sequence",
     "step_counter": "Step",
     "pause": "Pause",
@@ -2021,20 +2132,20 @@
     "diagnose_cta": "Diagnose Project",
     "steps": {
       "trato-directo": {
-        "title": "Direct Work",
-        "subtitle": "No middlemen or agencies"
+        "title": "Direct Partnership",
+        "subtitle": "Business clarity, zero middlemen"
       },
       "arquitectura-viva": {
-        "title": "Living Architecture",
-        "subtitle": "Modern scalable stack"
+        "title": "Free-First Architecture",
+        "subtitle": "Start at $0/mo, scale for real"
       },
       "rendimiento": {
-        "title": "Performance & Security",
-        "subtitle": "Extreme speed and resilience"
+        "title": "Speed & Linux Stability",
+        "subtitle": "Edge cloud, security & open standards"
       },
       "conversion-escala": {
-        "title": "Conversion & Scale",
-        "subtitle": "Full ownership and results"
+        "title": "Autonomy & Expansion",
+        "subtitle": "Own dashboard & continuous growth"
       }
     },
     "verified_metric": "Verified Metric",
@@ -2088,8 +2199,8 @@
       "nextjs": {
         "label": "Next.js 16 SSR",
         "eyebrow": "STEP 02 · PURE CODE",
-        "title": "Enterprise engineering without slow templates",
-        "desc": "Built in React 19 and Next.js 16. Your platform compiles on the server to load instantly on any mobile.",
+        "title": "Real mobile speed, zero sluggish templates",
+        "desc": "Built for everyday shops, studios, and growing SMBs: opens instantly on any phone and launches on $0/mo fixed cloud.",
         "tag1": "Server-Side Rendering",
         "tag2": "0 Junk Plugins",
         "tag3": "Strict TypeScript",
@@ -2264,7 +2375,14 @@
     "resto_title": "RESTOia · Gastronomy & Orders",
     "resto_desc": "100% offline KOBE engine and interactive map",
     "try_resto": "TRY RESTOIA",
-    "detail_aria": "Featured capability details"
+    "detail_aria": "Featured capability details",
+    "celstore_desc": "Interactive Three.js 3D catalog & checkout",
+    "try_celstore": "TRY CELSTORE",
+    "sim_event_turnos": "✓ Booking #842 confirmed in 14ms · Deposit credited straight to your bank",
+    "sim_event_ecommerce": "✓ Order #3910 approved · $0.00 fee withheld (100% yours)",
+    "sim_event_gestion": "✓ Order #108 sent to KDS + Fiscal Receipt issued in 11ms",
+    "cinema_header": "CINEMA MODE // SOFTWARE SHOWCASE",
+    "cinema_exit": "Exit (ESC)"
   },
   "showcase_prod": {
     "live_systems": "Try real systems deployed in production on Vercel"

@@ -9,13 +9,14 @@ import SiteHeader from '@/components/layout/SiteHeader'
 import Footer from '@/components/layout/Footer'
 import Products from '@/components/Products/Products'
 import MobileSolutionsView from '@/components/mobile/MobileSolutionsView'
+import { buildSocialMetadata } from '@/shared/seo/socialMetadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildSocialMetadata({
   title: 'Soluciones Web para Negocios',
   description:
     'Sistemas web a medida para peluquerías, panaderías, tiendas de indumentaria y canchas: turnos, pedidos, ventas y reservas.',
-  alternates: { canonical: '/soluciones' },
-}
+  canonical: '/soluciones',
+})
 
 const DemoZone = dynamic(() => import('@/components/DemoZone/DemoZone'), {
   loading: () => <PageLoading />,

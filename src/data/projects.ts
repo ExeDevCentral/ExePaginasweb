@@ -19,8 +19,41 @@ export interface Project {
   statusLabel?: string | undefined
 }
 
-// Proyectos reales desplegados en producción Vercel
+// Proyectos reales desplegados en producción
 export const INITIAL_PROJECTS: Project[] = [
+  {
+    id: 'cuarteto-arquus',
+    title: 'Cuarteto Arquus — Plataforma Cultural & Boletería QR',
+    category: 'turnos',
+    categoryLabel: 'Boletería & Entradas QR',
+    client: 'Cuarteto Arquus · Posadas, Misiones',
+    description:
+      'Plataforma integral para ensamble profesional de música de cámara: portada escénica fluida con audio/video, boletería propia sin comisiones de ticketeras (Mercado Pago con webhook firmado, transferencia bancaria y taquilla WhatsApp), entradas digitales QR con firma criptográfica HMAC-SHA256 anti-duplicado, control de puerta con respaldo offline, Modo TV para foyer y panel 100% autogestionable sobre Cloudflare Workers + Supabase en arquitectura Free-First.',
+    image: '/portfolio/cuarteto-arquus.webp',
+    tags: [
+      'Cloudflare Workers',
+      'Supabase',
+      'QR HMAC-SHA256',
+      'Mercado Pago',
+      'Offline Gate',
+      'Free-First $0/mes',
+    ],
+    metrics: [
+      { label: 'Infra inicial', value: '$0/mes Edge' },
+      { label: 'Entradas', value: 'QR HMAC-256' },
+    ],
+    highlights: [
+      'Boletería propia (0% comisión de ticketeras): Mercado Pago, transferencia bancaria y taquilla WhatsApp',
+      'Emisión instantánea de entradas QR firmadas con HMAC-SHA256 y validación atómica de uso único',
+      'Control de puerta con rol aislado y respaldo offline para operar incluso si cae el Wi-Fi de la sala',
+      'Panel 100% autogestionable: conciertos, abonos, promociones, portada, galería, prensa y pases PNG/SVG',
+      'Experiencia escénica 60 FPS, Cuaderno de Escucha interactivo, Modo Cine y Modo TV/Foyer con QR directo',
+      'Arquitectura Free-First sobre Cloudflare Workers + Supabase PostgreSQL lista para escalar sin reescribir',
+    ],
+    link: 'https://cuarteto-arquus.exedevcentral.workers.dev/',
+    status: 'live',
+    statusLabel: 'EN PRODUCCIÓN',
+  },
   {
     id: 'restoai',
     title: 'RESTOia — Suite Gastronómica Inteligente & Motor KOBE',

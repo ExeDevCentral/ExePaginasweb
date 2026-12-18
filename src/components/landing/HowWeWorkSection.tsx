@@ -23,6 +23,7 @@ import { trackEvent } from '@/core/analytics/trackEvent'
 import { CyberKineticArrowIcon, CyberPitchRadarIcon } from '@/components/ui/MagnificentIcons'
 import HudButton from '@/components/HudButton'
 import LiveSystemLauncherButton from '@/components/ui/LiveSystemLauncherButton'
+import ArchitecturalTag from '@/components/ui/ArchitecturalTag'
 
 interface StepItem {
   step: string
@@ -40,8 +41,6 @@ interface StepItem {
   cornerHover: string
   numColor: string
   iconStyle: string
-  badgeStyle: string
-  dotColor: string
   checkColor: string
   points: string[]
 }
@@ -66,9 +65,6 @@ const getSteps = (t: TFunction): StepItem[] => [
     numColor: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-400',
     iconStyle:
       'bg-linear-to-b from-emerald-50 to-emerald-100/80 dark:from-emerald-950/40 dark:to-emerald-900/20 border-emerald-300 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-400 shadow-[0_4px_14px_rgba(16,185,129,0.18)]',
-    badgeStyle:
-      'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/40',
-    dotColor: 'bg-emerald-500',
     checkColor: 'text-emerald-600 dark:text-emerald-400',
     points: [
       t('how_we_work.phase_1_point_1'),
@@ -95,9 +91,6 @@ const getSteps = (t: TFunction): StepItem[] => [
     numColor: 'group-hover:text-amber-600 dark:group-hover:text-amber-400',
     iconStyle:
       'bg-linear-to-b from-amber-50 to-amber-100/80 dark:from-amber-950/40 dark:to-amber-900/20 border-amber-300 dark:border-amber-500/40 text-amber-700 dark:text-amber-400 shadow-[0_4px_14px_rgba(245,158,11,0.18)]',
-    badgeStyle:
-      'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-500/40',
-    dotColor: 'bg-amber-500',
     checkColor: 'text-amber-600 dark:text-amber-400',
     points: [
       t('how_we_work.phase_2_point_1'),
@@ -124,9 +117,6 @@ const getSteps = (t: TFunction): StepItem[] => [
     numColor: 'group-hover:text-cyan-600 dark:group-hover:text-cyan-400',
     iconStyle:
       'bg-linear-to-b from-cyan-50 to-cyan-100/80 dark:from-cyan-950/40 dark:to-cyan-900/20 border-cyan-300 dark:border-cyan-500/40 text-cyan-700 dark:text-cyan-400 shadow-[0_4px_14px_rgba(6,182,212,0.18)]',
-    badgeStyle:
-      'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border-cyan-200 dark:border-cyan-500/40',
-    dotColor: 'bg-cyan-500',
     checkColor: 'text-cyan-600 dark:text-cyan-400',
     points: [
       t('how_we_work.phase_3_point_1'),
@@ -165,10 +155,7 @@ export default function HowWeWorkSection() {
       />
       {/* Encabezado Editorial / Plano */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-brand/10 border border-brand/25 text-brand dark:text-emerald-400 font-mono text-[11px] uppercase tracking-widest font-semibold mb-4">
-          <span className="w-1.5 h-1.5 rounded-full bg-brand dark:bg-emerald-400 animate-pulse" />
-          <span>{t('how_we_work.fig_badge')}</span>
-        </div>
+        <ArchitecturalTag label={t('how_we_work.fig_badge')} tone="emerald" className="mb-4" />
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-tight font-display">
           {t('how_we_work.title_pre')}
           <span className="font-serif italic font-normal text-brand dark:text-emerald-400">
@@ -192,7 +179,7 @@ export default function HowWeWorkSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.4, delay: idx * 0.1 }}
-              className={`group relative rounded-2xl p-6 sm:p-7 bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border ${item.border} shadow-[0_12px_32px_-10px_rgba(0,0,0,0.06),0_4px_16px_rgba(0,0,0,0.02)] ${item.hoverShadow} transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden`}
+              className={`fx-card-lift fx-sheen-card group relative rounded-2xl p-6 sm:p-7 bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border ${item.border} shadow-[0_12px_32px_-10px_rgba(0,0,0,0.06),0_4px_16px_rgba(0,0,0,0.02)] ${item.hoverShadow} flex flex-col justify-between overflow-hidden`}
             >
               {/* Haz láser perimetral superior (efecto visual holográfico continuo) */}
               <div
@@ -242,14 +229,7 @@ export default function HowWeWorkSection() {
                       {item.phase}
                     </span>
                   </div>
-                  <span
-                    className={`inline-flex items-center text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border shadow-2xs ${item.badgeStyle}`}
-                  >
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full mr-1.5 animate-pulse ${item.dotColor}`}
-                    />
-                    {item.badge}
-                  </span>
+                  <ArchitecturalTag label={item.badge} tone={item.tone} />
                 </div>
 
                 {/* Ícono de cota */}
@@ -290,8 +270,8 @@ export default function HowWeWorkSection() {
               <div className="mt-5 pt-3 border-t border-slate-200/80 dark:border-white/10">
                 {item.step === '01' && (
                   <LiveSystemLauncherButton
-                    label="CHARLA 15M DIRECTA"
-                    sublabel="DIAGNÓSTICO CON EXEQUIEL"
+                    label={t('how_we_work.step1_btn_label')}
+                    sublabel={t('how_we_work.step1_btn_sublabel')}
                     href={whatsappUrl}
                     icon={
                       <PhoneCall size={14} className="text-emerald-600 dark:text-emerald-400" />
@@ -303,8 +283,8 @@ export default function HowWeWorkSection() {
                 )}
                 {item.step === '02' && (
                   <LiveSystemLauncherButton
-                    label="VER TIENDA 3D CELSTORE"
-                    sublabel="VALIDACIÓN EN VIVO"
+                    label={t('how_we_work.step2_btn_label')}
+                    sublabel={t('how_we_work.step2_btn_sublabel')}
                     href="https://celstore.com/catalogo"
                     icon={
                       <LayoutDashboard size={14} className="text-amber-600 dark:text-amber-400" />
@@ -316,8 +296,8 @@ export default function HowWeWorkSection() {
                 )}
                 {item.step === '03' && (
                   <LiveSystemLauncherButton
-                    label="PROBAR PÁDEL EN VIVO"
-                    sublabel="SISTEMA ENTREGADO"
+                    label={t('how_we_work.step3_btn_label')}
+                    sublabel={t('how_we_work.step3_btn_sublabel')}
                     href="https://sportmanager-playhub.vercel.app"
                     icon={<CyberPitchRadarIcon size={14} />}
                     color="cyan"
@@ -334,7 +314,7 @@ export default function HowWeWorkSection() {
       {/* MÓDULOS DE ACCESO RÁPIDO */}
       <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Opción 1: Auditoría en video */}
-        <div className="group relative p-5.5 rounded-2xl bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 hover:border-emerald-500/50 shadow-lg shadow-slate-900/5 hover:shadow-[0_16px_36px_-10px_rgba(16,185,129,0.18)] transition-all duration-300 flex items-center justify-between gap-4 overflow-hidden">
+        <div className="fx-subcard-float fx-sheen-card group relative p-5.5 rounded-2xl bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 hover:border-emerald-500/50 shadow-lg shadow-slate-900/5 hover:shadow-[0_16px_36px_-10px_rgba(16,185,129,0.18)] flex items-center justify-between gap-4 overflow-hidden">
           <div className="pointer-events-none absolute top-0 inset-x-0 h-0.5 bg-linear-to-r from-transparent via-emerald-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">
@@ -342,10 +322,10 @@ export default function HowWeWorkSection() {
             </div>
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-emerald-700 dark:text-emerald-400 block">
-                AUDITORÍA DE PRECISIÓN · 5 MINUTOS
+                {t('how_we_work.quick_audit_badge')}
               </span>
               <h4 className="text-sm font-bold text-slate-950 dark:text-white">
-                Diagnóstico en video de tu web o perfil
+                {t('how_we_work.quick_audit_title')}
               </h4>
             </div>
           </div>
@@ -364,7 +344,7 @@ export default function HowWeWorkSection() {
         </div>
 
         {/* Opción 2: Cotizador en 30 segundos */}
-        <div className="group relative p-5.5 rounded-2xl bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 hover:border-cyan-500/50 shadow-lg shadow-slate-900/5 hover:shadow-[0_16px_36px_-10px_rgba(6,182,212,0.18)] transition-all duration-300 flex items-center justify-between gap-4 overflow-hidden">
+        <div className="fx-subcard-float fx-sheen-card group relative p-5.5 rounded-2xl bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 hover:border-cyan-500/50 shadow-lg shadow-slate-900/5 hover:shadow-[0_16px_36px_-10px_rgba(6,182,212,0.18)] flex items-center justify-between gap-4 overflow-hidden">
           <div className="pointer-events-none absolute top-0 inset-x-0 h-0.5 bg-linear-to-r from-transparent via-cyan-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-500/30 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">
@@ -372,15 +352,15 @@ export default function HowWeWorkSection() {
             </div>
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-cyan-700 dark:text-cyan-400 block">
-                COTIZACIÓN PARAMÉTRICA INMEDIATA
+                {t('how_we_work.quick_quote_badge')}
               </span>
               <h4 className="text-sm font-bold text-slate-950 dark:text-white">
-                Calculá tu inversión en 30 segundos
+                {t('how_we_work.quick_quote_title')}
               </h4>
             </div>
           </div>
           <HudButton
-            label="Cotizar"
+            label={t('how_we_work.quick_quote_cta')}
             href="/cotizador"
             variant="secondary"
             size="sm"

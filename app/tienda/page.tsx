@@ -5,13 +5,14 @@
  */
 import type { Metadata } from 'next'
 import StorePage from '@/components/store/StorePage'
+import { buildSocialMetadata } from '@/shared/seo/socialMetadata'
 
-export const metadata: Metadata = {
-  title: 'Tienda de Servicios y Abonos de Mantenimiento',
+export const metadata: Metadata = buildSocialMetadata({
+  title: 'Tienda de Servicios y Mantenimiento Web',
   description:
-    'Contratá abonos de mantenimiento web, soporte técnico y horas de desarrollo para tu negocio en ExeSistemasWEB.',
-  alternates: { canonical: '/tienda' },
-}
+    'Contratá abonos de mantenimiento web, soporte técnico y horas de desarrollo a medida para tu negocio.',
+  canonical: '/tienda',
+})
 
 export default function TiendaPage() {
   return <StorePage />

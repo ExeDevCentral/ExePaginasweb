@@ -7,16 +7,16 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { DevRackStoryAnimation, resolveStoryPhase } from './DevRackStoryAnimation'
 
 describe('DevRackStoryAnimation (PyME -> Código -> Deploy -> Trabajo Resuelto)', () => {
-  it('resuelve las 4 fases narrativas a lo largo del ciclo continuo de 16 segundos', () => {
+  it('mantiene las 4 escenas en un ciclo pausado de 20 segundos', () => {
     expect(resolveStoryPhase(0)).toBe(0)
-    expect(resolveStoryPhase(3.9)).toBe(0)
-    expect(resolveStoryPhase(4)).toBe(1)
-    expect(resolveStoryPhase(7.9)).toBe(1)
-    expect(resolveStoryPhase(8)).toBe(2)
-    expect(resolveStoryPhase(11.9)).toBe(2)
-    expect(resolveStoryPhase(12)).toBe(3)
-    expect(resolveStoryPhase(15.9)).toBe(3)
-    expect(resolveStoryPhase(16)).toBe(0)
+    expect(resolveStoryPhase(4.9)).toBe(0)
+    expect(resolveStoryPhase(5)).toBe(1)
+    expect(resolveStoryPhase(9.9)).toBe(1)
+    expect(resolveStoryPhase(10)).toBe(2)
+    expect(resolveStoryPhase(14.9)).toBe(2)
+    expect(resolveStoryPhase(15)).toBe(3)
+    expect(resolveStoryPhase(19.9)).toBe(3)
+    expect(resolveStoryPhase(20)).toBe(0)
   })
 
   it('no renderiza etiquetas internas "Principio", "Medio", "Fin" ni contadores debug 01/03', () => {
@@ -38,18 +38,18 @@ describe('DevRackStoryAnimation (PyME -> Código -> Deploy -> Trabajo Resuelto)'
     expect(htmlEn.toLowerCase()).toContain('deploy')
 
     const htmlPt = renderToStaticMarkup(<DevRackStoryAnimation lang="pt-BR" />)
-    expect(htmlPt).toContain('Gargalo PME')
+    expect(htmlPt).toContain('Sistema próprio')
 
     const htmlDe = renderToStaticMarkup(<DevRackStoryAnimation lang="de" />)
-    expect(htmlDe).toContain('KMU-Engpass')
+    expect(htmlDe).toContain('Eigene Lösung')
 
     const htmlFr = renderToStaticMarkup(<DevRackStoryAnimation lang="fr" />)
-    expect(htmlFr).toContain('Blocage PME')
+    expect(htmlFr).toContain('Système sur mesure')
 
     const htmlAr = renderToStaticMarkup(<DevRackStoryAnimation lang="ar" />)
-    expect(htmlAr).toContain('مشكلة العمل')
+    expect(htmlAr).toContain('النظام الخاص')
 
     const htmlZh = renderToStaticMarkup(<DevRackStoryAnimation lang="zh-CN" />)
-    expect(htmlZh).toContain('业务痛点')
+    expect(htmlZh).toContain('专属系统')
   })
 })

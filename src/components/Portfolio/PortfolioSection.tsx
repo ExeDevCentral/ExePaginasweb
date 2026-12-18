@@ -53,7 +53,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
     activeCategory === 'all'
       ? INITIAL_PROJECTS
       : INITIAL_PROJECTS.filter((p) => p.category === activeCategory)
-  const FEATURED_IDS = ['restoai', 'sportmanager', 'celstore']
+  const FEATURED_IDS = ['cuarteto-arquus', 'restoai', 'celstore']
   const visibleProjects = featuredOnly
     ? FEATURED_IDS.map((id) => INITIAL_PROJECTS.find((p) => p.id === id)).filter(
         (p): p is Project => Boolean(p)
@@ -85,17 +85,20 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2.5 pl-3.5 pr-1.5 py-1 rounded-full border border-slate-200/85 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.03] backdrop-blur-md mb-4 shadow-2xs fx-inner-highlight"
+            className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] border border-slate-900/[0.1] dark:border-white/[0.11] bg-slate-950/[0.03] dark:bg-white/[0.04] backdrop-blur-md mb-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] select-none"
           >
+            <span
+              aria-hidden="true"
+              className="w-[2.5px] h-3 rounded-[1px] bg-emerald-500 dark:bg-emerald-400 shrink-0"
+            />
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-600 dark:text-slate-300">
               {t('portfolio.fig_badge')}
             </span>
-            <span aria-hidden="true" className="h-3 w-px bg-slate-200 dark:bg-white/15 shrink-0" />
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">
-              <span className="relative flex h-1.5 w-1.5 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-              </span>
+            <span
+              aria-hidden="true"
+              className="h-3 w-px bg-slate-900/12 dark:bg-white/15 shrink-0"
+            />
+            <span className="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-950 dark:text-white">
               LIVE
             </span>
           </motion.div>
@@ -107,7 +110,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
             transition={{ delay: 0.1 }}
             className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-foreground mb-4"
           >
-            Arquitectura de Software en{' '}
+            {t('portfolio.heading_prefix')}{' '}
             <span className="font-serif italic text-brand">{t('portfolio.real_production')}</span>
           </motion.h2>
 
@@ -195,7 +198,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                   <div key={project.id} className="h-full flex flex-col">
                     {/* Tarjeta limpia estilo Astryx Editorial */}
                     <div
-                      className={`relative h-full flex flex-col justify-between bg-white/95 dark:bg-[#090e1a]/95 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.08] rounded-2xl shadow-[0_10px_30px_-12px_rgba(15,23,42,0.08)] ${projectHoverShadow} hover:-translate-y-1 transition-all duration-300 overflow-hidden group`}
+                      className={`fx-card-lift fx-sheen-card relative h-full flex flex-col justify-between bg-white/95 dark:bg-[#090e1a]/95 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.08] rounded-2xl shadow-[0_10px_30px_-12px_rgba(15,23,42,0.08)] ${projectHoverShadow} overflow-hidden group`}
                     >
                       {/* Haz láser perimetral superior de 1px */}
                       <div
@@ -213,10 +216,13 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                         />
                         <div className="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/35 to-transparent opacity-90 group-hover:opacity-75 transition-opacity" />
 
-                        {/* Único badge de estado discreto */}
+                        {/* Único badge de estado arquitectónico sobre imagen */}
                         <div className="absolute top-3.5 left-3.5">
-                          <span className="px-2.5 py-0.5 rounded-full bg-slate-950/75 backdrop-blur-md border border-emerald-400/35 text-[10px] font-mono text-emerald-300 flex items-center gap-1.5 font-medium">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                          <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[6px] bg-slate-950/75 backdrop-blur-md border border-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_12px_rgba(0,0,0,0.3)] text-[10px] font-mono uppercase tracking-[0.11em] text-slate-100 font-semibold">
+                            <span
+                              aria-hidden="true"
+                              className="w-[2.5px] h-2.5 rounded-[1px] bg-emerald-400 shrink-0"
+                            />
                             {ti(
                               t,
                               `portfolio.items.${project.id}.statusLabel`,
@@ -314,16 +320,16 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                             <LiveSystemLauncherButton
                               label={
                                 project.id === 'sportmanager'
-                                  ? 'PROBAR PÁDEL EN VIVO'
+                                  ? t('portfolio.launch_padel')
                                   : project.id === 'celstore'
-                                    ? 'PROBAR TIENDA 3D'
+                                    ? t('portfolio.launch_celstore')
                                     : project.id === 'restoai'
-                                      ? 'PROBAR RESTOIA'
+                                      ? t('portfolio.launch_restoai')
                                       : project.id === 'owleye'
-                                        ? 'TESTEAR RADAR'
-                                        : 'LANZAR APP EN VIVO'
+                                        ? t('portfolio.launch_owleye')
+                                        : t('portfolio.launch_default')
                               }
-                              sublabel="PRODUCCIÓN · DIRECTO"
+                              sublabel={t('portfolio.launch_sublabel')}
                               href={project.link}
                               icon={
                                 project.id === 'sportmanager' ? (
@@ -390,7 +396,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
 
                 <div>
                   <span className="font-mono text-[10px] text-brand uppercase tracking-wider block mb-1">
-                    OBRA A MEDIDA // 2025
+                    {t('portfolio.custom_card_badge')}
                   </span>
                   <h3 className="text-base sm:text-lg font-bold font-display text-foreground mb-1">
                     {t('portfolio.custom_card_titulo')}
@@ -602,14 +608,14 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                   <LiveSystemLauncherButton
                     label={
                       selectedProject.id === 'sportmanager'
-                        ? 'ABRIR SPORTMANAGER EN VIVO'
+                        ? t('portfolio.modal_open_sportmanager')
                         : selectedProject.id === 'celstore'
-                          ? 'ABRIR TIENDA CELSTORE 3D'
+                          ? t('portfolio.modal_open_celstore')
                           : selectedProject.id === 'restoai'
-                            ? 'ABRIR RESTOIA EN VIVO'
-                            : 'ABRIR SISTEMA EN PRODUCCIÓN'
+                            ? t('portfolio.modal_open_restoai')
+                            : t('portfolio.modal_open_default')
                     }
-                    sublabel="ACCESO DIRECTO · DESPLEGADO EN VERCEL"
+                    sublabel={t('portfolio.modal_open_sublabel')}
                     href={selectedProject.link}
                     icon={
                       selectedProject.id === 'sportmanager' ? (

@@ -8,13 +8,14 @@ import type { Metadata } from 'next'
 import SiteHeader from '@/components/layout/SiteHeader'
 import Footer from '@/components/layout/Footer'
 import MobilePricingView from '@/components/mobile/MobilePricingView'
+import { buildSocialMetadata } from '@/shared/seo/socialMetadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildSocialMetadata({
   title: 'Precios y Planes de Desarrollo Web',
   description:
-    'Consultá planes de desarrollo web y calculá el retorno de inversión de tu próximo sistema a medida.',
-  alternates: { canonical: '/precios' },
-}
+    'Consultá planes transparentes para tu página web, tienda online o sistema a medida y calculá el retorno de tu inversión.',
+  canonical: '/precios',
+})
 
 const Pricing = dynamic(() => import('@/components/Pricing/Pricing'), {
   loading: () => (

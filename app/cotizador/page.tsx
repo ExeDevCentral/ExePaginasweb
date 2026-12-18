@@ -5,13 +5,14 @@
  */
 import type { Metadata } from 'next'
 import QuoteBuilder from '@/components/QuoteBuilder/QuoteBuilder'
+import { buildSocialMetadata } from '@/shared/seo/socialMetadata'
 
-export const metadata: Metadata = {
-  title: 'Cotizador Online Interactivo de Software y Webs',
+export const metadata: Metadata = buildSocialMetadata({
+  title: 'Cotizador Online de Webs y Sistemas',
   description:
-    'Cotizá tu proyecto web o sistema SaaS a medida en minutos. Seleccioná funcionalidades y recibí un presupuesto estimado al instante.',
-  alternates: { canonical: '/cotizador' },
-}
+    'Cotizá tu página web, tienda online o sistema a medida en minutos. Elegí las funciones y recibí un presupuesto estimado al instante.',
+  canonical: '/cotizador',
+})
 
 export default function CotizadorPage() {
   return <QuoteBuilder />

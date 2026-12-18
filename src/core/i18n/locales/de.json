@@ -42,7 +42,7 @@
     "compare_stat_carga": "Ladezeit",
     "compare_stat_tuyo": "deins",
     "compare_stat_duracion": "Dauer",
-    "eyebrow_plataforma": "Webarchitektur & Cloud-Systeme · Europa · USA · Südamerika · China · Australien",
+    "eyebrow_plataforma": "Websysteme für KMU & Gründer im Alltag · Direktkontakt",
     "titulo_prefijo": "Die Plattform zum",
     "palabras_rotativas": [
       "automatisieren",
@@ -50,11 +50,11 @@
       "mehr verkaufen",
       "wachsen"
     ],
-    "sub_part_1": "Ihre ganzheitliche Lösung, um Schluss mit langsamen Vorlagen und Knebelverträgen zu machen. Wir entwickeln ",
-    "sub_phrase_1": "Websites mit maximaler Konversion",
-    "sub_part_2": " und ",
-    "sub_phrase_2": "maßgeschneiderte Cloud-Systeme",
-    "sub_part_3": " mit 100% eigenem Code zur Multiplikation Ihrer Umsätze.",
+    "sub_part_1": "Wir entwickeln Websysteme, Shops, Buchungsplattformen und Dashboards für die Realität von KMU und Gründern. Starten Sie professionell mit $0/Monat Cloud-Fixkosten und wachsen Sie auf derselben Basis: ",
+    "sub_phrase_1": "ohne Neuschreibung",
+    "sub_part_2": ", ",
+    "sub_phrase_2": "mit echter Autonomie",
+    "sub_part_3": ".",
     "sub_replay": "Animation & Scanner wiederholen",
     "sub_hover_hint": "Über Kapseln fahren, um erneut zu scannen",
     "cta_comenzar": "Mein Projekt starten",
@@ -63,12 +63,12 @@
     "trust_proyectos": "(+50 Projekte)",
     "trust_sla": "Vertragliches SLA",
     "trust_entrega": "Lieferung in 7-15 Tagen",
-    "metric_carga": "0.38s Ladezeit",
-    "metric_carga_sub": "Globales Edge CDN",
-    "metric_tuyo": "100% Ihres",
-    "metric_tuyo_sub": "Keine laufenden Mietgebühren",
-    "metric_autonomo": "Autonom 24/7",
-    "metric_autonomo_sub": "WhatsApp & Abrechnung",
+    "metric_carga": "$0/Monat Cloud-Start",
+    "metric_carga_sub": "Professionell ohne Fixkosten",
+    "metric_tuyo": "Skalierung ohne Rewrite",
+    "metric_tuyo_sub": "Dieselbe Basis wächst mit Ihnen",
+    "metric_autonomo": "Echte Autonomie",
+    "metric_autonomo_sub": "Eigenes Panel · 100 % Ihr Code",
     "ticker_turnos": "AUTOMATISIERTE TERMINE & ABRECHNUNGEN",
     "ticker_senas": "ANZAHLUNGEN DIREKT AUF IHR KONTO",
     "ticker_codigo": "100% EIGENER CODE OHNE VORLAGEN",
@@ -111,34 +111,34 @@
     "network_metric": "METRIK",
     "ticker": {
       "0": {
-        "label": "Verkaufsprovisionen",
-        "tag": "100% IHR GEWINN"
+        "label": "fixe Cloud-Startkosten",
+        "tag": "SCHLANK STARTEN"
       },
       "1": {
-        "label": "mobile Ladegeschwindigkeit",
-        "tag": "KEINE VERLORENEN KUNDEN"
+        "label": "mobile Ladezeit",
+        "tag": "FLÜSSIGES ERLEBNIS"
       },
       "2": {
-        "label": "automatische Termine und Zahlungen",
-        "tag": "ANZAHLUNGEN DIREKT AUF IHR KONTO"
+        "label": "Plattformgebühr pro Verkauf",
+        "tag": "DIREKTE ZAHLUNGEN"
       },
       "3": {
-        "label": "eigener Code ohne Vorlagen",
-        "tag": "EXKLUSIVES DESIGN"
+        "label": "eigener portabler Code",
+        "tag": "OHNE NEUSCHREIBUNG"
       },
       "4": {
-        "label": "mehr qualifizierte Anfragen",
-        "tag": "ABSCHLÜSSE PER WHATSAPP"
+        "label": "eigenständiges Admin-Panel",
+        "tag": "ECHTE AUTONOMIE"
       },
       "5": {
-        "label": "Tage bis zum Start",
-        "tag": "SCHLÜSSELFERTIGE LIEFERUNG"
+        "label": "Tage bis zum Launch",
+        "tag": "DIREKTE BEGLEITUNG"
       }
     },
     "cta_cotizar": "Cotizar Proyecto a Medida",
     "cta_casos": "Ver Portafolio en Vivo",
-    "metric_velocidad": "0.38s Carga",
-    "metric_velocidad_sub": "100% Core Web Vitals"
+    "metric_velocidad": "$0/Monat Cloud-Start",
+    "metric_velocidad_sub": "Professionell ohne Fixkosten"
   },
   "features": {
     "seccion_titulo": "Warum ExeSistemasWEB?",
@@ -411,71 +411,140 @@
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Gastronomie-SaaS",
         "title": "RESTOia — Intelligente Gastro-Suite & KOBE-Engine",
-        "description": "Missionskritische Gastro-Suite: interaktiver Saalplan (POS), Live-KDS, 100 % Offline-Bestellungen mit Auto-Sync, PIN-Kassenabschluss, KI-Sommelier und SHA-256-Audit."
+        "description": "Missionskritische Gastro-Suite: interaktiver Saalplan (POS), Live-KDS, 100 % Offline-Bestellungen mit Auto-Sync, PIN-Kassenabschluss, KI-Sommelier und SHA-256-Audit.",
+        "metric_0_label": "Ausfallsicherheit",
+        "metric_0_value": "100% Offline",
+        "metric_1_label": "Audit",
+        "metric_1_value": "SHA-256",
+        "client": "RESTOia · Präzisionsgastronomie"
       },
       "chispa32": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Landing & Web",
         "title": "Chispa32 — ESP32-Werkstatt",
-        "description": "Konversionsstarke Landingpage für eine Fachwerkstatt für ESP32-Reparatur und Reflashing."
+        "description": "Konversionsstarke Landingpage für eine Fachwerkstatt für ESP32-Reparatur und Reflashing.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Next.js",
+        "metric_1_label": "Typ",
+        "metric_1_value": "Landing"
       },
       "gam": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Landing & Web",
         "title": "GAM Handwerkswerkstatt",
-        "description": "Website für die handwerkliche Restaurierung von Schreibmaschinen im Vintage-Premium-Design."
+        "description": "Website für die handwerkliche Restaurierung von Schreibmaschinen im Vintage-Premium-Design.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Vite",
+        "metric_1_label": "Typ",
+        "metric_1_value": "Landing"
       },
       "noema": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Landing & Web",
         "title": "Noema — Marktforschung",
-        "description": "Corporate-Website für Marktforschungsberatung mit interaktivem Diagnoserechner und Chart.js-Dashboard."
+        "description": "Corporate-Website für Marktforschungsberatung mit interaktivem Diagnoserechner und Chart.js-Dashboard.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Features",
+        "metric_1_value": "Rechner + Charts"
       },
       "celstore": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "E-Commerce",
         "title": "CelStore — Flagship-Store für Smartphones & Hardware",
-        "description": "High-End-E-Commerce mit interaktivem Three.js-3D-Viewer, Konfigurator und atomarer Lagerverwaltung mit Supabase."
+        "description": "High-End-E-Commerce mit interaktivem Three.js-3D-Viewer, Konfigurator und atomarer Lagerverwaltung mit Supabase.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Next.js + 3D",
+        "metric_1_label": "Zahlungen",
+        "metric_1_value": "MercadoPago"
       },
       "coleccion-patrimonial": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Landing & Web",
         "title": "Kulturerbe-Sammlung & Historisches Archiv",
-        "description": "Digitales Museum einer chilenischen historischen Sammlung mit kuratiertem Katalog seltener Bücher und Manuskripte."
+        "description": "Digitales Museum einer chilenischen historischen Sammlung mit kuratiertem Katalog seltener Bücher und Manuskripte.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Vite",
+        "metric_1_label": "Typ",
+        "metric_1_value": "Digitales Museum"
       },
       "bilex": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Web-Tool",
         "title": "Bilex — PDF- & Bildübersetzer",
-        "description": "Web-App zur Übersetzung von PDFs und Bildern mit synchronisierter zweisprachiger Ansicht und Tesseract.js-OCR."
+        "description": "Web-App zur Übersetzung von PDFs und Bildern mit synchronisierter zweisprachiger Ansicht und Tesseract.js-OCR.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Typ",
+        "metric_1_value": "OCR/KI-Tool"
       },
       "owleye": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "SaaS & Cloud",
         "title": "OwlEyeEngine — Cybersicherheit & Aktive Abwehr",
-        "description": "Echtzeit-Cybersicherheitsplattform mit heuristischem Threat-Scoring, aktiver Abwehr und WebSocket-Dashboard."
+        "description": "Echtzeit-Cybersicherheitsplattform mit heuristischem Threat-Scoring, aktiver Abwehr und WebSocket-Dashboard.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Python + FastAPI",
+        "metric_1_label": "Typ",
+        "metric_1_value": "Sicherheit / EDR"
       },
       "fixi": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Marktplatz",
         "title": "FIXI — Marktplatz für lokale Dienstleistungen",
-        "description": "Plattform für lokale Handwerker und Kunden in Echtzeit mit WhatsApp-Direktkontakt, Geo-Alerts und 3D-Erlebnis."
+        "description": "Plattform für lokale Handwerker und Kunden in Echtzeit mit WhatsApp-Direktkontakt, Geo-Alerts und 3D-Erlebnis.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Dienste",
+        "metric_1_value": "Marktplatz + GPS"
       },
       "sportmanager": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Buchung & Termine",
         "title": "SportManager / PlayHub — Sportanlagen-SaaS",
-        "description": "Komplette SaaS-Plattform für Sportanlagen: Multi-Platz-Buchung, Webhook-Zahlungen, CRM, Excel-Import und Multi-Tenant-Supabase."
+        "description": "Komplette SaaS-Plattform für Sportanlagen: Multi-Platz-Buchung, Webhook-Zahlungen, CRM, Excel-Import und Multi-Tenant-Supabase.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Next.js + Supabase",
+        "metric_1_label": "Typ",
+        "metric_1_value": "Multi-Tenant SaaS"
       },
       "pelu-rosario": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Termine & E-Commerce",
         "title": "Pelu Rosario — Boutique-Barbershop & KI-Visagismus",
-        "description": "All-in-One-Plattform für Boutique-Barbershop: Online-Termine per WhatsApp, interaktiver Katalog, Shop und KI-Visagismus."
+        "description": "All-in-One-Plattform für Boutique-Barbershop: Online-Termine per WhatsApp, interaktiver Katalog, Shop und KI-Visagismus.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Innovation",
+        "metric_1_value": "KI-Visagismus"
+      },
+      "cuarteto-arquus": {
+        "statusLabel": "IN PRODUKTION",
+        "categoryLabel": "Ticketing & QR-Einlass",
+        "client": "Cuarteto Arquus · Posadas, Argentinien",
+        "title": "Cuarteto Arquus — Kulturplattform & QR-Ticketing",
+        "description": "Komplettlösung für ein professionelles Streichquartett: eigenes Ticket-System ohne Vermittlungsgebühren, fälschungssichere HMAC-SHA256 QR-Tickets, Offline-Einlasskontrolle, Foyer-TV-Modus und eigenständiges Admin-Panel auf Cloudflare Workers + Supabase ($0/Monat Start).",
+        "metric_0_label": "Start-Infra",
+        "metric_0_value": "$0/Mo Edge",
+        "metric_1_label": "Tickets",
+        "metric_1_value": "QR HMAC-256"
       }
     },
     "real_production": "echte Produktion",
-    "ver_todos": "Ver todos los proyectos"
+    "ver_todos": "Alle Projekte ansehen",
+    "heading_prefix": "Software-Architektur in",
+    "launch_padel": "PADEL LIVE TESTEN",
+    "launch_celstore": "3D-SHOP TESTEN",
+    "launch_restoai": "RESTOIA TESTEN",
+    "launch_owleye": "RADAR TESTEN",
+    "launch_default": "LIVE-APP STARTEN",
+    "launch_sublabel": "PRODUKTION · DIREKT",
+    "custom_card_badge": "MASSANFERTIGUNG // 2025",
+    "modal_open_sportmanager": "SPORTMANAGER LIVE ÖFFNEN",
+    "modal_open_celstore": "CELSTORE 3D-SHOP ÖFFNEN",
+    "modal_open_restoai": "RESTOIA LIVE ÖFFNEN",
+    "modal_open_default": "PRODUKTIVSYSTEM ÖFFNEN",
+    "modal_open_sublabel": "DIREKTZUGANG · LIVE DEPLOYED"
   },
   "pricing": {
     "seccion_titulo": "Transparente Investition",
@@ -827,7 +896,20 @@
     "response_time_value": "< 2 GESCHÄFTSSTUNDEN",
     "form_telefono": "WhatsApp / Teléfono",
     "form_error_conexion": "Error de conexión. Intenta nuevamente.",
-    "form_error_prefix": "Error:"
+    "form_error_prefix": "Error:",
+    "fig_badge": "FIG. 04 — ANFORDERUNGSERFASSUNG // 2025",
+    "form_sheet_header": "PROJEKTBRIEFING · TECHNISCHE SPEZIFIKATION",
+    "channel_whatsapp": "DIREKTES WHATSAPP",
+    "channel_support": "KONTAKT & SUPPORT",
+    "channel_sales": "VERTRIEB & PROJEKTE",
+    "chip_web_saas": "Maßgeschneiderte Web / SaaS",
+    "chip_ecommerce": "E-Commerce / Buchungen",
+    "chip_linux_pos": "Linux POS / PC-Rettung",
+    "chip_lan_server": "Lokaler LAN-Server",
+    "status_label": "STATUS:",
+    "status_registered": "EINGEGANGEN & REGISTRIERT",
+    "estimated_response": "GESCHÄTZTE ANTWORT:",
+    "open_whatsapp_chat": "Direkten WhatsApp-Chat öffnen"
   },
   "footer": {
     "descripcion": "High-End-Softwarearchitektur, Cloud-Plattformen und maßgeschneiderte Websysteme. Entwickelt mit maximaler Sicherheit, kompromisslosem Datenschutz und 100% eigenem Quellcode für Unternehmen in Europa, den USA, Südamerika, China und Australien ohne Mietgebühren.",
@@ -871,7 +953,9 @@
     "built_by": "Built & maintained by",
     "nav_linux": "Linux-POS-Terminals & Knoten",
     "own_code_sla": "100% Eigener Code · SLA <2h",
-    "architect_location": "Exequiel Echevarría — Architect (Rosario, AR)"
+    "architect_location": "Exequiel Echevarría — Architect (Rosario, AR)",
+    "tagline_studio": "KMU · $0/Monat Cloud · Rosario, AR",
+    "nav_dashboard": "Panel"
   },
   "socialproof": {
     "texto": "Skalierbare Systeme, die in zahlreichen Branchen im Einsatz sind",
@@ -1705,28 +1789,28 @@
   },
   "how_we_work": {
     "fig_badge": "ABB. 01 — ENTWICKLUNGSPROTOKOLL // 2025",
-    "title_pre": "Wie wir bauen: ",
-    "title_highlight": "3 reibungslose Phasen",
-    "subtitle": "Von der ersten Bedarfsanalyse bis zum produktiven System im Echtbetrieb.",
+    "title_pre": "Wie wir Sie begleiten: ",
+    "title_highlight": "3 Phasen ohne Kapitalverschwendung",
+    "subtitle": "Vom ersten MVP in der $0/Monat-Cloud bis zum skalierten Betrieb mit Zahlungen, eigenem Panel und Wachstum ohne Neuschreibung.",
     "phase_1_phase": "PHASE 01 / 03",
-    "phase_1_badge": "15 MIN · DIAGNOSE",
-    "phase_1_title": "15-minütiges Fachgespräch",
+    "phase_1_badge": "PHASE 01 · $0/MONAT CLOUD",
+    "phase_1_title": "Validierung & schlankes MVP",
     "phase_1_subtitle": "Analyse des Geschäftsmodells",
     "phase_1_desc": "Ohne unnötigen Fachjargon. Wir analysieren Ihr Angebot, Ihre Zielgruppe und Konversionsziele für die optimale Softwarearchitektur.",
     "phase_1_point_1": "Gründliche Unternehmensdiagnose",
     "phase_1_point_2": "Klares Architekturkonzept",
     "phase_1_point_3": "Keine anfängliche Verpflichtung",
     "phase_2_phase": "PHASE 02 / 03",
-    "phase_2_badge": "VALIDIERUNG · PROTOTYP",
-    "phase_2_title": "Interface-Design & Engineering",
+    "phase_2_badge": "PHASE 02 · AUTONOMIE",
+    "phase_2_title": "Live-Betrieb & Zahlungen",
     "phase_2_subtitle": "Interaktive Prüfung vor dem Rollout",
     "phase_2_desc": "Wir bauen die auf Verkäufe und Performance optimierte Struktur. Wir prüfen jedes Modul gemeinsam für maximale Sicherheit.",
     "phase_2_point_1": "Sichtbare iterative Zwischenschritte",
     "phase_2_point_2": "Gezielte Feinabstimmung",
     "phase_2_point_3": "Keine bösen Überraschungen",
     "phase_3_phase": "PHASE 03 / 03",
-    "phase_3_badge": "PRODUKTION · 100% IHRES",
-    "phase_3_title": "Go-Live & Vollständige Übergabe",
+    "phase_3_badge": "PHASE 03 · ECHTE SKALIERUNG",
+    "phase_3_title": "Wachstum ohne Neuschreibung",
     "phase_3_subtitle": "Online-Infrastruktur bereit für Umsatz",
     "phase_3_desc": "Wir deployen Ihre Website mit Spitzenwerten bei Core Web Vitals. Sie erhalten vollen Zugriff und eine praxisnahe Einweisung.",
     "phase_3_point_1": "Ultraschnelles Edge-Deployment",
@@ -1736,11 +1820,23 @@
     "cta_charla_sub": "Unverbindlich · Direkt mit Exequiel",
     "cta_auditoria": "5-Minuten-Video-Audit anfordern",
     "cta_auditoria_sub": "100% Kostenlos · Analyse von Website oder Instagram",
-    "audit_cta": "Video anfordern"
+    "audit_cta": "Video anfordern",
+    "step1_btn_label": "15M DIREKTGESPRÄCH",
+    "step1_btn_sublabel": "DIAGNOSE MIT EXEQUIEL",
+    "step2_btn_label": "3D-SHOP ANSEHEN",
+    "step2_btn_sublabel": "LIVE-VALIDIERUNG",
+    "step3_btn_label": "PADEL LIVE TESTEN",
+    "step3_btn_sublabel": "AUSGELIEFERTES SYSTEM",
+    "quick_audit_badge": "PRÄZISIONS-AUDIT · 5 MINUTEN",
+    "quick_audit_title": "Video-Diagnose Ihrer Website oder Ihres Profils",
+    "quick_quote_badge": "SOFORTIGE PARAMETRISCHE KALKULATION",
+    "quick_quote_title": "Berechnen Sie Ihre Investition in 30 Sekunden",
+    "quick_quote_cta": "Kalkulieren"
   },
   "mobile": {
     "eyebrow": "EXEQUIEL ECHEVARRÍA · ARCHITECT · 2025",
-    "h1": "Maßgeschneiderte Websites & Software",
+    "h1": "Websites und Systeme für deinen Betrieb",
+    "value_prop": "Nimm Bestellungen an, verwalte Termine und beantworte Anfragen mit einer Website für deinen Betrieb. Der Code gehört dir.",
     "desc_1": "100% Ihr Code · ",
     "desc_bold": "Einmalige Zahlung",
     "desc_2": ". Keine Softwaremiete, Knebelverträge oder Zwischenhändler.",
@@ -1768,7 +1864,7 @@
     "cta_quote_whatsapp": "Per WhatsApp anfragen",
     "cta_calculator": "Rechner",
     "cta_view_demos": "Demos ansehen",
-    "view_all_11": "Alle 11 ansehen",
+    "view_all_11": "Alle 12 ansehen",
     "try_live_system": "Live-System testen",
     "customize_plan": "Diesen Plan anpassen",
     "own_code": "Ihr Code",
@@ -1926,10 +2022,10 @@
     "toast_light": "☀️ Heller Modus aktiviert"
   },
   "ownership": {
-    "badge": "KI-MINI-AUDIT · BRUTALE EHRLICHKEIT",
+    "badge": "KAPITALEFFIZIENZ · SCHLANK STARTEN & SKALIEREN",
     "badge_months": "36 MONATE",
-    "title": "Software rund um Ihr Unternehmen: Wann Mieten vs. Eigentum?",
-    "subtitle": "Wenn Sie noch ohne validierte Umsätze testen, sagen wir Ihnen die Wahrheit: Mieten Sie etwas Günstiges. Aber wenn Ihr Geschäft bereits verkauft, sehen Sie im interaktiven Chart, wie viel Geld Sie verlieren.",
+    "title": "Smarte Architektur für Ihr Unternehmen: Schlank starten und ohne Neuschreibung skalieren",
+    "subtitle": "Sie müssen nicht zwischen langsamen Templates und teuren Servern wählen. Sehen Sie, wie ein $0/Monat Cloud-Start und eigenes Eigentum Ihre Marge schützen.",
     "step1_label": "Wählen Sie Ihre aktuelle Geschäftsphase:",
     "step2_label": "Ihr Monatsumsatz:",
     "capital_protected": "GESCHÜTZTES KAPITAL // 0% VERLUST",
@@ -1944,17 +2040,17 @@
     "own_platform_label": "Mit ExePaginasWeb",
     "your_control": "Ihre Kontrolle",
     "seal_badge": "ECHTE EIGENTUMSGARANTIE · SEIT 2025",
-    "seal_title": "Direkter Kontakt mit Exequiel Echevarría — Keine Agenturen oder versteckten Mieten",
-    "seal_desc": "GitHub-Repository auf Ihren Namen, dedizierte PostgreSQL-Datenbank und 0 % Verkaufsprovision.",
+    "seal_title": "Direkte Begleitung durch Exequiel Echevarría — Ohne Agenturen oder unnötige Fixkosten",
+    "seal_desc": "$0/Monat Free-First Cloud-Start, GitHub-Repository auf Ihren Namen, eigenes PostgreSQL und Skalierung ohne Neuschreibung.",
     "seal_cta": "Eigenes System anfragen",
     "scenarios": {
       "experimental": {
-        "badge": "EXPERIMENTELLE PHASE",
-        "shortLabel": "Gerade erst gestartet",
-        "subtitle": "Noch keine festen Umsätze",
-        "aiVerdictTag": "BRUTALE EHRLICHKEIT · KI-EMPFEHLUNG",
-        "aiHeadline": "Investieren Sie noch NICHT in Individualsoftware: Mieten Sie zuerst etwas Einfaches",
-        "aiExplanation": "Wenn Sie noch testen und keine monatlichen Umsätze validiert haben, ist eine günstige Vorlage für 3–6 Monate die klügste Entscheidung."
+        "badge": "PHASE 01 · VALIDIERUNG & MVP",
+        "shortLabel": "Neu am Start",
+        "subtitle": "Verkäufe ohne Fixkosten validieren",
+        "aiVerdictTag": "KAPITALEFFIZIENZ · SCHLANKER START ($0/MONAT)",
+        "aiHeadline": "Starten Sie ein professionelles MVP mit $0/Monat Cloud-Fixkosten",
+        "aiExplanation": "Verzichten Sie auf träge Templates und hohe Serverrechnungen vor dem ersten Umsatz. Starten Sie in einer echten Free-Tier-Cloud und skalieren Sie später auf derselben Codebasis."
       },
       "ecommerce": {
         "badge": "SKALIERUNGSPHASE · AKTIVE VERKÄUFE",
@@ -1976,19 +2072,27 @@
     "pillars": {
       "codigo": {
         "question": "Wem gehört die Website nach vollständiger Zahlung?",
-        "axisTitle": "Eigentum am Quellcode"
+        "axisTitle": "Eigentum am Quellcode",
+        "rentPain": "Bei geschlossenen Plattformen zahlst du jeden Monat, ohne eigenes Vermögen aufzubauen. Wenn du wechseln oder über die Plattformgrenzen hinaus wachsen möchtest, musst du von vorn anfangen.",
+        "ownGain": "Du erhältst ein sauberes, übertragbares Git-Repository. Es läuft in einer kostenlosen Edge-Cloud oder auf deinem eigenen Linux-Server. Du zahlst einmal und nutzt es in jeder Wachstumsphase weiter."
       },
       "comisiones": {
         "question": "Wie viel wird bei jedem Verkauf abgezogen?",
-        "axisTitle": "Verkaufs- & Gateway-Provisionen"
+        "axisTitle": "Verkaufs- & Gateway-Provisionen",
+        "rentPain": "Zu einer festen Monatsgebühr kommen 3 % bis 10 % Plattformprovision pro Transaktion. Je mehr du verkaufst, desto höher werden die Kosten.",
+        "ownGain": "Wir berechnen keine Provision auf Verkäufe. Du nimmst Zahlungen über Mercado Pago, Überweisung oder WhatsApp an; das Geld geht direkt auf dein Konto."
       },
       "datos": {
         "question": "Bleiben meine Kunden und Daten in meiner Hand?",
-        "axisTitle": "Datenbank & Ihre Kunden"
+        "axisTitle": "Datenbank & Ihre Kunden",
+        "rentPain": "Kunden, Bestellungen und Kennzahlen bleiben in der Plattform eingeschlossen. Beim Export oder Wechsel gehen häufig Verlauf und Nachvollziehbarkeit verloren.",
+        "ownGain": "Eine eigene PostgreSQL-Datenbank, die mit einem kostenlosen Tarif startet und mit deinem Geschäft wächst, sowie ein Bedienfeld für Preise, Lagerbestand und Inhalte."
       },
       "continuidad": {
         "question": "Kann meine Seite über Nacht abgeschaltet werden?",
-        "axisTitle": "Betriebskontinuität"
+        "axisTitle": "Betriebskontinuität",
+        "rentPain": "Läuft eine Karte ab, steigt die Monatsgebühr in US-Dollar oder brauchst du eine Funktion außerhalb der Vorlage, kann der Betrieb stocken oder ausgesetzt werden.",
+        "ownGain": "Du kannst mit festen Cloudkosten ab 0 US-Dollar pro Monat starten und später Kapazität, QR-Codes, Standorte oder Integrationen auf derselben Grundlage ergänzen."
       }
     },
     "projection_eyebrow": "36-MONATE-PROGNOSE",
@@ -2003,14 +2107,21 @@
     "rent_suspended": "Shop gesperrt",
     "month_abbr": "Mo.",
     "own_3y": "EIGENES SYSTEM",
-    "own_zero_fee": "0 $/Mo. · HTTP 200 OK"
+    "own_zero_fee": "0 $/Mo. · HTTP 200 OK",
+    "brutal_honesty": "BRUTALE EHRLICHKEIT",
+    "commission_label": "Provision",
+    "chart_rent": "Miete",
+    "chart_own": "Eigenes System ($0/Monat)",
+    "status_cut_active": "HTTP 402 · SPERRE AKTIV",
+    "chart_suspended": "402 · GESPERRT",
+    "month_0": "MONAT 0"
   },
   "showcase": {
     "eyebrow": "Transparente Technik",
     "badge": "4 PHASEN",
     "heading_prefix": "Wie wir Ihr",
-    "heading_accent": "digitales Asset aufbauen und skalieren",
-    "subtitle": "Vier Phasen, ein verantwortlicher Ingenieur. Keine Mittelsmänner oder Ebenen, die Entscheidungen verwässern.",
+    "heading_accent": "eigenes System skalieren",
+    "subtitle": "Vier Säulen für KMU und Gründer: schlank starten, eigenständig arbeiten und ohne Neubau wachsen.",
     "auto_seq": "Automatische Sequenz",
     "step_counter": "Schritt",
     "pause": "Pause",
@@ -2264,7 +2375,14 @@
     "resto_title": "RESTOia · Gastronomie & Bestellungen",
     "resto_desc": "100% offline KOBE-Engine und interaktive Karte",
     "try_resto": "RESTOIA TESTEN",
-    "detail_aria": "Details der hervorgehobenen Funktionen"
+    "detail_aria": "Details der hervorgehobenen Funktionen",
+    "celstore_desc": "Interaktiver Three.js 3D-Katalog & Checkout",
+    "try_celstore": "CELSTORE TESTEN",
+    "sim_event_turnos": "✓ Termin #842 in 14ms bestätigt · Anzahlung direkt auf Ihr Konto",
+    "sim_event_ecommerce": "✓ Bestellung #3910 genehmigt · $0.00 Gebühr einbehalten (100% Ihrs)",
+    "sim_event_gestion": "✓ Bon #108 im KDS + Fiskalbeleg in 11ms erstellt",
+    "cinema_header": "KINOMODUS // SOFTWARE-DEMONSTRATION",
+    "cinema_exit": "Beenden (ESC)"
   },
   "showcase_prod": {
     "live_systems": "Testen Sie reale Systeme, die in Produktion auf Vercel laufen"

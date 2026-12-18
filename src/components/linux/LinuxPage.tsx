@@ -181,8 +181,8 @@ export default function LinuxPage() {
         title: t('linux_page.srv_1_title'),
         subtitle: t('linux_page.srv_1_subtitle'),
         metricValue: '4.5s',
-        metricLabel: 'Boot directo a caja',
-        statusTag: 'KIOSK READY',
+        metricLabel: 'Tiempo de encendido',
+        statusTag: 'PUNTO DE VENTA',
         icon: Terminal,
         specs: [
           t('linux_page.srv_1_spec_1'),
@@ -193,8 +193,8 @@ export default function LinuxPage() {
         telemetryRows: [
           { k: 'systemd-boot', v: '4.5s determinista', ok: true },
           { k: '/dev/escpos0', v: 'USB térmica fija (udev)', ok: true },
-          { k: 'wayland-cage', v: 'Sesión aislada · 0 cierres', ok: true },
-          { k: 'auto-updates', v: 'Bloqueadas en horario pico', ok: true },
+          { k: 'wayland-cage', v: 'Sesión de caja restringida', ok: true },
+          { k: 'auto-updates', v: 'Fuera del horario pico', ok: true },
         ],
       },
       {
@@ -204,8 +204,8 @@ export default function LinuxPage() {
         title: t('linux_page.srv_2_title'),
         subtitle: t('linux_page.srv_2_subtitle'),
         metricValue: '480 MB',
-        metricLabel: 'RAM en reposo',
-        statusTag: '$0 LICENCIAS',
+        metricLabel: 'Memoria al iniciar',
+        statusTag: 'SIN LICENCIA DE SO',
         icon: Cpu,
         specs: [
           t('linux_page.srv_2_spec_1'),
@@ -217,7 +217,7 @@ export default function LinuxPage() {
           { k: 'mem.idle', v: '480 MB / 8192 MB (5.8%)', ok: true },
           { k: 'zram-zstd', v: 'Compresión activa 2x', ok: true },
           { k: 'license.fee', v: '$0 anuales (OS + AV)', ok: true },
-          { k: 'hw.lifespan', v: '+5 años hardware actual', ok: true },
+          { k: 'hw.compatibility', v: 'Se valida según cada equipo', ok: true },
         ],
       },
       {
@@ -227,8 +227,8 @@ export default function LinuxPage() {
         title: t('linux_page.srv_3_title'),
         subtitle: t('linux_page.srv_3_subtitle'),
         metricValue: '0.4ms',
-        metricLabel: 'Latencia LAN local',
-        statusTag: 'OFFLINE-FIRST',
+        metricLabel: 'Respuesta en red local',
+        statusTag: 'RED LOCAL',
         icon: Server,
         specs: [
           t('linux_page.srv_3_spec_1'),
@@ -239,7 +239,7 @@ export default function LinuxPage() {
         telemetryRows: [
           { k: 'postgresql.15', v: '127.0.0.1:5432 · ONLINE', ok: true },
           { k: 'lan.rtt', v: '0.19ms – 0.40ms cableado', ok: true },
-          { k: 'wan.failover', v: 'Facturación local 100% activa', ok: true },
+          { k: 'wan.failover', v: 'Servicios locales sin conexión WAN', ok: true },
           { k: 'cloud.outbox', v: 'Sync automática al reconectar', ok: true },
         ],
       },
@@ -250,8 +250,8 @@ export default function LinuxPage() {
         title: t('linux_page.srv_4_title'),
         subtitle: t('linux_page.srv_4_subtitle'),
         metricValue: '3 min',
-        metricLabel: 'Restauración física',
-        statusTag: 'ED25519 + USB',
+        metricLabel: 'Recuperación desde USB',
+        statusTag: 'RESPALDO LOCAL',
         icon: HardDrive,
         specs: [
           t('linux_page.srv_4_spec_1'),

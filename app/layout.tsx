@@ -8,6 +8,15 @@ import Script from 'next/script'
 import { Inter, Space_Grotesk, JetBrains_Mono, Instrument_Serif } from 'next/font/google'
 import Providers from './providers'
 import { NoiseOverlay } from '@/components/fx'
+import {
+  DEFAULT_OG_ALT,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_PATH,
+  OG_IMAGE_URL,
+  OG_IMAGE_WIDTH,
+  SITE_NAME,
+  SITE_URL,
+} from '@/shared/seo/socialMetadata'
 import '@astryxdesign/theme-neutral/theme.css'
 import '@astryxdesign/core/astryx.css'
 import './globals.css'
@@ -39,20 +48,24 @@ const instrumentSerif = Instrument_Serif({
 })
 
 export const viewport: Viewport = {
-  themeColor: '#047857',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#090d16' },
+    { media: '(prefers-color-scheme: light)', color: '#047857' },
+  ],
+  colorScheme: 'dark light',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://exepaginasweb.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Exe Páginas Web | Desarrollo Web a Medida y Sistemas SaaS',
+    default: 'Exe Páginas Web | Páginas Web, Tiendas Online y Sistemas a Medida',
     template: '%s | Exe Páginas Web',
   },
   description:
-    'Exe Páginas Web — Arquitectura de software de alto perfil, plataformas cloud y sistemas web a medida con 100% código propio para empresas que no pueden permitirse fallar a escala global.',
+    'Diseño moderno, tiendas online y sistemas web con 100% código propio. Rápidos, claros y listos para que tu negocio reciba clientes todos los días.',
   keywords: [
     'exe paginas web',
     'exe páginas web',
@@ -104,26 +117,34 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'es_AR',
-    url: 'https://exepaginasweb.com/',
-    siteName: 'Exe Páginas Web',
-    title: 'Exe Páginas Web | Desarrollo Web a Medida y Sistemas SaaS',
+    alternateLocale: ['es_ES', 'en_US', 'pt_BR'],
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
+    title: 'Exe Páginas Web | Páginas Web y Sistemas a Medida',
     description:
-      'Exe Páginas Web — Construimos software a medida, plataformas cloud y sistemas web para empresas que no pueden permitirse fallar. Control total, cero dependencias.',
+      'Diseño moderno, tiendas online y sistemas web con 100% código propio. Rápidos, claros y listos para que tu negocio venda todos los días.',
     images: [
       {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Exe Páginas Web — Desarrollo Web a Medida y Sistemas SaaS',
+        url: OG_IMAGE_PATH,
+        secureUrl: OG_IMAGE_URL,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
+        type: 'image/png',
+        alt: DEFAULT_OG_ALT,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Exe Páginas Web | Desarrollo Web a Medida',
+    title: 'Exe Páginas Web | Páginas Web y Sistemas a Medida',
     description:
-      'Exe Páginas Web — Construimos software a medida, plataformas cloud y sistemas web para empresas que no pueden permitirse fallar. Control total, cero dependencias.',
-    images: ['/og-image.png'],
+      'Diseño moderno, tiendas online y sistemas web con 100% código propio para hacer crecer tu negocio.',
+    images: [
+      {
+        url: OG_IMAGE_PATH,
+        alt: DEFAULT_OG_ALT,
+      },
+    ],
   },
 }
 
@@ -172,7 +193,7 @@ export default function RootLayout({
           width: 512,
           height: 512,
         },
-        image: 'https://exepaginasweb.com/og-image.png',
+        image: OG_IMAGE_URL,
         email: 'Contacto@exepaginasweb.com',
         foundingDate: '2025',
         founder: {
@@ -246,7 +267,11 @@ export default function RootLayout({
           name: 'Global',
         },
         priceRange: '$$',
-        sameAs: ['https://github.com/ExeDevCentral'],
+        sameAs: [
+          'https://github.com/ExeDevCentral',
+          'https://www.linkedin.com/in/exequiel-echevarria/',
+          'https://www.instagram.com/exequiel.echevarria/',
+        ],
         knowsAbout: [
           'Desarrollo web a medida',
           'Páginas web',

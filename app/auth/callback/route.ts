@@ -79,6 +79,15 @@ export async function GET(request: NextRequest) {
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code)
     if (!error) {
+      // Si el usuario (ej. Google OAuth) tiene TOTP activo y está en AAL1, redirigir al paso de 6 dígitos
+      const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
+      if (!isRecovery && aalData?.currentLevel === 'aal1' && aalData?.nextLevel === 'aal2') {
+        const mfaRedirect = NextResponse.redirect(
+          `${origin}/login?mode=mfa&redirectTo=${encodeURIComponent(next)}`
+        )
+        response.cookies.getAll().forEach((cookie) => mfaRedirect.cookies.set(cookie))
+        return mfaRedirect
+      }
       return response
     }
     const errMsg = error.message || 'Error al autenticar código'

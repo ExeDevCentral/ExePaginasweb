@@ -42,7 +42,7 @@
     "compare_stat_carga": "chargement",
     "compare_stat_tuyo": "à vous",
     "compare_stat_duracion": "durée",
-    "eyebrow_plataforma": "Architecture Web & Systèmes Cloud · Europe · États-Unis · Amérique du Sud · Chine · Australie",
+    "eyebrow_plataforma": "Systèmes Web pour PME & Commerces du Quotidien · Contact Direct",
     "titulo_prefijo": "La plateforme pour",
     "palabras_rotativas": [
       "automatiser",
@@ -50,11 +50,11 @@
       "vendre plus",
       "grandir"
     ],
-    "sub_part_1": "Votre solution complète pour cesser d'improviser avec des modèles lents et captifs. Nous concevons des ",
-    "sub_phrase_1": "sites web à haute conversion",
-    "sub_part_2": " et des ",
-    "sub_phrase_2": "systèmes cloud sur mesure",
-    "sub_part_3": " avec 100% de code propriétaire pour multiplier vos ventes.",
+    "sub_part_1": "Nous concevons des systèmes web, boutiques, réservations et tableaux de bord adaptés à la réalité des PME et fondateurs. Démarrez avec un cloud à 0 $/mois fixe et grandissez sur la même base : ",
+    "sub_phrase_1": "sans rien réécrire",
+    "sub_part_2": ", ",
+    "sub_phrase_2": "en toute autonomie",
+    "sub_part_3": ".",
     "sub_replay": "Rejouer animation & scanner",
     "sub_hover_hint": "Survolez les capsules pour rescanner",
     "cta_comenzar": "Démarrer mon projet",
@@ -63,12 +63,12 @@
     "trust_proyectos": "(+50 projets)",
     "trust_sla": "SLA contractuel",
     "trust_entrega": "Livraison en 7-15 jours",
-    "metric_carga": "0.38s Chargement",
-    "metric_carga_sub": "Edge CDN Global",
-    "metric_tuyo": "100% À vous",
-    "metric_tuyo_sub": "Zéro abonnement mensuel",
-    "metric_autonomo": "Autonome 24/7",
-    "metric_autonomo_sub": "WhatsApp & Facturation",
+    "metric_carga": "Cloud 0 $/mois au départ",
+    "metric_carga_sub": "Pro sans frais fixes inutiles",
+    "metric_tuyo": "Évolution sans réécriture",
+    "metric_tuyo_sub": "La même base grandit avec vous",
+    "metric_autonomo": "Autonomie réelle",
+    "metric_autonomo_sub": "Panneau propre · Code 100 % à vous",
     "ticker_turnos": "RENDEZ-VOUS ET PAIEMENTS AUTOMATISÉS",
     "ticker_senas": "ACOMPTES DIRECTS SUR VOTRE COMPTE",
     "ticker_codigo": "100% CODE PROPRIÉTAIRE SANS MODÈLES",
@@ -111,34 +111,34 @@
     "network_metric": "MÉTRIQUE",
     "ticker": {
       "0": {
-        "label": "commissions sur ventes",
-        "tag": "100% DE VOTRE PROFIT"
+        "label": "coût fixe cloud initial",
+        "tag": "DÉMARRAGE LÉGER"
       },
       "1": {
-        "label": "vitesse de chargement mobile",
-        "tag": "ZÉRO CLIENT PERDU"
+        "label": "vitesse mobile",
+        "tag": "EXPÉRIENCE FLUIDE"
       },
       "2": {
-        "label": "réservations et paiements automatiques",
-        "tag": "ACOMPTES DIRECTS À VOTRE BANQUE"
+        "label": "commission de notre part",
+        "tag": "PAIEMENTS DIRECTS"
       },
       "3": {
-        "label": "code propre sans modèles",
-        "tag": "DESIGN EXCLUSIF"
+        "label": "code propre et portable",
+        "tag": "SANS RÉÉCRITURE"
       },
       "4": {
-        "label": "plus de demandes qualifiées",
-        "tag": "CONCLUSIONS PAR WHATSAPP"
+        "label": "panneau autonome",
+        "tag": "AUTONOMIE RÉELLE"
       },
       "5": {
-        "label": "jours avant le lancement",
-        "tag": "LIVRAISON CLÉ EN MAIN"
+        "label": "jours de mise en ligne",
+        "tag": "ACCOMPAGNEMENT DIRECT"
       }
     },
     "cta_cotizar": "Cotizar Proyecto a Medida",
     "cta_casos": "Ver Portafolio en Vivo",
-    "metric_velocidad": "0.38s Carga",
-    "metric_velocidad_sub": "100% Core Web Vitals"
+    "metric_velocidad": "Cloud 0 $/mois au départ",
+    "metric_velocidad_sub": "Pro sans frais fixes inutiles"
   },
   "features": {
     "seccion_titulo": "Pourquoi ExeSistemasWEB ?",
@@ -411,71 +411,140 @@
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "SaaS Gastronomique",
         "title": "RESTOia — Suite Gastronomique Intelligente & Moteur KOBE",
-        "description": "Suite critique pour restaurants : plan de salle interactif (POS), KDS cuisine en direct, commandes 100 % hors ligne avec synchro auto, clôture de caisse par PIN, sommelier IA et audit SHA-256."
+        "description": "Suite critique pour restaurants : plan de salle interactif (POS), KDS cuisine en direct, commandes 100 % hors ligne avec synchro auto, clôture de caisse par PIN, sommelier IA et audit SHA-256.",
+        "metric_0_label": "Résilience",
+        "metric_0_value": "100% Hors-ligne",
+        "metric_1_label": "Audit",
+        "metric_1_value": "SHA-256",
+        "client": "RESTOia · Gastronomie de Haute Précision"
       },
       "chispa32": {
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "Landing & Web",
         "title": "Chispa32 — Atelier ESP32",
-        "description": "Landing page à haute conversion pour un atelier spécialisé en réparation et flashage de cartes ESP32."
+        "description": "Landing page à haute conversion pour un atelier spécialisé en réparation et flashage de cartes ESP32.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Next.js",
+        "metric_1_label": "Type",
+        "metric_1_value": "Landing"
       },
       "gam": {
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "Landing & Web",
         "title": "Atelier Artisanal GAM",
-        "description": "Site dédié à la restauration artisanale de machines à écrire avec esthétique vintage-premium."
+        "description": "Site dédié à la restauration artisanale de machines à écrire avec esthétique vintage-premium.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Vite",
+        "metric_1_label": "Type",
+        "metric_1_value": "Landing"
       },
       "noema": {
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "Landing & Web",
         "title": "Noema — Études de Marché",
-        "description": "Site corporate pour cabinet d’études de marché avec calculateur méthodologique et tableau de bord Chart.js."
+        "description": "Site corporate pour cabinet d’études de marché avec calculateur méthodologique et tableau de bord Chart.js.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Fonctions",
+        "metric_1_value": "Calculateur + Charts"
       },
       "celstore": {
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "E-Commerce",
         "title": "CelStore — Flagship Store Smartphones & Hardware",
-        "description": "E-commerce haut de gamme avec visionneuse 3D Three.js, catalogue multi-boutiques, configurateur et stock atomique Supabase."
+        "description": "E-commerce haut de gamme avec visionneuse 3D Three.js, catalogue multi-boutiques, configurateur et stock atomique Supabase.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Next.js + 3D",
+        "metric_1_label": "Paiements",
+        "metric_1_value": "MercadoPago"
       },
       "coleccion-patrimonial": {
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "Landing & Web",
         "title": "Collection Patrimoniale & Archives Historiques",
-        "description": "Musée numérique d’un fonds historique chilien avec catalogue curatorial de livres anciens, céramiques et manuscrits."
+        "description": "Musée numérique d’un fonds historique chilien avec catalogue curatorial de livres anciens, céramiques et manuscrits.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Vite",
+        "metric_1_label": "Type",
+        "metric_1_value": "Musée Numérique"
       },
       "bilex": {
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "Outil Web",
         "title": "Bilex — Traducteur de PDF & Images",
-        "description": "Application web pour traduire des PDF et images avec vue bilingue synchronisée, OCR Tesseract.js et moteurs IA."
+        "description": "Application web pour traduire des PDF et images avec vue bilingue synchronisée, OCR Tesseract.js et moteurs IA.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Type",
+        "metric_1_value": "Outil OCR/IA"
       },
       "owleye": {
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "SaaS & Cloud",
         "title": "OwlEyeEngine — Cybersécurité & Défense Active",
-        "description": "Plateforme de cybersécurité temps réel avec scoring heuristique des menaces, mitigation active et tableau de bord WebSocket."
+        "description": "Plateforme de cybersécurité temps réel avec scoring heuristique des menaces, mitigation active et tableau de bord WebSocket.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Python + FastAPI",
+        "metric_1_label": "Type",
+        "metric_1_value": "Sécurité / EDR"
       },
       "fixi": {
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "Marketplace",
         "title": "FIXI — Marketplace de Services Locaux",
-        "description": "Plateforme reliant artisans et clients en temps réel avec contact WhatsApp, alertes géolocalisées et expérience 3D."
+        "description": "Plateforme reliant artisans et clients en temps réel avec contact WhatsApp, alertes géolocalisées et expérience 3D.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Services",
+        "metric_1_value": "Marketplace + GPS"
       },
       "sportmanager": {
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "Réservations",
         "title": "SportManager / PlayHub — SaaS Gestion Sportive",
-        "description": "Plateforme SaaS complète pour complexes sportifs : réservations multi-terrains, paiements Mercado Pago, CRM et architecture multi-tenant."
+        "description": "Plateforme SaaS complète pour complexes sportifs : réservations multi-terrains, paiements Mercado Pago, CRM et architecture multi-tenant.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "Next.js + Supabase",
+        "metric_1_label": "Type",
+        "metric_1_value": "SaaS Multi-Tenant"
       },
       "pelu-rosario": {
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "RDV & E-Commerce",
         "title": "Pelu Rosario — Barbier Boutique & Visagisme IA",
-        "description": "Plateforme complète pour barbier boutique : réservation avec confirmation WhatsApp, catalogue interactif, boutique et assistant visagisme IA."
+        "description": "Plateforme complète pour barbier boutique : réservation avec confirmation WhatsApp, catalogue interactif, boutique et assistant visagisme IA.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Innovation",
+        "metric_1_value": "Visagisme IA"
+      },
+      "cuarteto-arquus": {
+        "statusLabel": "EN PRODUCTION",
+        "categoryLabel": "Billetterie & Accès QR",
+        "client": "Cuarteto Arquus · Posadas, Argentine",
+        "title": "Cuarteto Arquus — Plateforme Culturelle & Billetterie QR",
+        "description": "Plateforme complète pour quatuor à cordes professionnel : billetterie sans commission, billets QR signés HMAC-SHA256 anti-fraude, contrôle d’accès hors ligne, Mode TV Foyer et tableau autonome sur Cloudflare Workers + Supabase (0 $/mois au départ).",
+        "metric_0_label": "Infra initiale",
+        "metric_0_value": "$0/mois Edge",
+        "metric_1_label": "Billets",
+        "metric_1_value": "QR HMAC-256"
       }
     },
     "real_production": "production réelle",
-    "ver_todos": "Ver todos los proyectos"
+    "ver_todos": "Voir tous les projets",
+    "heading_prefix": "Architecture Logicielle en",
+    "launch_padel": "ESSAYER PADEL EN LIGNE",
+    "launch_celstore": "ESSAYER BOUTIQUE 3D",
+    "launch_restoai": "ESSAYER RESTOIA",
+    "launch_owleye": "TESTER RADAR",
+    "launch_default": "LANCER L’APP EN LIGNE",
+    "launch_sublabel": "PRODUCTION · DIRECT",
+    "custom_card_badge": "PROJET SUR MESURE // 2025",
+    "modal_open_sportmanager": "OUVRIR SPORTMANAGER EN LIGNE",
+    "modal_open_celstore": "OUVRIR BOUTIQUE CELSTORE 3D",
+    "modal_open_restoai": "OUVRIR RESTOIA EN LIGNE",
+    "modal_open_default": "OUVRIR LE SYSTÈME EN PRODUCTION",
+    "modal_open_sublabel": "ACCÈS DIRECT · DÉPLOYÉ EN LIGNE"
   },
   "pricing": {
     "seccion_titulo": "Investissement Transparent",
@@ -827,7 +896,20 @@
     "response_time_value": "< 2 HEURES OUVRABLES",
     "form_telefono": "WhatsApp / Teléfono",
     "form_error_conexion": "Error de conexión. Intenta nuevamente.",
-    "form_error_prefix": "Error:"
+    "form_error_prefix": "Error:",
+    "fig_badge": "FIG. 04 — CAHIER DES CHARGES // 2025",
+    "form_sheet_header": "DOSSIER D’ENTRÉE · SPÉCIFICATION PROJET",
+    "channel_whatsapp": "WHATSAPP DIRECT",
+    "channel_support": "CONTACT & SUPPORT",
+    "channel_sales": "VENTES & PROJETS",
+    "chip_web_saas": "Web / SaaS Sur Mesure",
+    "chip_ecommerce": "E-Commerce / Réservations",
+    "chip_linux_pos": "Linux POS / Sauvetage PC",
+    "chip_lan_server": "Serveur Local LAN",
+    "status_label": "STATUT :",
+    "status_registered": "REÇU & ENREGISTRÉ",
+    "estimated_response": "RÉPONSE ESTIMÉE :",
+    "open_whatsapp_chat": "Ouvrir le Chat WhatsApp Direct"
   },
   "footer": {
     "descripcion": "Architecture logicielle haut de gamme, plateformes cloud et systèmes web sur mesure. Développés avec sécurité maximale, confidentialité blindée et 100% code propriétaire pour les entreprises en Europe, aux États-Unis, en Amérique du Sud, en Chine et en Australie sans abonnements captifs.",
@@ -871,7 +953,9 @@
     "built_by": "Built & maintained by",
     "nav_linux": "Terminaux Linux POS & Nœuds",
     "own_code_sla": "100% Code propriétaire · SLA <2h",
-    "architect_location": "Exequiel Echevarría — Architect (Rosario, AR)"
+    "architect_location": "Exequiel Echevarría — Architect (Rosario, AR)",
+    "tagline_studio": "PME · Cloud $0/mois · Rosario, AR",
+    "nav_dashboard": "Tableau"
   },
   "socialproof": {
     "texto": "Des systèmes évolutifs adoptés dans de nombreux secteurs",
@@ -1705,28 +1789,28 @@
   },
   "how_we_work": {
     "fig_badge": "FIG. 01 — PROTOCOLE DE DÉVELOPPEMENT // 2025",
-    "title_pre": "Comment nous construisons: ",
-    "title_highlight": "3 phases sans friction",
-    "subtitle": "Du premier cadrage des besoins au système en production générant des opérations commerciales.",
+    "title_pre": "Comment nous vous accompagnons : ",
+    "title_highlight": "3 étapes sans gaspiller votre capital",
+    "subtitle": "Du premier MVP sur cloud à 0 $/mois fixe jusqu’à une plateforme complète qui évolue avec vos ventes sans rien réécrire.",
     "phase_1_phase": "PHASE 01 / 03",
-    "phase_1_badge": "15 MIN · DIAGNOSTIC",
-    "phase_1_title": "Échange technique de 15 minutes",
+    "phase_1_badge": "ÉTAPE 01 · CLOUD 0 $/MOIS",
+    "phase_1_title": "Validation & MVP professionnel",
     "phase_1_subtitle": "Cadrage du modèle d'affaires",
     "phase_1_desc": "Sans jargon inutile. Nous analysons votre offre, profil client et objectifs pour concevoir l'architecture logicielle exacte.",
     "phase_1_point_1": "Diagnostic approfondi de votre activité",
     "phase_1_point_2": "Proposition d'architecture claire",
     "phase_1_point_3": "Zéro engagement initial",
     "phase_2_phase": "PHASE 02 / 03",
-    "phase_2_badge": "VALIDATION · PROTOTYPE",
-    "phase_2_title": "Design et ingénierie d'interface",
+    "phase_2_badge": "ÉTAPE 02 · AUTONOMIE",
+    "phase_2_title": "Exploitation & paiements réels",
     "phase_2_subtitle": "Revue interactive avant déploiement",
     "phase_2_desc": "Nous bâtissons la structure optimisée pour la conversion et la performance. Nous inspectons chaque flux ensemble.",
     "phase_2_point_1": "Livrables itératifs visibles",
     "phase_2_point_2": "Ajustements précis et guidés",
     "phase_2_point_3": "Aucune surprise à la livraison",
     "phase_3_phase": "PHASE 03 / 03",
-    "phase_3_badge": "PRODUCTION · 100% LE VÔTRE",
-    "phase_3_title": "Lancement et transfert complet",
+    "phase_3_badge": "ÉTAPE 03 · ÉCHELLE RÉELLE",
+    "phase_3_title": "Croissance sans réécriture",
     "phase_3_subtitle": "Infrastructure en ligne prête à facturer",
     "phase_3_desc": "Nous déployons votre site avec des métriques Core Web Vitals optimales. Nous vous remettons tous les accès et vous formons.",
     "phase_3_point_1": "Mise en ligne ultra-rapide",
@@ -1736,11 +1820,23 @@
     "cta_charla_sub": "Sans engagement · Directement avec Exequiel",
     "cta_auditoria": "Demander l'Audit Vidéo (5 min)",
     "cta_auditoria_sub": "100% Gratuit · Analyse de votre site ou Instagram",
-    "audit_cta": "Demander une vidéo"
+    "audit_cta": "Demander une vidéo",
+    "step1_btn_label": "APPEL DIRECT 15M",
+    "step1_btn_sublabel": "DIAGNOSTIC AVEC EXEQUIEL",
+    "step2_btn_label": "VOIR BOUTIQUE 3D",
+    "step2_btn_sublabel": "VALIDATION EN LIGNE",
+    "step3_btn_label": "ESSAYER PADEL EN LIGNE",
+    "step3_btn_sublabel": "SYSTÈME LIVRÉ",
+    "quick_audit_badge": "AUDIT DE PRÉCISION · 5 MINUTES",
+    "quick_audit_title": "Diagnostic vidéo de votre site ou profil",
+    "quick_quote_badge": "DEVIS PARAMÉTRIQUE IMMÉDIAT",
+    "quick_quote_title": "Estimez votre investissement en 30 secondes",
+    "quick_quote_cta": "Chiffrer"
   },
   "mobile": {
     "eyebrow": "EXEQUIEL ECHEVARRÍA · ARCHITECT · 2025",
-    "h1": "Votre Web & Logiciel sur Mesure",
+    "h1": "Des sites et outils utiles à votre activité",
+    "value_prop": "Recevez des commandes, gérez les rendez-vous et répondez aux demandes avec un site adapté à votre activité. Le code vous appartient.",
     "desc_1": "Code 100% à vous · ",
     "desc_bold": "Paiement Unique",
     "desc_2": ". Sans abonnements captifs, commissions récurrentes ni intermédiaires.",
@@ -1768,7 +1864,7 @@
     "cta_quote_whatsapp": "Devis via WhatsApp",
     "cta_calculator": "Calculateur",
     "cta_view_demos": "Voir les démos",
-    "view_all_11": "Voir les 11",
+    "view_all_11": "Voir les 12",
     "try_live_system": "Tester le système en direct",
     "customize_plan": "Personnaliser ce plan",
     "own_code": "Votre code",
@@ -1926,10 +2022,10 @@
     "toast_light": "☀️ Mode Clair Activé"
   },
   "ownership": {
-    "badge": "MINI-AUDIT IA · HONNÊTETÉ BRUTALE",
+    "badge": "CRITÈRE FINANCIER · DÉPART LÉGER & ÉVOLUTIVITÉ",
     "badge_months": "36 MOIS",
-    "title": "Logiciel Conçu Autour de Votre Entreprise : Quand Louer ou Devenir Propriétaire ?",
-    "subtitle": "Si vous expérimentez encore sans ventes validées, voici la vérité : louez un outil économique pour tester. Mais si vous vendez déjà, regardez le graphique interactif pour voir combien vous perdez en loyers.",
+    "title": "Architecture Intelligente : Comment Démarrer Léger et Évoluer Sans Réécrire ?",
+    "subtitle": "Plus besoin de choisir entre un modèle lent et des serveurs coûteux avant de vendre. Voyez l’impact d’un départ cloud à 0 $/mois fixe et d’un actif vraiment à vous.",
     "step1_label": "Choisissez le stade actuel de votre activité :",
     "step2_label": "Vos ventes mensuelles :",
     "capital_protected": "CAPITAL PROTÉGÉ // 0% FUITES",
@@ -1944,17 +2040,17 @@
     "own_platform_label": "Avec ExePaginasWeb",
     "your_control": "Votre contrôle",
     "seal_badge": "GARANTIE DE PROPRIÉTÉ RÉELLE · ORIGINE 2025",
-    "seal_title": "Contact direct avec Exequiel Echevarría — Sans agences ni loyers cachés",
-    "seal_desc": "Transfert du dépôt GitHub à votre nom, base PostgreSQL dédiée et 0 % de commission sur les ventes.",
+    "seal_title": "Accompagnement direct d’Exequiel Echevarría — Sans agence ni coûts fixes superflus",
+    "seal_desc": "Départ cloud 0 $/mois fixe, dépôt GitHub à votre nom, PostgreSQL dédié et croissance sans réécriture.",
     "seal_cta": "Chiffrer Mon Propre Système",
     "scenarios": {
       "experimental": {
-        "badge": "PHASE EXPÉRIMENTALE",
-        "shortLabel": "Je Débute",
-        "subtitle": "Pas encore de ventes régulières",
-        "aiVerdictTag": "HONNÊTETÉ BRUTALE · RECOMMANDATION IA",
-        "aiHeadline": "N’investissez PAS encore dans du sur-mesure : louez un outil basique pour tester",
-        "aiExplanation": "Si vous expérimentez sans ventes mensuelles validées, utiliser un modèle économique pendant 3 à 6 mois est la bonne décision financière."
+        "badge": "ÉTAPE 01 · VALIDATION & MVP",
+        "shortLabel": "Je Démarre",
+        "subtitle": "Valider sans frais fixes",
+        "aiVerdictTag": "CRITÈRE FINANCIER · DÉPART LÉGER (0 $/MOIS)",
+        "aiHeadline": "Lancez un MVP professionnel avec une infrastructure cloud à 0 $/mois fixe",
+        "aiExplanation": "Évitez les modèles lents et les serveurs surdimensionnés avant vos premières ventes. Démarrez sur un vrai cloud gratuit et faites évoluer le même code dès que le chiffre d’affaires grandit."
       },
       "ecommerce": {
         "badge": "PHASE CROISSANCE · VENTES ACTIVES",
@@ -1976,19 +2072,27 @@
     "pillars": {
       "codigo": {
         "question": "À qui appartient le site une fois payé ?",
-        "axisTitle": "Propriété du Code Source"
+        "axisTitle": "Propriété du Code Source",
+        "rentPain": "Avec une plateforme fermée, vous payez chaque mois sans construire de patrimoine. Si vous changez de solution ou dépassez ses limites, vous devez repartir de zéro.",
+        "ownGain": "Vous recevez un dépôt Git propre et transférable, exécutable sur un cloud Edge gratuit ou votre propre serveur Linux. Vous le payez une fois et le gardez à chaque étape."
       },
       "comisiones": {
         "question": "Combien prélèvent-ils à chaque vente ?",
-        "axisTitle": "Commissions de Vente"
+        "axisTitle": "Commissions de Vente",
+        "rentPain": "Vous ajoutez à l’abonnement mensuel fixe une commission de plateforme de 3 % à 10 % sur chaque opération. Plus vous vendez, plus le coût augmente.",
+        "ownGain": "Nous ne prenons aucune commission sur les ventes. Vous encaissez via Mercado Pago, virement ou WhatsApp, et l’argent arrive directement sur votre compte."
       },
       "datos": {
         "question": "Mes clients et historiques restent-ils entre mes mains ?",
-        "axisTitle": "Base de Données & Clients"
+        "axisTitle": "Base de Données & Clients",
+        "rentPain": "Vos clients, commandes et indicateurs restent enfermés dans la plateforme. L’export ou la migration entraîne souvent la perte de l’historique et de sa traçabilité.",
+        "ownGain": "Votre propre base PostgreSQL, qui commence avec une offre gratuite et évolue avec vous, ainsi qu’un panneau pour gérer prix, stock et contenus sans dépendre d’un tiers."
       },
       "continuidad": {
         "question": "Peuvent-ils couper mon site du jour au lendemain ?",
-        "axisTitle": "Continuité Opérationnelle"
+        "axisTitle": "Continuité Opérationnelle",
+        "rentPain": "Une carte expirée, un abonnement en dollars qui augmente ou une fonction absente du modèle peut interrompre ou suspendre votre activité.",
+        "ownGain": "Vous pouvez commencer avec un coût cloud fixe dès 0 $ par mois, puis ajouter de la capacité, des QR codes, des établissements ou des intégrations sur la même base."
       }
     },
     "projection_eyebrow": "PROJECTION SUR 36 MOIS",
@@ -2003,14 +2107,21 @@
     "rent_suspended": "Boutique suspendue",
     "month_abbr": "mois",
     "own_3y": "SYSTÈME PROPRE",
-    "own_zero_fee": "0 $/mois · HTTP 200 OK"
+    "own_zero_fee": "0 $/mois · HTTP 200 OK",
+    "brutal_honesty": "HONNÊTETÉ BRUTALE",
+    "commission_label": "Commission",
+    "chart_rent": "Location",
+    "chart_own": "Système Propre ($0/mois)",
+    "status_cut_active": "HTTP 402 · COUPURE ACTIVE",
+    "chart_suspended": "402 · SUSPENDUE",
+    "month_0": "MOIS 0"
   },
   "showcase": {
     "eyebrow": "Ingénierie transparente",
     "badge": "4 ÉTAPES",
-    "heading_prefix": "Comment nous construisons et faisons évoluer votre",
-    "heading_accent": "actif numérique",
-    "subtitle": "Quatre étapes, un ingénieur responsable. Aucun intermédiaire ni couche diluant les décisions.",
+    "heading_prefix": "Comment nous accompagnons votre",
+    "heading_accent": "système propriétaire",
+    "subtitle": "Quatre piliers pour PME et entrepreneurs : démarrer léger, gérer en autonomie et grandir sans tout reconstruire.",
     "auto_seq": "Séquence automatique",
     "step_counter": "Étape",
     "pause": "Pause",
@@ -2264,7 +2375,14 @@
     "resto_title": "RESTOia · Gastronomie & Commandes",
     "resto_desc": "Moteur KOBE 100% hors ligne et carte interactive",
     "try_resto": "TESTER RESTOIA",
-    "detail_aria": "Détails des capacités mises en avant"
+    "detail_aria": "Détails des capacités mises en avant",
+    "celstore_desc": "Catalogue 3D interactif Three.js & paiement",
+    "try_celstore": "ESSAYER CELSTORE",
+    "sim_event_turnos": "✓ Créneau #842 confirmé en 14ms · Acompte crédité sur votre banque",
+    "sim_event_ecommerce": "✓ Commande #3910 validée · 0,00 $ de commission retenue (100% à vous)",
+    "sim_event_gestion": "✓ Commande #108 en KDS + Ticket Fiscal émis en 11ms",
+    "cinema_header": "MODE CINÉMA // DÉMONSTRATION LOGICIELLE",
+    "cinema_exit": "Quitter (ESC)"
   },
   "showcase_prod": {
     "live_systems": "Testez des systèmes réels déployés en production sur Vercel"

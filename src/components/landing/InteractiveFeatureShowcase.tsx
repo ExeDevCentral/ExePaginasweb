@@ -727,15 +727,18 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
       {/* CABECERA EDITORIAL ASIMÉTRICA */}
       <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2.5 pl-3 pr-1.5 py-1 rounded-full border border-slate-200/85 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.03] backdrop-blur-md font-mono text-[11px] uppercase tracking-widest mb-3 shadow-2xs fx-inner-highlight transition-colors duration-300">
+          <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] border border-slate-900/[0.1] dark:border-white/[0.11] bg-slate-950/[0.03] dark:bg-white/[0.04] backdrop-blur-md font-mono text-[11px] uppercase tracking-[0.14em] mb-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors duration-300 select-none">
             <ShieldCheck
               className={`w-3.5 h-3.5 transition-colors duration-300 ${theme.checkIcon}`}
             />
-            <span className="text-slate-700 dark:text-neutral-300 font-medium">
+            <span className="text-slate-600 dark:text-neutral-300 font-medium">
               {ti(t, 'showcase.eyebrow')}
             </span>
-            <span aria-hidden="true" className="h-3 w-px bg-slate-200 dark:bg-white/15 shrink-0" />
-            <span className="inline-flex items-center rounded-full bg-cyan-500/10 border border-cyan-500/25 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.12em] text-cyan-700 dark:text-cyan-300 tabular-nums">
+            <span
+              aria-hidden="true"
+              className="h-3 w-px bg-slate-900/12 dark:bg-white/15 shrink-0"
+            />
+            <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] text-slate-950 dark:text-white tabular-nums">
               {ti(t, 'showcase.badge')}
             </span>
           </div>
@@ -888,14 +891,16 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
           tabIndex={0}
           className="relative w-full lg:w-[71%] p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-white dark:bg-[#070b14] overflow-hidden"
         >
-          {/* Resplandor ambiental sutil controlado en tema claro para no lavar los bordes */}
+          {/* Resplandor ambiental sutil contenido (radial-gradient puro, cero lavado de contraste) */}
           <div
             aria-hidden="true"
-            className="absolute -top-24 -right-24 w-96 h-96 rounded-full blur-[110px] opacity-[0.06] dark:opacity-20 pointer-events-none transition-all duration-700"
-            style={{ backgroundColor: theme.hex }}
+            className="fx-ambient-breathe absolute -top-20 -right-20 w-[420px] h-[420px] rounded-full opacity-[0.07] dark:opacity-[0.14] pointer-events-none transition-colors duration-700"
+            style={{
+              background: `radial-gradient(circle at 60% 40%, ${theme.hex} 0%, transparent 68%)`,
+            }}
           />
 
-          {/* BARRA SUPERIOR: SUB-TABS CON TRACK DEFINIDO + PAUSA */}
+          {/* BARRA SUPERIOR: SUB-TABS CON TRACK DEFINIDO + CONTROL TÁCTIL PLAY/PAUSA */}
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200 dark:border-white/[0.06]">
             <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-[#0c1220] border border-slate-300/85 dark:border-white/[0.06]">
               {currentStep.stages.map((stg, i) => {
@@ -909,7 +914,7 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
                       setSubStageIdx(i)
                       setElapsed(0)
                     }}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs transition-all duration-150 cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs transition-all duration-200 cursor-pointer ${
                       isCurrent
                         ? theme.subTabActive
                         : 'text-slate-600 hover:text-slate-950 dark:text-neutral-400 dark:hover:text-white font-medium border border-transparent'
@@ -924,20 +929,39 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
 
             <button
               type="button"
+              aria-pressed={isPaused}
               onClick={() => setIsPaused(!isPaused)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300/80 dark:border-white/[0.07] bg-slate-50 hover:bg-slate-100 dark:bg-white/[0.02] dark:hover:bg-white/[0.06] text-slate-600 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-neutral-200 transition-colors cursor-pointer font-mono text-xs"
+              className={`fx-subcard-float group inline-flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full border backdrop-blur-md cursor-pointer font-mono text-[11px] font-semibold tracking-wide shadow-xs ${
+                isPaused
+                  ? 'border-amber-500/45 dark:border-amber-400/40 bg-white/95 dark:bg-[#0f172a]/95 text-slate-900 dark:text-amber-100 hover:border-amber-500/70'
+                  : 'border-slate-300/90 dark:border-white/15 bg-white/95 dark:bg-[#0b1222]/95 text-slate-800 dark:text-slate-100 hover:border-emerald-500/50 dark:hover:border-emerald-400/45'
+              }`}
             >
-              {isPaused ? (
-                <Play className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" />
-              ) : (
-                <Pause
-                  className={`w-3.5 h-3.5 transition-colors duration-300 ${theme.checkIcon}`}
-                  aria-hidden="true"
-                />
-              )}
+              <span
+                className={`inline-flex items-center justify-center w-5 h-5 rounded-full transition-colors duration-300 ${
+                  isPaused
+                    ? 'bg-amber-500/15 text-amber-600 dark:bg-amber-400/20 dark:text-amber-300'
+                    : 'bg-emerald-500/15 text-emerald-600 dark:bg-emerald-400/18 dark:text-emerald-300'
+                }`}
+              >
+                {isPaused ? (
+                  <Play
+                    className="w-2.5 h-2.5 fill-current translate-x-[0.5px]"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Pause className="w-2.5 h-2.5 fill-current" aria-hidden="true" />
+                )}
+              </span>
               <span className="hidden sm:inline">
                 {isPaused ? ti(t, 'showcase.resume') : ti(t, 'showcase.pause')}
               </span>
+              <span
+                aria-hidden="true"
+                className={`w-1.5 h-1.5 rounded-full ${
+                  isPaused ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse'
+                }`}
+              />
               <span className="sr-only sm:hidden">
                 {isPaused ? ti(t, 'showcase.resume_aria') : ti(t, 'showcase.pause_aria')}
               </span>
@@ -957,7 +981,7 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
               >
                 {/* COLUMNA VISUAL (5 COLS): TARJETA DASHBOARD CON COLOR DEL PASO */}
                 <div
-                  className={`md:col-span-5 rounded-2xl p-5 border space-y-4 transition-colors duration-300 ${theme.widgetCard}`}
+                  className={`fx-subcard-float fx-sheen-card md:col-span-5 rounded-2xl p-5 border space-y-4 ${theme.widgetCard}`}
                 >
                   {/* Visual Tipo 1: Anillo de Progreso */}
                   {currentStage.visual.type === 'ring' && (

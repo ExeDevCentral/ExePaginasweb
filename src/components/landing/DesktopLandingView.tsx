@@ -11,6 +11,7 @@
 import React from 'react'
 import OptimusScaleHero from '@/components/Hero/OptimusScaleHero'
 import OwnershipVsSubscription from '@/components/shared/OwnershipVsSubscription'
+import HowWeWorkSection from '@/components/landing/HowWeWorkSection'
 import PortfolioSection from '@/components/Portfolio/PortfolioSection'
 import ContactSection from '@/components/landing/ContactSection'
 import Footer from '@/components/layout/Footer'
@@ -21,6 +22,9 @@ export default function DesktopLandingView() {
       <OptimusScaleHero />
       <div className="[content-visibility:auto] [contain-intrinsic-size:1px_950px]">
         <OwnershipVsSubscription />
+      </div>
+      <div className="[content-visibility:auto] [contain-intrinsic-size:1px_780px]">
+        <HowWeWorkSection />
       </div>
       <div className="[content-visibility:auto] [contain-intrinsic-size:1px_900px]">
         <PortfolioSection featuredOnly />

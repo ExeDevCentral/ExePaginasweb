@@ -1,9 +1,13 @@
-import React from 'react'
+import type { Metadata } from 'next'
 import ChaosToSystemHero from '@/components/Hero/ChaosToSystemHero'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Preview: Del Caos al Sistema | ExePaginasWeb Upgrade',
   description: 'Prototipo Hero Upgrade: Del Caos al Sistema en 3 Actos con animación scroll-driven',
+  robots: {
+    index: false,
+    follow: false,
+  },
 }
 
 export default function HeroUpgradePreviewPage() {

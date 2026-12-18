@@ -575,10 +575,10 @@ export default function V2CloudUtilityApp() {
         <main
           id="v2-main-content"
           tabIndex={-1}
-          className="mx-auto w-[94vw] max-w-[1380px] pt-[98px] pb-[104px] focus:outline-none sm:w-[92vw] sm:pt-[68px] sm:pb-[112px]"
+          className="mx-auto w-[94vw] max-w-[1380px] pt-[110px] pb-[104px] focus:outline-none sm:w-[92vw] sm:pt-[68px] sm:pb-[112px]"
         >
           {/* Hero + Sello Permanente de Autoría Directa + Escena Panorámica PyME/Código/Deploy + CTAs */}
-          <section className="v2-enter v2-blueprint-hero fx-hairline fx-inner-highlight relative mb-3.5 grid grid-cols-1 gap-4 rounded-xl border border-[#e2e8f0] bg-white/90 p-3.5 shadow-2xs sm:mb-4 sm:p-4 lg:grid-cols-12 lg:items-stretch lg:gap-5 lg:px-5">
+          <section className="v2-enter v2-blueprint-hero fx-hairline fx-inner-highlight relative mb-6 grid grid-cols-1 gap-5 rounded-2xl border border-[#e2e8f0] bg-white/95 p-5 shadow-sm sm:mb-7 sm:p-7 lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:px-8">
             <BorderBeam color="#047857" durationSec={9} />
             <div className="flex flex-col justify-between lg:col-span-5">
               <div>
@@ -624,16 +624,12 @@ export default function V2CloudUtilityApp() {
                     />
                     <DecodeText text={copy.architectBadge} />
                   </span>
-
-                  <span className="v2-mono-num text-[10.5px] text-[#64748b] sm:text-[11px]">
-                    {copy.deskHoursRule}
-                  </span>
                 </div>
 
-                <h1 className="v2-display text-xl leading-tight font-bold text-[#0f172a] sm:text-2xl lg:text-[26px] xl:text-[28px]">
+                <h1 className="v2-display max-w-[22ch] text-2xl leading-tight font-bold text-[#0f172a] sm:text-3xl lg:text-[38px]">
                   <MaskReveal triggerKey={lang}>{copy.heroTitle}</MaskReveal>
                 </h1>
-                <p className="mt-1.5 max-w-[62ch] text-[13.5px] leading-relaxed text-[#334155] sm:text-[14px]">
+                <p className="mt-3 max-w-[54ch] text-[15px] leading-relaxed text-[#334155] sm:text-base">
                   {copy.heroSubtitle}
                 </p>
               </div>
@@ -696,8 +692,8 @@ export default function V2CloudUtilityApp() {
           </section>
 
           {/* 3. CARDS INTERACTIVAS SINCRONIZADAS CON LA MATRIZ (Stagger GSAP + Count-Up) */}
-          <section ref={cardsStaggerRef} aria-label="Service cards" className="mb-4">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <section ref={cardsStaggerRef} aria-label="Service cards" className="mb-7">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {SERVICE_PLANS.map((plan, index) => {
                 const planCopy = copy.plans[plan.id] ?? copy.plans['tienda-turnos']!
                 const isSelected = plan.id === selectedPlan.id
@@ -714,11 +710,11 @@ export default function V2CloudUtilityApp() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => focusMatrixColumn(plan.id, true)}
-                    className={`v2-hover-lift fx-sheen-card fx-card-lift group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-lg border p-4 text-start focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                    className={`v2-hover-lift group relative flex min-h-[220px] cursor-pointer flex-col justify-between overflow-hidden rounded-xl border p-5 text-start transition-[transform,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${
                       isLinux
                         ? isSelected
-                          ? '-translate-y-1.5 border-[#f59e0b] bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#1e1b4b] text-white shadow-[0_14px_30px_-8px_rgba(245,158,11,0.45)] ring-2 ring-[#f59e0b] focus-visible:outline-[#f59e0b]'
-                          : 'border-[#f59e0b]/70 bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#1e1b4b] text-white shadow-md hover:border-[#fbbf24] hover:shadow-[0_14px_28px_-8px_rgba(245,158,11,0.38)] focus-visible:outline-[#f59e0b]'
+                          ? '-translate-y-1 border-[#d97706] bg-[#fffbeb] shadow-md ring-1 ring-[#d97706] focus-visible:outline-[#d97706]'
+                          : 'border-[#fde68a] bg-white hover:border-[#d97706]/60 hover:shadow-md focus-visible:outline-[#d97706]'
                         : isSelected
                           ? '-translate-y-1 border-[#047857] bg-white shadow-[0_10px_25px_-10px_rgba(4,120,87,0.28)] ring-1 ring-[#047857] focus-visible:outline-[#047857]'
                           : 'border-[#e2e8f0] bg-white hover:border-[#94a3b8] hover:shadow-md focus-visible:outline-[#047857]'
@@ -752,8 +748,8 @@ export default function V2CloudUtilityApp() {
                       </span>
 
                       {isLinux ? (
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#f59e0b]/40 bg-[#f59e0b]/15 px-2 py-0.5 text-[9.5px] leading-none font-extrabold whitespace-nowrap text-[#fbbf24]">
-                          <span className="h-1.5 w-1.5 shrink-0 animate-ping rounded-full bg-[#fbbf24]" />
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#d97706]/25 bg-[#fef3c7] px-2 py-0.5 text-[9.5px] leading-none font-extrabold whitespace-nowrap text-[#92400e]">
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#d97706]" />
                           {copy.linuxBadge}
                         </span>
                       ) : (
@@ -770,52 +766,40 @@ export default function V2CloudUtilityApp() {
                       <h2
                         className={`v2-display text-[15.5px] font-bold transition-colors ${
                           isLinux
-                            ? 'text-[#fbbf24] group-hover:text-white'
+                            ? 'text-[#92400e] group-hover:text-[#78350f]'
                             : 'text-[#0f172a] group-hover:text-[#047857]'
                         }`}
                       >
                         {planCopy.name}
                       </h2>
-                      <p
-                        className={`mt-1 text-[12.5px] leading-snug ${
-                          isLinux ? 'text-slate-200' : 'text-[#334155]'
-                        }`}
-                      >
+                      <p className="mt-1 text-[12.5px] leading-snug text-[#334155]">
                         {planCopy.tagline}
                       </p>
                     </div>
 
                     <div
                       className={`mt-4 border-t pt-3 ${
-                        isLinux ? 'border-white/15' : 'border-[#f1f5f9]'
+                        isLinux ? 'border-[#fde68a]' : 'border-[#f1f5f9]'
                       }`}
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
                         <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                          <span
-                            className={`v2-display v2-mono-num text-[15px] font-extrabold whitespace-nowrap ${
-                              isLinux ? 'text-white' : 'text-[#0f172a]'
-                            }`}
-                          >
+                          <span className="v2-display v2-mono-num text-[15px] font-extrabold whitespace-nowrap text-[#0f172a]">
                             <KineticNumber formatted={formattedPrice.primary} />
                           </span>
                           {formattedPrice.strikeIntl && (
-                            <span
-                              className={`v2-mono-num text-[10.5px] whitespace-nowrap line-through ${
-                                isLinux ? 'text-slate-300' : 'text-[#64748b]'
-                              }`}
-                            >
+                            <span className="v2-mono-num text-[10.5px] whitespace-nowrap text-[#64748b] line-through">
                               {formattedPrice.strikeIntl}
                             </span>
                           )}
                         </div>
                         <span
                           className={`v2-mono-num inline-flex shrink-0 items-center gap-1 text-[11px] font-medium whitespace-nowrap ${
-                            isLinux ? 'text-amber-300' : 'text-[#475569]'
+                            isLinux ? 'text-[#92400e]' : 'text-[#475569]'
                           }`}
                         >
                           <Clock
-                            className={`h-3 w-3 shrink-0 ${isLinux ? 'text-[#fbbf24]' : 'text-[#047857]'}`}
+                            className={`h-3 w-3 shrink-0 ${isLinux ? 'text-[#b45309]' : 'text-[#047857]'}`}
                             aria-hidden="true"
                           />
                           {planCopy.deliveryTime}
@@ -825,7 +809,7 @@ export default function V2CloudUtilityApp() {
                         <span
                           className={
                             isLinux
-                              ? 'text-[#fbbf24]'
+                              ? 'text-[#92400e]'
                               : isSelected
                                 ? 'text-[#047857]'
                                 : 'text-[#64748b]'
@@ -1237,7 +1221,7 @@ export default function V2CloudUtilityApp() {
         </main>
 
         {/* 5. FOOTER FIJO SOBRIO */}
-        <footer className="fixed bottom-0 left-0 z-40 flex h-[36px] w-full items-center justify-between border-t border-[#1e293b] bg-[#0f172a] px-3 text-[11px] text-[#cbd5e1] sm:px-4 sm:text-[11.5px]">
+        <footer className="relative z-40 flex min-h-[44px] w-full items-center justify-between border-t border-[#1e293b] bg-[#0f172a] px-3 py-2 text-[11px] text-[#cbd5e1] sm:px-4 sm:text-[11.5px] md:fixed md:bottom-0 md:left-0 md:h-[36px] md:min-h-0 md:py-0">
           <div className="flex items-center gap-3 overflow-x-auto whitespace-nowrap sm:gap-4">
             <ExeBrandLogo className="h-3.5 w-auto shrink-0 text-white" />
             <Link

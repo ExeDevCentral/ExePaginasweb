@@ -290,6 +290,15 @@
   bottom: calc(36px + 1rem);
 }
 
+@media (max-width: 767px) {
+  .face-dock-root {
+    position: relative;
+    inset: auto;
+    width: max-content;
+    margin: 1rem auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .face-dock-panel {
     animation: none;

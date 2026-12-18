@@ -10,7 +10,8 @@ import { useEffect, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { StretchyPillTabs } from '@/shared/kineticMotion'
 
-const STORY_CYCLE_SEC = 16
+const STORY_PHASE_SEC = 5
+const STORY_CYCLE_SEC = STORY_PHASE_SEC * 4
 
 export type StoryPhase = 0 | 1 | 2 | 3
 
@@ -27,7 +28,7 @@ interface StoryLocaleCopy {
     code: string
     deploy: string
   }
-  pills: readonly [string, string, string, string]
+  pills: readonly [string, string, string]
   statusLine: readonly [string, string, string, string]
   svgText: {
     paper1: string
@@ -69,7 +70,7 @@ const COPY_BY_LANG: Record<StoryLocaleKey, StoryLocaleCopy> = {
       code: 'CÓDIGO PROPIO A MEDIDA',
       deploy: 'DEPLOY · PRODUCCIÓN',
     },
-    pills: ['Problema PyME', 'Crear código', 'Deploy activo', 'Trabajo resuelto'],
+    pills: ['Problema', 'Sistema propio', 'Resultado'],
     statusLine: [
       'Planillas sueltas, WhatsApp colapsado y demoras frenando a la gente de trabajo',
       'Escribiendo arquitectura y código 100% propio adaptado al flujo real de la PyME',
@@ -100,7 +101,7 @@ const COPY_BY_LANG: Record<StoryLocaleKey, StoryLocaleCopy> = {
       code: 'CUSTOM CODE STUDIO',
       deploy: 'DEPLOY · PRODUCTION',
     },
-    pills: ['SMB Bottleneck', 'Write Code', 'Live Deploy', 'Work Solved'],
+    pills: ['Bottleneck', 'Custom system', 'Results'],
     statusLine: [
       'Paper spreadsheets, flooded chats, and stock delays slowing down working teams',
       'Building 100% custom architecture tailored to the business workflow',
@@ -131,7 +132,7 @@ const COPY_BY_LANG: Record<StoryLocaleKey, StoryLocaleCopy> = {
       code: 'CÓDIGO PRÓPRIO SOB MEDIDA',
       deploy: 'DEPLOY · PRODUÇÃO',
     },
-    pills: ['Gargalo PME', 'Criar código', 'Deploy ativo', 'Trabalho fluindo'],
+    pills: ['Gargalo', 'Sistema próprio', 'Resultado'],
     statusLine: [
       'Planilhas manuais, WhatsApp lotado e atrasos travando quem precisa trabalhar',
       'Criando arquitetura e código 100% próprio para a operação real da PME',
@@ -162,7 +163,7 @@ const COPY_BY_LANG: Record<StoryLocaleKey, StoryLocaleCopy> = {
       code: 'EIGENER MASSGESCHNEIDERTER CODE',
       deploy: 'DEPLOY · PRODUKTION',
     },
-    pills: ['KMU-Engpass', 'Code bauen', 'Live-Deploy', 'Alltag gelöst'],
+    pills: ['Engpass', 'Eigene Lösung', 'Ergebnis'],
     statusLine: [
       'Lose Tabellen, überfüllte Chats und Lagerverzögerungen bremsen das Team aus',
       '100 % eigene Software-Architektur exakt für den realen Betriebsablauf',
@@ -193,7 +194,7 @@ const COPY_BY_LANG: Record<StoryLocaleKey, StoryLocaleCopy> = {
       code: 'CODE PROPRIÉTAIRE SUR MESURE',
       deploy: 'DÉPLOIEMENT · PRODUCTION',
     },
-    pills: ['Blocage PME', 'Écrire le code', 'Déploiement', 'Travail fluide'],
+    pills: ['Blocage', 'Système sur mesure', 'Résultat'],
     statusLine: [
       'Tableurs dispersés, messages saturés et retards de stock freinant l’équipe',
       'Architecture et code 100 % sur mesure adaptés au flux réel de la PME',
@@ -224,7 +225,7 @@ const COPY_BY_LANG: Record<StoryLocaleKey, StoryLocaleCopy> = {
       code: 'شيفرة مخصصة بالكامل',
       deploy: 'النشر والإنتاج',
     },
-    pills: ['مشكلة العمل', 'بناء الشيفرة', 'نشر مباشر', 'عمل منظم'],
+    pills: ['المشكلة', 'النظام الخاص', 'النتيجة'],
     statusLine: [
       'جداول متفرقة ورسائل متراكمة وتأخير المخزون يعطل فريق العمل يوميًا',
       'بناء معمارية وشيفرة مخصصة 100% تلائم دورة العمل الفعلية للشركة',
@@ -254,7 +255,7 @@ const COPY_BY_LANG: Record<StoryLocaleKey, StoryLocaleCopy> = {
       code: '100% 专属源码开发',
       deploy: '部署 · 生产环境',
     },
-    pills: ['业务痛点', '编写源码', '上线部署', '高效运转'],
+    pills: ['业务问题', '专属系统', '实际效果'],
     statusLine: [
       '零散表格、爆满消息与库存延迟不断拖慢一线团队效率',
       '围绕真实业务流程编写 100% 专属架构与自有源码',
@@ -279,9 +280,9 @@ const COPY_BY_LANG: Record<StoryLocaleKey, StoryLocaleCopy> = {
 
 export function resolveStoryPhase(elapsedSec: number): StoryPhase {
   const normalized = ((elapsedSec % STORY_CYCLE_SEC) + STORY_CYCLE_SEC) % STORY_CYCLE_SEC
-  if (normalized < 4) return 0
-  if (normalized < 8) return 1
-  if (normalized < 12) return 2
+  if (normalized < STORY_PHASE_SEC) return 0
+  if (normalized < STORY_PHASE_SEC * 2) return 1
+  if (normalized < STORY_PHASE_SEC * 3) return 2
   return 3
 }
 
@@ -314,7 +315,7 @@ export function DevRackStoryAnimation({ lang = 'es' }: DevRackStoryAnimationProp
     return () => mq.removeEventListener('change', sync)
   }, [])
 
-  // guardrail-ok(useEffect): reloj liviano de 125ms para transiciones fluidas del ciclo narrativo de 16s
+  // guardrail-ok(useEffect): reloj liviano de 125ms para el ciclo narrativo pausado de 20s
   useEffect(() => {
     if (!isPlaying || reducedMotion) return
     const timer = window.setInterval(() => {
@@ -328,7 +329,6 @@ export function DevRackStoryAnimation({ lang = 'es' }: DevRackStoryAnimationProp
 
   const phase = resolveStoryPhase(elapsedSec)
   const copy = COPY_BY_LANG[resolveStoryLocale(lang)]
-  const progressRatio = Math.min(1, Math.max(0.02, elapsedSec / STORY_CYCLE_SEC))
   const pausedClass = !isPlaying || reducedMotion ? 'pyme-story-paused' : ''
 
   const isChaos = phase === 0
@@ -412,6 +412,24 @@ export function DevRackStoryAnimation({ lang = 'es' }: DevRackStoryAnimationProp
           0%, 100% { opacity: 0.35; }
           50% { opacity: 1; }
         }
+        @keyframes pymeStampIn {
+          0% { opacity: 0; transform: translateY(3px); letter-spacing: 0.06em; }
+          100% { opacity: 1; transform: translateY(0); letter-spacing: 0; }
+        }
+        @keyframes pymeConveyor {
+          to { background-position: 18px 0; }
+        }
+        .pyme-status-readout {
+          animation: pymeStampIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          text-shadow: 0 1px 0 rgba(255,255,255,.8);
+        }
+        .pyme-machine-track {
+          background-image: repeating-linear-gradient(90deg, #047857 0 8px, #10b981 8px 13px, transparent 13px 18px);
+          background-size: 18px 100%;
+          animation: pymeConveyor 1.2s linear infinite;
+        }
+        .pyme-machine-track[data-active='false'] { background: #dbe3eb; animation: none; }
+        .pyme-machine-step[data-active='true'] { box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 3px rgba(15,23,42,.12); }
         .pyme-paper-a { animation: pymePaperShakeA 0.85s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
         .pyme-paper-b { animation: pymePaperShakeB 0.95s ease-in-out 0.15s infinite; transform-box: fill-box; transform-origin: center; }
         .pyme-alert-pop { animation: pymeAlertBounce 0.75s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -444,13 +462,13 @@ export function DevRackStoryAnimation({ lang = 'es' }: DevRackStoryAnimationProp
         }
       `}</style>
 
-      {/* Barra superior contextual con Stretchy Pill GSAP (clip-path asimétrico) + Pausa/Play */}
+      {/* Tres etapas simples; el sistema propio agrupa creación y publicación en producción. */}
       <div className="mb-2 flex items-center justify-between gap-2">
         <StretchyPillTabs
           ariaLabel={copy.ariaScene}
-          activeId={String(phase) as '0' | '1' | '2' | '3'}
-          onSelect={(id) => setElapsedSec(Number(id) * 4 + 0.2)}
-          items={([0, 1, 2, 3] as const).map((idx) => ({
+          activeId={(phase === 0 ? '0' : phase === 3 ? '2' : '1') as '0' | '1' | '2'}
+          onSelect={(id) => setElapsedSec(Number(id) * STORY_PHASE_SEC + 0.2)}
+          items={([0, 1, 2] as const).map((idx) => ({
             id: String(idx) as '0' | '1' | '2' | '3',
             label: copy.pills[idx],
             pillBgClass:
@@ -1471,18 +1489,31 @@ export function DevRackStoryAnimation({ lang = 'es' }: DevRackStoryAnimationProp
       </svg>
 
       {/* Pie narrativo limpio (sin etiquetas internas ni contadores debug) + hilo de progreso continuo */}
-      <div className="mt-2 flex flex-col gap-1.5">
+      <div
+        className={`mt-2 rounded-lg border px-2.5 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] ${phase === 0 ? 'border-[#f2d4ae] bg-[#fffaf3]' : phase === 3 ? 'border-[#b8dfce] bg-[#f2fbf6]' : 'border-[#cbd9e8] bg-[#f5f9fd]'}`}
+      >
         <p
-          className="line-clamp-2 text-[11.5px] leading-snug font-medium text-[#334155] sm:line-clamp-1 sm:text-[12px]"
+          key={phase}
+          className="pyme-status-readout line-clamp-2 text-[11.5px] leading-snug font-semibold text-[#26364a] sm:line-clamp-1 sm:text-[12px]"
           aria-live="off"
         >
           {copy.statusLine[phase]}
         </p>
-        <div className="h-1 w-full overflow-hidden rounded-full bg-[#cbd5e1]/70" aria-hidden="true">
-          <div
-            className="h-full w-full origin-left rounded-full bg-[#047857] transition-transform duration-150 ease-linear"
-            style={{ transform: `scaleX(${progressRatio})` }}
-          />
+        <div className="mt-2 grid grid-cols-3 gap-1" aria-hidden="true">
+          {[0, 1, 2].map((step) => {
+            const activeStep = phase === 0 ? 0 : phase === 3 ? 2 : 1
+            return (
+              <span
+                key={step}
+                className={`pyme-machine-step h-1 overflow-hidden rounded-sm border border-black/[0.04] ${step <= activeStep ? 'bg-[#dceee6]' : 'bg-[#e7ecf1]'}`}
+                data-active={step === activeStep}
+              >
+                {step === activeStep && (
+                  <span className="pyme-machine-track block h-full w-full rounded-sm" />
+                )}
+              </span>
+            )
+          })}
         </div>
       </div>
     </div>

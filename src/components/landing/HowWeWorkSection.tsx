@@ -64,7 +64,7 @@ const getSteps = (t: TFunction): StepItem[] => [
     cornerHover: 'group-hover:text-emerald-500',
     numColor: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-400',
     iconStyle:
-      'bg-emerald-600 dark:bg-linear-to-b dark:from-emerald-950/40 dark:to-emerald-900/20 border-emerald-700/20 dark:border-emerald-500/40 text-white shadow-[0_4px_14px_rgba(16,185,129,0.18)]',
+      'bg-emerald-600 dark:bg-transparent dark:bg-linear-to-b dark:from-emerald-950/40 dark:to-emerald-900/20 border-emerald-700/20 dark:border-emerald-500/40 text-white shadow-[0_4px_14px_rgba(16,185,129,0.18)]',
     checkColor: 'text-emerald-600 dark:text-emerald-400',
     points: [
       t('how_we_work.phase_1_point_1'),
@@ -90,7 +90,7 @@ const getSteps = (t: TFunction): StepItem[] => [
     cornerHover: 'group-hover:text-amber-500',
     numColor: 'group-hover:text-amber-600 dark:group-hover:text-amber-400',
     iconStyle:
-      'bg-amber-600 dark:bg-linear-to-b dark:from-amber-950/40 dark:to-amber-900/20 border-amber-700/20 dark:border-amber-500/40 text-white shadow-[0_4px_14px_rgba(245,158,11,0.18)]',
+      'bg-amber-600 dark:bg-transparent dark:bg-linear-to-b dark:from-amber-950/40 dark:to-amber-900/20 border-amber-700/20 dark:border-amber-500/40 text-white shadow-[0_4px_14px_rgba(245,158,11,0.18)]',
     checkColor: 'text-amber-600 dark:text-amber-400',
     points: [
       t('how_we_work.phase_2_point_1'),
@@ -116,7 +116,7 @@ const getSteps = (t: TFunction): StepItem[] => [
     cornerHover: 'group-hover:text-cyan-500',
     numColor: 'group-hover:text-cyan-600 dark:group-hover:text-cyan-400',
     iconStyle:
-      'bg-cyan-600 dark:bg-linear-to-b dark:from-cyan-950/40 dark:to-cyan-900/20 border-cyan-700/20 dark:border-cyan-500/40 text-white shadow-[0_4px_14px_rgba(6,182,212,0.18)]',
+      'bg-cyan-600 dark:bg-transparent dark:bg-linear-to-b dark:from-cyan-950/40 dark:to-cyan-900/20 border-cyan-700/20 dark:border-cyan-500/40 text-white shadow-[0_4px_14px_rgba(6,182,212,0.18)]',
     checkColor: 'text-cyan-600 dark:text-cyan-400',
     points: [
       t('how_we_work.phase_3_point_1'),

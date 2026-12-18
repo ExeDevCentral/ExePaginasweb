@@ -1835,7 +1835,8 @@
   },
   "mobile": {
     "eyebrow": "EXEQUIEL ECHEVARRÍA · ARCHITECT · 2025",
-    "h1": "Votre Web & Logiciel sur Mesure",
+    "h1": "Des sites et outils utiles à votre activité",
+    "value_prop": "Recevez des commandes, gérez les rendez-vous et répondez aux demandes avec un site adapté à votre activité. Le code vous appartient.",
     "desc_1": "Code 100% à vous · ",
     "desc_bold": "Paiement Unique",
     "desc_2": ". Sans abonnements captifs, commissions récurrentes ni intermédiaires.",
@@ -2071,19 +2072,27 @@
     "pillars": {
       "codigo": {
         "question": "À qui appartient le site une fois payé ?",
-        "axisTitle": "Propriété du Code Source"
+        "axisTitle": "Propriété du Code Source",
+        "rentPain": "Avec une plateforme fermée, vous payez chaque mois sans construire de patrimoine. Si vous changez de solution ou dépassez ses limites, vous devez repartir de zéro.",
+        "ownGain": "Vous recevez un dépôt Git propre et transférable, exécutable sur un cloud Edge gratuit ou votre propre serveur Linux. Vous le payez une fois et le gardez à chaque étape."
       },
       "comisiones": {
         "question": "Combien prélèvent-ils à chaque vente ?",
-        "axisTitle": "Commissions de Vente"
+        "axisTitle": "Commissions de Vente",
+        "rentPain": "Vous ajoutez à l’abonnement mensuel fixe une commission de plateforme de 3 % à 10 % sur chaque opération. Plus vous vendez, plus le coût augmente.",
+        "ownGain": "Nous ne prenons aucune commission sur les ventes. Vous encaissez via Mercado Pago, virement ou WhatsApp, et l’argent arrive directement sur votre compte."
       },
       "datos": {
         "question": "Mes clients et historiques restent-ils entre mes mains ?",
-        "axisTitle": "Base de Données & Clients"
+        "axisTitle": "Base de Données & Clients",
+        "rentPain": "Vos clients, commandes et indicateurs restent enfermés dans la plateforme. L’export ou la migration entraîne souvent la perte de l’historique et de sa traçabilité.",
+        "ownGain": "Votre propre base PostgreSQL, qui commence avec une offre gratuite et évolue avec vous, ainsi qu’un panneau pour gérer prix, stock et contenus sans dépendre d’un tiers."
       },
       "continuidad": {
         "question": "Peuvent-ils couper mon site du jour au lendemain ?",
-        "axisTitle": "Continuité Opérationnelle"
+        "axisTitle": "Continuité Opérationnelle",
+        "rentPain": "Une carte expirée, un abonnement en dollars qui augmente ou une fonction absente du modèle peut interrompre ou suspendre votre activité.",
+        "ownGain": "Vous pouvez commencer avec un coût cloud fixe dès 0 $ par mois, puis ajouter de la capacité, des QR codes, des établissements ou des intégrations sur la même base."
       }
     },
     "projection_eyebrow": "PROJECTION SUR 36 MOIS",

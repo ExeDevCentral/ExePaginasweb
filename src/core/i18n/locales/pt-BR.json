@@ -1835,7 +1835,8 @@
   },
   "mobile": {
     "eyebrow": "EXEQUIEL ECHEVARRÍA · ARCHITECT · 2025",
-    "h1": "Seu Web & Software Sob Medida",
+    "h1": "Sites e sistemas para atender melhor",
+    "value_prop": "Receba pedidos, organize horários e responda consultas com um site feito para o seu negócio. O código fica com você.",
     "desc_1": "Código 100% seu · ",
     "desc_bold": "1 Único Pagamento",
     "desc_2": ". Sem aluguéis de software, comissões cativas nem intermediários.",
@@ -2071,19 +2072,27 @@
     "pillars": {
       "codigo": {
         "question": "De quem é o site quando você termina de pagar?",
-        "axisTitle": "Propriedade do Código-Fonte"
+        "axisTitle": "Propriedade do Código-Fonte",
+        "rentPain": "Em plataformas fechadas, você paga todos os meses sem construir patrimônio: se decidir mudar ou crescer além dos limites delas, terá que começar do zero.",
+        "ownGain": "Você recebe seu repositório Git limpo e portátil (funciona na nuvem Edge gratuita ou no seu próprio servidor Linux). Você paga uma vez e ele acompanha cada etapa do negócio."
       },
       "comisiones": {
         "question": "Quanto descontam cada vez que vendo algo?",
-        "axisTitle": "Comissões de Venda e Gateways"
+        "axisTitle": "Comissões de Venda e Gateways",
+        "rentPain": "Você soma uma mensalidade fixa a uma comissão de plataforma de 3% a 10% sobre cada operação. Quanto mais vende, maior fica o custo.",
+        "ownGain": "Não cobramos comissão sobre as vendas. Você recebe por Mercado Pago, transferência ou WhatsApp, e o dinheiro entra direto na sua conta."
       },
       "datos": {
         "question": "Meus clientes e histórico ficam em minhas mãos?",
-        "axisTitle": "Banco de Dados e Seus Clientes"
+        "axisTitle": "Banco de Dados e Seus Clientes",
+        "rentPain": "Seus clientes, pedidos e métricas ficam presos à plataforma. Exportar ou migrar costuma significar perder histórico e rastreabilidade.",
+        "ownGain": "Banco de dados PostgreSQL próprio (começa em um plano gratuito e cresce com o negócio) e painel para editar preços, estoque e conteúdo sem depender de terceiros."
       },
       "continuidad": {
         "question": "Podem desligar meu site de um dia para o outro?",
-        "axisTitle": "Continuidade Operacional"
+        "axisTitle": "Continuidade Operacional",
+        "rentPain": "Se o cartão vencer, a mensalidade em dólares subir ou você precisar de uma função fora do modelo pronto, a operação pode parar ou ser suspensa.",
+        "ownGain": "Você pode começar com custo fixo de nuvem a partir de $0 por mês e, quando o negócio crescer, adicionar capacidade, QR Code, filiais ou integrações à mesma base."
       }
     },
     "projection_eyebrow": "PROJEÇÃO DE 36 MESES",

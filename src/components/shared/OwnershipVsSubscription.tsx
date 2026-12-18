@@ -308,7 +308,7 @@ export const OwnershipVsSubscription: React.FC = () => {
           <div className="inline-flex items-center gap-2.5 text-[11px] font-mono tracking-[0.14em] uppercase text-emerald-700 dark:text-emerald-400">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
             <DecodeText
-              text={`${t('ownership.badge_months')} · ${t('ownership.brutal_honesty', 'HONESTIDAD BRUTAL')}`}
+              text={`${t('ownership.badge_months')} · ${t('ownership.brutal_honesty')}`}
             />
           </div>
 
@@ -479,7 +479,7 @@ export const OwnershipVsSubscription: React.FC = () => {
 
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      {t('ownership.commission_label', 'Comisión')}
+                      {t('ownership.commission_label')}
                     </span>
                     <StretchyPillTabs
                       ariaLabel="Porcentaje de comisión SaaS"
@@ -598,11 +598,11 @@ export const OwnershipVsSubscription: React.FC = () => {
                     <div className="flex items-center gap-4">
                       <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
                         <span className="h-2 w-2 rounded-full bg-rose-500" />
-                        {t('ownership.chart_rent', 'Alquiler')} + {String(feePct)}%
+                        {t('ownership.chart_rent')} + {String(feePct)}%
                       </span>
                       <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
                         <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                        {t('ownership.chart_own', 'Sistema Propio ($0/mes)')}
+                        {t('ownership.chart_own')}
                       </span>
                     </div>
                     <span
@@ -612,9 +612,7 @@ export const OwnershipVsSubscription: React.FC = () => {
                           : 'text-emerald-700 dark:text-emerald-400'
                       }`}
                     >
-                      {stressCutActive
-                        ? t('ownership.status_cut_active', 'HTTP 402 · CORTE ACTIVO')
-                        : 'HTTP 200 OK'}
+                      {stressCutActive ? t('ownership.status_cut_active') : 'HTTP 200 OK'}
                     </span>
                   </div>
 
@@ -710,7 +708,7 @@ export const OwnershipVsSubscription: React.FC = () => {
                           y="35"
                           className="fill-rose-600 dark:fill-rose-400 text-[9px] font-mono font-semibold"
                         >
-                          {t('ownership.chart_suspended', '402 · SUSPENDIDA')}
+                          {t('ownership.chart_suspended')}
                         </text>
                       </>
                     ) : (
@@ -736,7 +734,7 @@ export const OwnershipVsSubscription: React.FC = () => {
                       y="147"
                       className="fill-slate-400 dark:fill-slate-500 text-[9.5px] font-mono"
                     >
-                      {t('ownership.month_0', 'MES 0')}
+                      {t('ownership.month_0')}
                     </text>
                     <text
                       x="146"

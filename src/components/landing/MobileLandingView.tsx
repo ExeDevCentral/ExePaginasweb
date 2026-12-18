@@ -199,9 +199,8 @@ export default function MobileLandingView() {
           </h1>
 
           {/* Propuesta en 1 línea pragmática */}
-          <p className="mt-2 text-[13px] text-muted-foreground leading-snug max-w-[300px]">
-            Arrancás en nube <span className="text-foreground font-semibold">$0/mes</span> · Código
-            100% tuyo · Escala sin reescribir.
+          <p className="mt-2 max-w-[32ch] text-[13px] leading-snug text-muted-foreground">
+            {t('mobile.value_prop')}
           </p>
 
           {/* PLANETA 3D INTERACTIVO — PROTAGONISTA */}
@@ -274,8 +273,8 @@ export default function MobileLandingView() {
               <p className="text-[10px] text-muted-foreground">Comisiones</p>
             </div>
             <div className="px-2">
-              <p className="text-xs font-bold font-mono text-foreground">4.9/5</p>
-              <p className="text-[10px] text-muted-foreground">SLA contrato</p>
+              <p className="text-xs font-bold font-mono text-foreground">SLA</p>
+              <p className="text-[10px] text-muted-foreground">{t('mobile.trust_sla')}</p>
             </div>
           </div>
         </div>

@@ -110,7 +110,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
             transition={{ delay: 0.1 }}
             className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-foreground mb-4"
           >
-            {t('portfolio.heading_prefix', 'Arquitectura de Software en')}{' '}
+            {t('portfolio.heading_prefix')}{' '}
             <span className="font-serif italic text-brand">{t('portfolio.real_production')}</span>
           </motion.h2>
 
@@ -320,16 +320,16 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                             <LiveSystemLauncherButton
                               label={
                                 project.id === 'sportmanager'
-                                  ? t('portfolio.launch_padel', 'PROBAR PÁDEL EN VIVO')
+                                  ? t('portfolio.launch_padel')
                                   : project.id === 'celstore'
-                                    ? t('portfolio.launch_celstore', 'PROBAR TIENDA 3D')
+                                    ? t('portfolio.launch_celstore')
                                     : project.id === 'restoai'
-                                      ? t('portfolio.launch_restoai', 'PROBAR RESTOIA')
+                                      ? t('portfolio.launch_restoai')
                                       : project.id === 'owleye'
-                                        ? t('portfolio.launch_owleye', 'TESTEAR RADAR')
-                                        : t('portfolio.launch_default', 'LANZAR APP EN VIVO')
+                                        ? t('portfolio.launch_owleye')
+                                        : t('portfolio.launch_default')
                               }
-                              sublabel={t('portfolio.launch_sublabel', 'PRODUCCIÓN · DIRECTO')}
+                              sublabel={t('portfolio.launch_sublabel')}
                               href={project.link}
                               icon={
                                 project.id === 'sportmanager' ? (
@@ -396,7 +396,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
 
                 <div>
                   <span className="font-mono text-[10px] text-brand uppercase tracking-wider block mb-1">
-                    {t('portfolio.custom_card_badge', 'OBRA A MEDIDA // 2025')}
+                    {t('portfolio.custom_card_badge')}
                   </span>
                   <h3 className="text-base sm:text-lg font-bold font-display text-foreground mb-1">
                     {t('portfolio.custom_card_titulo')}
@@ -608,17 +608,14 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                   <LiveSystemLauncherButton
                     label={
                       selectedProject.id === 'sportmanager'
-                        ? t('portfolio.modal_open_sportmanager', 'ABRIR SPORTMANAGER EN VIVO')
+                        ? t('portfolio.modal_open_sportmanager')
                         : selectedProject.id === 'celstore'
-                          ? t('portfolio.modal_open_celstore', 'ABRIR TIENDA CELSTORE 3D')
+                          ? t('portfolio.modal_open_celstore')
                           : selectedProject.id === 'restoai'
-                            ? t('portfolio.modal_open_restoai', 'ABRIR RESTOIA EN VIVO')
-                            : t('portfolio.modal_open_default', 'ABRIR SISTEMA EN PRODUCCIÓN')
+                            ? t('portfolio.modal_open_restoai')
+                            : t('portfolio.modal_open_default')
                     }
-                    sublabel={t(
-                      'portfolio.modal_open_sublabel',
-                      'ACCESO DIRECTO · DESPLEGADO EN VERCEL'
-                    )}
+                    sublabel={t('portfolio.modal_open_sublabel')}
                     href={selectedProject.link}
                     icon={
                       selectedProject.id === 'sportmanager' ? (

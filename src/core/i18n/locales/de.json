@@ -1835,7 +1835,8 @@
   },
   "mobile": {
     "eyebrow": "EXEQUIEL ECHEVARRÍA · ARCHITECT · 2025",
-    "h1": "Maßgeschneiderte Websites & Software",
+    "h1": "Websites und Systeme für deinen Betrieb",
+    "value_prop": "Nimm Bestellungen an, verwalte Termine und beantworte Anfragen mit einer Website für deinen Betrieb. Der Code gehört dir.",
     "desc_1": "100% Ihr Code · ",
     "desc_bold": "Einmalige Zahlung",
     "desc_2": ". Keine Softwaremiete, Knebelverträge oder Zwischenhändler.",
@@ -2071,19 +2072,27 @@
     "pillars": {
       "codigo": {
         "question": "Wem gehört die Website nach vollständiger Zahlung?",
-        "axisTitle": "Eigentum am Quellcode"
+        "axisTitle": "Eigentum am Quellcode",
+        "rentPain": "Bei geschlossenen Plattformen zahlst du jeden Monat, ohne eigenes Vermögen aufzubauen. Wenn du wechseln oder über die Plattformgrenzen hinaus wachsen möchtest, musst du von vorn anfangen.",
+        "ownGain": "Du erhältst ein sauberes, übertragbares Git-Repository. Es läuft in einer kostenlosen Edge-Cloud oder auf deinem eigenen Linux-Server. Du zahlst einmal und nutzt es in jeder Wachstumsphase weiter."
       },
       "comisiones": {
         "question": "Wie viel wird bei jedem Verkauf abgezogen?",
-        "axisTitle": "Verkaufs- & Gateway-Provisionen"
+        "axisTitle": "Verkaufs- & Gateway-Provisionen",
+        "rentPain": "Zu einer festen Monatsgebühr kommen 3 % bis 10 % Plattformprovision pro Transaktion. Je mehr du verkaufst, desto höher werden die Kosten.",
+        "ownGain": "Wir berechnen keine Provision auf Verkäufe. Du nimmst Zahlungen über Mercado Pago, Überweisung oder WhatsApp an; das Geld geht direkt auf dein Konto."
       },
       "datos": {
         "question": "Bleiben meine Kunden und Daten in meiner Hand?",
-        "axisTitle": "Datenbank & Ihre Kunden"
+        "axisTitle": "Datenbank & Ihre Kunden",
+        "rentPain": "Kunden, Bestellungen und Kennzahlen bleiben in der Plattform eingeschlossen. Beim Export oder Wechsel gehen häufig Verlauf und Nachvollziehbarkeit verloren.",
+        "ownGain": "Eine eigene PostgreSQL-Datenbank, die mit einem kostenlosen Tarif startet und mit deinem Geschäft wächst, sowie ein Bedienfeld für Preise, Lagerbestand und Inhalte."
       },
       "continuidad": {
         "question": "Kann meine Seite über Nacht abgeschaltet werden?",
-        "axisTitle": "Betriebskontinuität"
+        "axisTitle": "Betriebskontinuität",
+        "rentPain": "Läuft eine Karte ab, steigt die Monatsgebühr in US-Dollar oder brauchst du eine Funktion außerhalb der Vorlage, kann der Betrieb stocken oder ausgesetzt werden.",
+        "ownGain": "Du kannst mit festen Cloudkosten ab 0 US-Dollar pro Monat starten und später Kapazität, QR-Codes, Standorte oder Integrationen auf derselben Grundlage ergänzen."
       }
     },
     "projection_eyebrow": "36-MONATE-PROGNOSE",

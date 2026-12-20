@@ -29,6 +29,7 @@ import {
   slugFromName,
   isValidSlug,
 } from '../../core/domain/onboarding/workspaceOnboarding'
+import { CyberCountryFlag } from '@/components/ui/MagnificentIcons'
 
 interface Props {
   cliente: Cliente
@@ -387,7 +388,10 @@ export default function OnboardingWizard({ cliente, planTier, onComplete, tenant
                   <div className="flex justify-between pb-3 border-b border-border/40">
                     <span className="text-muted-foreground">Idioma</span>
                     <span className="font-bold text-foreground uppercase">
-                      {selectedLang === 'es' ? '🇪🇸 Español' : '🇬🇧 English'}
+                      <span className="inline-flex items-center gap-2">
+                        <CyberCountryFlag code={selectedLang === 'es' ? 'es' : 'en'} size={18} />
+                        {selectedLang === 'es' ? 'Español' : 'English'}
+                      </span>
                     </span>
                   </div>
                   <div className="flex justify-between">

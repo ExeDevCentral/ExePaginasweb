@@ -2200,7 +2200,8 @@ export function CyberLanguageTranslate({ size = 20, className = '' }: Readonly<I
   )
 }
 
-// 52. Micro-Banderas Vectoriales HD de Alta Fidelidad (Castellano = Argentina, Cero Emojis Borrosos)
+// 52. Banderas circulares minimalistas (SVG puro, geometría plana, sin emojis).
+// Mapeo por idioma: es = Argentina, en = EE.UU., pt = Brasil, fr, de, zh, ar, eu.
 export function CyberCountryFlag({
   code,
   size = 20,
@@ -2211,116 +2212,87 @@ export function CyberCountryFlag({
   className?: string
 }>) {
   const norm = code.toLowerCase()
+  const key = norm.startsWith('pt')
+    ? 'pt'
+    : norm.startsWith('zh')
+      ? 'zh'
+      : norm === 'en-us'
+        ? 'en'
+        : norm
+  const euStars = Array.from({ length: 12 }, (_, i) => {
+    const a = (i * Math.PI) / 6
+    return { x: 12 + 6 * Math.sin(a), y: 12 - 6 * Math.cos(a) }
+  })
   return (
     <span
-      className={`inline-flex items-center justify-center shrink-0 rounded-[3px] overflow-hidden ring-1 ring-black/15 dark:ring-white/25 shadow-xs bg-slate-900/10 ${className}`}
-      style={{ width: size, height: Math.round(size * 0.67) }}
+      className={`inline-flex shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 dark:ring-white/20 ${className}`}
+      style={{ width: size, height: size }}
       aria-hidden="true"
     >
-      {/* 🇦🇷 Argentina para Castellano / Español */}
-      {norm === 'es' && (
-        <svg viewBox="0 0 24 16" className="w-full h-full block">
-          <rect width="24" height="5.33" fill="#74ACDF" />
-          <rect y="5.33" width="24" height="5.34" fill="#FFFFFF" />
-          <rect y="10.67" width="24" height="5.33" fill="#74ACDF" />
-          {/* Sol de Mayo Vectorial Nítido con Rayos */}
-          <g transform="translate(12, 8)">
-            <path
-              d="M0 -3.2 L0 3.2 M-3.2 0 L3.2 0 M-2.3 -2.3 L2.3 2.3 M-2.3 2.3 L2.3 -2.3"
-              stroke="#F6B40E"
-              strokeWidth="0.75"
-              strokeLinecap="round"
+      <svg viewBox="0 0 24 24" className="block h-full w-full" preserveAspectRatio="xMidYMid slice">
+        {key === 'es' && (
+          <>
+            <rect width="24" height="24" fill="#74ACDF" />
+            <rect y="8" width="24" height="8" fill="#FFFFFF" />
+            <circle cx="12" cy="12" r="2.2" fill="#F6B40E" />
+          </>
+        )}
+        {key === 'en' && (
+          <>
+            <rect width="24" height="24" fill="#FFFFFF" />
+            {[0, 1, 2, 3, 4].map((i) => (
+              <rect key={i} y={i * 5 - 1} width="24" height="2.6" fill="#B22234" />
+            ))}
+            <rect width="12" height="13" fill="#3C3B6E" />
+          </>
+        )}
+        {key === 'pt' && (
+          <>
+            <rect width="24" height="24" fill="#009C3B" />
+            <polygon points="12,3.5 22,12 12,20.5 2,12" fill="#FFDF00" />
+            <circle cx="12" cy="12" r="4.2" fill="#002776" />
+          </>
+        )}
+        {key === 'fr' && (
+          <>
+            <rect width="8" height="24" fill="#002654" />
+            <rect x="8" width="8" height="24" fill="#FFFFFF" />
+            <rect x="16" width="8" height="24" fill="#ED2939" />
+          </>
+        )}
+        {key === 'de' && (
+          <>
+            <rect width="24" height="8" fill="#000000" />
+            <rect y="8" width="24" height="8" fill="#DD0000" />
+            <rect y="16" width="24" height="8" fill="#FFCE00" />
+          </>
+        )}
+        {key === 'zh' && (
+          <>
+            <rect width="24" height="24" fill="#DE2910" />
+            <polygon
+              points="8,5 9.2,8.4 12.8,8.5 9.9,10.7 11,14.1 8,12 5,14.1 6.1,10.7 3.2,8.5 6.8,8.4"
+              fill="#FFDE00"
             />
-            <circle r="1.8" fill="#F6B40E" stroke="#D97706" strokeWidth="0.45" />
-            <circle r="0.9" fill="#FFFBEB" />
-          </g>
-        </svg>
-      )}
-
-      {/* 🇺🇸 Estados Unidos para Inglés */}
-      {(norm === 'en' || norm === 'en-us') && (
-        <svg viewBox="0 0 24 16" className="w-full h-full block">
-          <rect width="24" height="16" fill="#B22234" />
-          <rect y="1.23" width="24" height="1.23" fill="#FFFFFF" />
-          <rect y="3.69" width="24" height="1.23" fill="#FFFFFF" />
-          <rect y="6.15" width="24" height="1.23" fill="#FFFFFF" />
-          <rect y="8.61" width="24" height="1.23" fill="#FFFFFF" />
-          <rect y="11.07" width="24" height="1.23" fill="#FFFFFF" />
-          <rect y="13.53" width="24" height="1.23" fill="#FFFFFF" />
-          <rect width="10" height="8.61" fill="#3C3B6E" />
-          <g fill="#FFFFFF" opacity="0.95">
-            <circle cx="2" cy="1.8" r="0.55" />
-            <circle cx="5" cy="1.8" r="0.55" />
-            <circle cx="8" cy="1.8" r="0.55" />
-            <circle cx="3.5" cy="4.3" r="0.55" />
-            <circle cx="6.5" cy="4.3" r="0.55" />
-            <circle cx="2" cy="6.8" r="0.55" />
-            <circle cx="5" cy="6.8" r="0.55" />
-            <circle cx="8" cy="6.8" r="0.55" />
-          </g>
-        </svg>
-      )}
-
-      {/* 🇧🇷 Brasil para Português */}
-      {(norm === 'pt' || norm === 'pt-br') && (
-        <svg viewBox="0 0 24 16" className="w-full h-full block">
-          <rect width="24" height="16" fill="#009C3B" />
-          <polygon points="12,2.2 21.6,8 12,13.8 2.4,8" fill="#FFDF00" />
-          <circle cx="12" cy="8" r="3.4" fill="#002776" />
-          <path
-            d="M9.2 8.3 C10.8 7.3, 13.2 7.3, 14.8 8.7"
-            stroke="#FFFFFF"
-            strokeWidth="0.8"
-            fill="none"
-            strokeLinecap="round"
-          />
-          <circle cx="11.4" cy="9.2" r="0.35" fill="#FFFFFF" />
-          <circle cx="12.6" cy="9.5" r="0.35" fill="#FFFFFF" />
-        </svg>
-      )}
-
-      {/* 🇫🇷 Francia para Français */}
-      {norm === 'fr' && (
-        <svg viewBox="0 0 24 16" className="w-full h-full block">
-          <rect width="8" height="16" fill="#002654" />
-          <rect x="8" width="8" height="16" fill="#FFFFFF" />
-          <rect x="16" width="8" height="16" fill="#ED2939" />
-        </svg>
-      )}
-
-      {/* 🇩🇪 Alemania para Deutsch */}
-      {norm === 'de' && (
-        <svg viewBox="0 0 24 16" className="w-full h-full block">
-          <rect width="24" height="5.33" fill="#000000" />
-          <rect y="5.33" width="24" height="5.34" fill="#DD0000" />
-          <rect y="10.67" width="24" height="5.33" fill="#FFCE00" />
-        </svg>
-      )}
-
-      {/* 🇨🇳 China para 简体中文 */}
-      {(norm === 'zh' || norm === 'zh-cn') && (
-        <svg viewBox="0 0 24 16" className="w-full h-full block">
-          <rect width="24" height="16" fill="#DE2910" />
-          <polygon
-            points="4.5,2.5 4.9,3.9 6.4,4 5.2,5 5.6,6.5 4.5,5.6 3.4,6.5 3.8,5 2.6,4 4.1,3.9"
-            fill="#FFDE00"
-          />
-          <circle cx="8" cy="2.5" r="0.65" fill="#FFDE00" />
-          <circle cx="9.2" cy="4" r="0.65" fill="#FFDE00" />
-          <circle cx="9.2" cy="6" r="0.65" fill="#FFDE00" />
-          <circle cx="8" cy="7.5" r="0.65" fill="#FFDE00" />
-        </svg>
-      )}
-
-      {/* 🇦🇪/🇸🇦 Árabe (Tricolor Panárabe de Alta Resolución) */}
-      {norm === 'ar' && (
-        <svg viewBox="0 0 24 16" className="w-full h-full block">
-          <rect width="6" height="16" fill="#CE1126" />
-          <rect x="6" width="18" height="5.33" fill="#007A3D" />
-          <rect x="6" y="5.33" width="18" height="5.34" fill="#FFFFFF" />
-          <rect x="6" y="10.67" width="18" height="5.33" fill="#000000" />
-        </svg>
-      )}
+          </>
+        )}
+        {key === 'ar' && (
+          <>
+            <rect width="24" height="8" fill="#007A3D" />
+            <rect y="8" width="24" height="8" fill="#FFFFFF" />
+            <rect y="16" width="24" height="8" fill="#000000" />
+            <rect width="9" height="24" fill="#CE1126" />
+          </>
+        )}
+        {key === 'eu' && (
+          <>
+            <rect width="24" height="24" fill="#003399" />
+            {euStars.map((st, i) => (
+              <circle key={i} cx={st.x} cy={st.y} r="1" fill="#FFCC00" />
+            ))}
+          </>
+        )}
+      </svg>
     </span>
   )
 }

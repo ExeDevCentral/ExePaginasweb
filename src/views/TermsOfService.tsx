@@ -24,14 +24,15 @@ import {
 } from 'lucide-react'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
+import { CyberCountryFlag } from '@/components/ui/MagnificentIcons'
 
 const COUNTRIES = [
-  { id: 'ar', flag: '🇦🇷', label: 'Argentina / LATAM' },
-  { id: 'us', flag: '🇺🇸', label: 'USA / Global' },
-  { id: 'eu', flag: '🇪🇺', label: 'Unión Europea (DE/FR)' },
-  { id: 'br', flag: '🇧🇷', label: 'Brasil' },
-  { id: 'cn', flag: '🇨🇳', label: 'China (中国)' },
-  { id: 'me', flag: '🇸🇦', label: 'Middle East (الشرق الأوسط)' },
+  { id: 'ar', flag: 'es', label: 'Argentina / LATAM' },
+  { id: 'us', flag: 'en', label: 'USA / Global' },
+  { id: 'eu', flag: 'eu', label: 'Unión Europea (DE/FR)' },
+  { id: 'br', flag: 'pt-BR', label: 'Brasil' },
+  { id: 'cn', flag: 'zh-CN', label: 'China (中国)' },
+  { id: 'me', flag: 'ar', label: 'Middle East (الشرق الأوسط)' },
 ]
 
 const TermsOfService: React.FC = () => {
@@ -195,7 +196,7 @@ const TermsOfService: React.FC = () => {
                         : 'bg-muted/40 hover:bg-muted/80 text-foreground/80 border border-border'
                     }`}
                   >
-                    <span>{c.flag}</span>
+                    <CyberCountryFlag code={c.flag} size={20} />
                     <span>{c.label}</span>
                   </button>
                 )

@@ -14,6 +14,7 @@ import {
   CyberCrossMark,
   CyberCoinCurrency,
   WhatsAppLiveIcon,
+  CyberCountryFlag,
 } from '@/components/ui/MagnificentIcons'
 import ROICalculator from './ROICalculator'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
@@ -308,7 +309,8 @@ const Pricing = () => {
               }`}
             >
               <CyberCoinCurrency size={18} />
-              🇦🇷 PyME AR ($ ARS)
+              <CyberCountryFlag code="es" size={18} />
+              PyME AR ($ ARS)
             </button>
             <button
               onClick={() => setTier('USD_AR')}
@@ -319,7 +321,8 @@ const Pricing = () => {
               }`}
             >
               <CyberCoinCurrency size={18} />
-              🇦🇷 Empresa AR (u$s -31%)
+              <CyberCountryFlag code="es" size={18} />
+              Empresa AR (u$s -31%)
             </button>
             <button
               onClick={() => setTier('USD_INTL')}

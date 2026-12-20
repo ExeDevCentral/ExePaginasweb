@@ -146,6 +146,9 @@ export const metadata: Metadata = {
       },
     ],
   },
+  ...(process.env.NEXT_PUBLIC_FB_APP_ID
+    ? { facebook: { appId: process.env.NEXT_PUBLIC_FB_APP_ID } }
+    : {}),
 }
 
 export default function RootLayout({

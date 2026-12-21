@@ -26,7 +26,6 @@ const IGNORE_FRAGMENTS = [
   'node_modules/',
   '.next/',
   'dist/',
-  'src/components/ui/reactdrops/',
   '.test.',
   '.spec.',
 ]
@@ -58,6 +57,17 @@ const BOUNDARY_RULES = [
     forbiddenTargets: [
       { match: /\/core\/infra\/repositories(?:\/|$)|^@\/core\/infra\/repositories(?:\/|$)/, reason: 'La UI no puede importar repositorios de DB directamente (pasá por hooks o API).' },
       { match: /^app\/api\/|\/app\/api\//, reason: 'La UI no puede importar código servidor de app/api/.' },
+    ],
+  },
+  {
+    id: 'components-no-direct-supabase',
+    fromPrefixes: ['src/components/', 'src/faces/'],
+    forbiddenTargets: [
+      {
+        match:
+          /\/infra\/supabase(?:\/|$)|^@\/core\/infra\/supabase(?:\/|$)|\/lib\/supabase(?:\/|$)|^@\/lib\/supabase(?:\/|$)/,
+        reason: 'Los componentes y faces no pueden importar el cliente Supabase directamente (pasá por hooks o API).',
+      },
     ],
   },
   {

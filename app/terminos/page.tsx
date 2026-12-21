@@ -5,12 +5,14 @@
  */
 import type { Metadata } from 'next'
 import TermsOfService from '@/views/TermsOfService'
+import { buildSocialMetadata } from '@/shared/seo/socialMetadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildSocialMetadata({
   title: 'Términos y Condiciones del Servicio',
   description:
     'Términos y condiciones legales de uso de los servicios y sistemas de ExePaginasWeb.',
-}
+  canonical: '/terminos',
+})
 
 export default function TerminosPage() {
   return <TermsOfService />

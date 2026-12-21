@@ -4,30 +4,23 @@
  * + Scoped 7-language dictionary for V2 Cloud Utility (es, en, pt-BR, de, fr, ar, zh-CN).
  */
 
-export type V2Lang = 'es' | 'en' | 'pt-BR' | 'de' | 'fr' | 'ar' | 'zh-CN'
+import {
+  SUPPORTED_LANGUAGES,
+  normalizeSupportedLang,
+  type SupportedLang,
+} from '@/core/i18n/languageDetector'
 
-export const V2_LANGUAGES: readonly { code: V2Lang; label: string; short: string }[] = [
-  { code: 'es', label: 'Español', short: 'ES' },
-  { code: 'en', label: 'English', short: 'EN' },
-  { code: 'pt-BR', label: 'Português (BR)', short: 'PT' },
-  { code: 'de', label: 'Deutsch', short: 'DE' },
-  { code: 'fr', label: 'Français', short: 'FR' },
-  { code: 'ar', label: 'العربية', short: 'AR' },
-  { code: 'zh-CN', label: '简体中文', short: 'ZH' },
-] as const
+export type V2Lang = SupportedLang
+
+export const V2_LANGUAGES: readonly { code: V2Lang; label: string; short: string }[] =
+  SUPPORTED_LANGUAGES.map((item) => ({
+    code: item.code,
+    label: item.nativeName,
+    short: item.short,
+  }))
 
 export function normalizeV2Lang(raw: string | null | undefined): V2Lang {
-  if (!raw) return 'es'
-  const match = V2_LANGUAGES.find((item) => item.code.toLowerCase() === raw.toLowerCase())
-  if (match) return match.code
-  const prefix = raw.split('-')[0]?.toLowerCase()
-  if (prefix === 'en') return 'en'
-  if (prefix === 'pt') return 'pt-BR'
-  if (prefix === 'de') return 'de'
-  if (prefix === 'fr') return 'fr'
-  if (prefix === 'ar') return 'ar'
-  if (prefix === 'zh') return 'zh-CN'
-  return 'es'
+  return normalizeSupportedLang(raw)
 }
 
 export interface ArtDeskStatus {

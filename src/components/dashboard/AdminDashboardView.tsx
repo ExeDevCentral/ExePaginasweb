@@ -6,14 +6,15 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Users, CreditCard, Ticket, Search, Filter } from 'lucide-react'
+import { toast } from 'sonner'
 import { KineticStage, StretchyPillTabs } from '@/shared/kineticMotion'
-import { supabase } from '../../core/infra/supabase/client'
-import type {
-  AdminCliente,
-  AdminSuscripcion,
-  AdminPago,
-  AdminTicket,
-  AdminStats,
+import {
+  useResolveAdminTicket,
+  type AdminCliente,
+  type AdminSuscripcion,
+  type AdminPago,
+  type AdminTicket,
+  type AdminStats,
 } from '../../hooks/useAdminDashboard'
 
 import { useAdminDashboardFilters } from './admin/hooks/useAdminDashboardFilters'
@@ -57,33 +58,25 @@ export default function AdminDashboardView({
   // Estado para resolver/responder ticket de forma interactiva
   const [editingTicket, setEditingTicket] = useState<AdminTicket | null>(null)
   const [resolutionText, setResolutionText] = useState('')
-  const [updatingTicket, setUpdatingTicket] = useState(false)
+  const resolveTicketMutation = useResolveAdminTicket()
 
   // Guardar resolución del ticket
   const handleResolveTicket = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!editingTicket) return
-    setUpdatingTicket(true)
     try {
-      const { error } = await supabase
-        .from('tickets')
-        .update({
-          estado: 'resuelto',
-          respuesta_resolucion: resolutionText,
-          fecha_cierre: new Date().toISOString(),
-        })
-        .eq('id', editingTicket.id)
+      await resolveTicketMutation.mutateAsync({
+        ticketId: editingTicket.id,
+        resolutionText,
+      })
 
-      if (error) throw error
-
+      toast.success('Ticket resuelto correctamente')
       setEditingTicket(null)
       setResolutionText('')
       onRefresh()
     } catch (err) {
       console.error('Error resolving ticket:', err)
-      alert('Error al resolver el ticket')
-    } finally {
-      setUpdatingTicket(false)
+      toast.error('Error al resolver el ticket')
     }
   }
 
@@ -210,7 +203,7 @@ export default function AdminDashboardView({
                 clientes={clientes}
                 editingTicket={editingTicket}
                 resolutionText={resolutionText}
-                updatingTicket={updatingTicket}
+                updatingTicket={resolveTicketMutation.isPending}
                 setEditingTicket={setEditingTicket}
                 setResolutionText={setResolutionText}
                 handleResolveTicket={handleResolveTicket}

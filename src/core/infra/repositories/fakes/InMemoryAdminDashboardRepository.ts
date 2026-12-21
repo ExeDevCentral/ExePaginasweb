@@ -22,4 +22,20 @@ export class InMemoryAdminDashboardRepository implements IAdminDashboardReposito
   async getAdminOverview(): Promise<AdminOverview> {
     return this.overview
   }
+
+  async resolveTicket(ticketId: string, resolutionText: string): Promise<void> {
+    this.overview = {
+      ...this.overview,
+      tickets: this.overview.tickets.map((ticket) =>
+        ticket.id === ticketId
+          ? {
+              ...ticket,
+              estado: 'resuelto',
+              respuesta_resolucion: resolutionText,
+              fecha_cierre: new Date().toISOString(),
+            }
+          : ticket
+      ),
+    }
+  }
 }

@@ -9,7 +9,6 @@ import { motion } from 'framer-motion'
 import { useState, useEffect, type SyntheticEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MessageCircle, ArrowRight, CheckCircle, Mail, Send } from 'lucide-react'
-import { supabase } from '../../core/infra/supabase/client'
 import { toast } from 'sonner'
 import { getWhatsAppUrl, DISPLAY_WHATSAPP_NUMBER } from '../../core/utils/whatsappUtils'
 import { trackEvent } from '@/core/analytics/trackEvent'
@@ -131,17 +130,6 @@ const ContactSection = () => {
       const data = (await res.json()) as { ticketId?: string; message?: string; error?: string }
 
       if (res.ok) {
-        supabase
-          .from('leads')
-          .insert({
-            email,
-            lead_type: 'contact',
-            name,
-            message: `[Ticket: ${data.ticketId || 'CNT'}] WhatsApp/Tel: ${phone || 'N/A'}. ${message}`,
-            metadata: { phone },
-          })
-          .then(() => {})
-
         if (data.ticketId) {
           setTicketId(data.ticketId)
         }

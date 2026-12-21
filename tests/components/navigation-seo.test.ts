@@ -10,7 +10,7 @@ describe('Cross-version navigation and SEO metadata', () => {
     const navbar = read('src/components/layout/LiquidIsland/LiquidIslandNavbar.tsx')
     const megaPanel = read('src/components/layout/LiquidIsland/MegaPanel.tsx')
     const productDemo = read('src/components/Products/ProductDemo.tsx')
-    const scrollUtils = read('src/components/shared/scrollUtils.ts')
+    const scrollUtils = read('src/shared/scrollUtils.ts')
 
     expect(footer).toContain('href="/classic#contact"')
     expect(navbar).toContain('href="/classic#contact"')

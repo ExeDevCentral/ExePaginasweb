@@ -26,7 +26,6 @@ const IGNORE_FRAGMENTS = [
   'node_modules/',
   '.next/',
   'dist/',
-  'src/components/ui/reactdrops/',
   '.test.',
   '.spec.',
 ]

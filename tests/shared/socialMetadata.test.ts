@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest'
 import {
   OG_IMAGE_HEIGHT,
   OG_IMAGE_PATH,
+  OG_IMAGE_TYPE,
   OG_IMAGE_URL,
   OG_IMAGE_WIDTH,
   SITE_NAME,
@@ -39,7 +40,7 @@ describe('socialMetadata', () => {
       secureUrl: OG_IMAGE_URL,
       width: OG_IMAGE_WIDTH,
       height: OG_IMAGE_HEIGHT,
-      type: 'image/png',
+      type: OG_IMAGE_TYPE,
     })
 
     expect(meta.twitter).toMatchObject({
@@ -66,6 +67,13 @@ describe('socialMetadata', () => {
       expect(meta.width, `${file} width`).toBe(1200)
       expect(meta.height, `${file} height`).toBe(630)
       expect(stat.size, `${file} size < 300 KB`).toBeLessThan(300 * 1024)
+      if (file === 'og-image.jpg') {
+        expect(meta.isProgressive, 'og-image.jpg must be baseline (not progressive)').toBe(false)
+        expect(stat.size, 'og-image.jpg size < 150 KB').toBeLessThan(150 * 1024)
+      }
+      if (file === 'og-image.png') {
+        expect(meta.palette, 'og-image.png must be standard RGB (not palette)').not.toBe(true)
+      }
     }
   })
 })

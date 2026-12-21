@@ -7,8 +7,8 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { isDashboardView, setTabInUrl, DashboardView } from '../components/dashboard/DashboardView'
-import { smoothScrollTo } from '../components/shared/scrollUtils'
+import { isDashboardView, setTabInUrl, DashboardView } from '../core/domain/dashboard/DashboardView'
+import { smoothScrollTo } from '@/shared/scrollUtils'
 
 export type { DashboardView }
 export type DashboardMode = 'admin' | 'client'
@@ -36,7 +36,7 @@ export function useDashboardNavigation(): UseDashboardNavigationResult {
   )
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
-  // Sync activeView with searchParams tab or #linux anchor
+  // guardrail-ok(useEffect): sincroniza activeView con query params tab/view o ancla #linux
   useEffect(() => {
     const tab = searchParams.get('tab') || searchParams.get('view')
     if (isDashboardView(tab)) {

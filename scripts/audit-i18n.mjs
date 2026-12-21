@@ -20,7 +20,7 @@ const CANON = 'es.json'
 const LOCALE_FILES = ['es.json', 'en.json', 'pt-BR.json', 'ar.json', 'de.json', 'fr.json', 'zh-CN.json']
 const CODE_DIRS = ['src', 'app']
 const EXT = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs'])
-const IGNORE = ['node_modules/', '.next/', 'dist/', '.test.', '.spec.', 'src/components/ui/reactdrops/']
+const IGNORE = ['node_modules/', '.next/', 'dist/', '.test.', '.spec.']
 
 function flatten(obj, prefix = '', out = new Map()) {
   for (const [k, v] of Object.entries(obj)) {

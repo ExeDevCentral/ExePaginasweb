@@ -32,7 +32,7 @@ import Logo from '@/components/layout/Logo'
 import { getWhatsAppUrl, DISPLAY_WHATSAPP_NUMBER } from '@/core/utils/whatsappUtils'
 import { trackEvent } from '@/core/analytics/trackEvent'
 
-const HIDDEN_ROUTES = ['/dashboard', '/login', '/hero-upgrade'] as const
+const HIDDEN_ROUTES = ['/dashboard', '/login'] as const
 
 const WhatsAppVectorIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

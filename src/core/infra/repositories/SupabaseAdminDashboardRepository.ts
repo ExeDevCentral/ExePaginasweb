@@ -37,4 +37,17 @@ export class SupabaseAdminDashboardRepository implements IAdminDashboardReposito
       tickets: (ticketsRes.data || []) as unknown as AdminTicket[],
     }
   }
+
+  async resolveTicket(ticketId: string, resolutionText: string): Promise<void> {
+    const { error } = await supabase
+      .from('tickets')
+      .update({
+        estado: 'resuelto',
+        respuesta_resolucion: resolutionText,
+        fecha_cierre: new Date().toISOString(),
+      })
+      .eq('id', ticketId)
+
+    if (error) throw error
+  }
 }

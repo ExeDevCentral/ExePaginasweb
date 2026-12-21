@@ -3,14 +3,28 @@
  * Todos los derechos reservados.
  * Prohibida su reproducción total o parcial sin autorización.
  */
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Cliente } from '../core/domain/entities/Cliente'
 import type { Notificacion, Ticket } from '../core/domain/entities/Ticket'
 import { priorityForTier } from '../core/domain/ticketConfig'
 import type { PlanTier } from '../core/domain/planCatalog'
 import { SupabaseTicketRepository } from '../core/infra/repositories/SupabaseTicketRepository'
+import { queryKeys } from '../core/infra/query/queryKeys'
 
 const repo = new SupabaseTicketRepository()
+
+interface SupportTicketsQueryData {
+  tickets: Ticket[]
+  openCount: number
+  notifications: Notificacion[]
+}
+
+const EMPTY_TICKETS_DATA: SupportTicketsQueryData = {
+  tickets: [],
+  openCount: 0,
+  notifications: [],
+}
 
 export function useSupportTickets(
   enabled: boolean,
@@ -18,84 +32,98 @@ export function useSupportTickets(
   planTier: PlanTier,
   planSlug: string | null
 ) {
-  const [tickets, setTickets] = useState<Ticket[]>([])
-  const [notifications, setNotifications] = useState<Notificacion[]>([])
-  const [openCount, setOpenCount] = useState(0)
-  const [loading, setLoading] = useState(true)
-  const [submitting, setSubmitting] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const queryClient = useQueryClient()
+  const clienteId = cliente?.id ?? null
+  const queryKey = queryKeys.tickets.byCliente(clienteId)
 
-  const load = useCallback(async () => {
-    if (!enabled || !cliente?.id) {
-      setLoading(false)
-      return
-    }
-    try {
-      setError(null)
-      const [list, open, notifs] = await Promise.all([
-        repo.listByClienteId(cliente.id),
-        repo.countOpenByClienteId(cliente.id),
-        repo.listNotifications(cliente.id),
+  const { data, isLoading, error } = useQuery({
+    queryKey,
+    enabled: Boolean(enabled && clienteId),
+    staleTime: 1000 * 60 * 2,
+    queryFn: async (): Promise<SupportTicketsQueryData> => {
+      if (!clienteId) return EMPTY_TICKETS_DATA
+      const [tickets, openCount, notifications] = await Promise.all([
+        repo.listByClienteId(clienteId),
+        repo.countOpenByClienteId(clienteId),
+        repo.listNotifications(clienteId),
       ])
-      setTickets(list)
-      setOpenCount(open)
-      setNotifications(notifs)
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'No se pudieron cargar los tickets')
-    } finally {
-      setLoading(false)
-    }
-  }, [enabled, cliente?.id])
+      return { tickets, openCount, notifications }
+    },
+  })
 
-  useEffect(() => {
-    setLoading(true)
-    load()
-  }, [load])
+  const refresh = useCallback(async () => {
+    if (!enabled || !clienteId) return
+    await queryClient.invalidateQueries({ queryKey })
+  }, [enabled, clienteId, queryClient, queryKey])
 
-  const createTicket = async (asunto: string, mensaje: string, categoria: string) => {
-    if (!cliente?.id) {
-      throw new Error('Perfil de cliente no encontrado. Volvé a iniciar sesión.')
-    }
-    setSubmitting(true)
-    setError(null)
-    try {
+  const createTicketMutation = useMutation({
+    mutationFn: async ({
+      asunto,
+      mensaje,
+      categoria,
+    }: {
+      asunto: string
+      mensaje: string
+      categoria: string
+    }) => {
+      if (!clienteId) {
+        throw new Error('Perfil de cliente no encontrado. Volvé a iniciar sesión.')
+      }
       const prioridad = planTier === 'none' ? 'baja' : priorityForTier(planTier)
       const ticket = await repo.create({
-        clienteId: cliente.id,
+        clienteId,
         asunto,
         mensaje,
         categoria,
         prioridad,
         planSlug,
       })
-      await repo.createNotificationForTicket(cliente.id, ticket)
-      await load()
+      await repo.createNotificationForTicket(clienteId, ticket)
       return ticket
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : 'Error al crear el ticket'
-      setError(msg)
-      throw e
-    } finally {
-      setSubmitting(false)
-    }
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey })
+    },
+  })
+
+  const markReadMutation = useMutation({
+    mutationFn: (notificationId: string) => repo.markNotificationRead(notificationId),
+    onSuccess: (_result, notificationId) => {
+      queryClient.setQueryData<SupportTicketsQueryData>(queryKey, (prev) => {
+        if (!prev) return prev
+        return {
+          ...prev,
+          notifications: prev.notifications.map((n) =>
+            n.id === notificationId ? { ...n, leida: true } : n
+          ),
+        }
+      })
+    },
+  })
+
+  const createTicket = async (asunto: string, mensaje: string, categoria: string) => {
+    return createTicketMutation.mutateAsync({ asunto, mensaje, categoria })
   }
 
   const markRead = async (notificationId: string) => {
-    await repo.markNotificationRead(notificationId)
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === notificationId ? { ...n, leida: true } : n))
-    )
+    await markReadMutation.mutateAsync(notificationId)
   }
 
+  const activeError = error ?? createTicketMutation.error ?? markReadMutation.error
+
   return {
-    tickets,
-    notifications,
-    openCount,
-    loading,
-    submitting,
-    error,
+    tickets: data?.tickets ?? [],
+    notifications: data?.notifications ?? [],
+    openCount: data?.openCount ?? 0,
+    loading: enabled && clienteId ? isLoading : false,
+    submitting: createTicketMutation.isPending,
+    error: activeError
+      ? activeError instanceof Error
+        ? activeError.message
+        : 'No se pudieron cargar los tickets'
+      : null,
     createTicket,
-    refresh: load,
+    refresh,
     markRead,
   }
 }

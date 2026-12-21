@@ -15,7 +15,8 @@ import { SupabaseClientePagoRepository } from '../core/infra/repositories/Supaba
 import { Cliente } from '../core/domain/entities/Cliente'
 import { Suscripcion } from '../core/domain/entities/Suscripcion'
 import { Pago } from '../core/domain/entities/Pago'
-import { resolvePlanTier, type PlanTier } from '../components/dashboard/resolvePlanTier'
+import { resolvePlanTier, type PlanTier } from '../core/domain/dashboard/resolvePlanTier'
+import { queryKeys } from '../core/infra/query/queryKeys'
 import { getErrorMessage, formatSupabaseErrorDetails } from '../core/utils/errorUtils'
 
 export type { Pago } from '../core/domain/entities/Pago'
@@ -92,7 +93,7 @@ export function useDashboard(options: UseDashboardOptions = {}) {
   const queryClient = useQueryClient()
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ['client-dashboard', userId ?? null],
+    queryKey: queryKeys.clientDashboard.byUser(userId ?? null),
     enabled,
     staleTime: 1000 * 60 * 3,
     queryFn: async () => {
@@ -136,7 +137,9 @@ export function useDashboard(options: UseDashboardOptions = {}) {
   )
 
   const handleRefresh = () => {
-    void queryClient.invalidateQueries({ queryKey: ['client-dashboard', userId ?? null] })
+    void queryClient.invalidateQueries({
+      queryKey: queryKeys.clientDashboard.byUser(userId ?? null),
+    })
   }
 
   return {

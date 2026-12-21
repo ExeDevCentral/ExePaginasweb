@@ -12,8 +12,9 @@ const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://exepaginasweb.co
 
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, '')
 export const SITE_NAME = 'Exe Páginas Web'
-export const OG_IMAGE_VERSION = '2026-v3'
-export const OG_IMAGE_PATH = `/og-image.png?v=${OG_IMAGE_VERSION}`
+export const OG_IMAGE_VERSION = '2026-v4'
+export const OG_IMAGE_TYPE = 'image/jpeg'
+export const OG_IMAGE_PATH = `/og-image.jpg?v=${OG_IMAGE_VERSION}`
 export const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_PATH}`
 export const OG_IMAGE_WIDTH = 1200
 export const OG_IMAGE_HEIGHT = 630
@@ -78,7 +79,7 @@ export function buildSocialMetadata(input: SocialMetadataInput): Metadata {
           secureUrl: OG_IMAGE_URL,
           width: OG_IMAGE_WIDTH,
           height: OG_IMAGE_HEIGHT,
-          type: 'image/png',
+          type: OG_IMAGE_TYPE,
           alt: imageAlt,
         },
       ],

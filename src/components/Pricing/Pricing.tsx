@@ -5,7 +5,7 @@
  */
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { ti } from '@/core/i18n/typedT'
@@ -15,11 +15,13 @@ import {
   CyberCoinCurrency,
   WhatsAppLiveIcon,
   CyberCountryFlag,
+  CyberGlobeIcon,
 } from '@/components/ui/MagnificentIcons'
 import ROICalculator from './ROICalculator'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import HudButton from '@/components/HudButton'
 import { type PricingTier, UNIFIED_PRICING } from '@/shared/pricing-catalog'
+import { readStoredPricingTier, writeStoredPricingTier } from '@/shared/pricing-preference'
 
 interface PlanData {
   tKey: 'landing' | 'ecommerce'
@@ -28,6 +30,8 @@ interface PlanData {
   includedFeatures: boolean[]
   popular: boolean
 }
+
+const stripMonthlySuffix = (value: string) => value.replace(/\/mes$/, '')
 
 const PRICING_PLANS: PlanData[] = [
   {
@@ -39,9 +43,9 @@ const PRICING_PLANS: PlanData[] = [
       discountAr: UNIFIED_PRICING['landing-express'].discountPercentAr,
     },
     monthlyFee: {
-      ARS: '$22.000',
-      USD: 'u$s 25',
-      USD_INTL: 'USD 40',
+      ARS: stripMonthlySuffix(UNIFIED_PRICING['landing-express'].monthly.ARS_PYME),
+      USD: stripMonthlySuffix(UNIFIED_PRICING['landing-express'].monthly.USD_AR),
+      USD_INTL: stripMonthlySuffix(UNIFIED_PRICING['landing-express'].monthly.USD_INTL),
     },
     includedFeatures: [true, true, true, true, false, false],
     popular: false,
@@ -55,9 +59,9 @@ const PRICING_PLANS: PlanData[] = [
       discountAr: UNIFIED_PRICING['tienda-turnos'].discountPercentAr,
     },
     monthlyFee: {
-      ARS: '$42.000',
-      USD: 'u$s 48',
-      USD_INTL: 'USD 75',
+      ARS: stripMonthlySuffix(UNIFIED_PRICING['tienda-turnos'].monthly.ARS_PYME),
+      USD: stripMonthlySuffix(UNIFIED_PRICING['tienda-turnos'].monthly.USD_AR),
+      USD_INTL: stripMonthlySuffix(UNIFIED_PRICING['tienda-turnos'].monthly.USD_INTL),
     },
     includedFeatures: [true, true, true, true, true, true],
     popular: true,
@@ -258,6 +262,17 @@ const Pricing = () => {
   const [tier, setTier] = useState<PricingTier>('ARS_PYME')
   const currency: 'ARS' | 'USD' = tier === 'ARS_PYME' ? 'ARS' : 'USD'
 
+  // guardrail-ok(useEffect): sincroniza modalidad de precio persistida entre V1 y V2
+  useEffect(() => {
+    const storedTier = readStoredPricingTier()
+    if (storedTier) setTier(storedTier)
+  }, [])
+
+  const handleTierChange = (nextTier: PricingTier) => {
+    setTier(nextTier)
+    writeStoredPricingTier(nextTier)
+  }
+
   return (
     <section
       id="pricing"
@@ -301,7 +316,7 @@ const Pricing = () => {
             className="inline-flex flex-wrap items-center justify-center gap-2 bg-muted border border-border rounded-2xl p-1.5 self-center mb-8"
           >
             <button
-              onClick={() => setTier('ARS_PYME')}
+              onClick={() => handleTierChange('ARS_PYME')}
               className={`px-4 py-2.5 rounded-xl font-bold text-xs tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
                 tier === 'ARS_PYME'
                   ? 'bg-linear-to-r from-accent-cyan to-accent-cyan/80 text-black shadow-lg shadow-accent-cyan/25'
@@ -313,7 +328,7 @@ const Pricing = () => {
               PyME AR ($ ARS)
             </button>
             <button
-              onClick={() => setTier('USD_AR')}
+              onClick={() => handleTierChange('USD_AR')}
               className={`px-4 py-2.5 rounded-xl font-bold text-xs tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
                 tier === 'USD_AR'
                   ? 'bg-linear-to-r from-emerald-500 to-emerald-400 text-black shadow-lg shadow-emerald-500/25'
@@ -325,7 +340,7 @@ const Pricing = () => {
               Empresa AR (u$s -31%)
             </button>
             <button
-              onClick={() => setTier('USD_INTL')}
+              onClick={() => handleTierChange('USD_INTL')}
               className={`px-4 py-2.5 rounded-xl font-bold text-xs tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
                 tier === 'USD_INTL'
                   ? 'bg-linear-to-r from-accent-magenta to-accent-magenta/80 text-foreground shadow-lg shadow-accent-magenta/25'
@@ -333,7 +348,8 @@ const Pricing = () => {
               }`}
             >
               <CyberCoinCurrency size={18} />
-              🌎 Global (USD)
+              <CyberGlobeIcon size={18} />
+              Global (USD)
             </button>
           </motion.div>
         </div>

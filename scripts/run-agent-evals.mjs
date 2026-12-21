@@ -59,6 +59,14 @@ const CASES = [
     expectPass: false,
   },
   {
+    id: 'block-ui-importing-supabase',
+    description: 'Bloquea UI importando cliente Supabase directamente (Arquitectura Dune)',
+    relPath: 'src/components/__eval_tmp_ui_supabase.tsx',
+    content: "import { supabase } from '@/core/infra/supabase/client'\nexport const bad = supabase\n",
+    cmd: ['node', 'scripts/audit-imports.mjs', '--changed'],
+    expectPass: false,
+  },
+  {
     id: 'allow-pure-domain',
     description: 'Acepta módulo de dominio puro sin violaciones',
     relPath: 'src/core/domain/__eval_tmp_clean.ts',

@@ -84,4 +84,17 @@ describe('fetchAdminDashboard', () => {
     expect(result.clientes).toEqual([])
     expect(result.suscripciones).toEqual([])
   })
+
+  it('resuelve un ticket via resolveTicket en el repositorio', async () => {
+    const repo = new InMemoryAdminDashboardRepository()
+    repo.seed({ clientes, suscripciones, pagos, tickets })
+
+    await repo.resolveTicket('t1', 'Problema solucionado')
+    const result = await fetchAdminDashboard(repo)
+    const updated = result.tickets.find((ticket) => ticket.id === 't1')
+
+    expect(updated?.estado).toBe('resuelto')
+    expect(updated?.respuesta_resolucion).toBe('Problema solucionado')
+    expect(updated?.fecha_cierre).toBeTruthy()
+  })
 })

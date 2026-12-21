@@ -19,7 +19,7 @@ function hasKey(obj, key) {
 
 const CODE_DIRS = ['src', 'app']
 const EXT = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs'])
-const IGNORE = ['node_modules/', '.next/', 'dist/', '.test.', '.spec.', 'src/components/ui/reactdrops/']
+const IGNORE = ['node_modules/', '.next/', 'dist/', '.test.', '.spec.']
 
 function walk(dir, acc = []) {
   const full = path.join(ROOT, dir)

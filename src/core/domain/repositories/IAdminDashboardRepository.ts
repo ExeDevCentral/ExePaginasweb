@@ -7,4 +7,5 @@ import { AdminOverview } from '../entities/AdminDashboard'
 
 export interface IAdminDashboardRepository {
   getAdminOverview(): Promise<AdminOverview>
+  resolveTicket(ticketId: string, resolutionText: string): Promise<void>
 }

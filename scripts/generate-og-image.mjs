@@ -590,12 +590,12 @@ async function main() {
     // Optimize PNG strictly under 300KB for WhatsApp / Meta / Telegram compatibility
     await sharp(rawBuffer)
       .resize(WIDTH, HEIGHT, { kernel: sharp.kernel.lanczos3 })
-      .png({ compressionLevel: 9, palette: true, quality: 92, effort: 10 })
+      .png({ compressionLevel: 9, palette: false, effort: 10 })
       .toFile(pngPath)
 
     await sharp(rawBuffer)
       .resize(WIDTH, HEIGHT, { kernel: sharp.kernel.lanczos3 })
-      .jpeg({ quality: 90, mozjpeg: true })
+      .jpeg({ quality: 88, progressive: false, mozjpeg: false })
       .toFile(jpgPath)
 
     await sharp(rawBuffer)

@@ -10,7 +10,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { ArrowUpRight, Check, Globe } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
+import { CountryFlag } from '@/shared/ui/CountryFlag'
 import i18n, { syncHtmlLangAttributes } from '@/core/i18n/config'
 import {
   SUPPORTED_LANGUAGES,
@@ -396,10 +397,7 @@ export default function GatewayScreen() {
                 aria-label={`${activeLangOption.short}${detectionSource === 'navigator' ? ` · ${copy.autoDetectedTag}` : ''} — ${copy.languageMenuLabel}: ${activeLangOption.nativeName}`}
                 className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.03] px-2.5 font-mono text-[11px] text-zinc-200 transition-colors hover:border-white/35 hover:bg-white/[0.07] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
               >
-                <Globe
-                  className={`h-3.5 w-3.5 shrink-0 transition-colors duration-700 ${activePhase.badgeTextClass}`}
-                  aria-hidden="true"
-                />
+                <CountryFlag code={lang} size={15} />
                 <span className="font-semibold">{activeLangOption.short}</span>
                 {detectionSource === 'navigator' && (
                   <span className="hidden text-[9px] text-zinc-400 sm:inline">
@@ -434,6 +432,7 @@ export default function GatewayScreen() {
                         }`}
                       >
                         <span className="flex items-center gap-2.5">
+                          <CountryFlag code={option.code} size={18} />
                           <span className="w-5 font-mono text-[10px] text-zinc-400">
                             {option.short}
                           </span>

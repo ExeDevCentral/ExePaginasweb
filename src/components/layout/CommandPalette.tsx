@@ -34,6 +34,11 @@ import { useTranslation } from 'react-i18next'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import { getGlobalLenis } from '@/components/shared/scrollUtils'
 import { toast } from 'sonner'
+import {
+  OPEN_COMMAND_PALETTE_EVENT,
+  consumePendingCommandPaletteOpen,
+  requestCloseMegaPanel,
+} from './commandPaletteBus'
 
 export interface CommandPaletteProps {
   isOpen?: boolean
@@ -52,28 +57,34 @@ export default function CommandPalette() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
         e.preventDefault()
-        setOpen((prev) => {
-          const next = !prev
-          if (next) {
-            window.dispatchEvent(new CustomEvent('closeMegaPanel'))
+        setOpen((previousOpen) => {
+          const nextOpen = !previousOpen
+          if (nextOpen) {
+            requestCloseMegaPanel()
           }
-          return next
+          return nextOpen
         })
       } else if (e.key === 'Escape') {
         setOpen(false)
       }
     }
 
-    const handleOpenEvent = () => {
-      window.dispatchEvent(new CustomEvent('closeMegaPanel'))
+    const handleOpenCommandPalette = () => {
+      consumePendingCommandPaletteOpen()
+      requestCloseMegaPanel()
+      setOpen(true)
+    }
+
+    if (consumePendingCommandPaletteOpen()) {
+      requestCloseMegaPanel()
       setOpen(true)
     }
 
     window.addEventListener('keydown', handleKeyDown)
-    window.addEventListener('openCommandPalette', handleOpenEvent)
+    window.addEventListener(OPEN_COMMAND_PALETTE_EVENT, handleOpenCommandPalette)
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
-      window.removeEventListener('openCommandPalette', handleOpenEvent)
+      window.removeEventListener(OPEN_COMMAND_PALETTE_EVENT, handleOpenCommandPalette)
     }
   }, [])
 

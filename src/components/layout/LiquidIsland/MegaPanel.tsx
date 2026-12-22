@@ -28,6 +28,7 @@ import {
 } from 'lucide-react'
 import LanguageSwitcher from '../LanguageSwitcher'
 import ThemeToggle from '../ThemeToggle'
+import { CLOSE_MEGA_PANEL_EVENT, requestOpenCommandPalette } from '../commandPaletteBus'
 import { MOTION } from '@/lib/motion'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import { resolveAnchorElement, smoothScrollTo } from '@/components/shared/scrollUtils'
@@ -50,12 +51,12 @@ interface PaletteItem {
   category: 'rubro' | 'action'
 }
 
-function formatSectionHeading(raw: string): string {
-  return raw.replace(/^\/\/\s*/, '')
+function formatSectionHeading(rawHeading: string): string {
+  return rawHeading.replace(/^\/\/\s*/, '')
 }
 
-function formatIndex(num: number): string {
-  return String(num).padStart(2, '0')
+function formatIndex(shortcutNumber: number): string {
+  return String(shortcutNumber).padStart(2, '0')
 }
 
 export default function MegaPanel({
@@ -68,6 +69,7 @@ export default function MegaPanel({
   const router = useRouter()
   const panelRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const skipFocusRestoreRef = useRef(false)
   const reduceMotion = Boolean(useReducedMotion())
 
   const [searchQuery, setSearchQuery] = useState('')
@@ -188,9 +190,12 @@ export default function MegaPanel({
   // Cerrar MegaPanel si se abre la paleta global CommandPalette
   // guardrail-ok(useEffect): subscribe to external closeMegaPanel DOM event
   useEffect(() => {
-    const handleCloseEvent = () => onClose()
-    window.addEventListener('closeMegaPanel', handleCloseEvent)
-    return () => window.removeEventListener('closeMegaPanel', handleCloseEvent)
+    const handleCloseEvent = () => {
+      skipFocusRestoreRef.current = true
+      onClose()
+    }
+    window.addEventListener(CLOSE_MEGA_PANEL_EVENT, handleCloseEvent)
+    return () => window.removeEventListener(CLOSE_MEGA_PANEL_EVENT, handleCloseEvent)
   }, [onClose])
 
   // Navegación unificada que soporta #hash tanto en la misma página como entre rutas
@@ -247,6 +252,7 @@ export default function MegaPanel({
   useEffect(() => {
     if (!isOpen) return
 
+    skipFocusRestoreRef.current = false
     const previouslyFocused = document.activeElement as HTMLElement | null
     setSearchQuery('')
     setSelectedIndex(0)
@@ -260,7 +266,9 @@ export default function MegaPanel({
 
     return () => {
       if (timer) clearTimeout(timer)
-      if (previouslyFocused && document.contains(previouslyFocused)) {
+      const shouldSkipRestore = skipFocusRestoreRef.current
+      skipFocusRestoreRef.current = false
+      if (!shouldSkipRestore && previouslyFocused && document.contains(previouslyFocused)) {
         previouslyFocused.focus()
       }
     }
@@ -318,8 +326,8 @@ export default function MegaPanel({
 
       const isInputActive = document.activeElement === inputRef.current
       if (event.key >= '1' && event.key <= '7' && (!isInputActive || searchQuery === '')) {
-        const num = Number.parseInt(event.key, 10)
-        const target = localizedPaletteItems.find((item) => item.shortcutNumber === num)
+        const shortcutNumber = Number.parseInt(event.key, 10)
+        const target = localizedPaletteItems.find((item) => item.shortcutNumber === shortcutNumber)
         if (target) {
           event.preventDefault()
           navigateToTarget(target.href)
@@ -357,11 +365,11 @@ export default function MegaPanel({
     mobileAnchorRef,
   ])
 
-  const handlePointerMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handlePointerMove = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (reduceMotion) return
-    const rect = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`)
-    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`)
+    const rect = event.currentTarget.getBoundingClientRect()
+    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`)
   }
 
   const renderSpotlight = () => {
@@ -388,8 +396,8 @@ export default function MegaPanel({
     )
   }
 
-  const rubroItems = filteredItems.filter((it) => it.category === 'rubro')
-  const actionItems = filteredItems.filter((it) => it.category === 'action')
+  const rubroItems = filteredItems.filter((item) => item.category === 'rubro')
+  const actionItems = filteredItems.filter((item) => item.category === 'action')
   const hasSearchQuery = Boolean(searchQuery.trim())
 
   const containerVariants: Variants = {
@@ -461,8 +469,8 @@ export default function MegaPanel({
                     ref={inputRef}
                     type="text"
                     value={searchQuery}
-                    onChange={(e) => {
-                      setSearchQuery(e.target.value)
+                    onChange={(event) => {
+                      setSearchQuery(event.target.value)
                       setSelectedIndex(0)
                     }}
                     placeholder={t('megapanel.search_placeholder')}
@@ -475,8 +483,9 @@ export default function MegaPanel({
                   <button
                     type="button"
                     onClick={() => {
+                      skipFocusRestoreRef.current = true
                       onClose()
-                      window.dispatchEvent(new CustomEvent('openCommandPalette'))
+                      requestOpenCommandPalette()
                     }}
                     title={t('megapanel.open_cmdk')}
                     className="hidden sm:inline-flex items-center font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.05] dark:hover:bg-white/[0.1] text-slate-600 dark:text-[#94A0B4] border border-black/[0.08] dark:border-white/[0.09] transition-colors cursor-pointer"
@@ -515,24 +524,24 @@ export default function MegaPanel({
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-px rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.08] dark:bg-white/[0.08] overflow-hidden">
-                      {rubroItems.map((item, idx) => {
-                        const globalIdx = filteredItems.indexOf(item)
-                        const isSelected = selectedIndex === globalIdx
+                      {rubroItems.map((item, itemIndex) => {
+                        const globalIndex = filteredItems.indexOf(item)
+                        const isSelected = selectedIndex === globalIndex
                         const Icon = item.icon
                         const isOddTail =
                           hasSearchQuery &&
                           rubroItems.length % 2 === 1 &&
-                          idx === rubroItems.length - 1
+                          itemIndex === rubroItems.length - 1
 
                         return (
                           <Link
                             key={item.id}
                             href={item.href}
                             data-custom-scroll="true"
-                            onClick={(e) => navigateToTarget(item.href, e)}
-                            onMouseEnter={(e) => {
-                              setSelectedIndex(globalIdx)
-                              handlePointerMove(e)
+                            onClick={(event) => navigateToTarget(item.href, event)}
+                            onMouseEnter={(event) => {
+                              setSelectedIndex(globalIndex)
+                              handlePointerMove(event)
                             }}
                             onMouseMove={handlePointerMove}
                             className={`group relative overflow-hidden flex flex-col justify-between px-3.5 py-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-slate-900 dark:focus-visible:ring-white/60 ${
@@ -662,22 +671,22 @@ export default function MegaPanel({
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-px rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.08] dark:bg-white/[0.08] overflow-hidden">
-                      {actionItems.map((item, idx) => {
-                        const globalIdx = filteredItems.indexOf(item)
-                        const isSelected = selectedIndex === globalIdx
+                      {actionItems.map((item, itemIndex) => {
+                        const globalIndex = filteredItems.indexOf(item)
+                        const isSelected = selectedIndex === globalIndex
                         const Icon = item.icon
                         const isOddTail =
-                          actionItems.length % 2 === 1 && idx === actionItems.length - 1
+                          actionItems.length % 2 === 1 && itemIndex === actionItems.length - 1
 
                         return (
                           <Link
                             key={item.id}
                             href={item.href}
                             data-custom-scroll="true"
-                            onClick={(e) => navigateToTarget(item.href, e)}
-                            onMouseEnter={(e) => {
-                              setSelectedIndex(globalIdx)
-                              handlePointerMove(e)
+                            onClick={(event) => navigateToTarget(item.href, event)}
+                            onMouseEnter={(event) => {
+                              setSelectedIndex(globalIndex)
+                              handlePointerMove(event)
                             }}
                             onMouseMove={handlePointerMove}
                             className={`group relative overflow-hidden flex flex-col justify-between px-3.5 py-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-slate-900 dark:focus-visible:ring-white/60 ${

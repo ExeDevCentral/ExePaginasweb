@@ -13,6 +13,8 @@
  */
 'use client'
 
+import { UNIFIED_PRICING } from '@/shared/pricing-catalog'
+
 import React, { useState } from 'react'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
@@ -106,10 +108,10 @@ const QUICK_PLANS: readonly QuickPlan[] = [
     id: 'landing',
     tab: 'Landing',
     name: 'Landing & MVP Profesional',
-    setupARS: '$450.000',
-    setupUSD: 'u$s 380',
-    monthlyARS: '$15.000/mes',
-    monthlyUSD: 'u$s 25/mes',
+    setupARS: UNIFIED_PRICING['landing-express'].setup.ARS_PYME,
+    setupUSD: UNIFIED_PRICING['landing-express'].setup.USD_INTL,
+    monthlyARS: UNIFIED_PRICING['landing-express'].monthly.ARS_PYME,
+    monthlyUSD: UNIFIED_PRICING['landing-express'].monthly.USD_INTL,
     highlights: [
       'Arrancás en nube costo fijo $0/mes · Carga < 1s',
       'WhatsApp directo, SEO técnico y dominio propio',
@@ -121,10 +123,10 @@ const QUICK_PLANS: readonly QuickPlan[] = [
     id: 'ecommerce',
     tab: 'Tienda / App',
     name: 'E-Commerce, Turnos o QR',
-    setupARS: '$850.000',
-    setupUSD: 'u$s 780',
-    monthlyARS: '$42.000/mes',
-    monthlyUSD: 'u$s 48/mes',
+    setupARS: UNIFIED_PRICING['tienda-turnos'].setup.ARS_PYME,
+    setupUSD: UNIFIED_PRICING['tienda-turnos'].setup.USD_INTL,
+    monthlyARS: UNIFIED_PRICING['tienda-turnos'].monthly.ARS_PYME,
+    monthlyUSD: UNIFIED_PRICING['tienda-turnos'].monthly.USD_INTL,
     highlights: [
       'Catálogo, reservas o entradas QR en tiempo real',
       'Mercado Pago, transferencia y WhatsApp (0% fee nuestro)',
@@ -136,10 +138,10 @@ const QUICK_PLANS: readonly QuickPlan[] = [
     id: 'linux',
     tab: 'Linux POS',
     name: 'Terminal Linux POS',
-    setupARS: '$520.000',
-    setupUSD: 'u$s 450',
-    monthlyARS: '$48.000/mes',
-    monthlyUSD: 'u$s 42/mes',
+    setupARS: UNIFIED_PRICING['linux-pos'].setup.ARS_PYME,
+    setupUSD: UNIFIED_PRICING['linux-pos'].setup.USD_INTL,
+    monthlyARS: UNIFIED_PRICING['linux-pos'].monthly.ARS_PYME,
+    monthlyUSD: UNIFIED_PRICING['linux-pos'].monthly.USD_INTL,
     highlights: [
       'Revive PCs lentas de caja (arranque en 4.5s)',
       'Modo quiosco blindado · $0 en licencias',
@@ -480,7 +482,7 @@ export default function MobileLandingView() {
             </ul>
 
             <Link
-              href={activePlan.quoteHref}
+              href={`${activePlan.quoteHref}&currency=${currency}`}
               onClick={() =>
                 trackEvent('cotizador_plan_selected', {
                   source: 'mobile_home_pricing',

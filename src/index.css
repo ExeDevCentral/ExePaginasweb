@@ -4,6 +4,7 @@
  * Prohibida su reproducción total o parcial sin autorización.
  */
 @import 'tailwindcss';
+@import './styles/exe-design-tokens.css';
 @import './components/HudButton.css';
 
 @custom-variant dark (&:where(.dark, .dark *));

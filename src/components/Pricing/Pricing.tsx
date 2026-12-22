@@ -5,7 +5,7 @@
  */
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { ti } from '@/core/i18n/typedT'
@@ -15,11 +15,21 @@ import {
   CyberCoinCurrency,
   WhatsAppLiveIcon,
   CyberCountryFlag,
+  CyberGlobeIcon,
 } from '@/components/ui/MagnificentIcons'
 import ROICalculator from './ROICalculator'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import HudButton from '@/components/HudButton'
 import { type PricingTier, UNIFIED_PRICING } from '@/shared/pricing-catalog'
+import {
+  readStoredPricingTier,
+  writeStoredPricingTier,
+  resolveMarketPricingTier,
+} from '@/shared/pricing-preference'
+import YearEndOffer from './YearEndOffer'
+import labelStyles from './PricingLabels.module.css'
+import { useYearEndOffer } from '@/shared/use-year-end-offer'
+import { describeOffer, type PaymentCount } from '@/shared/year-end-offer'
 
 interface PlanData {
   tKey: 'landing' | 'ecommerce'
@@ -28,6 +38,8 @@ interface PlanData {
   includedFeatures: boolean[]
   popular: boolean
 }
+
+const stripMonthlySuffix = (value: string) => value.replace(/\/mes$/, '')
 
 const PRICING_PLANS: PlanData[] = [
   {
@@ -39,9 +51,9 @@ const PRICING_PLANS: PlanData[] = [
       discountAr: UNIFIED_PRICING['landing-express'].discountPercentAr,
     },
     monthlyFee: {
-      ARS: '$22.000',
-      USD: 'u$s 25',
-      USD_INTL: 'USD 40',
+      ARS: stripMonthlySuffix(UNIFIED_PRICING['landing-express'].monthly.ARS_PYME),
+      USD: stripMonthlySuffix(UNIFIED_PRICING['landing-express'].monthly.USD_AR),
+      USD_INTL: stripMonthlySuffix(UNIFIED_PRICING['landing-express'].monthly.USD_INTL),
     },
     includedFeatures: [true, true, true, true, false, false],
     popular: false,
@@ -55,9 +67,9 @@ const PRICING_PLANS: PlanData[] = [
       discountAr: UNIFIED_PRICING['tienda-turnos'].discountPercentAr,
     },
     monthlyFee: {
-      ARS: '$42.000',
-      USD: 'u$s 48',
-      USD_INTL: 'USD 75',
+      ARS: stripMonthlySuffix(UNIFIED_PRICING['tienda-turnos'].monthly.ARS_PYME),
+      USD: stripMonthlySuffix(UNIFIED_PRICING['tienda-turnos'].monthly.USD_AR),
+      USD_INTL: stripMonthlySuffix(UNIFIED_PRICING['tienda-turnos'].monthly.USD_INTL),
     },
     includedFeatures: [true, true, true, true, true, true],
     popular: true,
@@ -73,7 +85,10 @@ const PricingCard = ({
   index: number
   tier: PricingTier
 }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const [payments, setPayments] = useState<PaymentCount>(3)
+  const isOfferActive = useYearEndOffer()
+  const serviceId = plan.tKey === 'landing' ? 'landing-express' : 'tienda-turnos'
   const currency: 'ARS' | 'USD' = tier === 'ARS_PYME' ? 'ARS' : 'USD'
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
@@ -98,6 +113,16 @@ const PricingCard = ({
   }
 
   const handleRequestClick = () => {
+    if (isOfferActive) {
+      window.open(
+        getWhatsAppUrl(
+          `Hola Exequiel, quiero consultar por ${plan.tKey === 'landing' ? 'Landing Express' : 'Tienda / Turnos'}. ${describeOffer(serviceId, tier, payments)}.`
+        ),
+        '_blank',
+        'noopener,noreferrer'
+      )
+      return
+    }
     if (currency === 'ARS') {
       // Abrir WhatsApp con cotización en pesos
       const message = `¡Hola Exequiel! Me interesa el desarrollo de ${plan.tKey === 'landing' ? 'Landing Page' : 'E-Commerce / Reservas'} (${plan.setupFee.ARS}, 1 solo pago). Quisiera coordinar una propuesta técnica. 👋`
@@ -166,7 +191,7 @@ const PricingCard = ({
           <div className="mb-3 sm:mb-4 pb-3 sm:pb-4 border-b border-border dark:border-emerald-500/20">
             <div className="flex items-center justify-between gap-2 mb-1">
               <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
-                {t('pricing.setup_label')}
+                {isOfferActive ? 'Precio habitual' : t('pricing.setup_label')}
               </p>
               {tier === 'USD_AR' && (
                 <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
@@ -174,9 +199,7 @@ const PricingCard = ({
                 </span>
               )}
               {tier === 'ARS_PYME' && (
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                  PyME &amp; Emprendedor AR
-                </span>
+                <span className={labelStyles.label}>PyME &amp; Emprendedor AR</span>
               )}
             </div>
             <div className="flex items-baseline gap-2.5 flex-wrap">
@@ -192,11 +215,6 @@ const PricingCard = ({
                   {plan.setupFee.USD_INTL} (Intl)
                 </span>
               )}
-              {tier === 'ARS_PYME' && (
-                <span className="text-xs font-mono text-muted-foreground">
-                  (Eq. {plan.setupFee.USD})
-                </span>
-              )}
             </div>
           </div>
           <div>
@@ -204,7 +222,7 @@ const PricingCard = ({
               <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
                 {t('pricing.monthly_label')}
               </p>
-              <span className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              <span className={`${labelStyles.label} ${labelStyles.optional}`}>
                 {t('pricing.monthly_opcional_badge')}
               </span>
             </div>
@@ -220,6 +238,14 @@ const PricingCard = ({
             </div>
           </div>
         </div>
+
+        <YearEndOffer
+          serviceId={serviceId}
+          tier={tier}
+          payments={payments}
+          onPaymentsChange={setPayments}
+          language={i18n.resolvedLanguage ?? 'es'}
+        />
 
         <ul className="space-y-4 mb-10 flex-1">
           {plan.includedFeatures.map((included, i) => (
@@ -257,6 +283,17 @@ const Pricing = () => {
   const { t } = useTranslation()
   const [tier, setTier] = useState<PricingTier>('ARS_PYME')
   const currency: 'ARS' | 'USD' = tier === 'ARS_PYME' ? 'ARS' : 'USD'
+
+  // guardrail-ok(useEffect): sincroniza modalidad de precio persistida entre V1 y V2
+  useEffect(() => {
+    const storedTier = readStoredPricingTier()
+    if (storedTier) setTier(resolveMarketPricingTier(storedTier))
+  }, [])
+
+  const handleTierChange = (nextTier: PricingTier) => {
+    setTier(nextTier)
+    writeStoredPricingTier(nextTier)
+  }
 
   return (
     <section
@@ -301,7 +338,7 @@ const Pricing = () => {
             className="inline-flex flex-wrap items-center justify-center gap-2 bg-muted border border-border rounded-2xl p-1.5 self-center mb-8"
           >
             <button
-              onClick={() => setTier('ARS_PYME')}
+              onClick={() => handleTierChange('ARS_PYME')}
               className={`px-4 py-2.5 rounded-xl font-bold text-xs tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
                 tier === 'ARS_PYME'
                   ? 'bg-linear-to-r from-accent-cyan to-accent-cyan/80 text-black shadow-lg shadow-accent-cyan/25'
@@ -313,19 +350,7 @@ const Pricing = () => {
               PyME AR ($ ARS)
             </button>
             <button
-              onClick={() => setTier('USD_AR')}
-              className={`px-4 py-2.5 rounded-xl font-bold text-xs tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
-                tier === 'USD_AR'
-                  ? 'bg-linear-to-r from-emerald-500 to-emerald-400 text-black shadow-lg shadow-emerald-500/25'
-                  : 'text-foreground/60 hover:text-foreground'
-              }`}
-            >
-              <CyberCoinCurrency size={18} />
-              <CyberCountryFlag code="es" size={18} />
-              Empresa AR (u$s -31%)
-            </button>
-            <button
-              onClick={() => setTier('USD_INTL')}
+              onClick={() => handleTierChange('USD_INTL')}
               className={`px-4 py-2.5 rounded-xl font-bold text-xs tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
                 tier === 'USD_INTL'
                   ? 'bg-linear-to-r from-accent-magenta to-accent-magenta/80 text-foreground shadow-lg shadow-accent-magenta/25'
@@ -333,7 +358,8 @@ const Pricing = () => {
               }`}
             >
               <CyberCoinCurrency size={18} />
-              🌎 Global (USD)
+              <CyberGlobeIcon size={18} />
+              EE. UU. / Europa (USD)
             </button>
           </motion.div>
         </div>

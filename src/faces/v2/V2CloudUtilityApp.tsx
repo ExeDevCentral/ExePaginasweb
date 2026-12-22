@@ -12,9 +12,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  ChevronDown,
   Clock,
   Copy,
-  Globe,
   Info,
   Lock,
   RefreshCw,
@@ -41,8 +41,17 @@ import {
 } from '@/shared/kineticMotion'
 import { DevRackStoryAnimation } from './DevRackStoryAnimation'
 import { BorderBeam, DecodeText, Magnetic } from '@/components/fx'
-import { readStoredPricingTier, writeStoredPricingTier } from '@/shared/pricing-preference'
+import {
+  readStoredPricingTier,
+  writeStoredPricingTier,
+  resolveMarketPricingTier,
+} from '@/shared/pricing-preference'
 import { readStoredV2PlanId, writeStoredV2PlanId } from '@/shared/v2-plan-preference'
+import { CountryFlag } from '@/shared/ui/CountryFlag'
+import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
+import YearEndOffer from '@/components/Pricing/YearEndOffer'
+import { useYearEndOffer } from '@/shared/use-year-end-offer'
+import { describeOffer, type PaymentCount } from '@/shared/year-end-offer'
 import ErrorBoundary from '@/components/layout/ErrorBoundary'
 import V2BackToTopButton from './V2BackToTopButton'
 import {
@@ -191,6 +200,8 @@ function ExeBrandLogo({ className }: { className?: string }) {
 export default function V2CloudUtilityApp() {
   const [lang, setLang] = useState<V2Lang>('es')
   const [tier, setTier] = useState<PricingTier>('ARS_PYME')
+  const [payments, setPayments] = useState<PaymentCount>(3)
+  const isOfferActive = useYearEndOffer()
   const [selectedId, setSelectedId] = useState<string>('tienda-turnos')
   const [cellState, setCellState] = useState<CellState>('checking')
   const [deskStatus, setDeskStatus] = useState<ArtDeskStatus | null>(null)
@@ -198,11 +209,13 @@ export default function V2CloudUtilityApp() {
   const [checkRunId, setCheckRunId] = useState(0)
   const [briefCopied, setBriefCopied] = useState(false)
   const [focusPulseKey, setFocusPulseKey] = useState(0)
+  const [langMenuOpen, setLangMenuOpen] = useState(false)
 
   const matrixSectionRef = useRef<HTMLElement | null>(null)
   const briefBarRef = useRef<HTMLDivElement | null>(null)
   const matrixHeaderRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const cardRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+  const langMenuRef = useRef<HTMLDivElement | null>(null)
 
   const focusMatrixColumn = useCallback((planId: string, scrollToMatrix: boolean) => {
     setSelectedId(planId)
@@ -279,7 +292,7 @@ export default function V2CloudUtilityApp() {
   // guardrail-ok(useEffect): restaura la modalidad de precio elegida por el cliente tras recargar
   useEffect(() => {
     const storedTier = readStoredPricingTier()
-    if (storedTier) setTier(storedTier)
+    if (storedTier) setTier(resolveMarketPricingTier(storedTier))
   }, [])
 
   // guardrail-ok(useEffect): restaura el plan seleccionado sin forzar scroll al montar
@@ -288,8 +301,30 @@ export default function V2CloudUtilityApp() {
     if (storedPlanId) setSelectedId(storedPlanId)
   }, [])
 
+  // guardrail-ok(useEffect): cierre del menú de idioma al hacer clic fuera o presionar Escape
+  useEffect(() => {
+    if (!langMenuOpen) return
+    const handleOutside = (event: MouseEvent | TouchEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(event.target as Node)) {
+        setLangMenuOpen(false)
+      }
+    }
+    const handleEsc = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLangMenuOpen(false)
+    }
+    document.addEventListener('mousedown', handleOutside)
+    document.addEventListener('touchstart', handleOutside)
+    window.addEventListener('keydown', handleEsc)
+    return () => {
+      document.removeEventListener('mousedown', handleOutside)
+      document.removeEventListener('touchstart', handleOutside)
+      window.removeEventListener('keydown', handleEsc)
+    }
+  }, [langMenuOpen])
+
   const handleLanguageChange = (nextLang: V2Lang) => {
     setLang(nextLang)
+    setLangMenuOpen(false)
     syncHtmlLangAttributes(nextLang)
     persistLanguagePreference(nextLang)
     void i18n.changeLanguage(nextLang)
@@ -380,6 +415,7 @@ export default function V2CloudUtilityApp() {
   }, [cardsStaggerRef, focusMatrixColumn])
 
   const copy = V2_COPY[lang]
+  const activeLangOption = V2_LANGUAGES.find((item) => item.code === lang) ?? V2_LANGUAGES[0]!
   const selectedPlan = SERVICE_PLANS.find((col) => col.id === selectedId) ?? SERVICE_PLANS[1]!
   const selectedPlanCopy = copy.plans[selectedPlan.id] ?? copy.plans['tienda-turnos']!
   const formatPlanPrice = (plan: ServicePlanBase) => formatTierSetup(plan.id, tier).primary
@@ -394,7 +430,9 @@ export default function V2CloudUtilityApp() {
   const whatsappUrl = (plan: ServicePlanBase) => {
     const formatted = formatTierSetup(plan.id, tier)
     const tierTag = getTierTag(tier)
-    return `https://wa.me/5493416874786?text=${encodeURIComponent(`${plan.whatsappText} [${tierTag}: ${formatted.primary}]`)}`
+    return getWhatsAppUrl(
+      `${plan.whatsappText} [${tierTag}: ${formatted.primary}]${isOfferActive ? ` · ${describeOffer(plan.id, tier, payments)}` : ''}`
+    )
   }
 
   const handleCopyBrief = async () => {
@@ -498,13 +536,6 @@ export default function V2CloudUtilityApp() {
                       pillBgClass: 'bg-[#047857]',
                     },
                     {
-                      id: 'USD_AR' as const,
-                      label: 'AR · USD -31%',
-                      title:
-                        'Precios en USD para Empresas de Argentina (~31% bonificación sobre tarifa internacional)',
-                      pillBgClass: 'bg-[#0f172a]',
-                    },
-                    {
                       id: 'USD_INTL' as const,
                       label: 'Global USD',
                       title: 'International / Global USD Rate',
@@ -519,24 +550,69 @@ export default function V2CloudUtilityApp() {
                 />
               </div>
 
-              <label className="relative inline-flex shrink-0 items-center">
-                <Globe
-                  className="pointer-events-none absolute left-2 h-3.5 w-3.5 text-[#047857] sm:left-2.5"
-                  aria-hidden="true"
-                />
-                <select
-                  aria-label="Seleccionar idioma"
-                  value={lang}
-                  onChange={(e) => handleLanguageChange(e.target.value as V2Lang)}
-                  className="h-8 cursor-pointer appearance-none rounded-md border border-[#e2e8f0] bg-[#f8fafc] py-1 pr-5 pl-6 text-[11.5px] leading-none font-semibold whitespace-nowrap text-[#0f172a] transition-colors hover:border-[#cbd5e1] focus-visible:outline-2 focus-visible:outline-[#047857] sm:pr-6 sm:pl-7 sm:text-xs"
+              <div ref={langMenuRef} className="relative shrink-0">
+                <button
+                  type="button"
+                  aria-label={`Seleccionar idioma: ${activeLangOption.short}`}
+                  aria-expanded={langMenuOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setLangMenuOpen((open) => !open)}
+                  className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#e2e8f0] bg-[#f8fafc] px-2.5 text-[11.5px] leading-none font-semibold whitespace-nowrap text-[#0f172a] transition-colors hover:border-[#cbd5e1] hover:bg-white focus-visible:outline-2 focus-visible:outline-[#047857] sm:text-xs"
                 >
-                  {V2_LANGUAGES.map((item) => (
-                    <option key={item.code} value={item.code}>
-                      {item.short} · {item.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  <CountryFlag code={activeLangOption.code} size={16} />
+                  <span>{activeLangOption.short}</span>
+                  <ChevronDown
+                    className={`h-3 w-3 shrink-0 text-[#64748b] transition-transform duration-150 ${
+                      langMenuOpen ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {langMenuOpen && (
+                  <div
+                    role="menu"
+                    aria-label="Seleccionar idioma"
+                    className="absolute right-0 top-full z-50 mt-2 w-48 overflow-hidden rounded-xl border border-[#e2e8f0] bg-white p-1.5 shadow-xl"
+                  >
+                    <div className="mb-1 flex items-center justify-between border-b border-[#e2e8f0] px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+                      <span>Idioma</span>
+                      <span>7 locales</span>
+                    </div>
+                    {V2_LANGUAGES.map((item) => {
+                      const isSelected = item.code === lang
+                      return (
+                        <button
+                          key={item.code}
+                          type="button"
+                          role="menuitemradio"
+                          aria-checked={isSelected}
+                          onClick={() => handleLanguageChange(item.code)}
+                          className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-start text-xs transition-colors ${
+                            isSelected
+                              ? 'bg-[#ecfdf5] font-semibold text-[#047857]'
+                              : 'text-[#334155] hover:bg-[#f1f5f9] hover:text-[#0f172a]'
+                          }`}
+                        >
+                          <span className="flex items-center gap-2.5">
+                            <CountryFlag code={item.code} size={18} />
+                            <span className="w-5 font-mono text-[10px] text-[#64748b]">
+                              {item.short}
+                            </span>
+                            <span>{item.label}</span>
+                          </span>
+                          {isSelected && (
+                            <Check
+                              className="h-3.5 w-3.5 shrink-0 text-[#047857]"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
 
               <a
                 href={whatsappUrl(selectedPlan)}
@@ -559,10 +635,9 @@ export default function V2CloudUtilityApp() {
               onSelect={(next) => handleTierChange(next)}
               items={[
                 { id: 'ARS_PYME' as const, label: 'AR · PyME $', pillBgClass: 'bg-[#047857]' },
-                { id: 'USD_AR' as const, label: 'USD -31%', pillBgClass: 'bg-[#0f172a]' },
                 { id: 'USD_INTL' as const, label: 'Global', pillBgClass: 'bg-[#2563eb]' },
               ]}
-              containerClassName="mx-auto grid max-w-[460px] grid-cols-3 gap-1 rounded-md border border-[#e2e8f0] bg-white p-0.5 text-[11px] font-bold"
+              containerClassName="mx-auto grid max-w-[460px] grid-cols-2 gap-1 rounded-md border border-[#e2e8f0] bg-white p-0.5 text-[11px] font-bold"
               buttonClassName="v2-mono-num inline-flex h-7 cursor-pointer items-center justify-center rounded px-1.5 leading-none whitespace-nowrap"
               inactiveButtonClassName="text-[#475569] hover:text-[#0f172a]"
               defaultActiveTextClass="text-white"
@@ -915,6 +990,13 @@ export default function V2CloudUtilityApp() {
                 </div>
               </KineticStage>
             </div>
+            <YearEndOffer
+              serviceId={selectedPlan.id}
+              tier={tier}
+              payments={payments}
+              onPaymentsChange={setPayments}
+              language={lang}
+            />
           </section>
 
           {/* 4. MATRIZ ESTILO AWS WORKSPACES */}

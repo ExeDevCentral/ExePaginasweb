@@ -142,6 +142,24 @@ const nextConfig = {
           },
         ],
       },
+      // Headers compatibles con crawlers de Meta / WhatsApp / Telegram para OG images
+      {
+        source: '/og-image.:ext(png|jpg|webp)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
+          {
+            key: 'Cross-Origin-Resource-Policy',
+            value: 'cross-origin',
+          },
+          {
+            key: 'Access-Control-Allow-Origin',
+            value: '*',
+          },
+        ],
+      },
       // Sin cache para webhooks
       {
         source: '/api/paypal-webhook',

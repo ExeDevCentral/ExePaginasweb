@@ -36,4 +36,16 @@ export const queryKeys = {
     all: ['audit-log'] as const,
     byTenant: (tenantId: string | null) => ['audit-log', tenantId] as const,
   },
+  clientDashboard: {
+    all: ['client-dashboard'] as const,
+    byUser: (userId: string | null) => ['client-dashboard', userId] as const,
+  },
+  adminDashboard: {
+    all: ['admin-dashboard'] as const,
+    byUser: (userId: string | null) => ['admin-dashboard', userId] as const,
+  },
+  tickets: {
+    all: ['tickets'] as const,
+    byCliente: (clienteId: string | null) => ['tickets', clienteId] as const,
+  },
 }

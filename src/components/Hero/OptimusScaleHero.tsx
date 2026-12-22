@@ -13,7 +13,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import Link from 'next/link'
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import HudButton from '@/components/HudButton'
@@ -78,6 +78,7 @@ const TICKER_BASE = [
 export const OptimusScaleHero: React.FC = () => {
   const { t } = useTranslation()
   const [wordIndex, setWordIndex] = useState(0)
+  const shouldReduceMotion = useReducedMotion()
   const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 })
 
   const safeT = (key: string, fallback: string): string => {
@@ -116,11 +117,12 @@ export const OptimusScaleHero: React.FC = () => {
 
   // guardrail-ok(useEffect): setInterval para rotar palabras animadas — suscripción DOM externa
   useEffect(() => {
+    if (shouldReduceMotion) return
     const interval = setInterval(() => {
       setWordIndex((prev) => (prev + 1) % rotatingWords.length)
     }, 3200)
     return () => clearInterval(interval)
-  }, [rotatingWords.length])
+  }, [rotatingWords.length, shouldReduceMotion])
 
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -189,13 +191,15 @@ export const OptimusScaleHero: React.FC = () => {
                     <AnimatePresence mode="wait">
                       <motion.span
                         key={rotatingWords[wordIndex]}
-                        initial={{ y: 22, opacity: 0, filter: 'blur(4px)' }}
-                        animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
-                        exit={{ y: -22, opacity: 0, filter: 'blur(4px)' }}
-                        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                        className="inline-block bg-linear-to-r from-cyan-600 via-emerald-600 to-cyan-500 dark:from-cyan-400 dark:via-emerald-400 dark:to-cyan-300 bg-clip-text text-transparent font-semibold"
+                        initial={{ y: 6 }}
+                        animate={{ y: 0 }}
+                        exit={{ y: -6 }}
+                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                        className="inline-block"
                       >
-                        {rotatingWords[wordIndex]}
+                        <span className="inline-block bg-linear-to-r from-cyan-700 via-emerald-700 to-cyan-700 dark:from-cyan-300 dark:via-emerald-300 dark:to-cyan-300 bg-clip-text text-transparent font-semibold">
+                          {rotatingWords[wordIndex]}
+                        </span>
                       </motion.span>
                     </AnimatePresence>
                   </span>

@@ -12,6 +12,7 @@ import {
   DEFAULT_OG_ALT,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_PATH,
+  OG_IMAGE_TYPE,
   OG_IMAGE_URL,
   OG_IMAGE_WIDTH,
   SITE_NAME,
@@ -129,7 +130,7 @@ export const metadata: Metadata = {
         secureUrl: OG_IMAGE_URL,
         width: OG_IMAGE_WIDTH,
         height: OG_IMAGE_HEIGHT,
-        type: 'image/png',
+        type: OG_IMAGE_TYPE,
         alt: DEFAULT_OG_ALT,
       },
     ],
@@ -146,6 +147,9 @@ export const metadata: Metadata = {
       },
     ],
   },
+  ...(process.env.NEXT_PUBLIC_FB_APP_ID
+    ? { facebook: { appId: process.env.NEXT_PUBLIC_FB_APP_ID } }
+    : {}),
 }
 
 export default function RootLayout({

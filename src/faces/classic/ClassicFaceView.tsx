@@ -11,8 +11,8 @@ import SiteHeader from '@/components/layout/SiteHeader'
 import BrandIntroSplash from '@/components/layout/BrandIntroSplash'
 import MobileLandingView from '@/components/landing/MobileLandingView'
 import DesktopLandingView from '@/components/landing/DesktopLandingView'
-import BackToTopButton from '@/components/layout/BackToTopButton'
 import { FaceReturnDock } from '@/shared/FaceReturnDock'
+import ContactTabs from '@/components/chat/ContactTabs'
 
 const DeferredChatWidget = dynamic(() => import('@/components/chat/DeferredChatWidget'), {
   ssr: false,
@@ -82,7 +82,7 @@ export default function ClassicFaceView() {
         {/* Umbral de versiones: doble hover para volver a elegir Classic o V2 */}
         <FaceReturnDock currentFace="classic" />
 
-        <BackToTopButton />
+        <ContactTabs />
         <DeferredChatWidget />
       </div>
     </ErrorBoundary>

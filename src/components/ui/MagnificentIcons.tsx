@@ -682,7 +682,7 @@ export function CyberPlayIcon({ size = 14, className = '' }: Readonly<IconBasePr
     >
       <path
         d="M6 4.5v15l13.5-7.5L6 4.5Z"
-        fill="url(#cyberSparkleGrad)"
+        fill="rgba(34,211,238,0.22)"
         stroke="#22d3ee"
         strokeWidth="1.5"
         strokeLinejoin="round"
@@ -2200,102 +2200,8 @@ export function CyberLanguageTranslate({ size = 20, className = '' }: Readonly<I
   )
 }
 
-// 52. Banderas circulares minimalistas (SVG puro, geometría plana, sin emojis).
-// Mapeo por idioma: es = Argentina, en = EE.UU., pt = Brasil, fr, de, zh, ar, eu.
-export function CyberCountryFlag({
-  code,
-  size = 20,
-  className = '',
-}: Readonly<{
-  code: string
-  size?: number
-  className?: string
-}>) {
-  const norm = code.toLowerCase()
-  const key = norm.startsWith('pt')
-    ? 'pt'
-    : norm.startsWith('zh')
-      ? 'zh'
-      : norm === 'en-us'
-        ? 'en'
-        : norm
-  const euStars = Array.from({ length: 12 }, (_, i) => {
-    const a = (i * Math.PI) / 6
-    return { x: 12 + 6 * Math.sin(a), y: 12 - 6 * Math.cos(a) }
-  })
-  return (
-    <span
-      className={`inline-flex shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 dark:ring-white/20 ${className}`}
-      style={{ width: size, height: size }}
-      aria-hidden="true"
-    >
-      <svg viewBox="0 0 24 24" className="block h-full w-full" preserveAspectRatio="xMidYMid slice">
-        {key === 'es' && (
-          <>
-            <rect width="24" height="24" fill="#74ACDF" />
-            <rect y="8" width="24" height="8" fill="#FFFFFF" />
-            <circle cx="12" cy="12" r="2.2" fill="#F6B40E" />
-          </>
-        )}
-        {key === 'en' && (
-          <>
-            <rect width="24" height="24" fill="#FFFFFF" />
-            {[0, 1, 2, 3, 4].map((i) => (
-              <rect key={i} y={i * 5 - 1} width="24" height="2.6" fill="#B22234" />
-            ))}
-            <rect width="12" height="13" fill="#3C3B6E" />
-          </>
-        )}
-        {key === 'pt' && (
-          <>
-            <rect width="24" height="24" fill="#009C3B" />
-            <polygon points="12,3.5 22,12 12,20.5 2,12" fill="#FFDF00" />
-            <circle cx="12" cy="12" r="4.2" fill="#002776" />
-          </>
-        )}
-        {key === 'fr' && (
-          <>
-            <rect width="8" height="24" fill="#002654" />
-            <rect x="8" width="8" height="24" fill="#FFFFFF" />
-            <rect x="16" width="8" height="24" fill="#ED2939" />
-          </>
-        )}
-        {key === 'de' && (
-          <>
-            <rect width="24" height="8" fill="#000000" />
-            <rect y="8" width="24" height="8" fill="#DD0000" />
-            <rect y="16" width="24" height="8" fill="#FFCE00" />
-          </>
-        )}
-        {key === 'zh' && (
-          <>
-            <rect width="24" height="24" fill="#DE2910" />
-            <polygon
-              points="8,5 9.2,8.4 12.8,8.5 9.9,10.7 11,14.1 8,12 5,14.1 6.1,10.7 3.2,8.5 6.8,8.4"
-              fill="#FFDE00"
-            />
-          </>
-        )}
-        {key === 'ar' && (
-          <>
-            <rect width="24" height="8" fill="#007A3D" />
-            <rect y="8" width="24" height="8" fill="#FFFFFF" />
-            <rect y="16" width="24" height="8" fill="#000000" />
-            <rect width="9" height="24" fill="#CE1126" />
-          </>
-        )}
-        {key === 'eu' && (
-          <>
-            <rect width="24" height="24" fill="#003399" />
-            {euStars.map((st, i) => (
-              <circle key={i} cx={st.x} cy={st.y} r="1" fill="#FFCC00" />
-            ))}
-          </>
-        )}
-      </svg>
-    </span>
-  )
-}
+// 52. Banderas circulares minimalistas (re-export de la capa hoja unificada)
+export { CountryFlag as CyberCountryFlag } from '@/shared/ui/CountryFlag'
 
 // 52b. Micro-Giroscopio Cuántico Orbital para el CTA Navbar (Kinetic Beacon)
 export function CyberQuantumGyroIcon({ size = 15, className = '' }: Readonly<IconBaseProps>) {

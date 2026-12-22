@@ -35,6 +35,8 @@ export default function PreciosPage() {
         </div>
         <div className="hidden md:block pt-16">
           <Pricing />
+        </div>
+        <div className="pb-24 md:pb-0">
           <Footer />
         </div>
       </main>

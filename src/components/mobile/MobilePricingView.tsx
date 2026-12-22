@@ -14,11 +14,16 @@ import Link from 'next/link'
 import { ArrowUpRight, Calculator, Check, ShieldCheck, TrendingUp } from 'lucide-react'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import { trackEvent } from '@/core/analytics/trackEvent'
+import YearEndOffer from '@/components/Pricing/YearEndOffer'
+import { useYearEndOffer } from '@/shared/use-year-end-offer'
+import { UNIFIED_PRICING } from '@/shared/pricing-catalog'
+import { describeOffer, type PaymentCount } from '@/shared/year-end-offer'
 
 type Currency = 'ARS' | 'USD'
 
 interface MobilePlan {
   readonly id: 'landing' | 'ecommerce' | 'linux'
+  readonly serviceId: 'landing-express' | 'tienda-turnos' | 'linux-pos'
   readonly name: string
   readonly tag?: string
   readonly setupARS: string
@@ -32,11 +37,12 @@ interface MobilePlan {
 const PLANS: readonly MobilePlan[] = [
   {
     id: 'landing',
+    serviceId: 'landing-express',
     name: 'Landing Page',
-    setupARS: '$450.000',
-    setupUSD: 'u$s 380',
-    monthlyARS: '$15.000/mes',
-    monthlyUSD: 'u$s 25/mes',
+    setupARS: UNIFIED_PRICING['landing-express'].setup.ARS_PYME,
+    setupUSD: UNIFIED_PRICING['landing-express'].setup.USD_INTL,
+    monthlyARS: UNIFIED_PRICING['landing-express'].monthly.ARS_PYME,
+    monthlyUSD: UNIFIED_PRICING['landing-express'].monthly.USD_INTL,
     features: [
       'Diseño a medida ultra rápido',
       'WhatsApp directo + SEO técnico',
@@ -46,12 +52,13 @@ const PLANS: readonly MobilePlan[] = [
   },
   {
     id: 'ecommerce',
+    serviceId: 'tienda-turnos',
     name: 'Tienda / Reservas',
     tag: 'Recomendado',
-    setupARS: '$850.000',
-    setupUSD: 'u$s 780',
-    monthlyARS: '$42.000/mes',
-    monthlyUSD: 'u$s 48/mes',
+    setupARS: UNIFIED_PRICING['tienda-turnos'].setup.ARS_PYME,
+    setupUSD: UNIFIED_PRICING['tienda-turnos'].setup.USD_INTL,
+    monthlyARS: UNIFIED_PRICING['tienda-turnos'].monthly.ARS_PYME,
+    monthlyUSD: UNIFIED_PRICING['tienda-turnos'].monthly.USD_INTL,
     features: [
       'Catálogo + carrito o agenda 24/7',
       'Cobros directos sin comisiones (0% fee)',
@@ -62,11 +69,12 @@ const PLANS: readonly MobilePlan[] = [
   },
   {
     id: 'linux',
+    serviceId: 'linux-pos',
     name: 'Terminal Linux POS',
-    setupARS: '$520.000',
-    setupUSD: 'u$s 450',
-    monthlyARS: '$48.000/mes',
-    monthlyUSD: 'u$s 42/mes',
+    setupARS: UNIFIED_PRICING['linux-pos'].setup.ARS_PYME,
+    setupUSD: UNIFIED_PRICING['linux-pos'].setup.USD_INTL,
+    monthlyARS: UNIFIED_PRICING['linux-pos'].monthly.ARS_PYME,
+    monthlyUSD: UNIFIED_PRICING['linux-pos'].monthly.USD_INTL,
     features: [
       'Recupera PCs de caja (arranque en 4.5s)',
       'Modo quiosco blindado · $0 en licencias',
@@ -77,7 +85,13 @@ const PLANS: readonly MobilePlan[] = [
 ]
 
 export default function MobilePricingView() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isOfferActive = useYearEndOffer()
+  const [paymentsByPlan, setPaymentsByPlan] = useState<Record<MobilePlan['id'], PaymentCount>>({
+    landing: 3,
+    ecommerce: 3,
+    linux: 3,
+  })
   const [currency, setCurrency] = useState<Currency>('ARS')
   const [monthlyRevenueMillions, setMonthlyRevenueMillions] = useState<number>(6)
 
@@ -109,7 +123,7 @@ export default function MobilePricingView() {
               Precios claros
             </p>
             <h1 className="text-2xl font-display font-bold tracking-tight mt-0.5">
-              1 solo pago, tuyo
+              Planes de desarrollo
             </h1>
           </div>
 
@@ -162,10 +176,20 @@ export default function MobilePricingView() {
                     {currency === 'ARS' ? plan.setupARS : plan.setupUSD}
                   </p>
                   <p className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 mt-1">
-                    Pago único
+                    {isOfferActive ? 'Precio habitual' : 'Pago único'}
                   </p>
                 </div>
               </div>
+
+              <YearEndOffer
+                serviceId={plan.serviceId}
+                tier={currency === 'ARS' ? 'ARS_PYME' : 'USD_INTL'}
+                payments={paymentsByPlan[plan.id]}
+                language={i18n.resolvedLanguage ?? 'es'}
+                onPaymentsChange={(payments) =>
+                  setPaymentsByPlan((current) => ({ ...current, [plan.id]: payments }))
+                }
+              />
 
               <ul className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-white/8">
                 {plan.features.map((feat) => (
@@ -182,7 +206,9 @@ export default function MobilePricingView() {
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <a
                   href={getWhatsAppUrl(
-                    `¡Hola Exequiel! Quiero consultar por el plan ${plan.name} (${currency === 'ARS' ? plan.setupARS : plan.setupUSD}).`
+                    isOfferActive
+                      ? `Hola Exequiel, quiero consultar por ${plan.name}. ${describeOffer(plan.serviceId, currency === 'ARS' ? 'ARS_PYME' : 'USD_INTL', paymentsByPlan[plan.id])}.`
+                      : `¡Hola Exequiel! Quiero consultar por el plan ${plan.name} (${currency === 'ARS' ? plan.setupARS : plan.setupUSD}).`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

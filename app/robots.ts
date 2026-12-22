@@ -35,6 +35,21 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: ['/api/', '/dashboard/admin/'],
       },
+      {
+        userAgent: 'facebookexternalhit',
+        allow: '/',
+        disallow: ['/api/', '/dashboard/admin/'],
+      },
+      {
+        userAgent: 'Facebot',
+        allow: '/',
+        disallow: ['/api/', '/dashboard/admin/'],
+      },
+      {
+        userAgent: 'WhatsApp',
+        allow: '/',
+        disallow: ['/api/', '/dashboard/admin/'],
+      },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
     host: baseUrl,

@@ -31,7 +31,7 @@ export default function DesktopLandingView() {
       </div>
       <div className="[content-visibility:auto] [contain-intrinsic-size:1px_850px]">
         <ContactSection />
-        <Footer />
+        <Footer showContactControls />
       </div>
     </>
   )

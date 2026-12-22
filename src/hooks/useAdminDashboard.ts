@@ -4,9 +4,10 @@
  * Prohibida su reproducción total o parcial sin autorización.
  */
 import { useMemo } from 'react'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { IAdminDashboardRepository } from '../core/domain/repositories/IAdminDashboardRepository'
 import { SupabaseAdminDashboardRepository } from '../core/infra/repositories/SupabaseAdminDashboardRepository'
+import { queryKeys } from '../core/infra/query/queryKeys'
 import { computeAdminStats } from '../core/domain/financial/computeAdminStats'
 import {
   AdminCliente,
@@ -59,7 +60,7 @@ export function useAdminDashboard(options: UseAdminDashboardOptions = {}) {
   const queryClient = useQueryClient()
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ['admin-dashboard', userId ?? null],
+    queryKey: queryKeys.adminDashboard.byUser(userId ?? null),
     enabled,
     staleTime: 1000 * 60 * 2,
     queryFn: () => fetchAdminDashboard(repo),
@@ -72,7 +73,9 @@ export function useAdminDashboard(options: UseAdminDashboardOptions = {}) {
   const stats = data?.stats ?? DEFAULT_ADMIN_STATS
 
   const handleRefresh = () => {
-    void queryClient.invalidateQueries({ queryKey: ['admin-dashboard', userId ?? null] })
+    void queryClient.invalidateQueries({
+      queryKey: queryKeys.adminDashboard.byUser(userId ?? null),
+    })
   }
 
   return {
@@ -89,4 +92,15 @@ export function useAdminDashboard(options: UseAdminDashboardOptions = {}) {
     stats,
     refresh: handleRefresh,
   }
+}
+
+export function useResolveAdminTicket(repo: IAdminDashboardRepository = defaultAdminDashboardRepo) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ ticketId, resolutionText }: { ticketId: string; resolutionText: string }) =>
+      repo.resolveTicket(ticketId, resolutionText),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.adminDashboard.all })
+    },
+  })
 }

@@ -35,6 +35,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react'
 import { trackEvent } from '@/core/analytics/trackEvent'
+import styles from './InteractiveFeatureShowcase.module.css'
 
 interface StepTheme {
   hex: string
@@ -637,6 +638,11 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
   const [subStageIdx, setSubStageIdx] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
   const [elapsed, setElapsed] = useState(0)
+  const elapsedRef = useRef(0)
+  const resetElapsed = useCallback(() => {
+    elapsedRef.current = 0
+    setElapsed(0)
+  }, [])
 
   const sectionRef = useRef<HTMLElement>(null)
   const isInView = useInView(sectionRef, { amount: 0.15 })
@@ -646,7 +652,7 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
 
   const advanceStage = useCallback(
     (direction: 1 | -1) => {
-      setElapsed(0)
+      resetElapsed()
       const currentStagesCount = STEPS[activeStepIdx]?.stages.length ?? 3
       if (direction === 1) {
         if (subStageIdx + 1 >= currentStagesCount) {
@@ -664,18 +670,18 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
         setSubStageIdx(subStageIdx - 1)
       }
     },
-    [activeStepIdx, subStageIdx]
+    [activeStepIdx, subStageIdx, resetElapsed, STEPS.length]
   )
 
   // guardrail-ok(useEffect): timer externo para autosecuencia de etapas; requiere sincronizar intervalo con visibilidad/pausa
   useEffect(() => {
     if (isPaused || !isInView || reduceMotion) return
 
-    const startTime = Date.now()
+    const startTime = Date.now() - elapsedRef.current
     const timer = setInterval(() => {
       const diff = Date.now() - startTime
       if (diff >= STAGE_DURATION) {
-        setElapsed(0)
+        resetElapsed()
         const currentStagesCount = STEPS[activeStepIdx]?.stages.length ?? 3
         setSubStageIdx((prev) => {
           if (prev + 1 >= currentStagesCount) {
@@ -686,12 +692,13 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
           return prev + 1
         })
       } else {
+        elapsedRef.current = diff
         setElapsed(diff)
       }
     }, 80)
 
     return () => clearInterval(timer)
-  }, [activeStepIdx, subStageIdx, isPaused, isInView, reduceMotion])
+  }, [activeStepIdx, subStageIdx, isPaused, isInView, reduceMotion, resetElapsed])
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
     if (e.key === 'ArrowRight') {
@@ -705,7 +712,7 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
       if (idx >= 0 && idx < STEPS.length) {
         setActiveStepIdx(idx)
         setSubStageIdx(0)
-        setElapsed(0)
+        resetElapsed()
       }
     }
   }
@@ -805,7 +812,7 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
                     onClick={() => {
                       setActiveStepIdx(idx)
                       setSubStageIdx(0)
-                      setElapsed(0)
+                      resetElapsed()
                       trackEvent('main_step_selected', { step: step.id })
                     }}
                     className={`relative w-full text-left p-3.5 rounded-xl border transition-all duration-200 cursor-pointer overflow-hidden group ${
@@ -912,7 +919,7 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
                     type="button"
                     onClick={() => {
                       setSubStageIdx(i)
-                      setElapsed(0)
+                      resetElapsed()
                     }}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs transition-all duration-200 cursor-pointer ${
                       isCurrent
@@ -968,20 +975,53 @@ export const InteractiveFeatureShowcase: React.FC<{ className?: string }> = ({
             </button>
           </div>
 
+          {/* Indicador visual de avance dentro del paso seleccionado. */}
+          <div
+            aria-hidden="true"
+            className={styles.sequenceRail}
+            style={{ '--stage-accent': theme.hex } as React.CSSProperties}
+          >
+            <div className={styles.railTrack}>
+              {currentStep.stages.map((stage, index) => {
+                const progress =
+                  index < subStageIdx
+                    ? 100
+                    : index === subStageIdx
+                      ? Math.max(2, Math.min(100, (elapsed / STAGE_DURATION) * 100))
+                      : 0
+                return (
+                  <span
+                    key={stage.id}
+                    className={styles.railSegment}
+                    data-state={
+                      index === subStageIdx ? 'current' : index < subStageIdx ? 'complete' : 'next'
+                    }
+                  >
+                    <span className={styles.railFill} style={{ width: `${progress}%` }} />
+                  </span>
+                )
+              })}
+            </div>
+            <span className={styles.railIndex}>
+              {String(subStageIdx + 1).padStart(2, '0')} / {String(totalStages).padStart(2, '0')}
+            </span>
+          </div>
+
           {/* ESCENARIO CENTRAL: WIDGET TELEMÉTRICO + COPY CONCISO */}
           <div className="relative z-10 my-auto py-6">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${currentStep.id}-${currentStage.id}`}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.16 }}
+                initial={reduceMotion ? false : { y: 4 }}
+                animate={{ y: 0 }}
+                exit={reduceMotion ? { y: 0 } : { y: -4 }}
+                transition={{ duration: reduceMotion ? 0 : 0.16 }}
                 className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-center"
               >
                 {/* COLUMNA VISUAL (5 COLS): TARJETA DASHBOARD CON COLOR DEL PASO */}
                 <div
-                  className={`fx-subcard-float fx-sheen-card md:col-span-5 rounded-2xl p-5 border space-y-4 ${theme.widgetCard}`}
+                  className={`${styles.visualFrame} fx-subcard-float fx-sheen-card md:col-span-5 rounded-2xl p-5 border space-y-4 ${theme.widgetCard}`}
+                  style={{ '--stage-accent': theme.hex } as React.CSSProperties}
                 >
                   {/* Visual Tipo 1: Anillo de Progreso */}
                   {currentStage.visual.type === 'ring' && (

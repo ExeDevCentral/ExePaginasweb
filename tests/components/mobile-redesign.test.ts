@@ -36,16 +36,18 @@ describe('Mobile Redesign (< 768px) — Ergonomía, Cero Overflow & BigInt', () 
     expect(content).toContain('w-10 h-10')
   })
 
-  it('DeferredChatWidget, AIChatWidget y BackToTopButton ocultan sus FABs en móvil para no tapar botones', () => {
+  it('el contacto y volver arriba no cubren el contenido con controles flotantes', () => {
     const deferred = read('src/components/chat/DeferredChatWidget.tsx')
     const chat = read('src/components/chat/AIChatWidget.tsx')
     const backToTop = read('src/components/layout/BackToTopButton.tsx')
+    const footer = read('src/components/layout/Footer.tsx')
 
-    expect(deferred).toContain('hidden md:block')
+    expect(deferred).toContain('return null')
     expect(deferred).toContain('exe:open-ai-chat')
-    expect(chat).toContain('hidden md:block')
     expect(chat).toContain('exe:open-ai-chat')
-    expect(backToTop).toContain('hidden md:block')
+    expect(backToTop).not.toContain('fixed')
+    expect(footer).toContain("new CustomEvent('exe:open-ai-chat')")
+    expect(footer).toContain('<BackToTopButton />')
   })
 
   it('MobileBottomNav está acotado estrictamente a móvil (md:hidden) y conectado globalmente en providers', () => {
@@ -62,7 +64,8 @@ describe('Mobile Redesign (< 768px) — Ergonomía, Cero Overflow & BigInt', () 
     const quote = read('src/components/mobile/MobileQuoteView.tsx')
     const pricing = read('src/components/mobile/MobilePricingView.tsx')
 
-    expect(quote).toContain('BigInt(')
+    expect(quote).toContain('getProjectPriceCents')
+    expect(read('src/shared/quote-pricing.ts')).toContain('BigInt(')
     expect(quote).toContain('data-mobile-quote="true"')
     expect(pricing).toContain('BigInt(')
     expect(pricing).toContain('data-mobile-pricing="true"')

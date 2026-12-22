@@ -1,0 +1,72 @@
+/* Shared visual values for ExePaginasWeb. */
+:root {
+  --exe-ink: #18241f;
+  --exe-paper: #f8f7f3;
+  --exe-surface: #f0f3f1;
+  --exe-surface-edge: #d3ddd6;
+  --exe-muted: #495b51;
+  --exe-accent: #17613f;
+  --exe-accent-soft: #e3f1e8;
+  --exe-accent-light: #a5e8bf;
+  --exe-gold: #895a18;
+  --exe-focus: #a16a1c;
+  --exe-action-top: #18583f;
+  --exe-action-bottom: #103d2c;
+  --exe-action-edge: #438569;
+  --exe-action-text: #f0fff6;
+  --exe-action-cut: 9px;
+  --exe-offer-top: #17372b;
+  --exe-offer-bottom: #0b2019;
+  --exe-offer-edge: #39785f;
+  --exe-offer-text: #e9fff5;
+  --exe-offer-amount: #b7ffd8;
+  --exe-offer-gold: #f5d390;
+  --exe-radius: 1rem;
+  --exe-line: 1px;
+  --exe-duration: 160ms;
+  --exe-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --exe-shadow: 0 1px 2px #071b1626, 0 10px 24px #06291c18;
+}
+
+.dark {
+  --exe-ink: #e8f2eb;
+  --exe-paper: #0b1510;
+  --exe-surface: #14251c;
+  --exe-surface-edge: #345342;
+  --exe-muted: #b3c7ba;
+  --exe-accent: #a5e8bf;
+  --exe-accent-soft: #19372b;
+  --exe-gold: #f5d390;
+  --exe-focus: #f5d390;
+}
+
+.exe-surface {
+  color: var(--exe-ink);
+  background: var(--exe-surface);
+  border: var(--exe-line) solid var(--exe-surface-edge);
+  border-radius: var(--exe-radius);
+}
+
+.exe-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--exe-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.exe-section-label::before {
+  content: '';
+  width: 1.25rem;
+  height: var(--exe-line);
+  background: currentColor;
+}
+
+.exe-rule {
+  border: 0;
+  height: var(--exe-line);
+  background: linear-gradient(90deg, var(--exe-accent), var(--exe-surface-edge) 40%, transparent);
+}

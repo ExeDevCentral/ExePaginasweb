@@ -341,7 +341,7 @@ export const AIChatWidget: React.FC<AIChatWidgetProps> = ({ initialOpenChat = fa
   const { t, i18n } = useTranslation()
   const [isOpen, setIsOpen] = useState(initialOpenChat)
   const [hubView, setHubView] = useState<'menu' | 'chat'>(initialOpenChat ? 'chat' : 'menu')
-  const [hasUnread, setHasUnread] = useState(!initialOpenChat)
+  const [, setHasUnread] = useState(!initialOpenChat)
 
   // guardrail-ok(useEffect): focus trap and body scroll lock while chat modal is open
   useEffect(() => {
@@ -560,76 +560,6 @@ export const AIChatWidget: React.FC<AIChatWidgetProps> = ({ initialOpenChat = fa
   return (
     <>
       {/* ========================================================
-          1. BOTÓN FLOTANTE UNIFICADO (SOLO DESKTOP >= md; en móvil vive en MobileBottomNav)
-         ======================================================== */}
-      <div className="hidden md:block fixed bottom-6 right-5 sm:bottom-7 sm:right-7 z-50 select-none">
-        <motion.button
-          type="button"
-          onClick={() => {
-            if (isOpen) {
-              setIsOpen(false)
-            } else {
-              setIsOpen(true)
-              setHubView('menu')
-              trackEvent('chat_widget_opened', { source: 'floating_dock' })
-            }
-            setHasUnread(false)
-          }}
-          whileHover={{ scale: 1.04, y: -2 }}
-          whileTap={{ scale: 0.96 }}
-          className="group relative flex items-center gap-3 px-4 py-3 rounded-full bg-[#0a0d14]/95 text-white border-2 border-cyan-500/40 hover:border-cyan-400 shadow-2xl backdrop-blur-2xl transition-all duration-300 shadow-cyan-500/20 cursor-pointer"
-        >
-          <span className="sr-only sm:hidden">
-            {isOpen ? 'Cerrar canales de atención' : 'Abrir canales de atención'}
-          </span>
-          {/* Aura perimetral cian */}
-          <span className="absolute -inset-0.5 rounded-full bg-linear-to-r from-cyan-500 via-sky-400 to-emerald-400 opacity-20 group-hover:opacity-60 blur-xs transition-opacity duration-300" />
-
-          {/* Icono Dual / Logo Dinámico ExePaginasWeb con pulso cinemático de 6s */}
-          <div className="relative w-10 h-10 rounded-full bg-[#0a0f1d] border border-cyan-400/50 flex items-center justify-center shrink-0 shadow-inner">
-            {isOpen ? (
-              <X className="w-5 h-5 text-white" />
-            ) : (
-              <div className="flex items-center justify-center">
-                <Logo size={32} variant="dark" pulseCycle={true} />
-              </div>
-            )}
-          </div>
-
-          {/* Píldora de texto en Desktop / Tablet */}
-          <div className="text-left hidden sm:block pr-1">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#10b981]" />
-              <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold">
-                {isOpen ? 'CERRAR PANEL' : 'SYS // CANALES EN VIVO'}
-              </span>
-            </div>
-            <span className="text-xs font-bold tracking-tight text-white block">
-              {isOpen ? 'Opciones de Contacto' : 'WhatsApp & Asistente IA'}
-            </span>
-          </div>
-
-          {/* Badge en móvil */}
-          <div className="sm:hidden flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-bold text-white">Canales</span>
-          </div>
-
-          {/* Notificación no leída '1' estilo WhatsApp */}
-          {!isOpen && hasUnread && (
-            <motion.span
-              initial={{ scale: 0 }}
-              animate={{ scale: [1, 1.25, 1] }}
-              transition={{ repeat: Infinity, duration: 2.2 }}
-              className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 text-white text-[10px] font-black flex items-center justify-center border-2 border-slate-950 shadow-md"
-            >
-              1
-            </motion.span>
-          )}
-        </motion.button>
-      </div>
-
-      {/* ========================================================
           2. PANEL FLOTANTE EXPANDIBLE (MENU UNIFICADO O CHAT IA)
          ======================================================== */}
       <AnimatePresence>
@@ -642,7 +572,7 @@ export const AIChatWidget: React.FC<AIChatWidgetProps> = ({ initialOpenChat = fa
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', damping: 26, stiffness: 320 }}
-            className="fixed bottom-22 sm:bottom-24 right-4 sm:right-7 left-4 sm:left-auto z-50 sm:w-102.5 max-h-[calc(100dvh-7rem)] sm:max-h-155 rounded-3xl bg-[#090c15]/98 border-2 border-slate-700/60 dark:border-cyan-500/30 shadow-2xl backdrop-blur-2xl flex flex-col overflow-hidden text-white shadow-black/80"
+            className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 left-4 sm:left-auto z-50 sm:w-102.5 max-h-[calc(100dvh-7rem)] sm:max-h-155 rounded-3xl bg-[#090c15]/98 border-2 border-slate-700/60 dark:border-cyan-500/30 shadow-2xl backdrop-blur-2xl flex flex-col overflow-hidden text-white shadow-black/80"
           >
             {/* ====================================================
                 VISTA A: MENÚ DE ELECCIÓN DE CANAL (HUD CIUDAD DE SERVIDORES)

@@ -1,0 +1,168 @@
+/**
+ * © 2026 Exequiel Echevarria — ExePaginasWeb
+ * Todos los derechos reservados.
+ * Prohibida su reproducción total o parcial sin autorización.
+ */
+import type Lenis from 'lenis'
+
+let globalLenis: Lenis | null = null
+
+export function setGlobalLenis(instance: Lenis | null) {
+  globalLenis = instance
+}
+
+export function getGlobalLenis() {
+  return globalLenis
+}
+
+export function resetScrollToTop() {
+  window.scrollTo(0, 0)
+  globalLenis?.scrollTo(0, { immediate: true })
+}
+
+export function navigateToSection(
+  targetId: string,
+  options?: {
+    offset?: number
+  }
+) {
+  const cleanId = targetId.replace(/^#/, '')
+  const el = document.getElementById(cleanId)
+  if (!el) {
+    if (typeof window !== 'undefined') {
+      window.location.href = '/classic#' + cleanId
+    }
+    return false
+  }
+
+  const offset = options?.offset ?? 72
+  const elementPosition = el.getBoundingClientRect().top
+  const offsetPosition = elementPosition + window.pageYOffset - offset
+
+  if (globalLenis) {
+    globalLenis.scrollTo(offsetPosition, { duration: 0.65 })
+  } else {
+    window.scrollTo({ top: offsetPosition, behavior: 'smooth' })
+  }
+
+  return true
+}
+
+export function scrollToElement(
+  target: string | HTMLElement,
+  options?: Parameters<Lenis['scrollTo']>[1]
+) {
+  if (globalLenis) {
+    globalLenis.scrollTo(target, { duration: 0.65, ...options })
+  } else {
+    const el = typeof target === 'string' ? document.querySelector(target) : target
+    el?.scrollIntoView({ behavior: 'smooth' })
+  }
+}
+
+/**
+ * Obtiene todas las secciones principales identificables en la página
+ */
+export function getLandingSections(): HTMLElement[] {
+  if (typeof document === 'undefined') return []
+  return Array.from(document.querySelectorAll<HTMLElement>('main section[id], section[id]'))
+}
+
+/**
+ * Navega suavemente a la siguiente o anterior sección usando Lenis o scroll nativo
+ */
+export function navigateSection(direction: 1 | -1, offset = 80) {
+  const sections = getLandingSections()
+  if (sections.length === 0) return
+
+  const currentScrollY = window.scrollY
+  let currentIndex = 0
+  let minDistance = Infinity
+
+  for (let i = 0; i < sections.length; i++) {
+    const sec = sections[i]
+    if (!sec) continue
+    const top = sec.offsetTop - offset
+    const dist = Math.abs(currentScrollY - top)
+    if (dist < minDistance) {
+      minDistance = dist
+      currentIndex = i
+    }
+  }
+
+  const nextIndex = Math.min(Math.max(currentIndex + direction, 0), sections.length - 1)
+  const targetSection = sections[nextIndex]
+  if (targetSection) {
+    const targetTop = Math.max(0, targetSection.offsetTop - offset)
+    if (globalLenis) {
+      globalLenis.scrollTo(targetTop, { duration: 0.75 })
+    } else {
+      window.scrollTo({ top: targetTop, behavior: 'smooth' })
+    }
+  }
+}
+
+export function resolveAnchorElement(rawSelectorOrId: string): HTMLElement | null {
+  if (typeof document === 'undefined') return null
+  const idOnly = rawSelectorOrId.replace(/^#/, '').trim()
+  if (!idOnly) return null
+
+  const cleanSelector = `#${idOnly}`
+  const primary =
+    typeof document.querySelector === 'function'
+      ? (document.querySelector(cleanSelector) as HTMLElement | null)
+      : null
+
+  if (primary) {
+    const rect =
+      typeof primary.getBoundingClientRect === 'function' ? primary.getBoundingClientRect() : null
+    if (!rect || rect.height !== 0) {
+      return primary
+    }
+  }
+
+  if (typeof document.querySelectorAll === 'function') {
+    const candidates = document.querySelectorAll<HTMLElement>(
+      `[id="${idOnly}"], [data-anchor="${idOnly}"]`
+    )
+    for (const candidate of Array.from(candidates)) {
+      const rect = candidate.getBoundingClientRect()
+      if (rect.height > 0) {
+        return candidate
+      }
+    }
+  }
+
+  return primary
+}
+
+/**
+ * Navegación suave universal de alta ingeniería con compensación exacta de offset para el Navbar
+ * Por defecto offset = -88px para despejar el LiquidIslandNavbar.
+ */
+export function smoothScrollTo(targetSelectorOrY: string | number, offset = -88) {
+  if (typeof window === 'undefined') return
+
+  if (typeof targetSelectorOrY === 'number') {
+    if (globalLenis) {
+      globalLenis.scrollTo(targetSelectorOrY, { offset, duration: 0.85 })
+    } else {
+      window.scrollTo({ top: Math.max(0, targetSelectorOrY + offset), behavior: 'smooth' })
+    }
+    return
+  }
+
+  const cleanId = targetSelectorOrY.startsWith('#') ? targetSelectorOrY : `#${targetSelectorOrY}`
+  const el = resolveAnchorElement(cleanId)
+
+  if (el) {
+    const top = el.getBoundingClientRect().top + (window.scrollY || 0) + offset
+    if (globalLenis) {
+      globalLenis.scrollTo(Math.max(0, top), { duration: 0.85 })
+    } else {
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+    }
+  } else {
+    window.location.href = '/classic' + cleanId
+  }
+}

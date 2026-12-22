@@ -8,16 +8,18 @@
 import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CyberGlobeIcon, CyberCheckMark, CyberCountryFlag } from '@/components/ui/MagnificentIcons'
+import { syncHtmlLangAttributes } from '@/core/i18n/config'
+import {
+  SUPPORTED_LANGUAGES,
+  normalizeSupportedLang,
+  persistLanguagePreference,
+} from '@/core/i18n/languageDetector'
 
-const LANGUAGES = [
-  { code: 'es', label: 'ES', name: 'Español' },
-  { code: 'en', label: 'EN', name: 'English' },
-  { code: 'pt-BR', label: 'PT', name: 'Português' },
-  { code: 'fr', label: 'FR', name: 'Français' },
-  { code: 'de', label: 'DE', name: 'Deutsch' },
-  { code: 'zh-CN', label: '中文', name: '简体中文' },
-  { code: 'ar', label: 'AR', name: 'العربية' },
-] as const
+const LANGUAGES = SUPPORTED_LANGUAGES.map((lang) => ({
+  code: lang.code,
+  label: lang.short,
+  name: lang.nativeName,
+}))
 
 interface LanguageSwitcherProps {
   className?: string
@@ -49,17 +51,15 @@ export default function LanguageSwitcher({
   }, [])
 
   const change = (code: string) => {
-    void i18n.changeLanguage(code)
+    const normalized = normalizeSupportedLang(code)
+    persistLanguagePreference(normalized)
+    syncHtmlLangAttributes(normalized)
+    void i18n.changeLanguage(normalized)
     setIsOpen(false)
-    try {
-      localStorage.setItem('lang', code)
-    } catch {
-      // safe fallback
-    }
   }
 
   const currentLang =
-    LANGUAGES.find((l) => l.code === current || current.startsWith(l.code)) ?? LANGUAGES[0]
+    LANGUAGES.find((l) => l.code === current || current.startsWith(l.code)) ?? LANGUAGES[0]!
 
   const hiddenTransform = direction === 'up' ? 'translate-y-1' : '-translate-y-1'
   const visibilityClass = isOpen

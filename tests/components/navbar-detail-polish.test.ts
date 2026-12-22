@@ -32,6 +32,14 @@ describe('MegaPanel: geometría y scroll', () => {
   it('la barra de atajos se oculta en mobile para no cortarse', () => {
     expect(content).toMatch(/hidden sm:flex[^`"]*font-mono/)
   })
+
+  it('mantiene estética minimalista sin dot-grid overlay ni acentos o efectos de ruido', () => {
+    expect(content).not.toContain('radial-gradient(circle at 1px 1px')
+    expect(content).not.toContain('border-dashed')
+    expect(content).not.toContain('fuchsia')
+    expect(content).not.toContain('MicroSpark')
+    expect(content).not.toContain('clip-path-[polygon')
+  })
 })
 
 describe('MegaPanel: accesibilidad del diálogo', () => {

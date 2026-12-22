@@ -34,6 +34,11 @@ import { useTranslation } from 'react-i18next'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import { getGlobalLenis } from '@/components/shared/scrollUtils'
 import { toast } from 'sonner'
+import {
+  OPEN_COMMAND_PALETTE_EVENT,
+  consumePendingCommandPaletteOpen,
+  requestCloseMegaPanel,
+} from './commandPaletteBus'
 
 export interface CommandPaletteProps {
   isOpen?: boolean
@@ -46,20 +51,41 @@ export default function CommandPalette() {
   const { theme, setTheme } = useTheme()
   const { t, i18n } = useTranslation()
 
-  // Listener global de teclado (Ctrl+K o Cmd+K)
+  // Listener global de teclado (Ctrl+K o Cmd+K) y evento openCommandPalette
   // guardrail-ok(useEffect): keyboard shortcut listener for command palette
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
         e.preventDefault()
-        setOpen((prev) => !prev)
+        setOpen((previousOpen) => {
+          const nextOpen = !previousOpen
+          if (nextOpen) {
+            requestCloseMegaPanel()
+          }
+          return nextOpen
+        })
       } else if (e.key === 'Escape') {
         setOpen(false)
       }
     }
 
+    const handleOpenCommandPalette = () => {
+      consumePendingCommandPaletteOpen()
+      requestCloseMegaPanel()
+      setOpen(true)
+    }
+
+    if (consumePendingCommandPaletteOpen()) {
+      requestCloseMegaPanel()
+      setOpen(true)
+    }
+
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    window.addEventListener(OPEN_COMMAND_PALETTE_EVENT, handleOpenCommandPalette)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener(OPEN_COMMAND_PALETTE_EVENT, handleOpenCommandPalette)
+    }
   }, [])
 
   const executeAction = useCallback((action: () => void) => {

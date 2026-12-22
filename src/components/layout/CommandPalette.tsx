@@ -46,20 +46,35 @@ export default function CommandPalette() {
   const { theme, setTheme } = useTheme()
   const { t, i18n } = useTranslation()
 
-  // Listener global de teclado (Ctrl+K o Cmd+K)
+  // Listener global de teclado (Ctrl+K o Cmd+K) y evento openCommandPalette
   // guardrail-ok(useEffect): keyboard shortcut listener for command palette
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
         e.preventDefault()
-        setOpen((prev) => !prev)
+        setOpen((prev) => {
+          const next = !prev
+          if (next) {
+            window.dispatchEvent(new CustomEvent('closeMegaPanel'))
+          }
+          return next
+        })
       } else if (e.key === 'Escape') {
         setOpen(false)
       }
     }
 
+    const handleOpenEvent = () => {
+      window.dispatchEvent(new CustomEvent('closeMegaPanel'))
+      setOpen(true)
+    }
+
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    window.addEventListener('openCommandPalette', handleOpenEvent)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('openCommandPalette', handleOpenEvent)
+    }
   }, [])
 
   const executeAction = useCallback((action: () => void) => {

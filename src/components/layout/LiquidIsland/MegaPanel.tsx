@@ -1,7 +1,7 @@
 /**
  * © 2025 Exequiel Echevarria — ExePaginasWeb
  * Todos los derechos reservados.
- * MegaPanel: Command Palette de ingeniería con navegación por teclado, búsqueda y estética de consola.
+ * MegaPanel: Paleta de navegación minimalista con estructura matricial, teclado y contraste de instrumento.
  */
 'use client'
 
@@ -9,8 +9,9 @@ import React, { useState, useEffect, useRef, useMemo } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion, type Variants } from 'framer-motion'
 import {
+  ArrowUpRight,
   Calendar,
   UtensilsCrossed,
   Shirt,
@@ -27,6 +28,7 @@ import {
 } from 'lucide-react'
 import LanguageSwitcher from '../LanguageSwitcher'
 import ThemeToggle from '../ThemeToggle'
+import { MOTION } from '@/lib/motion'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import { resolveAnchorElement, smoothScrollTo } from '@/components/shared/scrollUtils'
 
@@ -46,19 +48,14 @@ interface PaletteItem {
   techFact: string
   icon: LucideIcon
   category: 'rubro' | 'action'
-  isPrimaryCta?: boolean
 }
 
-function getActionCardStyle(isSelected: boolean, isPrimaryCta?: boolean, itemId?: string) {
-  if (isSelected) {
-    return itemId === 'tienda'
-      ? 'border-fuchsia-400/75 dark:border-fuchsia-300/75 bg-black/8 dark:bg-white/6 -translate-y-0.5'
-      : 'border-emerald-400/75 dark:border-emerald-300/75 bg-black/8 dark:bg-white/6 -translate-y-0.5'
-  }
-  if (isPrimaryCta) {
-    return 'border-emerald-400/35 dark:border-emerald-300/30 bg-black/3 dark:bg-white/3 hover:border-emerald-300/70 dark:hover:border-emerald-300/65 hover:-translate-y-0.5'
-  }
-  return 'border-fuchsia-400/25 dark:border-fuchsia-300/25 bg-black/3 dark:bg-white/2 hover:border-fuchsia-300/65 dark:hover:border-fuchsia-300/60 hover:-translate-y-0.5'
+function formatSectionHeading(raw: string): string {
+  return raw.replace(/^\/\/\s*/, '')
+}
+
+function formatIndex(num: number): string {
+  return String(num).padStart(2, '0')
 }
 
 export default function MegaPanel({
@@ -77,25 +74,6 @@ export default function MegaPanel({
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [shortcutKey, setShortcutKey] = useState('Ctrl K')
   const [isAvailableNow, setIsAvailableNow] = useState(true)
-
-  // Random micro-animations & cursor sparks per hovered card
-  type MicroSpark = {
-    id: number
-    cardId: string
-    x: number
-    y: number
-    dx: number
-    dy: number
-    size: number
-    kind: 'dot' | 'ring' | 'diamond' | 'cross'
-    color: string
-  }
-  const [activeFx, setActiveFx] = useState<{ cardId: string; mode: number; key: number } | null>(
-    null
-  )
-  const [sparks, setSparks] = useState<MicroSpark[]>([])
-  const sparkIdRef = useRef(0)
-  const lastSparkTimeRef = useRef(0)
 
   const localizedPaletteItems: PaletteItem[] = useMemo(
     () => [
@@ -158,7 +136,6 @@ export default function MegaPanel({
         techFact: 'Presupuesto claro en 30 seg · Sin vueltas',
         icon: Calculator,
         category: 'action',
-        isPrimaryCta: true,
       },
       {
         id: 'tienda',
@@ -175,42 +152,41 @@ export default function MegaPanel({
   )
 
   // Detectar SO para ⌘K vs Ctrl K y horario laboral de Rosario (Lunes a Viernes 09:00 - 19:00)
-  // guardrail-ok(useEffect): sync active panel section with props
+  // guardrail-ok(useEffect): read client platform shortcut label and Argentina business hours
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const isMac = /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform || navigator.userAgent)
-      setShortcutKey(isMac ? '⌘K' : 'Ctrl K')
+    if (typeof window === 'undefined') return
+    const isMac = /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform || navigator.userAgent)
+    setShortcutKey(isMac ? '⌘K' : 'Ctrl K')
 
-      try {
-        const now = new Date()
-        const formatter = new Intl.DateTimeFormat('es-AR', {
-          timeZone: 'America/Argentina/Buenos_Aires',
-          hour: 'numeric',
-          hour12: false,
-          weekday: 'short',
-        })
-        const parts = formatter.formatToParts(now)
-        const hourPart = parts.find((p) => p.type === 'hour')
-        const weekdayPart = parts.find((p) => p.type === 'weekday')
-        const hour = hourPart ? Number.parseInt(hourPart.value, 10) : 14
-        const weekday = weekdayPart?.value?.toLowerCase() || ''
+    try {
+      const now = new Date()
+      const formatter = new Intl.DateTimeFormat('es-AR', {
+        timeZone: 'America/Argentina/Buenos_Aires',
+        hour: 'numeric',
+        hour12: false,
+        weekday: 'short',
+      })
+      const parts = formatter.formatToParts(now)
+      const hourPart = parts.find((p) => p.type === 'hour')
+      const weekdayPart = parts.find((p) => p.type === 'weekday')
+      const hour = hourPart ? Number.parseInt(hourPart.value, 10) : 14
+      const weekday = weekdayPart?.value?.toLowerCase() || ''
 
-        const isWeekend =
-          weekday.startsWith('sáb') ||
-          weekday.startsWith('dom') ||
-          weekday.startsWith('sat') ||
-          weekday.startsWith('sun')
-        const isWorkingHour = hour >= 9 && hour < 19
+      const isWeekend =
+        weekday.startsWith('sáb') ||
+        weekday.startsWith('dom') ||
+        weekday.startsWith('sat') ||
+        weekday.startsWith('sun')
+      const isWorkingHour = hour >= 9 && hour < 19
 
-        setIsAvailableNow(!isWeekend && isWorkingHour)
-      } catch {
-        // Fallback seguro
-      }
+      setIsAvailableNow(!isWeekend && isWorkingHour)
+    } catch {
+      // Fallback seguro
     }
   }, [])
 
   // Cerrar MegaPanel si se abre la paleta global CommandPalette
-  // guardrail-ok(useEffect): sync panel state with external open/close and DOM focus
+  // guardrail-ok(useEffect): subscribe to external closeMegaPanel DOM event
   useEffect(() => {
     const handleCloseEvent = () => onClose()
     window.addEventListener('closeMegaPanel', handleCloseEvent)
@@ -228,7 +204,6 @@ export default function MegaPanel({
         const targetHash = href.slice(hashIdx)
         const currentPath = normalizePath(window.location.pathname)
 
-        // Si estamos en la ruta destino (o si es #contact y existe en la página actual)
         const canScrollInPlace =
           (targetPath === currentPath && Boolean(resolveAnchorElement(targetHash))) ||
           (targetHash === '#contact' && Boolean(resolveAnchorElement('contact')))
@@ -256,7 +231,6 @@ export default function MegaPanel({
     [onClose, router]
   )
 
-  // Filtrado reactivo tipo Command Palette
   const filteredItems = useMemo(() => {
     if (!searchQuery.trim()) return localizedPaletteItems
     const q = searchQuery.toLowerCase().trim()
@@ -268,9 +242,8 @@ export default function MegaPanel({
     )
   }, [searchQuery, localizedPaletteItems])
 
-  // guardrail-ok(useEffect): keyboard/escape listener for overlay
-  // Reset del foco e índice al abrir (solo auto-enfoca en desktop para no tapar la pantalla con el teclado virtual móvil)
-  // guardrail-ok(useEffect): keyboard escape listener for overlay
+  // Reset del foco e índice al abrir (solo auto-enfoca en desktop para no abrir el teclado virtual móvil)
+  // guardrail-ok(useEffect): manage dialog focus and restore previously focused element
   useEffect(() => {
     if (!isOpen) return
 
@@ -287,26 +260,14 @@ export default function MegaPanel({
 
     return () => {
       if (timer) clearTimeout(timer)
-      // Devuelve el foco al trigger que abrió el panel
       if (previouslyFocused && document.contains(previouslyFocused)) {
         previouslyFocused.focus()
       }
     }
   }, [isOpen])
-  // guardrail-ok(useEffect): focus trap/restore on mount-unmount
 
-  // guardrail-ok(useEffect): focus management on panel mount
-  // Mantener selectedIndex en rango válido al filtrar
-  // guardrail-ok(useEffect): overlay DOM lifecycle listener
-  useEffect(() => {
-    setSelectedIndex(0)
-    // guardrail-ok(useEffect): outside click listener for overlay
-  }, [searchQuery])
-  // guardrail-ok(useEffect): outside click listener for overlay
-
-  // guardrail-ok(useEffect): outside click listener for overlay
-  // Navegación por teclado completa (↑↓, ↵, Esc, 1-7)
-  // guardrail-ok(useEffect): overlay DOM lifecycle listener
+  // Navegación por teclado completa (↑↓, ↵, Esc, Tab trap, 1-7) y cierre por clic externo
+  // guardrail-ok(useEffect): keyboard navigation, focus trap, and outside click listeners for dialog
   useEffect(() => {
     if (!isOpen) return
 
@@ -316,7 +277,6 @@ export default function MegaPanel({
         return
       }
 
-      // Focus trap: mantiene el foco dentro del diálogo
       if (event.key === 'Tab') {
         const focusables = panelRef.current?.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -334,7 +294,6 @@ export default function MegaPanel({
         return
       }
 
-      // Flechas ↑ y ↓ para navegar entre ítems
       if (event.key === 'ArrowDown') {
         event.preventDefault()
         setSelectedIndex((prev) => (filteredItems.length ? (prev + 1) % filteredItems.length : 0))
@@ -348,7 +307,6 @@ export default function MegaPanel({
         return
       }
 
-      // Enter ↵ para abrir ítem seleccionado
       if (event.key === 'Enter') {
         const item = filteredItems[selectedIndex]
         if (item) {
@@ -358,7 +316,6 @@ export default function MegaPanel({
         }
       }
 
-      // Accesos directos numéricos 1–7 (cuando el input no tiene texto o no está enfocado)
       const isInputActive = document.activeElement === inputRef.current
       if (event.key >= '1' && event.key <= '7' && (!isInputActive || searchQuery === '')) {
         const num = Number.parseInt(event.key, 10)
@@ -400,150 +357,45 @@ export default function MegaPanel({
     mobileAnchorRef,
   ])
 
-  // Mouse spotlight dinámico + micro-animaciones random donde posa el mouse
-  const spawnSparks = (cardId: string, x: number, y: number, count: number) => {
-    if (reduceMotion) return
-    const palette =
-      cardId === 'tienda'
-        ? ['#e879f9', '#38bdf8', '#f472b6', '#a78bfa']
-        : ['#34d399', '#22d3ee', '#10b981', '#a3e635']
-    const kinds: MicroSpark['kind'][] = ['dot', 'ring', 'diamond', 'cross']
-    const created: MicroSpark[] = []
-    for (let i = 0; i < count; i++) {
-      const id = ++sparkIdRef.current
-      const angle = Math.random() * Math.PI * 2
-      const dist = 14 + Math.random() * 26
-      created.push({
-        id,
-        cardId,
-        x,
-        y,
-        dx: Math.cos(angle) * dist,
-        dy: Math.sin(angle) * dist - 8,
-        size: 4 + Math.floor(Math.random() * 5),
-        kind: kinds[Math.floor(Math.random() * kinds.length)]!,
-        color: palette[Math.floor(Math.random() * palette.length)]!,
-      })
-    }
-    setSparks((prev) => [...prev.slice(-14), ...created])
-    window.setTimeout(() => {
-      const ids = new Set(created.map((c) => c.id))
-      setSparks((prev) => prev.filter((s) => !ids.has(s.id)))
-    }, 620)
-  }
-
-  const handleCardEnter = (
-    cardId: string,
-    globalIdx: number,
-    e: React.MouseEvent<HTMLAnchorElement>
-  ) => {
-    setSelectedIndex(globalIdx)
+  const handlePointerMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (reduceMotion) return
     const rect = e.currentTarget.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-    e.currentTarget.style.setProperty('--mx', `${x}px`)
-    e.currentTarget.style.setProperty('--my', `${y}px`)
-    const mode = Math.floor(Math.random() * 5)
-    setActiveFx({ cardId, mode, key: Date.now() })
-    spawnSparks(cardId, x, y, 4)
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`)
   }
 
-  const handleMouseMove = (cardId: string, e: React.MouseEvent<HTMLAnchorElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-    e.currentTarget.style.setProperty('--mx', `${x}px`)
-    e.currentTarget.style.setProperty('--my', `${y}px`)
-    const now = performance.now()
-    if (!reduceMotion && now - lastSparkTimeRef.current > 85) {
-      lastSparkTimeRef.current = now
-      spawnSparks(cardId, x, y, 1)
-    }
-  }
-
-  const renderCardMicroFx = (cardId: string, accent: 'emerald' | 'fuchsia') => {
-    const isCardActive = activeFx?.cardId === cardId
-    const cardSparks = sparks.filter((s) => s.cardId === cardId)
-    const glowColor =
-      accent === 'fuchsia' ? 'rgba(232, 121, 249, 0.16)' : 'rgba(16, 185, 129, 0.16)'
-
+  const renderSpotlight = () => {
+    if (reduceMotion) return null
     return (
       <>
-        {/* Cursor-tracking radial spotlight */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+          className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 dark:hidden"
           style={{
-            background: `radial-gradient(190px circle at var(--mx, 50%) var(--my, 50%), ${glowColor}, transparent 72%)`,
+            background:
+              'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(15,23,42,0.03), transparent 72%)',
           }}
         />
-
-        {/* Random per-hover sweep / scanline effect */}
-        {!reduceMotion && isCardActive && activeFx.mode % 2 === 0 && (
-          <motion.div
-            key={`scan-${activeFx.key}`}
-            aria-hidden="true"
-            initial={{ top: '-10%', opacity: 0.7 }}
-            animate={{ top: '110%', opacity: 0 }}
-            transition={{ duration: 0.55, ease: 'easeOut' }}
-            className={`pointer-events-none absolute inset-x-2 h-px ${
-              accent === 'fuchsia'
-                ? 'bg-gradient-to-r from-transparent via-fuchsia-400/80 to-transparent'
-                : 'bg-gradient-to-r from-transparent via-emerald-400/80 to-transparent'
-            }`}
-          />
-        )}
-        {!reduceMotion && isCardActive && activeFx.mode % 2 === 1 && (
-          <motion.div
-            key={`sheen-${activeFx.key}`}
-            aria-hidden="true"
-            initial={{ x: '-120%', opacity: 0.5 }}
-            animate={{ x: '220%', opacity: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="pointer-events-none absolute inset-y-0 w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/12 to-transparent"
-          />
-        )}
-
-        {/* Random cursor sparks & ripples */}
-        {cardSparks.map((s) => (
-          <motion.span
-            key={s.id}
-            aria-hidden="true"
-            initial={{ x: s.x, y: s.y, scale: 0.5, opacity: 0.95 }}
-            animate={{
-              x: s.x + s.dx,
-              y: s.y + s.dy,
-              scale: s.kind === 'ring' ? 2.1 : 0.2,
-              opacity: 0,
-            }}
-            transition={{ duration: 0.55, ease: 'easeOut' }}
-            className="pointer-events-none absolute top-0 left-0 z-20"
-            style={{
-              width: s.size,
-              height: s.size,
-              marginLeft: -s.size / 2,
-              marginTop: -s.size / 2,
-              borderRadius: s.kind === 'dot' || s.kind === 'ring' ? '9999px' : '1px',
-              backgroundColor: s.kind === 'ring' ? 'transparent' : s.color,
-              border: s.kind === 'ring' ? `1.5px solid ${s.color}` : 'none',
-              transform: s.kind === 'diamond' ? 'rotate(45deg)' : undefined,
-              boxShadow: `0 0 8px ${s.color}`,
-            }}
-          />
-        ))}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden opacity-0 group-hover:opacity-100 transition-opacity duration-200 dark:block"
+          style={{
+            background:
+              'radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.045), transparent 72%)',
+          }}
+        />
       </>
     )
   }
 
-  // Separación por categorías en vista normal
   const rubroItems = filteredItems.filter((it) => it.category === 'rubro')
   const actionItems = filteredItems.filter((it) => it.category === 'action')
+  const hasSearchQuery = Boolean(searchQuery.trim())
 
-  const containerVariants: import('framer-motion').Variants = {
+  const containerVariants: Variants = {
     hidden: {
       opacity: 0,
-      scale: reduceMotion ? 1 : 0.98,
+      scale: reduceMotion ? 1 : 0.985,
       y: reduceMotion ? 0 : -6,
     },
     visible: {
@@ -552,12 +404,12 @@ export default function MegaPanel({
       y: 0,
       transition: {
         duration: 0.16,
-        ease: [0.16, 1, 0.3, 1],
+        ease: MOTION.ease.out,
       },
     },
     exit: {
       opacity: 0,
-      scale: reduceMotion ? 1 : 0.98,
+      scale: reduceMotion ? 1 : 0.985,
       y: reduceMotion ? 0 : -6,
       transition: { duration: 0.12, ease: 'easeIn' },
     },
@@ -567,7 +419,6 @@ export default function MegaPanel({
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop con blur que aisla la consola */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -575,7 +426,7 @@ export default function MegaPanel({
             transition={{ duration: 0.15 }}
             onClick={onClose}
             aria-hidden="true"
-            className="fixed inset-0 bg-black/60 dark:bg-black/80 backdrop-blur-md z-[55]"
+            className="fixed inset-0 bg-slate-950/45 dark:bg-black/75 backdrop-blur-md z-[55]"
           />
 
           <div className="fixed inset-x-0 top-14 z-[60] flex justify-center px-3 pt-2 pointer-events-auto select-none sm:top-18 sm:px-4">
@@ -589,42 +440,33 @@ export default function MegaPanel({
               initial="hidden"
               animate="visible"
               exit="exit"
-              style={{
-                boxShadow:
-                  '0 24px 60px -12px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.06)',
-              }}
-              className="relative w-full max-w-4xl max-h-[calc(100dvh-88px)] sm:max-h-[min(88vh,calc(100dvh-88px))] overflow-hidden rounded-2xl border border-black/8 dark:border-white/8 bg-[#FFFDF9] dark:bg-[#0B0F14] flex flex-col"
+              className="relative w-full max-w-4xl max-h-[calc(100dvh-88px)] sm:max-h-[min(88vh,calc(100dvh-88px))] overflow-hidden rounded-xl border border-black/[0.10] dark:border-white/[0.11] bg-[#FAFAF8] dark:bg-[#06080C] shadow-[0_24px_60px_-16px_rgba(15,23,42,0.22)] dark:shadow-[0_28px_70px_-16px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.06)] flex flex-col"
             >
-              {/* Recurso visual sutil: Grilla de puntos con máscara radial (3-4% opacidad) */}
+              {/* Reflejo especular superior de 1px */}
               <div
-                className="absolute inset-0 pointer-events-none opacity-[0.035] dark:opacity-[0.05]"
-                style={{
-                  backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
-                  backgroundSize: '16px 16px',
-                  maskImage: 'radial-gradient(ellipse at 50% 25%, black 40%, transparent 85%)',
-                  WebkitMaskImage:
-                    'radial-gradient(ellipse at 50% 25%, black 40%, transparent 85%)',
-                }}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 inset-x-12 h-px bg-linear-to-r from-transparent via-black/10 dark:via-white/25 to-transparent"
               />
 
-              {/* Borde superior con highlight tenue de 1px */}
-              <div className="absolute top-0 inset-x-12 h-px bg-linear-to-r from-transparent via-emerald-500/35 to-transparent pointer-events-none" />
-
-              {/* Barra superior de Command Palette: Input de búsqueda + atajo de SO (⌘K o Ctrl K) + Controles */}
-              <div className="relative border-b border-black/6 dark:border-white/8 p-3 sm:px-4 flex items-center justify-between gap-3 bg-black/1.5 dark:bg-white/1.5">
+              {/* Barra superior de búsqueda y controles */}
+              <div className="relative z-20 border-b border-black/[0.08] dark:border-white/[0.08] px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-3 bg-white/70 dark:bg-[#080B10]">
                 <div className="flex items-center gap-2.5 flex-1 min-w-0">
                   <Search
-                    size={16}
-                    className="text-slate-400 dark:text-[#8B95A5] shrink-0"
+                    size={15}
+                    strokeWidth={1.6}
+                    className="text-slate-400 dark:text-[#6B768A] shrink-0"
                     aria-hidden="true"
                   />
                   <input
                     ref={inputRef}
                     type="text"
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={(e) => {
+                      setSearchQuery(e.target.value)
+                      setSelectedIndex(0)
+                    }}
                     placeholder={t('megapanel.search_placeholder')}
-                    className="w-full bg-transparent text-xs sm:text-sm text-slate-900 dark:text-[#E6EAF0] placeholder:text-slate-400 dark:placeholder:text-[#8B95A5]/60 focus:outline-hidden font-sans"
+                    className="w-full bg-transparent text-xs sm:text-[13px] text-[#0B0F14] dark:text-[#F4F6F9] placeholder:text-slate-400 dark:placeholder:text-[#647084] focus:outline-hidden font-sans"
                     aria-label={t('megapanel.aria_search')}
                   />
                 </div>
@@ -637,42 +479,50 @@ export default function MegaPanel({
                       window.dispatchEvent(new CustomEvent('openCommandPalette'))
                     }}
                     title={t('megapanel.open_cmdk')}
-                    className="hidden sm:inline-flex items-center font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/5 hover:bg-black/10 dark:bg-white/8 dark:hover:bg-white/15 text-slate-600 dark:text-[#CBD5E1] border border-black/5 dark:border-white/6 transition-colors cursor-pointer"
+                    className="hidden sm:inline-flex items-center font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.05] dark:hover:bg-white/[0.1] text-slate-600 dark:text-[#94A0B4] border border-black/[0.08] dark:border-white/[0.09] transition-colors cursor-pointer"
                   >
                     {shortcutKey}
                   </button>
+                  <span
+                    aria-hidden="true"
+                    className="hidden sm:block h-4 w-px bg-black/[0.08] dark:bg-white/[0.08] mx-0.5"
+                  />
                   <LanguageSwitcher />
                   <ThemeToggle />
                   <button
                     type="button"
                     onClick={onClose}
                     aria-label={t('megapanel.aria_close')}
-                    className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:text-[#8B95A5] dark:hover:text-[#E6EAF0] hover:bg-black/5 dark:hover:bg-white/6 transition-colors ml-1 cursor-pointer"
+                    className="p-1.5 rounded-md text-slate-500 hover:text-[#0B0F14] dark:text-[#8E99AD] dark:hover:text-[#F4F6F9] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] transition-colors ml-0.5 cursor-pointer"
                   >
-                    <X size={15} />
+                    <X size={15} strokeWidth={1.6} />
                   </button>
                 </div>
               </div>
 
-              {/* Contenedor escrolleable de tarjetas */}
-              <div className="overflow-y-auto overscroll-contain p-3 sm:p-3.5 flex-1 min-h-0 space-y-2.5">
-                {/* Categoría: Rubros (Grid 3x2 simétrico en desktop: 0 filas huérfanas, nada queda escondido) */}
+              {/* Contenido escrolleable */}
+              <div className="relative z-10 overflow-y-auto overscroll-contain p-3.5 sm:p-4 flex-1 min-h-0 space-y-3.5">
+                {/* Soluciones por rubro (matriz estructural 2x3) */}
                 {rubroItems.length > 0 && (
-                  <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="font-mono text-[10px] font-semibold text-slate-400 dark:text-[#8B95A5] uppercase tracking-wider">
-                        {t('megapanel.cat_rubros')}
+                  <section>
+                    <div className="flex items-center justify-between mb-1.5 px-0.5">
+                      <span className="font-mono text-[10px] font-medium text-slate-500 dark:text-[#6B768A] uppercase tracking-[0.16em]">
+                        {formatSectionHeading(t('megapanel.cat_rubros'))}
                       </span>
-                      <span className="font-mono text-[10px] text-slate-400/60 dark:text-[#8B95A5]/50">
+                      <span className="font-mono text-[10px] tabular-nums text-slate-400 dark:text-[#647084]">
                         {rubroItems.length} {t('megapanel.modules_count')}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                      {rubroItems.map((item) => {
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-px rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.08] dark:bg-white/[0.08] overflow-hidden">
+                      {rubroItems.map((item, idx) => {
                         const globalIdx = filteredItems.indexOf(item)
                         const isSelected = selectedIndex === globalIdx
                         const Icon = item.icon
+                        const isOddTail =
+                          hasSearchQuery &&
+                          rubroItems.length % 2 === 1 &&
+                          idx === rubroItems.length - 1
 
                         return (
                           <Link
@@ -680,67 +530,66 @@ export default function MegaPanel({
                             href={item.href}
                             data-custom-scroll="true"
                             onClick={(e) => navigateToTarget(item.href, e)}
-                            onMouseEnter={(e) => handleCardEnter(item.id, globalIdx, e)}
-                            onMouseMove={(e) => handleMouseMove(item.id, e)}
-                            style={{
-                              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)',
+                            onMouseEnter={(e) => {
+                              setSelectedIndex(globalIdx)
+                              handlePointerMove(e)
                             }}
-                            className={`fx-subcard-float fx-sheen-card group relative overflow-hidden flex flex-col justify-between p-2.5 rounded-xl border ${
+                            onMouseMove={handlePointerMove}
+                            className={`group relative overflow-hidden flex flex-col justify-between px-3.5 py-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-slate-900 dark:focus-visible:ring-white/60 ${
+                              isOddTail ? 'sm:col-span-2' : ''
+                            } ${
                               isSelected
-                                ? 'border-emerald-500/60 dark:border-emerald-500/60 bg-emerald-500/5 dark:bg-emerald-500/7'
-                                : 'border-black/7 dark:border-white/8 bg-black/2 dark:bg-[#11161D] hover:border-black/15 dark:hover:border-white/18'
+                                ? 'bg-[#F1F4F8] dark:bg-[#111724]'
+                                : 'bg-white dark:bg-[#090C12] hover:bg-[#F7F8FA] dark:hover:bg-[#0E131D]'
                             }`}
                           >
-                            {renderCardMicroFx(item.id, 'emerald')}
+                            {renderSpotlight()}
+                            <span
+                              aria-hidden="true"
+                              className={`pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-slate-900 dark:bg-white transition-opacity duration-150 ${
+                                isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-35'
+                              }`}
+                            />
+
                             <div className="relative z-10">
-                              <div className="flex items-center justify-between gap-2 mb-1">
+                              <div className="flex items-start justify-between gap-2.5 mb-1.5">
                                 <div className="flex items-center gap-2 min-w-0">
-                                  <motion.div
-                                    animate={
-                                      !reduceMotion && activeFx?.cardId === item.id
-                                        ? {
-                                            rotate:
-                                              activeFx.mode === 1
-                                                ? [0, -12, 10, 0]
-                                                : activeFx.mode === 3
-                                                  ? [0, 360]
-                                                  : [0, 6, -4, 0],
-                                            scale: [1, 1.18, 1],
-                                          }
-                                        : { rotate: 0, scale: 1 }
-                                    }
-                                    transition={{ duration: 0.42, ease: 'easeOut' }}
-                                    className={`w-6.5 h-6.5 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
+                                  <span className="font-mono text-[10px] tabular-nums text-slate-400 dark:text-[#647084] shrink-0">
+                                    {formatIndex(item.shortcutNumber)}
+                                  </span>
+                                  <Icon
+                                    size={15}
+                                    strokeWidth={1.5}
+                                    aria-hidden="true"
+                                    className={`shrink-0 transition-colors ${
                                       isSelected
-                                        ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
-                                        : 'bg-emerald-500/8 border-emerald-500/20 text-emerald-600 dark:text-emerald-500/90'
+                                        ? 'text-[#0B0F14] dark:text-[#F4F6F9]'
+                                        : 'text-slate-500 dark:text-slate-400 group-hover:text-slate-950 dark:group-hover:text-white'
                                     }`}
-                                  >
-                                    <Icon size={14} strokeWidth={1.8} />
-                                  </motion.div>
-                                  <h4 className="font-semibold text-xs text-slate-900 dark:text-[#E6EAF0] tracking-[-0.01em] leading-tight truncate">
+                                  />
+                                  <h4 className="font-semibold text-[13px] text-[#0B0F14] dark:text-[#F4F6F9] tracking-[-0.015em] leading-snug">
                                     {item.label}
                                   </h4>
                                 </div>
 
-                                <kbd className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/8 text-slate-500 dark:text-[#CBD5E1] border border-black/5 dark:border-white/6 group-hover:border-emerald-500/40 group-hover:text-emerald-400 transition-colors shrink-0">
-                                  {item.shortcutNumber}
+                                <kbd className="font-mono text-[9.5px] tabular-nums px-1.5 py-0.5 rounded-md bg-black/[0.03] dark:bg-white/[0.04] text-slate-500 dark:text-[#8E99AD] border border-black/[0.08] dark:border-white/[0.08] shrink-0">
+                                  {isSelected ? '↵' : item.shortcutNumber}
                                 </kbd>
                               </div>
 
-                              <p className="text-[11.5px] text-slate-600 dark:text-[#CBD5E1] leading-snug line-clamp-2 pl-0.5">
+                              <p className="text-[12px] text-[#4B5563] dark:text-[#8E99AD] leading-relaxed line-clamp-2">
                                 {item.detail}
                               </p>
                             </div>
 
-                            {/* Beneficio concreto para el negocio */}
-                            <div className="mt-1.5 pt-1.5 border-t border-black/4 dark:border-white/5 flex items-center justify-between text-[10px] font-mono text-slate-600 dark:text-[#94A3B8]">
-                              <span className="truncate">{item.techFact}</span>
+                            <div className="relative z-10 mt-2.5 pt-2 border-t border-black/[0.05] dark:border-white/[0.05] flex items-center justify-between gap-2 text-[10.5px] font-mono text-[#64748B] dark:text-[#667287]">
+                              <span>{item.techFact}</span>
                               <span
-                                className={`font-mono text-xs transition-opacity duration-150 ml-1 shrink-0 ${
+                                aria-hidden="true"
+                                className={`transition-opacity duration-150 shrink-0 ${
                                   isSelected
-                                    ? 'opacity-100 text-emerald-600 dark:text-emerald-400'
-                                    : 'opacity-0 group-hover:opacity-100 text-slate-400 dark:text-[#CBD5E1]'
+                                    ? 'opacity-100 text-[#0B0F14] dark:text-[#F4F6F9]'
+                                    : 'opacity-0 group-hover:opacity-70 text-slate-500 dark:text-[#94A0B4]'
                                 }`}
                               >
                                 ↵
@@ -750,63 +599,75 @@ export default function MegaPanel({
                         )
                       })}
 
-                      {/* 6ta tarjeta simétrica: Acceso directo a todas las soluciones */}
-                      {!searchQuery.trim() && (
+                      {/* 6ta celda simétrica: Acceso al catálogo completo de soluciones */}
+                      {!hasSearchQuery && (
                         <Link
                           href="/soluciones"
                           data-custom-scroll="true"
                           onClick={(e) => navigateToTarget('/soluciones', e)}
-                          className="fx-subcard-float fx-sheen-card group relative overflow-hidden flex flex-col justify-between p-2.5 rounded-xl border border-dashed border-emerald-500/35 dark:border-emerald-400/30 bg-emerald-500/[0.04] dark:bg-emerald-500/[0.06] hover:border-emerald-500/65"
+                          onMouseEnter={handlePointerMove}
+                          onMouseMove={handlePointerMove}
+                          className="group relative overflow-hidden flex flex-col justify-between px-3.5 py-3 bg-[#F7F8F9] dark:bg-[#0B0F17] hover:bg-[#EFF2F6] dark:hover:bg-[#101622] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-slate-900 dark:focus-visible:ring-white/60"
                         >
+                          {renderSpotlight()}
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-slate-900 dark:bg-white opacity-0 group-hover:opacity-35 transition-opacity duration-150"
+                          />
+
                           <div className="relative z-10">
-                            <div className="flex items-center justify-between gap-2 mb-1">
+                            <div className="flex items-start justify-between gap-2.5 mb-1.5">
                               <div className="flex items-center gap-2 min-w-0">
-                                <div className="w-6.5 h-6.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
-                                  <Layers size={14} />
-                                </div>
-                                <h4 className="font-semibold text-xs text-slate-900 dark:text-[#E6EAF0] tracking-[-0.01em] truncate">
+                                <Layers
+                                  size={15}
+                                  strokeWidth={1.5}
+                                  aria-hidden="true"
+                                  className="text-slate-500 dark:text-slate-400 group-hover:text-slate-950 dark:group-hover:text-white transition-colors shrink-0"
+                                />
+                                <h4 className="font-semibold text-[13px] text-[#0B0F14] dark:text-[#F4F6F9] tracking-[-0.015em] leading-snug">
                                   {t('megapanel.arch_banner_title')}
                                 </h4>
                               </div>
-                              <span className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 shrink-0">
-                                ↗
-                              </span>
+                              <ArrowUpRight
+                                size={14}
+                                strokeWidth={1.6}
+                                aria-hidden="true"
+                                className="text-slate-400 dark:text-[#6B768A] group-hover:text-[#0B0F14] dark:group-hover:text-[#F4F6F9] transition-colors shrink-0 mt-0.5"
+                              />
                             </div>
-                            <p className="text-[11.5px] text-slate-600 dark:text-[#CBD5E1] leading-snug line-clamp-2 pl-0.5">
+                            <p className="text-[12px] text-[#4B5563] dark:text-[#8E99AD] leading-relaxed line-clamp-2">
                               {t('megapanel.arch_banner_sub')}
                             </p>
                           </div>
-                          <div className="mt-1.5 pt-1.5 border-t border-emerald-500/15 flex items-center justify-between text-[10px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
-                            <span className="truncate">{t('megapanel.arch_banner_cta')}</span>
+
+                          <div className="relative z-10 mt-2.5 pt-2 border-t border-black/[0.05] dark:border-white/[0.05] flex items-center justify-between text-[10.5px] font-mono text-[#0B0F14] dark:text-[#CBD5E1] font-medium">
+                            <span>{t('megapanel.arch_banner_cta')}</span>
                           </div>
                         </Link>
                       )}
                     </div>
-                  </div>
+                  </section>
                 )}
 
-                {/* Categoría: Acciones Rápidas (Cotizador & Tienda de Abonos) */}
+                {/* Herramientas directas */}
                 {actionItems.length > 0 && (
-                  <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="font-mono text-[10px] font-semibold text-slate-400 dark:text-[#8B95A5] uppercase tracking-wider">
-                        {t('megapanel.cat_actions')}
+                  <section>
+                    <div className="flex items-center justify-between mb-1.5 px-0.5">
+                      <span className="font-mono text-[10px] font-medium text-slate-500 dark:text-[#6B768A] uppercase tracking-[0.16em]">
+                        {formatSectionHeading(t('megapanel.cat_actions'))}
                       </span>
-                      <span className="font-mono text-[10px] text-slate-400/60 dark:text-[#8B95A5]/50">
+                      <span className="font-mono text-[10px] text-slate-400 dark:text-[#647084]">
                         {t('megapanel.interactive_access')}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
-                      {actionItems.map((item) => {
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-px rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.08] dark:bg-white/[0.08] overflow-hidden">
+                      {actionItems.map((item, idx) => {
                         const globalIdx = filteredItems.indexOf(item)
                         const isSelected = selectedIndex === globalIdx
                         const Icon = item.icon
-                        const borderAndBgClass = getActionCardStyle(
-                          isSelected,
-                          item.isPrimaryCta,
-                          item.id
-                        )
+                        const isOddTail =
+                          actionItems.length % 2 === 1 && idx === actionItems.length - 1
 
                         return (
                           <Link
@@ -814,67 +675,66 @@ export default function MegaPanel({
                             href={item.href}
                             data-custom-scroll="true"
                             onClick={(e) => navigateToTarget(item.href, e)}
-                            onMouseEnter={(e) => handleCardEnter(item.id, globalIdx, e)}
-                            onMouseMove={(e) => handleMouseMove(item.id, e)}
-                            style={{
-                              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)',
+                            onMouseEnter={(e) => {
+                              setSelectedIndex(globalIdx)
+                              handlePointerMove(e)
                             }}
-                            className={`group relative flex flex-col justify-between p-3.5 rounded-xl border transition-all duration-200 overflow-hidden clip-path-[polygon(0_10px,10px_0,calc(100%_-_10px)_0,100%_10px,100%_calc(100%_-_10px),calc(100%_-_10px)_100%,10px_100%,0_calc(100%_-_10px))] ${borderAndBgClass}`}
+                            onMouseMove={handlePointerMove}
+                            className={`group relative overflow-hidden flex flex-col justify-between px-3.5 py-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-slate-900 dark:focus-visible:ring-white/60 ${
+                              isOddTail ? 'sm:col-span-2' : ''
+                            } ${
+                              isSelected
+                                ? 'bg-[#F1F4F8] dark:bg-[#111724]'
+                                : 'bg-white dark:bg-[#090C12] hover:bg-[#F7F8FA] dark:hover:bg-[#0E131D]'
+                            }`}
                           >
-                            {renderCardMicroFx(
-                              item.id,
-                              item.id === 'tienda' ? 'fuchsia' : 'emerald'
-                            )}
-                            <div
-                              className={`absolute left-0 top-3 bottom-3 w-px transition-all duration-200 ${
-                                item.id === 'tienda'
-                                  ? 'bg-fuchsia-400/80 group-hover:w-0.5'
-                                  : 'bg-emerald-400/80 group-hover:w-0.5'
+                            {renderSpotlight()}
+                            <span
+                              aria-hidden="true"
+                              className={`pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-slate-900 dark:bg-white transition-opacity duration-150 ${
+                                isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-35'
                               }`}
-                              aria-hidden="true"
                             />
-                            <div
-                              className={`absolute right-3 top-0 h-px w-20 bg-linear-to-r from-transparent ${
-                                item.id === 'tienda' ? 'via-fuchsia-400/70' : 'via-emerald-400/70'
-                              } to-transparent`}
-                              aria-hidden="true"
-                            />
-                            <div>
-                              <div className="flex items-center justify-between gap-2 mb-2">
-                                <div className="flex items-center gap-2.5">
-                                  <div
-                                    className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
+
+                            <div className="relative z-10">
+                              <div className="flex items-start justify-between gap-2.5 mb-1.5">
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <span className="font-mono text-[10px] tabular-nums text-slate-400 dark:text-[#647084] shrink-0">
+                                    {formatIndex(item.shortcutNumber)}
+                                  </span>
+                                  <Icon
+                                    size={15}
+                                    strokeWidth={1.5}
+                                    aria-hidden="true"
+                                    className={`shrink-0 transition-colors ${
                                       isSelected
-                                        ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
-                                        : 'bg-black/3 dark:bg-white/4 border-black/6 dark:border-white/6 text-slate-600 dark:text-[#CBD5E1]'
+                                        ? 'text-[#0B0F14] dark:text-[#F4F6F9]'
+                                        : 'text-slate-500 dark:text-slate-400 group-hover:text-slate-950 dark:group-hover:text-white'
                                     }`}
-                                  >
-                                    <Icon size={15} strokeWidth={1.8} />
-                                  </div>
-                                  <h4 className="font-semibold text-xs sm:text-[13px] text-slate-900 dark:text-[#E6EAF0] tracking-[-0.01em] leading-tight">
+                                  />
+                                  <h4 className="font-semibold text-[13px] text-[#0B0F14] dark:text-[#F4F6F9] tracking-[-0.015em] leading-snug">
                                     {item.label}
                                   </h4>
                                 </div>
 
-                                <div className="flex items-center gap-1.5 shrink-0">
-                                  <kbd className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/8 text-slate-500 dark:text-[#CBD5E1] border border-black/5 dark:border-white/6 group-hover:border-emerald-500/40 group-hover:text-emerald-400 transition-colors">
-                                    {item.shortcutNumber}
-                                  </kbd>
-                                </div>
+                                <kbd className="font-mono text-[9.5px] tabular-nums px-1.5 py-0.5 rounded-md bg-black/[0.03] dark:bg-white/[0.04] text-slate-500 dark:text-[#8E99AD] border border-black/[0.08] dark:border-white/[0.08] shrink-0">
+                                  {isSelected ? '↵' : item.shortcutNumber}
+                                </kbd>
                               </div>
 
-                              <p className="text-xs text-slate-600 dark:text-[#CBD5E1] leading-snug line-clamp-2 pl-0.5">
+                              <p className="text-[12px] text-[#4B5563] dark:text-[#8E99AD] leading-relaxed line-clamp-2">
                                 {item.detail}
                               </p>
                             </div>
 
-                            <div className="mt-2 pt-1.5 border-t border-black/4 dark:border-white/5 flex items-center justify-between text-[10px] font-mono text-slate-600 dark:text-[#CBD5E1]">
-                              <span className="truncate">{item.techFact}</span>
+                            <div className="relative z-10 mt-2.5 pt-2 border-t border-black/[0.05] dark:border-white/[0.05] flex items-center justify-between gap-2 text-[10.5px] font-mono text-[#64748B] dark:text-[#667287]">
+                              <span>{item.techFact}</span>
                               <span
-                                className={`font-mono text-xs transition-opacity duration-150 ml-1 shrink-0 ${
+                                aria-hidden="true"
+                                className={`transition-opacity duration-150 shrink-0 ${
                                   isSelected
-                                    ? 'opacity-100 text-emerald-600 dark:text-emerald-400'
-                                    : 'opacity-0 group-hover:opacity-100 text-slate-400 dark:text-[#CBD5E1]'
+                                    ? 'opacity-100 text-[#0B0F14] dark:text-[#F4F6F9]'
+                                    : 'opacity-0 group-hover:opacity-70 text-slate-500 dark:text-[#94A0B4]'
                                 }`}
                               >
                                 ↵
@@ -884,11 +744,14 @@ export default function MegaPanel({
                         )
                       })}
                     </div>
-                  </div>
+                  </section>
                 )}
 
-                {/* Barra de Secciones Directas del Sitio (Acceso 1-clic sin duplicar el banner de soluciones) */}
-                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                {/* Tira tipográfica de secciones directas */}
+                <nav
+                  aria-label={t('megapanel.aria_dialog')}
+                  className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2.5 border-t border-black/[0.06] dark:border-white/[0.06]"
+                >
                   {[
                     { href: '/portafolio', label: t('nav.casos') },
                     { href: '/precios', label: t('nav.planes') },
@@ -901,24 +764,26 @@ export default function MegaPanel({
                       href={quickLink.href}
                       data-custom-scroll="true"
                       onClick={(e) => navigateToTarget(quickLink.href, e)}
-                      className="fx-subcard-float px-2.5 py-1.5 rounded-lg border border-black/8 dark:border-white/10 bg-black/2.5 dark:bg-white/4 hover:border-emerald-500/45 hover:text-emerald-700 dark:hover:text-emerald-300 text-[11px] font-semibold text-slate-700 dark:text-[#CBD5E1]"
+                      className="fx-underline-glide text-[11.5px] font-medium text-slate-600 dark:text-[#94A0B4] hover:text-slate-950 dark:hover:text-white transition-colors"
                     >
                       {quickLink.label}
                     </Link>
                   ))}
-                </div>
+                </nav>
 
-                {/* Si no hay resultados de búsqueda */}
                 {filteredItems.length === 0 && (
                   <div className="py-8 text-center">
-                    <p className="font-mono text-xs text-slate-400 dark:text-[#8B95A5]">
-                      {t('megapanel.no_results')} &quot;
-                      {searchQuery}&quot;
+                    <p className="font-mono text-xs text-slate-500 dark:text-[#8E99AD]">
+                      {t('megapanel.no_results')} &quot;{searchQuery}&quot;
                     </p>
                     <button
                       type="button"
-                      onClick={() => setSearchQuery('')}
-                      className="mt-2 font-mono text-[11px] text-emerald-500 hover:underline cursor-pointer"
+                      onClick={() => {
+                        setSearchQuery('')
+                        setSelectedIndex(0)
+                        inputRef.current?.focus()
+                      }}
+                      className="mt-2 font-mono text-[11px] text-[#0B0F14] dark:text-[#F4F6F9] hover:underline cursor-pointer"
                     >
                       {t('megapanel.clear_search')}
                     </button>
@@ -926,27 +791,29 @@ export default function MegaPanel({
                 )}
               </div>
 
-              {/* Footer de Consola: Autoría + Disponibilidad honesta + WhatsApp CTA */}
-              <div className="border-t border-black/6 dark:border-white/8 bg-black/2 dark:bg-[#11161D]/90 p-3 sm:px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+              {/* Footer: autoría + estado operativo + acciones principales */}
+              <div className="relative z-10 border-t border-black/[0.08] dark:border-white/[0.08] bg-[#F4F4F1] dark:bg-[#05070B] px-3.5 py-3 sm:px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="flex items-center gap-3 w-full sm:w-auto">
-                  <div className="w-8 h-8 rounded-lg bg-slate-200 dark:bg-white/8 text-[11px] font-mono font-bold text-slate-800 dark:text-[#E6EAF0] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-md border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#0C1018] text-[10.5px] font-mono font-semibold tracking-[0.06em] text-[#0B0F14] dark:text-[#F4F6F9] flex items-center justify-center shrink-0">
                     EXE
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="font-semibold text-xs text-slate-900 dark:text-[#E6EAF0] truncate">
+                      <span className="font-semibold text-xs text-[#0B0F14] dark:text-[#F4F6F9] truncate">
                         Exequiel Echevarría
                       </span>
-                      <span className="font-mono text-[10px] text-slate-500 dark:text-[#CBD5E1] border border-black/10 dark:border-white/8 px-1.5 py-0.2 rounded bg-black/2 dark:bg-white/4 whitespace-nowrap">
+                      <span className="font-mono text-[10px] text-[#64748B] dark:text-[#8E99AD] border border-black/[0.08] dark:border-white/[0.08] px-1.5 py-0.5 rounded-md bg-white/80 dark:bg-white/[0.03] whitespace-nowrap">
                         Full-Stack · React / TypeScript
                       </span>
                     </div>
-                    {/* Disponibilidad honesta vinculada a horario real de Rosario */}
                     <div className="flex items-center gap-2 mt-0.5">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-slate-500 dark:text-[#CBD5E1]">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#64748B] dark:text-[#6B768A]">
                         <span
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            isAvailableNow ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400/80'
+                          aria-hidden="true"
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                            isAvailableNow
+                              ? 'bg-emerald-500 dark:bg-emerald-400'
+                              : 'bg-amber-500/90 dark:bg-amber-400/85'
                           }`}
                         />
                         {isAvailableNow
@@ -962,12 +829,13 @@ export default function MegaPanel({
                   <Link
                     href="/dashboard"
                     onClick={onClose}
-                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 dark:border-white/15 bg-white/80 dark:bg-white/6 hover:bg-slate-100 dark:hover:bg-white/12 text-slate-900 dark:text-[#E6EAF0] font-semibold text-[11px] sm:text-xs whitespace-nowrap transition-colors shrink-0 shadow-xs active:scale-[0.98]"
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-black/12 dark:border-white/14 bg-transparent hover:bg-black/[0.04] dark:hover:bg-white/[0.06] text-slate-800 dark:text-[#E2E8F0] font-medium text-[11px] sm:text-xs whitespace-nowrap transition-colors shrink-0 active:scale-[0.98]"
                   >
                     <LayoutDashboard
                       size={14}
-                      strokeWidth={2}
-                      className="text-cyan-600 dark:text-cyan-400 shrink-0"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                      className="text-slate-500 dark:text-slate-400 shrink-0"
                     />
                     <span className="truncate">{t('megapanel.dashboard_cta')}</span>
                   </Link>
@@ -976,43 +844,59 @@ export default function MegaPanel({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={onClose}
-                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-[11px] sm:text-xs whitespace-nowrap transition-colors shrink-0 shadow-xs active:scale-[0.98]"
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-[#0B0F14] text-white hover:bg-[#1A2230] dark:bg-[#F4F6F9] dark:text-[#06080C] dark:hover:bg-white font-semibold text-[11px] sm:text-xs whitespace-nowrap transition-colors shrink-0 active:scale-[0.98]"
                   >
-                    <MessageCircle size={15} strokeWidth={2} className="shrink-0" />
+                    <MessageCircle
+                      size={14}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                      className="shrink-0"
+                    />
                     <span className="truncate">{t('megapanel.whatsapp_cta')}</span>
-                    <span className="font-mono text-[10px] shrink-0">↗</span>
+                    <ArrowUpRight
+                      size={13}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                      className="shrink-0"
+                    />
                   </a>
                 </div>
               </div>
 
-              {/* Barra de atajos de pie de consola (Keyboard hints puros) */}
-              <div className="hidden sm:flex px-3 sm:px-4 py-2 bg-black/3 dark:bg-black/40 border-t border-black/4 dark:border-white/5 items-center justify-between text-[11px] font-mono text-slate-500 dark:text-[#CBD5E1]">
+              {/* Barra inferior de atajos de teclado */}
+              <div className="relative z-10 hidden sm:flex px-4 py-2 bg-[#EFEFE9] dark:bg-[#04060A] border-t border-black/[0.06] dark:border-white/[0.06] items-center justify-between text-[10.5px] font-mono text-slate-500 dark:text-[#6B768A]">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex items-center gap-1">
-                    <kbd className="px-1 py-0.2 rounded bg-black/5 dark:bg-white/10 text-slate-700 dark:text-[#E6EAF0]">
+                  <span className="flex items-center gap-1.5">
+                    <kbd className="px-1.5 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-[#0B0F14] dark:text-[#E2E8F0]">
                       ↑↓
-                    </kbd>{' '}
+                    </kbd>
                     {t('megapanel.nav_hint')}
                   </span>
-                  <span>·</span>
-                  <span className="flex items-center gap-1">
-                    <kbd className="px-1 py-0.2 rounded bg-black/5 dark:bg-white/10 text-slate-700 dark:text-[#E6EAF0]">
+                  <span aria-hidden="true" className="opacity-40">
+                    ·
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <kbd className="px-1.5 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-[#0B0F14] dark:text-[#E2E8F0]">
                       ↵
-                    </kbd>{' '}
+                    </kbd>
                     {t('megapanel.open_hint')}
                   </span>
-                  <span>·</span>
-                  <span className="flex items-center gap-1">
-                    <kbd className="px-1 py-0.2 rounded bg-black/5 dark:bg-white/10 text-slate-700 dark:text-[#E6EAF0]">
+                  <span aria-hidden="true" className="opacity-40">
+                    ·
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <kbd className="px-1.5 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-[#0B0F14] dark:text-[#E2E8F0]">
                       1–7
-                    </kbd>{' '}
+                    </kbd>
                     {t('megapanel.shortcut_hint')}
                   </span>
-                  <span>·</span>
-                  <span className="flex items-center gap-1">
-                    <kbd className="px-1 py-0.2 rounded bg-black/5 dark:bg-white/10 text-slate-700 dark:text-[#E6EAF0]">
+                  <span aria-hidden="true" className="opacity-40">
+                    ·
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <kbd className="px-1.5 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-[#0B0F14] dark:text-[#E2E8F0]">
                       esc
-                    </kbd>{' '}
+                    </kbd>
                     {t('megapanel.close_hint')}
                   </span>
                 </div>

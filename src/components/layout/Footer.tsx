@@ -17,7 +17,6 @@ import BackToTopButton from './BackToTopButton'
 
 import Logo from './Logo'
 import LanguageSwitcher from './LanguageSwitcher'
-import { MatrixScramble } from '@/components/Effects/MatrixText'
 import { getWhatsAppUrl, DISPLAY_WHATSAPP_NUMBER } from '@/core/utils/whatsappUtils'
 
 interface SocialIconProps {
@@ -126,17 +125,12 @@ const Footer = ({ showContactControls = false }: { showContactControls?: boolean
             <Link
               href="/"
               className="group inline-flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-500"
-              aria-label="ExePaginasWeb, inicio"
+              aria-label="EXEPAGINASWEB.COM, inicio"
             >
               <Logo size={26} className="shrink-0" />
-              <MatrixScramble
-                text="EXEPAGINASWEB.COM"
-                palette="matrix"
-                glow="soft"
-                cascade
-                cascadeMs={40}
-                className="font-mono text-[13px] font-semibold tracking-[0.12em] text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-300"
-              />
+              <span className="font-mono text-[13px] font-semibold tracking-[0.12em] text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-300">
+                EXEPAGINASWEB.COM
+              </span>
             </Link>
             <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-slate-500 dark:text-slate-400">
               {safeT('footer.tagline_studio', 'PyMEs · Nube $0/mes · Rosario, AR')}

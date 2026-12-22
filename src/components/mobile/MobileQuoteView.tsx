@@ -29,31 +29,21 @@ import {
 } from 'lucide-react'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import { trackEvent } from '@/core/analytics/trackEvent'
+import {
+  formatQuoteMoney,
+  getAddonPriceCents,
+  getProjectMonthlyPrice,
+  getProjectPriceCents,
+} from '@/shared/quote-pricing'
 
 type Currency = 'ARS' | 'USD'
 type QuoteMode = 'plans' | 'custom'
-
-// Tasa de referencia en centavos enteros para conversión BigInt exacta
-const ARS_PER_USD_RATE = BigInt(1150)
-
-function formatMoneyFromCents(cents: bigint, currency: Currency): string {
-  const units = cents / BigInt(100)
-  if (currency === 'USD') {
-    const usdUnits = units / ARS_PER_USD_RATE
-    return `u$s ${usdUnits.toLocaleString('es-AR')}`
-  }
-  return `$${units.toLocaleString('es-AR').replaceAll(',', '.')}`
-}
 
 interface BasePlan {
   readonly id: 'landing' | 'ecommerce' | 'linux'
   readonly name: string
   readonly badge?: string
   readonly summary: string
-  readonly setupCentsARS: bigint
-  readonly setupUSDDisplay: string
-  readonly monthlyARS: string
-  readonly monthlyUSD: string
   readonly features: readonly string[]
   readonly icon: typeof Layout
   readonly defaultTypeId: string
@@ -65,10 +55,6 @@ const BASE_PLANS: readonly BasePlan[] = [
     id: 'landing',
     name: 'Landing Page',
     summary: 'Sitio profesional de 1 página enfocado en conversión y velocidad.',
-    setupCentsARS: BigInt(45000000),
-    setupUSDDisplay: 'u$s 380',
-    monthlyARS: '$15.000/mes',
-    monthlyUSD: 'u$s 25/mes',
     features: [
       'Diseño a medida responsive',
       'Botón directo a WhatsApp + formulario',
@@ -84,10 +70,6 @@ const BASE_PLANS: readonly BasePlan[] = [
     name: 'Tienda / Turnos',
     badge: 'Más elegido',
     summary: 'Tienda online o sistema de reservas con cobros directos sin comisiones.',
-    setupCentsARS: BigInt(75000000),
-    setupUSDDisplay: 'u$s 850',
-    monthlyARS: '$35.000/mes',
-    monthlyUSD: 'u$s 60/mes',
     features: [
       'Catálogo + carrito o agenda 24/7',
       'Cobros Mercado Pago / transferencia (0% fee)',
@@ -96,16 +78,12 @@ const BASE_PLANS: readonly BasePlan[] = [
     ],
     icon: ShoppingCart,
     defaultTypeId: 'ecommerce',
-    defaultFeatureIds: ['payments', 'admin_panel'],
+    defaultFeatureIds: ['payments', 'admin'],
   },
   {
     id: 'linux',
     name: 'Terminal Linux POS',
     summary: 'Revive PCs de mostrador o caja en modo quiosco blindado (4.5s).',
-    setupCentsARS: BigInt(35000000),
-    setupUSDDisplay: 'u$s 320',
-    monthlyARS: '$18.000/mes',
-    monthlyUSD: 'u$s 30/mes',
     features: [
       'Arranque en 4.5s · $0 en licencias',
       'Soporte impresoras térmicas ESC/POS',
@@ -121,32 +99,41 @@ const BASE_PLANS: readonly BasePlan[] = [
 interface ProjectTypeOption {
   readonly id: string
   readonly label: string
-  readonly baseCentsARS: bigint
   readonly icon: typeof Layout
 }
 
 const PROJECT_TYPES: readonly ProjectTypeOption[] = [
-  { id: 'landing', label: 'Landing Page', baseCentsARS: BigInt(45000000), icon: Layout },
-  { id: 'ecommerce', label: 'Tienda Online', baseCentsARS: BigInt(75000000), icon: ShoppingCart },
-  { id: 'reservas', label: 'Turnos / Canchas', baseCentsARS: BigInt(65000000), icon: Calendar },
-  { id: 'webapp', label: 'Sistema SaaS', baseCentsARS: BigInt(110000000), icon: Code2 },
-  { id: 'crm', label: 'Panel / CRM', baseCentsARS: BigInt(89000000), icon: BarChart3 },
-  { id: 'linux-pos', label: 'Linux POS', baseCentsARS: BigInt(35000000), icon: Terminal },
+  { id: 'landing', label: 'Landing Page', icon: Layout },
+  { id: 'ecommerce', label: 'Tienda Online', icon: ShoppingCart },
+  { id: 'reservas', label: 'Turnos / Canchas', icon: Calendar },
+  { id: 'webapp', label: 'Sistema SaaS', icon: Code2 },
+  { id: 'crm', label: 'Panel / CRM', icon: BarChart3 },
+  { id: 'linux-pos', label: 'Linux POS', icon: Terminal },
 ]
 
 interface FeatureModule {
   readonly id: string
   readonly label: string
-  readonly priceCentsARS: bigint
 }
 
 const FEATURE_MODULES: readonly FeatureModule[] = [
-  { id: 'payments', label: 'Pagos Mercado Pago / PayPal', priceCentsARS: BigInt(14000000) },
-  { id: 'admin_panel', label: 'Panel Admin & Roles', priceCentsARS: BigInt(16000000) },
-  { id: 'whatsapp_bot', label: 'Automatización WhatsApp / n8n', priceCentsARS: BigInt(11000000) },
-  { id: 'offline_sync', label: 'Operación Offline-First', priceCentsARS: BigInt(15000000) },
-  { id: 'ai_assistant', label: 'Asistente IA Integrado', priceCentsARS: BigInt(18000000) },
-  { id: 'multi_branch', label: 'Multi-Sucursal / Stock Real', priceCentsARS: BigInt(19000000) },
+  { id: 'admin', label: 'Panel Administrador' },
+  { id: 'payments', label: 'Pasarela de Pagos' },
+  { id: 'kiosk_pos', label: 'Modo Quiosco Linux' },
+  { id: 'offline_node', label: 'Servidor Local Offline' },
+  { id: 'rescue_usb', label: 'Kit USB de Rescate' },
+  { id: 'domain', label: 'Registro / Gestión de Dominio' },
+  { id: 'chatbot', label: 'Chatbot con IA' },
+  { id: 'database', label: 'Base de Datos Cloud' },
+  { id: 'api', label: 'Integraciones Externas' },
+  { id: 'dashboard', label: 'Dashboard con Gráficos' },
+  { id: 'multicurrency', label: 'Multimoneda' },
+  { id: 'i18n', label: 'Multi-idioma' },
+  { id: 'notifications', label: 'Notificaciones Email' },
+  { id: 'roles', label: 'Usuarios y Roles' },
+  { id: 'whatsapp_bot', label: 'Automatización WhatsApp' },
+  { id: 'offline_sync', label: 'Operación Offline-First' },
+  { id: 'multi_branch', label: 'Multi-Sucursal / Stock Real' },
 ]
 
 const WhatsAppVectorIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
@@ -193,20 +180,11 @@ export default function MobileQuoteView() {
     [selectedTypeId]
   )
 
-  const totalCentsARS = useMemo(() => {
-    let sum = selectedType.baseCentsARS
-    for (const mod of FEATURE_MODULES) {
-      if (selectedModules.has(mod.id)) {
-        sum += mod.priceCentsARS
-      }
-    }
-    return sum
-  }, [selectedType, selectedModules])
-
-  const formattedTotal = useMemo(
-    () => formatMoneyFromCents(totalCentsARS, currency),
-    [totalCentsARS, currency]
-  )
+  const formattedTotal = useMemo(() => {
+    let cents = getProjectPriceCents(selectedType.id, currency)
+    for (const id of selectedModules) cents += getAddonPriceCents(id, currency)
+    return formatQuoteMoney(cents, currency)
+  }, [selectedType, selectedModules, currency])
 
   const toggleModule = (id: string) => {
     setSelectedModules((prev) => {
@@ -219,7 +197,7 @@ export default function MobileQuoteView() {
 
   const handleChooseBasePlan = (plan: BasePlan) => {
     setSelectedTypeId(plan.defaultTypeId)
-    setSelectedModules(new Set(plan.defaultFeatureIds))
+    setSelectedModules(new Set())
     setMode('custom')
     setStep(2)
     trackEvent('cotizador_plan_selected', { source: 'mobile_quote_base', plan: plan.id })
@@ -349,10 +327,10 @@ export default function MobileQuoteView() {
               {BASE_PLANS.map((plan) => {
                 const Icon = plan.icon
                 const isExpanded = expandedPlanId === plan.id
-                const displayPrice =
-                  currency === 'ARS'
-                    ? formatMoneyFromCents(plan.setupCentsARS, 'ARS')
-                    : plan.setupUSDDisplay
+                const displayPrice = formatQuoteMoney(
+                  getProjectPriceCents(plan.defaultTypeId, currency),
+                  currency
+                )
 
                 return (
                   <div
@@ -384,7 +362,7 @@ export default function MobileQuoteView() {
                             )}
                           </div>
                           <p className="text-[11px] text-muted-foreground truncate mt-0.5">
-                            Mant. opcional {currency === 'ARS' ? plan.monthlyARS : plan.monthlyUSD}
+                            Mant. opcional {getProjectMonthlyPrice(plan.defaultTypeId, currency)}
                           </p>
                         </div>
                       </div>
@@ -498,7 +476,7 @@ export default function MobileQuoteView() {
                             {pt.label}
                           </p>
                           <p className="text-[10px] font-mono text-muted-foreground mt-0.5">
-                            {formatMoneyFromCents(pt.baseCentsARS, currency)}
+                            {formatQuoteMoney(getProjectPriceCents(pt.id, currency), currency)}
                           </p>
                         </div>
                       </button>
@@ -539,7 +517,7 @@ export default function MobileQuoteView() {
                           <span className="text-xs font-semibold truncate">{mod.label}</span>
                         </div>
                         <span className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
-                          +{formatMoneyFromCents(mod.priceCentsARS, currency)}
+                          +{formatQuoteMoney(getAddonPriceCents(mod.id, currency), currency)}
                         </span>
                       </button>
                     )

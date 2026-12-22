@@ -1,0 +1,103 @@
+.tabs {
+  position: fixed;
+  z-index: 35;
+  top: 50%;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transform: translateY(-50%);
+}
+
+.tab {
+  display: flex;
+  width: 48px;
+  min-height: 66px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 3px;
+  border: 1px solid #c4d1c7;
+  border-right: 0;
+  border-radius: 11px 0 0 11px;
+  background: linear-gradient(155deg, #fcfdfb, #edf3ed);
+  color: #365342;
+  box-shadow:
+    -2px 2px 7px #1e38231a,
+    inset 0 1px 0 #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.iconWell {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid #cbded0;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #f5fbf5, #e1eee3);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 2px #243e2b0d;
+  color: #267145;
+}
+
+.icon {
+  width: 17px;
+  height: 17px;
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.015em;
+}
+
+.tab:hover {
+  border-color: #7ba78a;
+  background: #e5f1e7;
+}
+
+.tab:focus-visible {
+  outline: 2px solid #287d50;
+  outline-offset: -3px;
+}
+
+:global(.dark) .tab {
+  border-color: #3b5544;
+  background: linear-gradient(155deg, #1d3023, #142319);
+  color: #c2ddc8;
+  box-shadow:
+    -2px 2px 7px #00000035,
+    inset 0 1px 0 #ffffff0d;
+}
+
+:global(.dark) .iconWell {
+  border-color: #3b6549;
+  background: linear-gradient(160deg, #2b4933, #1c3525);
+  box-shadow: inset 0 1px 0 #ffffff0d;
+  color: #a4dcb3;
+}
+
+:global(.dark) .tab:hover {
+  border-color: #6a9875;
+  background: #263d2c;
+}
+
+@media (max-width: 1023px) {
+  .tabs {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}

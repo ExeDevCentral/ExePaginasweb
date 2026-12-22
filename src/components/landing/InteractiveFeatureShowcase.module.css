@@ -1,0 +1,80 @@
+.sequenceRail {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.85rem;
+  color: #526259;
+}
+
+:global(.dark) .sequenceRail {
+  color: #91a39b;
+}
+
+.railTrack {
+  display: flex;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.railSegment {
+  position: relative;
+  height: 13px;
+  flex: 1;
+  overflow: hidden;
+  border-bottom: 1px solid #71867855;
+  background: repeating-linear-gradient(90deg, #71867855 0 1px, transparent 1px 9px) left bottom /
+    100% 5px no-repeat;
+}
+
+.railFill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--stage-accent);
+  transition: width 80ms linear;
+}
+
+.railSegment[data-state='current'] .railFill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 3px;
+  height: 7px;
+  background: var(--stage-accent);
+  box-shadow: 0 0 7px var(--stage-accent);
+}
+
+.railIndex {
+  font:
+    600 10px ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.visualFrame {
+  position: relative;
+}
+
+.visualFrame::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 13px;
+  height: 13px;
+  border-top: 1px solid var(--stage-accent);
+  border-right: 1px solid var(--stage-accent);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .railFill {
+    transition: none;
+  }
+}

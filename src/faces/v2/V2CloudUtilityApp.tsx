@@ -41,10 +41,17 @@ import {
 } from '@/shared/kineticMotion'
 import { DevRackStoryAnimation } from './DevRackStoryAnimation'
 import { BorderBeam, DecodeText, Magnetic } from '@/components/fx'
-import { readStoredPricingTier, writeStoredPricingTier } from '@/shared/pricing-preference'
+import {
+  readStoredPricingTier,
+  writeStoredPricingTier,
+  resolveMarketPricingTier,
+} from '@/shared/pricing-preference'
 import { readStoredV2PlanId, writeStoredV2PlanId } from '@/shared/v2-plan-preference'
 import { CountryFlag } from '@/shared/ui/CountryFlag'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
+import YearEndOffer from '@/components/Pricing/YearEndOffer'
+import { useYearEndOffer } from '@/shared/use-year-end-offer'
+import { describeOffer, type PaymentCount } from '@/shared/year-end-offer'
 import ErrorBoundary from '@/components/layout/ErrorBoundary'
 import V2BackToTopButton from './V2BackToTopButton'
 import {
@@ -193,6 +200,8 @@ function ExeBrandLogo({ className }: { className?: string }) {
 export default function V2CloudUtilityApp() {
   const [lang, setLang] = useState<V2Lang>('es')
   const [tier, setTier] = useState<PricingTier>('ARS_PYME')
+  const [payments, setPayments] = useState<PaymentCount>(3)
+  const isOfferActive = useYearEndOffer()
   const [selectedId, setSelectedId] = useState<string>('tienda-turnos')
   const [cellState, setCellState] = useState<CellState>('checking')
   const [deskStatus, setDeskStatus] = useState<ArtDeskStatus | null>(null)
@@ -283,7 +292,7 @@ export default function V2CloudUtilityApp() {
   // guardrail-ok(useEffect): restaura la modalidad de precio elegida por el cliente tras recargar
   useEffect(() => {
     const storedTier = readStoredPricingTier()
-    if (storedTier) setTier(storedTier)
+    if (storedTier) setTier(resolveMarketPricingTier(storedTier))
   }, [])
 
   // guardrail-ok(useEffect): restaura el plan seleccionado sin forzar scroll al montar
@@ -421,7 +430,9 @@ export default function V2CloudUtilityApp() {
   const whatsappUrl = (plan: ServicePlanBase) => {
     const formatted = formatTierSetup(plan.id, tier)
     const tierTag = getTierTag(tier)
-    return getWhatsAppUrl(`${plan.whatsappText} [${tierTag}: ${formatted.primary}]`)
+    return getWhatsAppUrl(
+      `${plan.whatsappText} [${tierTag}: ${formatted.primary}]${isOfferActive ? ` · ${describeOffer(plan.id, tier, payments)}` : ''}`
+    )
   }
 
   const handleCopyBrief = async () => {
@@ -525,13 +536,6 @@ export default function V2CloudUtilityApp() {
                       pillBgClass: 'bg-[#047857]',
                     },
                     {
-                      id: 'USD_AR' as const,
-                      label: 'AR · USD -31%',
-                      title:
-                        'Precios en USD para Empresas de Argentina (~31% bonificación sobre tarifa internacional)',
-                      pillBgClass: 'bg-[#0f172a]',
-                    },
-                    {
                       id: 'USD_INTL' as const,
                       label: 'Global USD',
                       title: 'International / Global USD Rate',
@@ -631,10 +635,9 @@ export default function V2CloudUtilityApp() {
               onSelect={(next) => handleTierChange(next)}
               items={[
                 { id: 'ARS_PYME' as const, label: 'AR · PyME $', pillBgClass: 'bg-[#047857]' },
-                { id: 'USD_AR' as const, label: 'USD -31%', pillBgClass: 'bg-[#0f172a]' },
                 { id: 'USD_INTL' as const, label: 'Global', pillBgClass: 'bg-[#2563eb]' },
               ]}
-              containerClassName="mx-auto grid max-w-[460px] grid-cols-3 gap-1 rounded-md border border-[#e2e8f0] bg-white p-0.5 text-[11px] font-bold"
+              containerClassName="mx-auto grid max-w-[460px] grid-cols-2 gap-1 rounded-md border border-[#e2e8f0] bg-white p-0.5 text-[11px] font-bold"
               buttonClassName="v2-mono-num inline-flex h-7 cursor-pointer items-center justify-center rounded px-1.5 leading-none whitespace-nowrap"
               inactiveButtonClassName="text-[#475569] hover:text-[#0f172a]"
               defaultActiveTextClass="text-white"
@@ -987,6 +990,13 @@ export default function V2CloudUtilityApp() {
                 </div>
               </KineticStage>
             </div>
+            <YearEndOffer
+              serviceId={selectedPlan.id}
+              tier={tier}
+              payments={payments}
+              onPaymentsChange={setPayments}
+              language={lang}
+            />
           </section>
 
           {/* 4. MATRIZ ESTILO AWS WORKSPACES */}

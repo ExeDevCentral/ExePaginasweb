@@ -36,6 +36,13 @@ import SiteHeader from '../layout/SiteHeader'
 import MobileQuoteView from '@/components/mobile/MobileQuoteView'
 import HudButton from '@/components/HudButton'
 import dynamic from 'next/dynamic'
+import { UNIFIED_PRICING } from '@/shared/pricing-catalog'
+import {
+  formatQuoteMoney,
+  getAddonPriceCents,
+  getDesignPriceCents,
+  getProjectPriceCents,
+} from '@/shared/quote-pricing'
 
 const Quote3DCanvas = dynamic(() => import('./Quote3DCanvas'), { ssr: false })
 
@@ -56,8 +63,14 @@ function getPlans(t: (key: string) => string): PlanData[] {
       id: 'plan-landing',
       name: t('cotizador.plan_landing_name'),
       description: t('cotizador.plan_landing_desc'),
-      setup: { ARS: '$450.000', USD: 'u$s 380' },
-      monthly: { ARS: '$15.000', USD: 'u$s 25' },
+      setup: {
+        ARS: UNIFIED_PRICING['landing-express'].setup.ARS_PYME,
+        USD: UNIFIED_PRICING['landing-express'].setup.USD_INTL,
+      },
+      monthly: {
+        ARS: UNIFIED_PRICING['landing-express'].monthly.ARS_PYME.replace(/\/mes$/, ''),
+        USD: UNIFIED_PRICING['landing-express'].monthly.USD_INTL.replace(/\/mes$/, ''),
+      },
       features: [
         t('cotizador.plan_landing_feat_1'),
         t('cotizador.plan_landing_feat_2'),
@@ -73,8 +86,14 @@ function getPlans(t: (key: string) => string): PlanData[] {
       id: 'plan-ecommerce',
       name: t('cotizador.plan_ecommerce_name'),
       description: t('cotizador.plan_ecommerce_desc'),
-      setup: { ARS: '$750.000', USD: 'u$s 850' },
-      monthly: { ARS: '$35.000', USD: 'u$s 60' },
+      setup: {
+        ARS: UNIFIED_PRICING['tienda-turnos'].setup.ARS_PYME,
+        USD: UNIFIED_PRICING['tienda-turnos'].setup.USD_INTL,
+      },
+      monthly: {
+        ARS: UNIFIED_PRICING['tienda-turnos'].monthly.ARS_PYME.replace(/\/mes$/, ''),
+        USD: UNIFIED_PRICING['tienda-turnos'].monthly.USD_INTL.replace(/\/mes$/, ''),
+      },
       features: [
         t('cotizador.plan_ecommerce_feat_1'),
         t('cotizador.plan_ecommerce_feat_2'),
@@ -90,8 +109,14 @@ function getPlans(t: (key: string) => string): PlanData[] {
       id: 'plan-linux',
       name: t('cotizador.plan_linux_name'),
       description: t('cotizador.plan_linux_desc'),
-      setup: { ARS: '$350.000', USD: 'u$s 320' },
-      monthly: { ARS: '$18.000', USD: 'u$s 30' },
+      setup: {
+        ARS: UNIFIED_PRICING['linux-pos'].setup.ARS_PYME,
+        USD: UNIFIED_PRICING['linux-pos'].setup.USD_INTL,
+      },
+      monthly: {
+        ARS: UNIFIED_PRICING['linux-pos'].monthly.ARS_PYME.replace(/\/mes$/, ''),
+        USD: UNIFIED_PRICING['linux-pos'].monthly.USD_INTL.replace(/\/mes$/, ''),
+      },
       features: [
         t('cotizador.plan_linux_feat_1'),
         t('cotizador.plan_linux_feat_2'),
@@ -111,7 +136,6 @@ interface ProjectType {
   label: string
   icon: typeof Layout
   description: string
-  basePrice: number
 }
 
 const PROJECT_TYPES: ProjectType[] = [
@@ -120,42 +144,36 @@ const PROJECT_TYPES: ProjectType[] = [
     label: 'Landing Page',
     icon: Layout,
     description: 'Sitio de una página, ideal para campañas o presentación',
-    basePrice: 450000,
   },
   {
     id: 'institucional',
     label: 'Sitio Web Institucional',
     icon: Smartphone,
     description: '5-10 páginas, diseño profesional, blog',
-    basePrice: 450000,
   },
   {
     id: 'ecommerce',
     label: 'Tienda Online',
     icon: ShoppingCart,
     description: 'Catálogo, carrito, pasarela de pagos, stock',
-    basePrice: 750000,
   },
   {
     id: 'reservas',
     label: 'Sistema de Reservas',
     icon: Calendar,
     description: 'Calendario, turnos, notificaciones, disponibilidad',
-    basePrice: 650000,
   },
   {
     id: 'webapp',
     label: 'Aplicación Web',
     icon: Code,
     description: 'SaaS, dashboard, usuarios, lógica de negocio a medida',
-    basePrice: 1100000,
   },
   {
     id: 'crm',
     label: 'CRM / Panel Gestión',
     icon: BarChart3,
     description: 'Clientes, ventas, reportes, equipo',
-    basePrice: 890000,
   },
   {
     id: 'linux-pos',
@@ -163,7 +181,6 @@ const PROJECT_TYPES: ProjectType[] = [
     icon: Terminal,
     description:
       'PCs de caja o mostrador en modo quiosco blindado, arranque en 4.5s y USB de rescate',
-    basePrice: 350000,
   },
   {
     id: 'edge-server',
@@ -171,14 +188,12 @@ const PROJECT_TYPES: ProjectType[] = [
     icon: Server,
     description:
       'Nodo Linux en red local (LAN) con PostgreSQL y réplica asíncrona para operar sin internet',
-    basePrice: 520000,
   },
 ]
 
 interface Feature {
   id: string
   label: string
-  price: number
   popular?: boolean
   hasAsterisk?: boolean
   description: string
@@ -188,14 +203,12 @@ const FEATURES: Feature[] = [
   {
     id: 'admin',
     label: 'Panel Administrador',
-    price: 130000,
     popular: true,
     description: 'Gestión total de contenidos, publicaciones y clientes a medida.',
   },
   {
     id: 'payments',
     label: 'Pasarela de Pagos',
-    price: 95000,
     hasAsterisk: true,
     description:
       'Integración técnica de cobros (Mercado Pago, Stripe). Comisiones y alta comercial a cargo de la pasarela.*',
@@ -203,7 +216,6 @@ const FEATURES: Feature[] = [
   {
     id: 'kiosk_pos',
     label: 'Modo Quiosco Linux + Impresora Térmica ESC/POS',
-    price: 110000,
     popular: true,
     description:
       'Sesión dedicada sin escritorio distractivo y reglas udev persistentes para impresoras térmicas y lectores de códigos.',
@@ -211,21 +223,18 @@ const FEATURES: Feature[] = [
   {
     id: 'offline_node',
     label: 'Nodo Servidor Local Offline-First (LAN)',
-    price: 180000,
     description:
       'Motor PostgreSQL local con cola de sincronización asíncrona para operar con 0% de interrupción ante cortes de internet.',
   },
   {
     id: 'rescue_usb',
     label: 'Kit Pendrive USB Booteable de Rescate',
-    price: 65000,
     description:
       'Imagen física en vivo (Ventoy + Timeshift) configurada para restaurar el sistema completo en 3 minutos.',
   },
   {
     id: 'domain',
     label: 'Registro / Gestión de Dominio',
-    price: 65000,
     hasAsterisk: true,
     description:
       'Gestión y alta anual (.com / .com.ar). Sujeto a disponibilidad en registrador oficial.*',
@@ -233,7 +242,6 @@ const FEATURES: Feature[] = [
   {
     id: 'chatbot',
     label: 'Chatbot con IA',
-    price: 150000,
     hasAsterisk: true,
     description:
       'Entrenamiento del bot y prompt a medida. Consumo de API / Tokens mediante cuenta propia del cliente.*',
@@ -241,13 +249,11 @@ const FEATURES: Feature[] = [
   {
     id: 'database',
     label: 'Base de Datos Cloud',
-    price: 75000,
     description: 'Almacenamiento seguro, copias de seguridad y esquemas relacionales optimizados.',
   },
   {
     id: 'api',
     label: 'API / Integraciones Externas',
-    price: 130000,
     hasAsterisk: true,
     description:
       'Conexión con ERP, CRM o APIs externas. API Keys/licencias de terceros a cargo del cliente o evaluadas según complejidad.*',
@@ -255,25 +261,21 @@ const FEATURES: Feature[] = [
   {
     id: 'dashboard',
     label: 'Dashboard con Gráficos',
-    price: 95000,
     description: 'Métricas clave, reportes visuales y analítica interactiva.',
   },
   {
     id: 'multicurrency',
     label: 'Multimoneda',
-    price: 60000,
     description: 'Cotizaciones automáticas y conversión de divisas en tiempo real.',
   },
   {
     id: 'i18n',
     label: 'Multi-idioma',
-    price: 60000,
     description: 'Internacionalización completa (ES, EN, PT, etc.) con selector integrado.',
   },
   {
     id: 'notifications',
     label: 'Notificaciones Email & Mail Corp.',
-    price: 50000,
     hasAsterisk: true,
     description:
       'Emails transaccionales y casillas de empresa (Google Workspace, Zoho, Resend). Costos de suscripción según proveedor.*',
@@ -281,7 +283,6 @@ const FEATURES: Feature[] = [
   {
     id: 'roles',
     label: 'Usuarios y Roles',
-    price: 95000,
     description:
       'Permisos granulares, autenticación y niveles de acceso (Admin, Operador, Cliente).',
   },
@@ -291,28 +292,21 @@ const DESIGN_TIERS = [
   {
     id: 'template',
     label: 'Template Personalizado',
-    price: 0,
     description: 'Sobre base existente, colores y contenido',
   },
   {
     id: 'custom',
     label: 'Diseño UI/UX desde Cero',
-    price: 190000,
     description: 'Wireframes, prototipo, diseño exclusivo',
   },
   {
     id: 'branding',
     label: 'Branding Completo',
-    price: 320000,
     description: 'Logo, paleta, tipografía, identidad visual',
   },
 ]
 
 const WHAATSAPP_NUMBER = '5493416874786'
-
-function formatPrice(n: number): string {
-  return '$ ' + n.toLocaleString('es-AR')
-}
 
 interface Particle {
   id: number
@@ -641,17 +635,19 @@ export default function QuoteBuilder() {
     const planParam = params.get('plan')
     if (typeParam && PROJECT_TYPES.some((pt) => pt.id === typeParam)) {
       setSelectedType(typeParam)
-      if (typeParam === 'linux-pos') {
-        setSelectedFeatures(new Set(['kiosk_pos', 'rescue_usb']))
-      } else if (typeParam === 'edge-server') {
-        setSelectedFeatures(new Set(['offline_node', 'rescue_usb']))
-      }
+      setSelectedFeatures(new Set())
       setMode('custom')
       setStep(1)
-    } else if (planParam === 'linux' || planParam === 'plan-linux') {
-      setSelectedPlan('plan-linux')
-      setSelectedType('linux-pos')
-      setSelectedFeatures(new Set(['kiosk_pos', 'rescue_usb']))
+    } else if (
+      planParam &&
+      ['landing', 'ecommerce', 'linux', 'plan-landing', 'plan-ecommerce', 'plan-linux'].includes(
+        planParam
+      )
+    ) {
+      const plan = planParam.replace('plan-', '')
+      setSelectedPlan(`plan-${plan}`)
+      setSelectedType(plan === 'linux' ? 'linux-pos' : plan)
+      setSelectedFeatures(new Set())
       setDesignTier('template')
       setMode('custom')
       setStep(3)
@@ -668,15 +664,11 @@ export default function QuoteBuilder() {
   }
 
   const total = useMemo(() => {
-    const type = PROJECT_TYPES.find((t) => t.id === selectedType)
-    const base = type?.basePrice ?? 0
-    const features = FEATURES.filter((f) => selectedFeatures.has(f.id)).reduce(
-      (s, f) => s + f.price,
-      0
-    )
-    const design = DESIGN_TIERS.find((d) => d.id === designTier)?.price ?? 0
-    return base + features + design
-  }, [selectedType, selectedFeatures, designTier])
+    if (!selectedType) return 0n
+    let cents = getProjectPriceCents(selectedType, currency)
+    for (const id of selectedFeatures) cents += getAddonPriceCents(id, currency)
+    return cents + getDesignPriceCents(designTier, currency)
+  }, [selectedType, selectedFeatures, designTier, currency])
 
   const selectedTypeData = PROJECT_TYPES.find((t) => t.id === selectedType)
 
@@ -693,7 +685,7 @@ export default function QuoteBuilder() {
     msg += `*Proyecto:* ${typeName}%0A`
     msg += `*Diseño:* ${designName}%0A`
     if (featureNames.length) msg += `*Funcionalidades:* ${featureNames.join(', ')}%0A`
-    msg += `*Presupuesto estimado:* ${formatPrice(total)}%0A`
+    msg += `*Presupuesto estimado:* ${formatQuoteMoney(total, currency)}%0A`
     if (name) msg += `%0A*Nombre:* ${name}%0A`
     if (phone) msg += `*Teléfono/WhatsApp:* ${phone}%0A`
     if (email) msg += `*Email:* ${email}%0A`
@@ -719,14 +711,14 @@ export default function QuoteBuilder() {
           phone: phone.trim() || undefined,
           isDiagnostic: true,
           projectType: typeName,
-          total: formatPrice(total),
+          total: formatQuoteMoney(total, currency),
           message: `Cotización / Diagnóstico IA:\nProyecto: ${typeName}\nDiseño: ${designName}\nFuncionalidades: ${FEATURES.filter(
             (f) => selectedFeatures.has(f.id)
           )
             .map((f) => t('cotizador.feat_' + f.id, f.label) + (f.hasAsterisk ? ' (*)' : ''))
             .join(
               ', '
-            )}\nPresupuesto: ${formatPrice(total)}\nEmpresa: ${company || '-'}\nNota: Presupuesto orientativo sujeto a diagnóstico técnico previo.`,
+            )}\nPresupuesto: ${formatQuoteMoney(total, currency)}\nEmpresa: ${company || '-'}\nNota: Presupuesto orientativo sujeto a diagnóstico técnico previo.`,
         }),
       })
       toast.success('Cotización enviada con éxito', {
@@ -744,19 +736,11 @@ export default function QuoteBuilder() {
   const handlePlanSelect = (planId: string) => {
     setSelectedPlan(planId)
     setPlanConfetti((c) => c + 1)
-    if (planId === 'plan-landing') {
-      setSelectedType('landing')
-      setSelectedFeatures(new Set(['admin', 'notifications']))
-      setDesignTier('template')
-    } else if (planId === 'plan-linux') {
-      setSelectedType('linux-pos')
-      setSelectedFeatures(new Set(['kiosk_pos', 'rescue_usb']))
-      setDesignTier('template')
-    } else {
-      setSelectedType('ecommerce')
-      setSelectedFeatures(new Set(['admin', 'payments', 'dashboard', 'database']))
-      setDesignTier('custom')
-    }
+    setSelectedType(
+      planId === 'plan-landing' ? 'landing' : planId === 'plan-linux' ? 'linux-pos' : 'ecommerce'
+    )
+    setSelectedFeatures(new Set())
+    setDesignTier('template')
     setTimeout(() => {
       setMode('custom')
       setStep(3)
@@ -849,7 +833,7 @@ export default function QuoteBuilder() {
                     }`}
                   >
                     <Coins size={14} />
-                    USD (u$s)
+                    USD (EE. UU. / Europa)
                   </button>
                 </div>
               </motion.div>
@@ -988,7 +972,7 @@ export default function QuoteBuilder() {
                                 {t('cotizador.tipo_' + pt.id + '_desc', pt.description)}
                               </p>
                               <p className="text-xl font-black font-montserrat text-accent-cyan">
-                                {formatPrice(pt.basePrice)}
+                                {formatQuoteMoney(getProjectPriceCents(pt.id, currency), currency)}
                               </p>
                             </div>
                           </GlowCard>
@@ -1064,7 +1048,11 @@ export default function QuoteBuilder() {
                                   </div>
                                 </div>
                                 <span className="text-sm font-bold text-accent-cyan shrink-0 whitespace-nowrap ml-2">
-                                  + {formatPrice(feat.price)}
+                                  +{' '}
+                                  {formatQuoteMoney(
+                                    getAddonPriceCents(feat.id, currency),
+                                    currency
+                                  )}
                                 </span>
                               </div>
                             </div>
@@ -1142,7 +1130,9 @@ export default function QuoteBuilder() {
                                 {t('cotizador.design_' + d.id + '_desc', d.description)}
                               </p>
                               <p className="text-xl font-black font-montserrat text-accent-cyan">
-                                {d.price === 0 ? t('cotizador.incluido') : formatPrice(d.price)}
+                                {d.id === 'template'
+                                  ? t('cotizador.incluido')
+                                  : formatQuoteMoney(getDesignPriceCents(d.id, currency), currency)}
                               </p>
                             </div>
                           </GlowCard>
@@ -1229,7 +1219,7 @@ export default function QuoteBuilder() {
                                   )}
                                 </span>
                                 <span className="text-sm font-bold text-accent-cyan">
-                                  + {formatPrice(f.price)}
+                                  + {formatQuoteMoney(getAddonPriceCents(f.id, currency), currency)}
                                 </span>
                               </div>
                             ))}
@@ -1239,7 +1229,7 @@ export default function QuoteBuilder() {
                               {t('cotizador.total_estimado')}
                             </span>
                             <span className="text-3xl font-black font-montserrat text-foreground">
-                              {formatPrice(total)}
+                              {formatQuoteMoney(total, currency)}
                             </span>
                           </div>
                           <p className="text-xs text-muted-foreground mt-2">

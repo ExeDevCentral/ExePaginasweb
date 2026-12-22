@@ -17,7 +17,7 @@ describe('UNIFIED_PRICING catalog (Classic + V2 SSOT)', () => {
   it('formats ARS_PYME, USD_AR (with international anchor strike), and USD_INTL properly', () => {
     const arPyme = formatTierSetup('linux-pos', 'ARS_PYME')
     expect(arPyme.primary).toBe('$520.000')
-    expect(arPyme.badge).toContain('u$s 450')
+    expect(arPyme.badge).toBe('PyME AR')
 
     const usdAr = formatTierSetup('linux-pos', 'USD_AR')
     expect(usdAr.primary).toBe('u$s 450')

@@ -157,7 +157,7 @@ export function formatTierSetup(
   if (tier === 'ARS_PYME') {
     return {
       primary: card.setup.ARS_PYME,
-      badge: `PyME AR · Eq. ${card.setup.USD_AR}`,
+      badge: 'PyME AR',
     }
   }
   if (tier === 'USD_AR') {

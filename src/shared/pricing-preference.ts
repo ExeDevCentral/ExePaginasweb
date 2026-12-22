@@ -41,3 +41,8 @@ export function writeStoredPricingTier(
     return false
   }
 }
+
+/** Existing USD preferences now use the international market rate. */
+export function resolveMarketPricingTier(tier: PricingTier): PricingTier {
+  return tier === 'ARS_PYME' ? 'ARS_PYME' : 'USD_INTL'
+}

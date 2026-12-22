@@ -637,7 +637,7 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
                     className="relative w-full h-full overflow-hidden"
                   >
                     <Image
-                      src="/portfolio/restoai.webp"
+                      src="/portfolio/restoai-v2.webp"
                       alt={t('showcase.alt_gestion')}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 672px"
@@ -759,7 +759,7 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
                             : activeTab === 'turnos'
                               ? '/portfolio/sportmanager.webp'
                               : activeTab === 'gestion'
-                                ? '/portfolio/restoai.webp'
+                                ? '/portfolio/restoai-v2.webp'
                                 : '/assets/noema-consultora.webp'
                         }
                         alt="Demostración a pantalla completa"

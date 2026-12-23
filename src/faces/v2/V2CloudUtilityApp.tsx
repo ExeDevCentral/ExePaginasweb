@@ -52,6 +52,7 @@ import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import YearEndOffer from '@/components/Pricing/YearEndOffer'
 import { useYearEndOffer } from '@/shared/use-year-end-offer'
 import { describeOffer, type PaymentCount } from '@/shared/year-end-offer'
+import { resetScrollToTop, scrollToElementWithOffset } from '@/shared/scrollUtils'
 import ErrorBoundary from '@/components/layout/ErrorBoundary'
 import V2BackToTopButton from './V2BackToTopButton'
 import {
@@ -246,28 +247,22 @@ export default function V2CloudUtilityApp() {
 
         // Solo desplazar suavemente si la barra resumen o el encabezado de la matriz quedan cortados fuera de vista
         const anchorEl = briefEl ?? matrixEl
-        if (anchorEl && typeof anchorEl.scrollIntoView === 'function') {
+        if (anchorEl) {
           const rect = anchorEl.getBoundingClientRect()
-          const headerSafeOffset = window.innerWidth < 640 ? 106 : 72
+          const headerSafeOffset = window.innerWidth < 640 ? 106 : 76
           const matrixTop = matrixEl?.getBoundingClientRect().top ?? rect.bottom
           const isCutOff = rect.top < headerSafeOffset || matrixTop > window.innerHeight - 140
           if (isCutOff) {
-            anchorEl.scrollIntoView({
-              behavior: prefersReduced ? 'auto' : 'smooth',
-              block: 'start',
-            })
+            scrollToElementWithOffset(anchorEl, -headerSafeOffset, 0.7)
           }
         }
       } else {
         const briefEl = briefBarRef.current
-        if (briefEl && typeof briefEl.scrollIntoView === 'function') {
+        if (briefEl) {
           const rect = briefEl.getBoundingClientRect()
-          const headerSafeOffset = window.innerWidth < 640 ? 106 : 72
+          const headerSafeOffset = window.innerWidth < 640 ? 106 : 76
           if (rect.top < headerSafeOffset || rect.bottom > window.innerHeight - 24) {
-            briefEl.scrollIntoView({
-              behavior: prefersReduced ? 'auto' : 'smooth',
-              block: 'nearest',
-            })
+            scrollToElementWithOffset(briefEl, -headerSafeOffset, 0.7)
           }
         }
       }
@@ -351,18 +346,10 @@ export default function V2CloudUtilityApp() {
     const cleanup = triggerMatrixSweepOnly()
 
     if (typeof window !== 'undefined' && matrixSectionRef.current) {
-      const prefersReduced =
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const headerSafeOffset = window.innerWidth < 640 ? 106 : 76
       const rect = matrixSectionRef.current.getBoundingClientRect()
-      if (
-        (rect.top < 72 || rect.top > window.innerHeight - 160) &&
-        typeof matrixSectionRef.current.scrollIntoView === 'function'
-      ) {
-        matrixSectionRef.current.scrollIntoView({
-          behavior: prefersReduced ? 'auto' : 'smooth',
-          block: 'start',
-        })
+      if (rect.top < headerSafeOffset || rect.top > window.innerHeight - 160) {
+        scrollToElementWithOffset(matrixSectionRef.current, -headerSafeOffset, 0.7)
       }
     }
 
@@ -372,7 +359,7 @@ export default function V2CloudUtilityApp() {
   // guardrail-ok(useEffect): inicia verificación visual de celdas y garantiza foco superior limpio (y=0) al abrir /v2
   useEffect(() => {
     if (typeof window !== 'undefined' && !window.location.hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+      resetScrollToTop()
     }
     return triggerMatrixSweepOnly()
   }, [triggerMatrixSweepOnly])

@@ -190,6 +190,13 @@ const INDUSTRY_SOLUTIONS: readonly IndustrySolution[] = [
   },
 ]
 
+const SOLUTION_ANCHOR_SLUGS: readonly string[] = Array.from(
+  new Set([
+    'soluciones',
+    ...INDUSTRY_SOLUTIONS.flatMap((industry) => [industry.id, ...industry.aliases]),
+  ])
+)
+
 function findIndustry(hash: string): IndustryId | undefined {
   const key = hash.replace(/^#/, '').toLowerCase()
   return INDUSTRY_SOLUTIONS.find(
@@ -213,12 +220,12 @@ export default function Products() {
       }
     }
     syncHash()
-    const handleHashChange = () => {
-      syncHash()
-      if (findIndustry(window.location.hash)) sectionRef.current?.scrollIntoView({ block: 'start' })
+    window.addEventListener('hashchange', syncHash)
+    window.addEventListener('popstate', syncHash)
+    return () => {
+      window.removeEventListener('hashchange', syncHash)
+      window.removeEventListener('popstate', syncHash)
     }
-    window.addEventListener('hashchange', handleHashChange)
-    return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
 
   const active = INDUSTRY_SOLUTIONS.find((industry) => industry.id === activeId)!
@@ -229,11 +236,24 @@ export default function Products() {
     if (id === activeId) return
     setActiveId(id)
     setPreviewIndex(0)
-    window.history.pushState(null, '', '#' + id)
+    window.history.replaceState(null, '', '#' + id)
   }
 
   return (
-    <section ref={sectionRef} className={styles.section} aria-label="Soluciones por rubro">
+    <section
+      ref={sectionRef}
+      data-anchor="soluciones"
+      className={styles.section}
+      aria-label="Soluciones por rubro"
+    >
+      {SOLUTION_ANCHOR_SLUGS.map((anchorSlug) => (
+        <span
+          key={anchorSlug}
+          data-anchor={anchorSlug}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 h-px w-px opacity-0"
+        />
+      ))}
       <div className={styles.container}>
         <header className={styles.header}>
           <p className={styles.eyebrow}>

@@ -30,6 +30,7 @@ import YearEndOffer from './YearEndOffer'
 import labelStyles from './PricingLabels.module.css'
 import { useYearEndOffer } from '@/shared/use-year-end-offer'
 import { describeOffer, type PaymentCount } from '@/shared/year-end-offer'
+import { NAVBAR_SCROLL_OFFSET, scrollToAnchorWithSettle } from '@/shared/scrollUtils'
 
 interface PlanData {
   tKey: 'landing' | 'ecommerce'
@@ -131,7 +132,7 @@ const PricingCard = ({
       // Para USD, ir a la sección de contacto si existe, o redirigir al cotizador
       const contactSection = document.getElementById('contact')
       if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' })
+        scrollToAnchorWithSettle('#contact', { offset: NAVBAR_SCROLL_OFFSET })
       } else {
         window.location.href = `/cotizador?plan=${plan.tKey}&currency=USD`
       }

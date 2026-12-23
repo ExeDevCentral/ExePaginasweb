@@ -5,7 +5,19 @@
  */
 import type Lenis from 'lenis'
 
+export const NAVBAR_SCROLL_OFFSET = -92
+export const HASH_SCROLL_DURATION = 0.85
+
 let globalLenis: Lenis | null = null
+let activeAnchorScrollCleanup: ((stopInFlight?: boolean) => void) | null = null
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+}
 
 export function setGlobalLenis(instance: Lenis | null) {
   globalLenis = instance
@@ -15,9 +27,18 @@ export function getGlobalLenis() {
   return globalLenis
 }
 
+export function cancelActiveAnchorScroll(options?: { stopInFlight?: boolean }): void {
+  const stopInFlight = options?.stopInFlight ?? true
+  activeAnchorScrollCleanup?.(stopInFlight)
+  activeAnchorScrollCleanup = null
+}
+
 export function resetScrollToTop() {
-  window.scrollTo(0, 0)
-  globalLenis?.scrollTo(0, { immediate: true })
+  cancelActiveAnchorScroll({ stopInFlight: false })
+  if (typeof window !== 'undefined') {
+    window.scrollTo(0, 0)
+  }
+  globalLenis?.scrollTo(0, { immediate: true, force: true })
 }
 
 export function navigateToSection(
@@ -136,6 +157,146 @@ export function resolveAnchorElement(rawSelectorOrId: string): HTMLElement | nul
   return primary
 }
 
+export function scrollToElementWithOffset(
+  el: HTMLElement,
+  offset = NAVBAR_SCROLL_OFFSET,
+  duration = HASH_SCROLL_DURATION,
+  onComplete?: () => void
+): ReturnType<typeof setTimeout> | null {
+  if (typeof window === 'undefined') return null
+  const top = Math.max(0, el.getBoundingClientRect().top + (window.scrollY || 0) + offset)
+  const reduced = prefersReducedMotion()
+
+  if (globalLenis) {
+    globalLenis.scrollTo(
+      top,
+      reduced
+        ? { immediate: true, ...(onComplete ? { onComplete } : {}) }
+        : { duration, ...(onComplete ? { onComplete } : {}) }
+    )
+    return null
+  }
+
+  window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' })
+  if (onComplete) {
+    return setTimeout(onComplete, reduced ? 0 : (duration + 0.12) * 1000)
+  }
+  return null
+}
+
+export function scrollToAnchorWithSettle(
+  rawHash: string,
+  options?: { offset?: number; duration?: number }
+): () => void {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return () => {}
+  let cleanId = ''
+  try {
+    cleanId = decodeURIComponent(rawHash.replace(/^#/, '')).trim()
+  } catch {
+    cleanId = rawHash.replace(/^#/, '').trim()
+  }
+  if (!cleanId) return () => {}
+
+  const offset = options?.offset ?? NAVBAR_SCROLL_OFFSET
+  const duration = options?.duration ?? HASH_SCROLL_DURATION
+
+  activeAnchorScrollCleanup?.(false)
+
+  let cancelled = false
+  let hasStartedScroll = false
+  let attempts = 0
+  let timerId: ReturnType<typeof setTimeout> | null = null
+  let settleTimerId: ReturnType<typeof setTimeout> | null = null
+  let fallbackCompleteTimerId: ReturnType<typeof setTimeout> | null = null
+  let rafId: number | null = null
+
+  const stopActiveScroll = () => {
+    if (globalLenis) {
+      if (typeof globalLenis.stop === 'function' && typeof globalLenis.start === 'function') {
+        globalLenis.stop()
+        globalLenis.start()
+      }
+      return
+    }
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: window.scrollY || 0, left: window.scrollX || 0, behavior: 'auto' })
+    }
+  }
+
+  const cleanup = (stopInFlight = true) => {
+    if (cancelled) return
+    cancelled = true
+    if (timerId !== null) clearTimeout(timerId)
+    if (settleTimerId !== null) clearTimeout(settleTimerId)
+    if (fallbackCompleteTimerId !== null) clearTimeout(fallbackCompleteTimerId)
+    if (rafId !== null && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(rafId)
+    }
+    if (stopInFlight && hasStartedScroll) {
+      stopActiveScroll()
+    }
+    if (activeAnchorScrollCleanup === cleanup) {
+      activeAnchorScrollCleanup = null
+    }
+  }
+
+  activeAnchorScrollCleanup = cleanup
+
+  const runScroll = () => {
+    if (cancelled) return
+    const target = resolveAnchorElement(cleanId)
+    if (target && target.getBoundingClientRect().height > 0) {
+      const execute = () => {
+        if (cancelled) return
+        hasStartedScroll = true
+        fallbackCompleteTimerId = scrollToElementWithOffset(target, offset, duration, () => {
+          if (cancelled) return
+          settleTimerId = setTimeout(() => {
+            if (cancelled) return
+            const settled = resolveAnchorElement(cleanId)
+            if (settled && settled.getBoundingClientRect().height > 0) {
+              const settledTop = settled.getBoundingClientRect().top
+              const scrollHeight = document.documentElement?.scrollHeight ?? 0
+              const viewportHeight = window.innerHeight || 0
+              const isPinnedAtBottom =
+                scrollHeight > 0 &&
+                viewportHeight > 0 &&
+                (window.scrollY || 0) + viewportHeight >= scrollHeight - 2 &&
+                settledTop > -offset
+              if (!isPinnedAtBottom && Math.abs(settledTop + offset) > 16) {
+                fallbackCompleteTimerId = scrollToElementWithOffset(settled, offset, 0.45, () => {
+                  if (activeAnchorScrollCleanup === cleanup) {
+                    activeAnchorScrollCleanup = null
+                  }
+                })
+                return
+              }
+            }
+            if (activeAnchorScrollCleanup === cleanup) {
+              activeAnchorScrollCleanup = null
+            }
+          }, 60)
+        })
+      }
+
+      if (typeof requestAnimationFrame === 'function') {
+        rafId = requestAnimationFrame(execute)
+      } else {
+        execute()
+      }
+      return
+    }
+
+    attempts += 1
+    if (attempts < 35) {
+      timerId = setTimeout(runScroll, 80)
+    }
+  }
+
+  timerId = setTimeout(runScroll, 30)
+  return () => cleanup(true)
+}
+
 /**
  * Navegación suave universal de alta ingeniería con compensación exacta de offset para el Navbar
  * Por defecto offset = -88px para despejar el LiquidIslandNavbar.
@@ -143,11 +304,20 @@ export function resolveAnchorElement(rawSelectorOrId: string): HTMLElement | nul
 export function smoothScrollTo(targetSelectorOrY: string | number, offset = -88) {
   if (typeof window === 'undefined') return
 
+  cancelActiveAnchorScroll({ stopInFlight: false })
+  const reduced = prefersReducedMotion()
+
   if (typeof targetSelectorOrY === 'number') {
     if (globalLenis) {
-      globalLenis.scrollTo(targetSelectorOrY, { offset, duration: 0.85 })
+      globalLenis.scrollTo(
+        targetSelectorOrY,
+        reduced ? { offset, immediate: true } : { offset, duration: 0.85 }
+      )
     } else {
-      window.scrollTo({ top: Math.max(0, targetSelectorOrY + offset), behavior: 'smooth' })
+      window.scrollTo({
+        top: Math.max(0, targetSelectorOrY + offset),
+        behavior: reduced ? 'auto' : 'smooth',
+      })
     }
     return
   }
@@ -158,9 +328,12 @@ export function smoothScrollTo(targetSelectorOrY: string | number, offset = -88)
   if (el) {
     const top = el.getBoundingClientRect().top + (window.scrollY || 0) + offset
     if (globalLenis) {
-      globalLenis.scrollTo(Math.max(0, top), { duration: 0.85 })
+      globalLenis.scrollTo(Math.max(0, top), reduced ? { immediate: true } : { duration: 0.85 })
     } else {
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: reduced ? 'auto' : 'smooth',
+      })
     }
   } else {
     window.location.href = '/classic' + cleanId

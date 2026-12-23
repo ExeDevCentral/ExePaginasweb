@@ -15,14 +15,11 @@ import { ThemeProvider } from '@/core/theme/ThemeContext'
 import { PostHogProvider } from '@/lib/posthog/PostHogProvider'
 import dynamic from 'next/dynamic'
 import ThemedToaster from '@/components/shared/ThemedToaster'
+import ScrollProvider from '@/components/shared/ScrollProvider'
 import i18n, { syncHtmlLangAttributes } from '@/core/i18n/config'
 import { detectClientLanguage } from '@/core/i18n/languageDetector'
 
 const PremiumBackground = dynamic(() => import('@/components/Effects/PremiumBackground'), {
-  ssr: false,
-})
-
-const ScrollProvider = dynamic(() => import('@/components/shared/ScrollProvider'), {
   ssr: false,
 })
 
@@ -105,23 +102,25 @@ export default function Providers({ children }: { readonly children: React.React
       <AuthSessionProvider>
         <ThemeProvider>
           <PostHogProvider>
-            {isIsolatedFace ? (
-              <>
-                <ThemedToaster />
-                {children}
-              </>
-            ) : (
-              <ScrollProvider>
-                <LaserScrollBeam />
-                <AnimatedFavicon />
-                <PremiumBackground />
-                <MouseSpotlight />
-                <ThemedToaster />
-                <CommandPalette />
-                {children}
-                <MobileBottomNav />
-              </ScrollProvider>
-            )}
+            <ScrollProvider>
+              {isIsolatedFace ? (
+                <>
+                  <ThemedToaster />
+                  {children}
+                </>
+              ) : (
+                <>
+                  <LaserScrollBeam />
+                  <AnimatedFavicon />
+                  <PremiumBackground />
+                  <MouseSpotlight />
+                  <ThemedToaster />
+                  <CommandPalette />
+                  {children}
+                  <MobileBottomNav />
+                </>
+              )}
+            </ScrollProvider>
           </PostHogProvider>
         </ThemeProvider>
       </AuthSessionProvider>

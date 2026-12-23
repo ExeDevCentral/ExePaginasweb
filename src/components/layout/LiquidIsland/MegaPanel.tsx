@@ -31,7 +31,11 @@ import ThemeToggle from '../ThemeToggle'
 import { CLOSE_MEGA_PANEL_EVENT, requestOpenCommandPalette } from '../commandPaletteBus'
 import { MOTION } from '@/lib/motion'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
-import { resolveAnchorElement, smoothScrollTo } from '@/components/shared/scrollUtils'
+import {
+  NAVBAR_SCROLL_OFFSET,
+  resolveAnchorElement,
+  scrollToAnchorWithSettle,
+} from '@/components/shared/scrollUtils'
 
 export interface MegaPanelProps {
   isOpen: boolean
@@ -215,6 +219,7 @@ export default function MegaPanel({
 
         if (canScrollInPlace) {
           e?.preventDefault()
+          skipFocusRestoreRef.current = true
           onClose()
           const nextUrl = `${window.location.pathname}${window.location.search}${targetHash}`
           if (
@@ -223,11 +228,13 @@ export default function MegaPanel({
           ) {
             window.history.pushState(null, '', nextUrl)
           }
-          smoothScrollTo(targetHash, -92)
+          window.dispatchEvent(new Event('hashchange'))
+          scrollToAnchorWithSettle(targetHash, { offset: NAVBAR_SCROLL_OFFSET })
           return
         }
       }
 
+      skipFocusRestoreRef.current = true
       onClose()
       if (!e) {
         router.push(href)
@@ -269,7 +276,7 @@ export default function MegaPanel({
       const shouldSkipRestore = skipFocusRestoreRef.current
       skipFocusRestoreRef.current = false
       if (!shouldSkipRestore && previouslyFocused && document.contains(previouslyFocused)) {
-        previouslyFocused.focus()
+        previouslyFocused.focus({ preventScroll: true })
       }
     }
   }, [isOpen])

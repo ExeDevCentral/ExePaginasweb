@@ -31,7 +31,7 @@ import {
 import { GATEWAY_COPY } from '@/shared/gateway-i18n'
 import { type SiteFace, useFacePreference } from '@/shared/face-preference'
 import { MaskReveal, prefersReducedMotionNow, useKineticStagger } from '@/shared/kineticMotion'
-import gsap from 'gsap'
+import { resetScrollToTop } from '@/shared/scrollUtils'
 
 interface LocalDeskClock {
   timeText: string
@@ -167,19 +167,6 @@ function ExeMark({ accentHex, className }: { accentHex: string; className?: stri
   )
 }
 
-function runWithViewTransition(action: () => void): void {
-  if (typeof document !== 'undefined' && 'startViewTransition' in document) {
-    const docWithVT = document as Document & {
-      startViewTransition?: (cb: () => void) => unknown
-    }
-    if (typeof docWithVT.startViewTransition === 'function') {
-      docWithVT.startViewTransition(action)
-      return
-    }
-  }
-  action()
-}
-
 export default function GatewayScreen() {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -270,31 +257,13 @@ export default function GatewayScreen() {
   }, [])
 
   const doorsStaggerRef = useKineticStagger(lang)
-  const gatewayMainRef = useRef<HTMLElement>(null)
 
   const handleSelectFace = useCallback(
     (selected: SiteFace) => {
       setNavigatingTo(selected)
       setFace(selected)
-      if (typeof window !== 'undefined') {
-        window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-      }
-      const go = () => {
-        runWithViewTransition(() => {
-          router.push(`/${selected}`, { scroll: true })
-        })
-      }
-      if (gatewayMainRef.current && !prefersReducedMotionNow()) {
-        gsap.to(gatewayMainRef.current, {
-          opacity: 0,
-          filter: 'blur(6px)',
-          duration: 0.15,
-          ease: 'power2.in',
-          onComplete: go,
-        })
-      } else {
-        go()
-      }
+      resetScrollToTop()
+      router.push(`/${selected}`, { scroll: true })
     },
     [router, setFace]
   )
@@ -735,7 +704,6 @@ export default function GatewayScreen() {
 
       {/* Cuerpo Central Asimétrico — Encuadre completo en el primer vistazo (768p–1080p) */}
       <main
-        ref={gatewayMainRef}
         id="gateway-main-content"
         tabIndex={-1}
         className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center px-5 py-6 focus:outline-none sm:px-10 sm:py-8"

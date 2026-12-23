@@ -24,8 +24,10 @@ import LiquidFilter from './LiquidFilter'
 import LanguageSwitcher from '../LanguageSwitcher'
 import ThemeToggle from '../ThemeToggle'
 import {
-  getGlobalLenis,
+  cancelActiveAnchorScroll,
+  NAVBAR_SCROLL_OFFSET,
   resolveAnchorElement,
+  scrollToAnchorWithSettle,
   smoothScrollTo,
 } from '@/components/shared/scrollUtils'
 import { trackEvent } from '@/core/analytics/trackEvent'
@@ -103,8 +105,8 @@ export default function LiquidIslandNavbar({
 
       {/* 2. Header fijo con stacking coordinado (z-50) y libre paso de clics en márgenes */}
       <header
-        className="fixed top-3 inset-x-0 z-50 flex flex-col items-center px-3 sm:px-4 pointer-events-none select-none"
-        style={{ top: 12 }}
+        className="fixed top-3 inset-x-0 z-50 flex flex-col items-center px-2.5 sm:px-4 pointer-events-none select-none"
+        style={{ top: 12, viewTransitionName: 'site-header' }}
       >
         {/* MICRO-AURA PERIMETRAL SOBRIA DE ALTA INGENIERIA */}
         <div
@@ -124,7 +126,7 @@ export default function LiquidIslandNavbar({
           aria-label={getNavLabel('nav.aria_main_nav', 'Navegación principal')}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="relative pointer-events-auto w-full max-w-7xl mx-auto h-13 md:h-14.5 rounded-full border border-slate-200/90 dark:border-cyan-400/30 bg-white/90 dark:bg-[#0c1224]/90 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.6),0_0_16px_rgba(6,182,212,0.1)] flex items-center justify-between px-3 sm:px-5 gap-1.5 sm:gap-2 transition-colors duration-200 hover:border-slate-300 dark:hover:border-cyan-400/60"
+          className="relative pointer-events-auto w-full max-w-7xl mx-auto h-13 md:h-14.5 rounded-full border border-slate-200/90 dark:border-cyan-400/30 bg-white/90 dark:bg-[#0c1224]/90 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.6),0_0_16px_rgba(6,182,212,0.1)] flex items-center justify-between px-2.5 sm:px-5 gap-1 sm:gap-2 transition-colors duration-200 hover:border-slate-300 dark:hover:border-cyan-400/60"
         >
           {/* Spotlight dinámico sobre el cristal (contenido en su propio overflow-hidden) */}
           {!reduceMotion && (
@@ -134,19 +136,22 @@ export default function LiquidIslandNavbar({
           )}
 
           {/* IZQUIERDA: Logo interactivo con Phosphor Decay */}
-          <motion.div layout="position" className="flex items-center shrink-0">
+          <div className="flex items-center min-w-0">
             <Link
-              href="/"
+              href="/classic"
               onClick={(e) => {
                 setMegaPanelOpen(false)
-                if (pathname === '/' || pathname === '') {
+                if (pathname === '/classic' || pathname === '/' || pathname === '') {
                   e.preventDefault()
-                  const lenis = getGlobalLenis()
-                  if (lenis) {
-                    lenis.scrollTo(0, { duration: 0.85 })
-                  } else {
-                    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+                  cancelActiveAnchorScroll({ stopInFlight: false })
+                  if (window.location.hash) {
+                    window.history.replaceState(
+                      null,
+                      '',
+                      `${window.location.pathname}${window.location.search}`
+                    )
                   }
+                  smoothScrollTo(0, 0)
                 }
               }}
               className="outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-full min-w-11 min-h-11 flex items-center justify-center active:scale-95 transition-transform"
@@ -156,7 +161,7 @@ export default function LiquidIslandNavbar({
                 <NavLogo scrollY={scrollY} isCompact={false} reduceMotion={reduceMotion} />
               </span>
             </Link>
-          </motion.div>
+          </div>
 
           {/* CENTRO: Links de navegación (estables y continuos en desktop lg:flex) */}
           <div className="hidden lg:flex items-center justify-center min-w-0">
@@ -244,7 +249,14 @@ export default function LiquidIslandNavbar({
                   trackEvent('hero_cta_contact_clicked', { source: 'navbar' })
                   if (resolveAnchorElement('contact')) {
                     e.preventDefault()
-                    smoothScrollTo('#contact', -88)
+                    const nextUrl = `${window.location.pathname}${window.location.search}#contact`
+                    if (
+                      window.location.pathname + window.location.search + window.location.hash !==
+                      nextUrl
+                    ) {
+                      window.history.pushState(null, '', nextUrl)
+                    }
+                    scrollToAnchorWithSettle('#contact', { offset: NAVBAR_SCROLL_OFFSET })
                   }
                 }}
               />
@@ -252,7 +264,7 @@ export default function LiquidIslandNavbar({
           </div>
 
           {/* DERECHA: Badge de Disponibilidad + Idioma + Tema + Menú + CTA Dominante */}
-          <motion.div layout="position" className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             {/* Disponibilidad en tiempo real (visible solo en 2xl para no comprimir la barra) */}
             <div className="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded-[6px] bg-slate-950/[0.03] dark:bg-white/[0.04] border border-slate-900/[0.1] dark:border-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-[9px] font-mono font-semibold tracking-[0.1em] text-slate-700 dark:text-slate-200 select-none shrink-0">
               <span
@@ -265,20 +277,19 @@ export default function LiquidIslandNavbar({
             </div>
 
             {/* Selector de idioma */}
-            <motion.div layout="position" className="flex items-center">
+            <div className="flex items-center">
               <LanguageSwitcher />
-            </motion.div>
+            </div>
 
             {/* Selector de tema (visible en móvil y desktop sin desbordar) */}
-            <motion.div layout="position" className="flex items-center">
+            <div className="flex items-center">
               <ThemeToggle />
-            </motion.div>
+            </div>
 
             {/* Botón de Menú rápido en mobile/tablet para desplegar MegaPanel */}
-            <motion.button
+            <button
               ref={mobileBtnRef}
               type="button"
-              layout="position"
               onClick={() => setMegaPanelOpen((prev) => !prev)}
               aria-expanded={megaPanelOpen}
               aria-controls="mega-panel-palette"
@@ -287,13 +298,13 @@ export default function LiquidIslandNavbar({
                   ? getNavLabel('nav.aria_close_menu', 'Cerrar menú')
                   : getNavLabel('nav.aria_open_menu', 'Abrir menú de navegación')
               }
-              className="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-full border border-cyan-500/30 dark:border-cyan-400/35 bg-cyan-500/5 hover:bg-cyan-500/15 hover:border-cyan-400/60 transition-colors cursor-pointer flex lg:hidden"
+              className="w-10 h-10 sm:w-9 sm:h-9 shrink-0 flex lg:hidden items-center justify-center rounded-full border border-cyan-500/30 dark:border-cyan-400/35 bg-cyan-500/5 hover:bg-cyan-500/15 hover:border-cyan-400/60 transition-colors cursor-pointer"
             >
               <CyberBurgerIcon isOpen={megaPanelOpen} size={17} />
-            </motion.button>
+            </button>
 
             {/* CTA único dominante (en mobile vive en MobileBottomNav para evitar desborde horizontal) */}
-            <motion.div layout="position" className="hidden md:block">
+            <div className="hidden md:block">
               <MagneticCTA
                 label={getNavLabel('nav.cotiza_tu_web', 'Cotizá tu web')}
                 href="/cotizador"
@@ -302,8 +313,8 @@ export default function LiquidIslandNavbar({
                   trackEvent('cotizador_plan_selected', { source: 'navbar_magnetic_cta' })
                 }}
               />
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </motion.nav>
       </header>
 

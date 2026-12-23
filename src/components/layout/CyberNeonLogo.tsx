@@ -11,12 +11,14 @@ import React, { useId } from 'react'
 
 interface CyberNeonLogoProps {
   size?: number
+  mobileSize?: number
   className?: string
   alt?: string
 }
 
 export const CyberNeonLogo: React.FC<CyberNeonLogoProps> = ({
   size = 44,
+  mobileSize,
   className = '',
   alt = 'ExePaginasWeb Cyber Logo',
 }) => {
@@ -27,11 +29,24 @@ export const CyberNeonLogo: React.FC<CyberNeonLogoProps> = ({
   // Ratio nativo de public/logo.svg: 535 x 200
   const width = size * (535 / 200)
   const height = size
+  const hasResponsiveSize = typeof mobileSize === 'number' && mobileSize !== size
+  const mobileWidth = hasResponsiveSize ? mobileSize * (535 / 200) : width
+  const sizeStyle: React.CSSProperties = hasResponsiveSize
+    ? ({
+        '--cnl-mw': `${mobileWidth}px`,
+        '--cnl-mh': `${mobileSize}px`,
+        '--cnl-w': `${width}px`,
+        '--cnl-h': `${height}px`,
+      } as React.CSSProperties)
+    : { width: `${width}px`, height: `${height}px` }
+  const sizeClassName = hasResponsiveSize
+    ? 'w-[var(--cnl-mw)] h-[var(--cnl-mh)] sm:w-[var(--cnl-w)] sm:h-[var(--cnl-h)]'
+    : ''
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center select-none ${className}`}
-      style={{ width: `${width}px`, height: `${height}px` }}
+      className={`relative inline-flex items-center justify-center shrink-0 select-none ${sizeClassName} ${className}`}
+      style={sizeStyle}
       role="img"
       aria-label={alt}
     >

@@ -29,20 +29,19 @@ export default function NavLogo({
   const logoScale = useTransform(scrollY, [0, 300], [1, 0.94], { clamp: true })
 
   return (
-    <div className="flex items-center gap-2.5 shrink-0 select-none">
-      {/* Contenedor del logo oficial: tamaño aumentado a 42px para máxima presencia y nitidez */}
+    <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 select-none">
+      {/* Contenedor del logo oficial: tamaño compacto en móvil y 32px en sm+ */}
       <motion.div
         className="relative flex items-center justify-center shrink-0 origin-left"
         style={{
           scale: reduceMotion ? 1 : logoScale,
         }}
-        layout="position"
       >
-        <CyberNeonLogo size={32} />
+        <CyberNeonLogo size={32} mobileSize={24} />
       </motion.div>
 
-      {/* Wordmark compacto en mobile (< sm) */}
-      <span className="flex sm:hidden items-baseline gap-0.5 text-[12px] font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
+      {/* Wordmark compacto en mobile (< sm), oculto debajo de 350px para evitar desborde */}
+      <span className="hidden min-[350px]:flex sm:hidden items-baseline gap-0.5 text-[11px] font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
         <span>ExePaginas</span>
         <span className="text-emerald-600 dark:text-cyan-400 font-black">Web</span>
       </span>

@@ -12,6 +12,11 @@ import BrandIntroSplash from '@/components/layout/BrandIntroSplash'
 import MobileLandingView from '@/components/landing/MobileLandingView'
 import DesktopLandingView from '@/components/landing/DesktopLandingView'
 import { FaceReturnDock } from '@/shared/FaceReturnDock'
+import {
+  NAVBAR_SCROLL_OFFSET,
+  resetScrollToTop,
+  scrollToAnchorWithSettle,
+} from '@/shared/scrollUtils'
 import ContactTabs from '@/components/chat/ContactTabs'
 
 const DeferredChatWidget = dynamic(() => import('@/components/chat/DeferredChatWidget'), {
@@ -28,13 +33,13 @@ export default function ClassicFaceView() {
     if (typeof window === 'undefined' || viewportMode === 'ssr') return
 
     if (window.location.hash === '#contact') {
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'auto', block: 'start' })
-      return
+      return scrollToAnchorWithSettle('#contact', { offset: NAVBAR_SCROLL_OFFSET })
     }
 
     if (!window.location.hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+      resetScrollToTop()
     }
+    return undefined
   }, [viewportMode])
 
   // guardrail-ok(useEffect): sincroniza rama móvil vs escritorio mediante matchMedia para montar un único árbol activo

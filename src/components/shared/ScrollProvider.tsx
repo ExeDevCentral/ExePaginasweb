@@ -9,97 +9,20 @@ import React, { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
 import {
+  cancelActiveAnchorScroll,
   getGlobalLenis,
+  NAVBAR_SCROLL_OFFSET,
   resetScrollToTop,
   resolveAnchorElement,
+  scrollToAnchorWithSettle,
   setGlobalLenis,
 } from './scrollUtils'
-
-const NAVBAR_SCROLL_OFFSET = -92
-const HASH_SCROLL_DURATION = 0.75
-let activeHashScrollCleanup: (() => void) | null = null
-
-function scrollElementIntoClearView(el: HTMLElement, onComplete?: () => void) {
-  const top = el.getBoundingClientRect().top + (window.scrollY || 0) + NAVBAR_SCROLL_OFFSET
-  const lenis = getGlobalLenis()
-  if (lenis) {
-    lenis.scrollTo(Math.max(0, top), {
-      duration: HASH_SCROLL_DURATION,
-      ...(onComplete ? { onComplete } : {}),
-    })
-  } else {
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
-    if (onComplete) {
-      setTimeout(onComplete, (HASH_SCROLL_DURATION + 0.15) * 1000)
-    }
-  }
-}
-
-function scheduleHashScrollWithRetry(rawHash: string): () => void {
-  const cleanId = decodeURIComponent(rawHash.replace(/^#/, '')).trim()
-  if (!cleanId || typeof document === 'undefined') return () => {}
-
-  activeHashScrollCleanup?.()
-
-  let cancelled = false
-  let attempts = 0
-  let timerId: ReturnType<typeof setTimeout> | null = null
-  let settleTimerId: ReturnType<typeof setTimeout> | null = null
-  let rafId: number | null = null
-
-  const cleanup = () => {
-    cancelled = true
-    if (timerId !== null) clearTimeout(timerId)
-    if (settleTimerId !== null) clearTimeout(settleTimerId)
-    if (rafId !== null) cancelAnimationFrame(rafId)
-    if (activeHashScrollCleanup === cleanup) {
-      activeHashScrollCleanup = null
-    }
-  }
-
-  activeHashScrollCleanup = cleanup
-
-  const tryScroll = () => {
-    if (cancelled) return
-    const target = resolveAnchorElement(cleanId)
-    if (target && target.getBoundingClientRect().height > 0) {
-      rafId = requestAnimationFrame(() => {
-        if (cancelled) return
-        scrollElementIntoClearView(target, () => {
-          if (cancelled) return
-          settleTimerId = setTimeout(() => {
-            if (cancelled) return
-            const settled = resolveAnchorElement(cleanId)
-            if (settled && settled.getBoundingClientRect().height > 0) {
-              const deltaFromDesired = Math.abs(
-                settled.getBoundingClientRect().top + NAVBAR_SCROLL_OFFSET
-              )
-              if (deltaFromDesired > 28) {
-                scrollElementIntoClearView(settled)
-              }
-            }
-          }, 50)
-        })
-      })
-      return
-    }
-
-    attempts += 1
-    if (attempts < 35) {
-      timerId = setTimeout(tryScroll, 80)
-    }
-  }
-
-  // Primer intento tras el pintado inicial de la ruta
-  timerId = setTimeout(tryScroll, 30)
-
-  return cleanup
-}
 
 export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname()
   const prevPathnameRef = useRef<string | null>(null)
 
+  // guardrail-ok(useEffect): inicializa Lenis global respetando prefers-reduced-motion y dispositivos táctiles
   useEffect(() => {
     // Respetar preferencia de accesibilidad para movimiento reducido y evitar secuestro de scroll en pantallas táctiles móviles
     if (
@@ -150,6 +73,7 @@ export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, [])
 
   // Sincronización de scroll al cambiar de ruta o aterrizar con #hash (incluyendo componentes lazy/dynamic)
+  // guardrail-ok(useEffect): sincroniza posición de scroll y anclas al cambiar de ruta en App Router
   useEffect(() => {
     if (typeof window === 'undefined') return
 
@@ -158,7 +82,7 @@ export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     prevPathnameRef.current = pathname
 
     if (currentHash && currentHash.length > 1) {
-      return scheduleHashScrollWithRetry(currentHash)
+      return scrollToAnchorWithSettle(currentHash, { offset: NAVBAR_SCROLL_OFFSET })
     }
 
     if (prevPath !== null && prevPath !== pathname) {
@@ -168,6 +92,7 @@ export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, [pathname])
 
   // Delegación universal para clics en anchors (#id o /ruta#id en la misma ruta) y cambios de historial
+  // guardrail-ok(useEffect): delega clics en anclas, hashchange y cancela auto-scroll ante scroll manual
   useEffect(() => {
     if (typeof window === 'undefined' || typeof document === 'undefined') return
 
@@ -224,24 +149,33 @@ export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ childr
             nextUrl
           ) {
             window.history.pushState(null, '', nextUrl)
+            window.dispatchEvent(new Event('hashchange'))
           }
-          scheduleHashScrollWithRetry(resolved.hash)
+          scrollToAnchorWithSettle(resolved.hash, { offset: NAVBAR_SCROLL_OFFSET })
         }
       }
     }
 
     const handleHashChange = () => {
       if (window.location.hash && window.location.hash.length > 1) {
-        scheduleHashScrollWithRetry(window.location.hash)
+        scrollToAnchorWithSettle(window.location.hash, { offset: NAVBAR_SCROLL_OFFSET })
       }
+    }
+
+    const handleUserScrollIntent = () => {
+      cancelActiveAnchorScroll()
     }
 
     document.addEventListener('click', handleDocumentClick)
     window.addEventListener('hashchange', handleHashChange)
+    window.addEventListener('wheel', handleUserScrollIntent, { passive: true })
+    window.addEventListener('touchstart', handleUserScrollIntent, { passive: true })
 
     return () => {
       document.removeEventListener('click', handleDocumentClick)
       window.removeEventListener('hashchange', handleHashChange)
+      window.removeEventListener('wheel', handleUserScrollIntent)
+      window.removeEventListener('touchstart', handleUserScrollIntent)
     }
   }, [])
 

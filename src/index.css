@@ -550,7 +550,7 @@
   html {
     scroll-behavior: auto;
     -webkit-overflow-scrolling: touch;
-    scroll-padding-top: 5.5rem; /* Despeje exacto para el Liquid Island Navbar al navegar por ancla */
+    scroll-padding-top: 5.75rem; /* Despeje exacto para el Liquid Island Navbar al navegar por ancla */
   }
 
   /* Altura dinámica de viewport en el Hero para rendimiento y estabilidad visual */
@@ -585,29 +585,68 @@
     pointer-events: none;
   }
 
-  /* View Transitions suaves para navegación entre secciones (evita desenfoque por velocidad) */
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0.22s;
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  /* View Transitions nativas de React 19.3 / Next.js App Router */
+  ::view-transition {
+    pointer-events: none;
   }
 
   ::view-transition-old(root) {
-    animation-name: crossfade-out;
+    display: none;
   }
 
   ::view-transition-new(root) {
-    animation-name: crossfade-in;
+    animation: none;
   }
 
-  @keyframes crossfade-out {
+  ::view-transition-group(site-header) {
+    animation: none;
+    z-index: 100;
+  }
+
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+
+  ::view-transition-old(.page-exit) {
+    animation: 150ms cubic-bezier(0.22, 1, 0.36, 1) both exe-page-fade-out;
+  }
+
+  ::view-transition-new(.page-enter) {
+    animation: 240ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both exe-page-fade-in;
+  }
+
+  @keyframes exe-page-fade-out {
     from {
       opacity: 1;
-      transform: scale(1);
+      transform: translate3d(0, 0, 0);
     }
     to {
       opacity: 0;
-      transform: scale(0.99);
+      transform: translate3d(0, -6px, 0);
+    }
+  }
+
+  @keyframes exe-page-fade-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(*),
+    ::view-transition-new(*),
+    ::view-transition-group(*) {
+      animation-duration: 0s !important;
+      animation-delay: 0s !important;
     }
   }
 
@@ -644,19 +683,6 @@
       width: min(100% - 4rem, 88rem);
     }
   }
-
-  @keyframes crossfade-in {
-    from {
-      opacity: 0;
-      transform: scale(1.01);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-
 
   h1,
   h2,
@@ -939,7 +965,7 @@
   }
 
   /* Padding lateral consistente */
-  .max-w-7xl {
+  .max-w-7xl:not(nav) {
     padding-left: 16px !important;
     padding-right: 16px !important;
   }

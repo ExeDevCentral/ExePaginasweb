@@ -30,7 +30,7 @@ describe('Cross-version navigation and SEO metadata', () => {
 
     expect(mobileLanding).toContain('<section id="contact"')
     expect(classicFace).toContain("window.location.hash === '#contact'")
-    expect(classicFace).toContain("document.getElementById('contact')?.scrollIntoView")
+    expect(classicFace).toContain('scrollToAnchorWithSettle')
   })
 
   it('keeps the panel shortcut behind the dashboard login redirect', () => {

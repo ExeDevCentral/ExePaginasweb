@@ -81,10 +81,12 @@ describe('Navbar: detalles de layout y estado activo', () => {
   })
 
   it('evita desborde de la navbar en móviles angostos (<= 420px)', () => {
-    const indexCss = read('src/index.css')
+    const indexCssWithoutComments = read('src/index.css').replace(/\/\*[\s\S]*?\*\//g, '')
     const navLogo = read('src/components/layout/LiquidIsland/NavLogo.tsx')
 
-    expect(indexCss).toContain('.max-w-7xl:not(nav)')
+    expect(indexCssWithoutComments).toMatch(
+      /@media\s*\(max-width:\s*420px\)\s*\{[\s\S]*?\.max-w-7xl:not\(nav\)\s*\{[^}]*padding-left:\s*16px\s*!important;[^}]*padding-right:\s*16px\s*!important;/
+    )
     expect(content).toContain('min-w-0')
     expect(content).toContain('w-10 h-10 sm:w-9 sm:h-9 shrink-0 flex lg:hidden')
     expect(navLogo).toContain('mobileSize={24}')

@@ -9,7 +9,7 @@ export const NAVBAR_SCROLL_OFFSET = -92
 export const HASH_SCROLL_DURATION = 0.85
 
 let globalLenis: Lenis | null = null
-let activeAnchorScrollCleanup: (() => void) | null = null
+let activeAnchorScrollCleanup: ((stopInFlight?: boolean) => void) | null = null
 
 function prefersReducedMotion(): boolean {
   return (
@@ -27,13 +27,14 @@ export function getGlobalLenis() {
   return globalLenis
 }
 
-export function cancelActiveAnchorScroll(): void {
-  activeAnchorScrollCleanup?.()
+export function cancelActiveAnchorScroll(options?: { stopInFlight?: boolean }): void {
+  const stopInFlight = options?.stopInFlight ?? true
+  activeAnchorScrollCleanup?.(stopInFlight)
   activeAnchorScrollCleanup = null
 }
 
 export function resetScrollToTop() {
-  cancelActiveAnchorScroll()
+  cancelActiveAnchorScroll({ stopInFlight: false })
   if (typeof window !== 'undefined') {
     window.scrollTo(0, 0)
   }
@@ -199,22 +200,40 @@ export function scrollToAnchorWithSettle(
   const offset = options?.offset ?? NAVBAR_SCROLL_OFFSET
   const duration = options?.duration ?? HASH_SCROLL_DURATION
 
-  activeAnchorScrollCleanup?.()
+  activeAnchorScrollCleanup?.(false)
 
   let cancelled = false
+  let hasStartedScroll = false
   let attempts = 0
   let timerId: ReturnType<typeof setTimeout> | null = null
   let settleTimerId: ReturnType<typeof setTimeout> | null = null
   let fallbackCompleteTimerId: ReturnType<typeof setTimeout> | null = null
   let rafId: number | null = null
 
-  const cleanup = () => {
+  const stopActiveScroll = () => {
+    if (globalLenis) {
+      if (typeof globalLenis.stop === 'function' && typeof globalLenis.start === 'function') {
+        globalLenis.stop()
+        globalLenis.start()
+      }
+      return
+    }
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: window.scrollY || 0, left: window.scrollX || 0, behavior: 'auto' })
+    }
+  }
+
+  const cleanup = (stopInFlight = true) => {
+    if (cancelled) return
     cancelled = true
     if (timerId !== null) clearTimeout(timerId)
     if (settleTimerId !== null) clearTimeout(settleTimerId)
     if (fallbackCompleteTimerId !== null) clearTimeout(fallbackCompleteTimerId)
     if (rafId !== null && typeof cancelAnimationFrame === 'function') {
       cancelAnimationFrame(rafId)
+    }
+    if (stopInFlight && hasStartedScroll) {
+      stopActiveScroll()
     }
     if (activeAnchorScrollCleanup === cleanup) {
       activeAnchorScrollCleanup = null
@@ -229,6 +248,7 @@ export function scrollToAnchorWithSettle(
     if (target && target.getBoundingClientRect().height > 0) {
       const execute = () => {
         if (cancelled) return
+        hasStartedScroll = true
         fallbackCompleteTimerId = scrollToElementWithOffset(target, offset, duration, () => {
           if (cancelled) return
           settleTimerId = setTimeout(() => {
@@ -244,8 +264,16 @@ export function scrollToAnchorWithSettle(
                 (window.scrollY || 0) + viewportHeight >= scrollHeight - 2 &&
                 settledTop > -offset
               if (!isPinnedAtBottom && Math.abs(settledTop + offset) > 16) {
-                scrollToElementWithOffset(settled, offset, 0.45)
+                fallbackCompleteTimerId = scrollToElementWithOffset(settled, offset, 0.45, () => {
+                  if (activeAnchorScrollCleanup === cleanup) {
+                    activeAnchorScrollCleanup = null
+                  }
+                })
+                return
               }
+            }
+            if (activeAnchorScrollCleanup === cleanup) {
+              activeAnchorScrollCleanup = null
             }
           }, 60)
         })
@@ -266,7 +294,7 @@ export function scrollToAnchorWithSettle(
   }
 
   timerId = setTimeout(runScroll, 30)
-  return cleanup
+  return () => cleanup(true)
 }
 
 /**
@@ -276,6 +304,7 @@ export function scrollToAnchorWithSettle(
 export function smoothScrollTo(targetSelectorOrY: string | number, offset = -88) {
   if (typeof window === 'undefined') return
 
+  cancelActiveAnchorScroll({ stopInFlight: false })
   const reduced = prefersReducedMotion()
 
   if (typeof targetSelectorOrY === 'number') {

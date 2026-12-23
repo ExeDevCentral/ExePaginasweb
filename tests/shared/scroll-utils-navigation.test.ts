@@ -128,27 +128,46 @@ describe('scrollToAnchorWithSettle & resetScrollToTop', () => {
       cancelAnimationFrame: vi.fn(),
     } as unknown as Window & typeof globalThis
 
+    const querySelectorAllMock = vi.fn((sel: string) =>
+      sel.includes('[data-anchor="canchas"]') ? [hiddenEl, visibleEl] : []
+    )
     globalThis.document = {
       documentElement: { scrollHeight: 4000 },
       querySelector: vi.fn(() => hiddenEl),
-      querySelectorAll: vi.fn(() => [hiddenEl, visibleEl]),
+      querySelectorAll: querySelectorAllMock,
     } as unknown as Document
 
     scrollToAnchorWithSettle('#canchas', { offset: NAVBAR_SCROLL_OFFSET })
     vi.advanceTimersByTime(40)
 
+    expect(querySelectorAllMock).toHaveBeenCalledWith('[id="canchas"], [data-anchor="canchas"]')
     expect(mockScrollTo).toHaveBeenCalledTimes(1)
     expect(mockScrollTo.mock.calls[0]?.[0]).toBe(900 + 100 + NAVBAR_SCROLL_OFFSET)
 
     vi.advanceTimersByTime(80)
     expect(mockScrollTo).toHaveBeenCalledTimes(2)
     expect(mockScrollTo.mock.calls[1]?.[0]).toBe(140 + 100 + NAVBAR_SCROLL_OFFSET)
-    expect(mockScrollTo.mock.calls[1]?.[1]).toEqual({ duration: 0.45 })
+    expect(mockScrollTo.mock.calls[1]?.[1]).toEqual({
+      duration: 0.45,
+      onComplete: expect.any(Function),
+    })
   })
 
-  it('cancela el reintento activo al llamar cancelActiveAnchorScroll', () => {
+  it('cancela el reintento activo y detiene el scroll en curso al llamar cancelActiveAnchorScroll', () => {
     const mockScrollTo = vi.fn()
-    setGlobalLenis({ scrollTo: mockScrollTo } as unknown as Lenis)
+    const mockStop = vi.fn()
+    const mockStart = vi.fn()
+    setGlobalLenis({
+      scrollTo: mockScrollTo,
+      stop: mockStop,
+      start: mockStart,
+    } as unknown as Lenis)
+
+    let targetAvailable = false
+    const lateEl = {
+      getBoundingClientRect: () => ({ top: 400, bottom: 800, height: 400 }),
+    } as unknown as HTMLElement
+    const querySelectorMock = vi.fn(() => (targetAvailable ? lateEl : null))
 
     globalThis.window = {
       location: { href: '' },
@@ -158,15 +177,29 @@ describe('scrollToAnchorWithSettle & resetScrollToTop', () => {
     } as unknown as Window & typeof globalThis
     globalThis.document = {
       documentElement: { scrollHeight: 2000 },
-      querySelector: vi.fn(() => null),
+      querySelector: querySelectorMock,
       querySelectorAll: vi.fn(() => []),
     } as unknown as Document
 
     scrollToAnchorWithSettle('#contact')
+    vi.advanceTimersByTime(40)
+    const callsBeforeCancel = querySelectorMock.mock.calls.length
+    expect(callsBeforeCancel).toBe(1)
+
+    targetAvailable = true
     cancelActiveAnchorScroll()
     vi.advanceTimersByTime(3000)
 
+    expect(querySelectorMock).toHaveBeenCalledTimes(callsBeforeCancel)
     expect(mockScrollTo).not.toHaveBeenCalled()
+
+    // Si el scroll ya comenzó, cancelActiveAnchorScroll detiene Lenis inmediatamente
+    scrollToAnchorWithSettle('#contact')
+    vi.advanceTimersByTime(40)
+    expect(mockScrollTo).toHaveBeenCalledTimes(1)
+    cancelActiveAnchorScroll()
+    expect(mockStop).toHaveBeenCalledTimes(1)
+    expect(mockStart).toHaveBeenCalledTimes(1)
   })
 
   it('resetScrollToTop cancela el anchor scroll activo y resetea Lenis con immediate y force', () => {

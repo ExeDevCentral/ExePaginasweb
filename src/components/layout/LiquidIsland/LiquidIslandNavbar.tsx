@@ -24,6 +24,7 @@ import LiquidFilter from './LiquidFilter'
 import LanguageSwitcher from '../LanguageSwitcher'
 import ThemeToggle from '../ThemeToggle'
 import {
+  cancelActiveAnchorScroll,
   NAVBAR_SCROLL_OFFSET,
   resolveAnchorElement,
   scrollToAnchorWithSettle,
@@ -142,6 +143,14 @@ export default function LiquidIslandNavbar({
                 setMegaPanelOpen(false)
                 if (pathname === '/classic' || pathname === '/' || pathname === '') {
                   e.preventDefault()
+                  cancelActiveAnchorScroll({ stopInFlight: false })
+                  if (window.location.hash) {
+                    window.history.replaceState(
+                      null,
+                      '',
+                      `${window.location.pathname}${window.location.search}`
+                    )
+                  }
                   smoothScrollTo(0, 0)
                 }
               }}

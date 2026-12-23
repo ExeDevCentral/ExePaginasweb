@@ -166,16 +166,37 @@ export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       cancelActiveAnchorScroll()
     }
 
+    const handleUserScrollKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null
+      const tag = target?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return
+      }
+      if (
+        e.key === 'ArrowUp' ||
+        e.key === 'ArrowDown' ||
+        e.key === 'PageUp' ||
+        e.key === 'PageDown' ||
+        e.key === 'Home' ||
+        e.key === 'End' ||
+        e.key === ' '
+      ) {
+        cancelActiveAnchorScroll()
+      }
+    }
+
     document.addEventListener('click', handleDocumentClick)
     window.addEventListener('hashchange', handleHashChange)
     window.addEventListener('wheel', handleUserScrollIntent, { passive: true })
     window.addEventListener('touchstart', handleUserScrollIntent, { passive: true })
+    window.addEventListener('keydown', handleUserScrollKeyDown, { passive: true })
 
     return () => {
       document.removeEventListener('click', handleDocumentClick)
       window.removeEventListener('hashchange', handleHashChange)
       window.removeEventListener('wheel', handleUserScrollIntent)
       window.removeEventListener('touchstart', handleUserScrollIntent)
+      window.removeEventListener('keydown', handleUserScrollKeyDown)
     }
   }, [])
 

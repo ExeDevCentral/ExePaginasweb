@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useId, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import { useTheme } from '@/core/theme/ThemeContext'
 
@@ -319,15 +319,29 @@ interface AmbientStar {
   phase: number
 }
 
+interface RailPulse {
+  axis: 'x' | 'y'
+  lane: number
+  pos: number
+  speed: number
+  length: number
+  dir: 1 | -1
+  accentIndex: 0 | 1
+}
+
+const GRID_PITCH = 144
+
 /**
- * Fondo interactivo de precisión astronómica:
- * Representa las 12 Constelaciones del Zodíaco distribuidas armónicamente en el cielo
- * con su geometría real de estrellas y trazos, movimiento orbital sutil e interacción al cursor,
- * adaptado para Tema Claro (#FAF7F2) y Tema Oscuro (#080c14).
+ * Fondo interactivo de precisión astronómica y arquitectónica:
+ * Combina una retícula cartográfica de paso 144px (cruces fiduciales, sub-ejes y lupa óptica al cursor),
+ * arcos de astrolabio, pulsos sobre rieles y las 12 Constelaciones del Zodíaco con geometría real,
+ * calibrado para Tema Claro (#FAF7F2) y Tema Oscuro (#080c14).
  */
 export const PremiumBackground: React.FC = () => {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
+  const uniqueId = useId().replace(/:/g, '')
+  const containerRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const isDarkRef = useRef(isDark)
   const pathname = usePathname()
@@ -354,15 +368,44 @@ export const PremiumBackground: React.FC = () => {
     if (!ctx) return
 
     let animationFrameId: number
-    let width = (canvas.width = window.innerWidth)
-    let height = (canvas.height = window.innerHeight)
+    let dpr = Math.min(window.devicePixelRatio || 1, 2)
+    let width = window.innerWidth
+    let height = window.innerHeight
+    canvas.width = Math.round(width * dpr)
+    canvas.height = Math.round(height * dpr)
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+    const isFinePointer =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      !window.matchMedia('(pointer: coarse)').matches
+
     const mouse = { x: -1000, y: -1000, radius: 220 }
+    let caliperAlpha = 0
+    let snappedX = -999
+    let snappedY = -999
+
+    // Pulsos deterministas bloqueados a los rieles arquitectónicos de paso GRID_PITCH (144px)
+    const pulseCount = width < 768 ? 2 : 4
+    const railPulses: RailPulse[] = Array.from({ length: pulseCount }, (_, i) => {
+      const axis: 'x' | 'y' = i % 2 === 0 ? 'x' : 'y'
+      const dir: 1 | -1 = i < 2 ? 1 : -1
+      const span = axis === 'x' ? Math.max(width, GRID_PITCH) : Math.max(height, GRID_PITCH)
+      return {
+        axis,
+        lane: 1 + ((i * 2) % 6),
+        pos: ((i + 0.35) / pulseCount) * span,
+        speed: 0.48 + (i % 3) * 0.14,
+        length: 96 + (i % 3) * 18,
+        dir,
+        accentIndex: i % 2 === 0 ? 0 : 1,
+      }
+    })
 
     // Estrellas de campo profundo suaves para dar profundidad sin saturar
     const ambientCount = width < 768 ? 16 : 32
@@ -377,18 +420,30 @@ export const PremiumBackground: React.FC = () => {
 
     const handleResize = () => {
       if (!canvas) return
-      width = canvas.width = window.innerWidth
-      height = canvas.height = window.innerHeight
+      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      width = window.innerWidth
+      height = window.innerHeight
+      canvas.width = Math.round(width * dpr)
+      canvas.height = Math.round(height * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
 
     const handleMouseMove = (e: MouseEvent) => {
       mouse.x = e.clientX
       mouse.y = e.clientY
+      if (isFinePointer && !prefersReducedMotion && containerRef.current) {
+        containerRef.current.style.setProperty('--grid-mx', `${e.clientX}px`)
+        containerRef.current.style.setProperty('--grid-my', `${e.clientY}px`)
+        containerRef.current.style.setProperty('--grid-active', '1')
+      }
     }
 
     const handleMouseLeave = () => {
       mouse.x = -1000
       mouse.y = -1000
+      if (containerRef.current) {
+        containerRef.current.style.setProperty('--grid-active', '0')
+      }
     }
 
     window.addEventListener('resize', handleResize, { passive: true })
@@ -402,6 +457,183 @@ export const PremiumBackground: React.FC = () => {
       const dark = isDarkRef.current
       if (!prefersReducedMotion) {
         time += 0.008
+      }
+
+      // 0A. Arcos de astrolabio / compás de plano (vinculan la retícula arquitectónica con el cielo zodiacal)
+      const astroX = width * (width < 768 ? 0.8 : 0.74)
+      const astroY = height * (width < 768 ? 0.24 : 0.35)
+      const outerR = Math.min(width, height) * 0.42
+      const innerR = outerR * 0.68
+      const astroRot = prefersReducedMotion ? 0 : time * 0.045
+      const astroColor = dark ? 'rgba(148, 163, 184, 0.08)' : 'rgba(15, 23, 42, 0.075)'
+
+      ctx.save()
+      ctx.strokeStyle = astroColor
+      ctx.lineWidth = 0.75
+      ctx.beginPath()
+      ctx.arc(astroX, astroY, outerR, 0, Math.PI * 2)
+      ctx.stroke()
+
+      ctx.save()
+      ctx.setLineDash([3, 9])
+      ctx.beginPath()
+      ctx.arc(astroX, astroY, innerR, 0, Math.PI * 2)
+      ctx.stroke()
+      ctx.restore()
+
+      ctx.beginPath()
+      for (let tIdx = 0; tIdx < 24; tIdx++) {
+        const theta = astroRot + (tIdx * Math.PI * 2) / 24
+        const isMajor = tIdx % 6 === 0
+        const tickLen = isMajor ? 9 : 5
+        const cosT = Math.cos(theta)
+        const sinT = Math.sin(theta)
+        ctx.moveTo(astroX + cosT * (outerR - tickLen), astroY + sinT * (outerR - tickLen))
+        ctx.lineTo(astroX + cosT * outerR, astroY + sinT * outerR)
+      }
+      ctx.moveTo(astroX - 9, astroY)
+      ctx.lineTo(astroX + 9, astroY)
+      ctx.moveTo(astroX, astroY - 9)
+      ctx.lineTo(astroX, astroY + 9)
+      ctx.stroke()
+      ctx.restore()
+
+      // 0B. Pulsos arquitectónicos ultra-sutiles bloqueados a rieles de paso GRID_PITCH
+      if (!prefersReducedMotion) {
+        for (let pIdx = 0; pIdx < railPulses.length; pIdx++) {
+          const pulse = railPulses[pIdx]!
+          const span =
+            pulse.axis === 'x' ? Math.max(width, GRID_PITCH) : Math.max(height, GRID_PITCH)
+          pulse.pos += pulse.speed * pulse.dir
+          if (pulse.dir === 1 && pulse.pos - pulse.length > span) {
+            pulse.pos = -pulse.length
+          } else if (pulse.dir === -1 && pulse.pos + pulse.length < 0) {
+            pulse.pos = span + pulse.length
+          }
+
+          const head = pulse.pos
+          const tail = pulse.pos - pulse.length * pulse.dir
+          const pulseRgb = dark
+            ? pulse.accentIndex === 0
+              ? '56, 189, 248'
+              : '52, 211, 153'
+            : pulse.accentIndex === 0
+              ? '4, 120, 87'
+              : '2, 132, 199'
+          const peakAlpha = dark ? 0.34 : 0.24
+
+          if (pulse.axis === 'x') {
+            const maxRail = Math.max(GRID_PITCH, height)
+            const y = ((pulse.lane * GRID_PITCH) % maxRail) + 0.5
+            const grad = ctx.createLinearGradient(tail, y, head, y)
+            grad.addColorStop(0, `rgba(${pulseRgb}, 0)`)
+            grad.addColorStop(0.5, `rgba(${pulseRgb}, ${peakAlpha})`)
+            grad.addColorStop(1, `rgba(${pulseRgb}, 0)`)
+            ctx.save()
+            ctx.strokeStyle = grad
+            ctx.lineWidth = 1
+            ctx.beginPath()
+            ctx.moveTo(tail, y)
+            ctx.lineTo(head, y)
+            ctx.stroke()
+
+            const midX = (head + tail) * 0.5
+            const nearestNodeX = Math.round(midX / GRID_PITCH) * GRID_PITCH
+            const nodeDist = Math.abs(midX - nearestNodeX)
+            if (nodeDist < 16) {
+              const flare = (1 - nodeDist / 16) * (dark ? 0.5 : 0.36)
+              ctx.strokeStyle = `rgba(${pulseRgb}, ${flare})`
+              ctx.beginPath()
+              ctx.moveTo(nearestNodeX - 4.5, y)
+              ctx.lineTo(nearestNodeX + 4.5, y)
+              ctx.moveTo(nearestNodeX, y - 4.5)
+              ctx.lineTo(nearestNodeX, y + 4.5)
+              ctx.stroke()
+            }
+            ctx.restore()
+          } else {
+            const maxRail = Math.max(GRID_PITCH, width)
+            const x = ((pulse.lane * GRID_PITCH) % maxRail) + 0.5
+            const grad = ctx.createLinearGradient(x, tail, x, head)
+            grad.addColorStop(0, `rgba(${pulseRgb}, 0)`)
+            grad.addColorStop(0.5, `rgba(${pulseRgb}, ${peakAlpha})`)
+            grad.addColorStop(1, `rgba(${pulseRgb}, 0)`)
+            ctx.save()
+            ctx.strokeStyle = grad
+            ctx.lineWidth = 1
+            ctx.beginPath()
+            ctx.moveTo(x, tail)
+            ctx.lineTo(x, head)
+            ctx.stroke()
+
+            const midY = (head + tail) * 0.5
+            const nearestNodeY = Math.round(midY / GRID_PITCH) * GRID_PITCH
+            const nodeDist = Math.abs(midY - nearestNodeY)
+            if (nodeDist < 16) {
+              const flare = (1 - nodeDist / 16) * (dark ? 0.5 : 0.36)
+              ctx.strokeStyle = `rgba(${pulseRgb}, ${flare})`
+              ctx.beginPath()
+              ctx.moveTo(x - 4.5, nearestNodeY)
+              ctx.lineTo(x + 4.5, nearestNodeY)
+              ctx.moveTo(x, nearestNodeY - 4.5)
+              ctx.lineTo(x, nearestNodeY + 4.5)
+              ctx.stroke()
+            }
+            ctx.restore()
+          }
+        }
+      }
+
+      // 0C. Caliper arquitectónico acoplado al nodo fiducial más cercano al cursor
+      if (isFinePointer && !prefersReducedMotion && width >= 768) {
+        let targetAlpha = 0
+        if (mouse.x >= 0 && mouse.y >= 0) {
+          const targetX = Math.round(mouse.x / GRID_PITCH) * GRID_PITCH
+          const targetY = Math.round(mouse.y / GRID_PITCH) * GRID_PITCH
+          const dist = Math.hypot(mouse.x - targetX, mouse.y - targetY)
+          if (dist < 115) {
+            snappedX = targetX
+            snappedY = targetY
+            targetAlpha = (1 - dist / 115) * 0.9
+          }
+        }
+        caliperAlpha += (targetAlpha - caliperAlpha) * 0.14
+        if (caliperAlpha > 0.02) {
+          const calColor = dark ? '#38bdf8' : '#047857'
+          const r = 10
+          const arm = 4
+          ctx.save()
+          ctx.strokeStyle = calColor
+          ctx.lineWidth = 1
+          ctx.globalAlpha = caliperAlpha * (dark ? 0.44 : 0.36)
+          ctx.beginPath()
+          // Esquina superior izquierda
+          ctx.moveTo(snappedX - r, snappedY - r + arm)
+          ctx.lineTo(snappedX - r, snappedY - r)
+          ctx.lineTo(snappedX - r + arm, snappedY - r)
+          // Esquina superior derecha
+          ctx.moveTo(snappedX + r - arm, snappedY - r)
+          ctx.lineTo(snappedX + r, snappedY - r)
+          ctx.lineTo(snappedX + r, snappedY - r + arm)
+          // Esquina inferior izquierda
+          ctx.moveTo(snappedX - r, snappedY + r - arm)
+          ctx.lineTo(snappedX - r, snappedY + r)
+          ctx.lineTo(snappedX - r + arm, snappedY + r)
+          // Esquina inferior derecha
+          ctx.moveTo(snappedX + r - arm, snappedY + r)
+          ctx.lineTo(snappedX + r, snappedY + r)
+          ctx.lineTo(snappedX + r, snappedY + r - arm)
+          ctx.stroke()
+
+          ctx.fillStyle = calColor
+          ctx.globalAlpha = caliperAlpha * (dark ? 0.34 : 0.3)
+          ctx.font = '600 8.5px "JetBrains Mono", monospace'
+          ctx.textAlign = 'left'
+          const colTag = String(Math.round(snappedX / GRID_PITCH)).padStart(2, '0')
+          const rowTag = String(Math.round(snappedY / GRID_PITCH)).padStart(2, '0')
+          ctx.fillText(`${colTag}·${rowTag}`, snappedX + 13, snappedY - 9)
+          ctx.restore()
+        }
       }
 
       // 1. Renderizar estrellas de campo profundo (ambient stars)
@@ -586,26 +818,117 @@ export const PremiumBackground: React.FC = () => {
 
   if (!shouldRender) return null
 
+  const baseRail = isDark ? 'rgba(226, 232, 240, 0.055)' : 'rgba(15, 23, 42, 0.065)'
+  const baseSubAxis = isDark ? 'rgba(226, 232, 240, 0.032)' : 'rgba(15, 23, 42, 0.042)'
+  const baseDiag = isDark ? 'rgba(56, 189, 248, 0.045)' : 'rgba(4, 120, 87, 0.05)'
+  const baseFiducial = isDark ? 'rgba(148, 163, 184, 0.22)' : 'rgba(15, 23, 42, 0.19)'
+  const baseCenter = isDark ? 'rgba(148, 163, 184, 0.11)' : 'rgba(15, 23, 42, 0.11)'
+
+  const lensRail = isDark ? 'rgba(56, 189, 248, 0.26)' : 'rgba(4, 120, 87, 0.22)'
+  const lensDiag = isDark ? 'rgba(52, 211, 153, 0.22)' : 'rgba(4, 120, 87, 0.18)'
+  const lensFiducial = isDark ? '#38bdf8' : '#047857'
+  const lensPin = isDark ? '#34d399' : '#047857'
+
   return (
     <div
+      ref={containerRef}
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none transition-colors duration-300"
       style={{ backgroundColor: isDark ? '#080c14' : '#FAF7F2' }}
     >
-      {/* 1. GRILLA SUTIL DE PRECISIÓN CON MÁSCARA RADIAL SUAVE */}
+      {/* 1A. RETÍCULA ARQUITECTÓNICA DE PLANO (paso 144px: rieles cortados, sub-ejes, diagonal 45° y cruces fiduciales) */}
       <div
         data-cyber-grid="true"
         className="absolute inset-0 transition-opacity duration-300"
         style={{
-          opacity: isDark ? 0.22 : 0.35,
-          backgroundImage: isDark
-            ? `linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)`
-            : `linear-gradient(to right, rgba(26,26,46,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(26,26,46,0.04) 1px, transparent 1px)`,
-          backgroundSize: '48px 48px',
-          maskImage: 'radial-gradient(ellipse 90% 80% at 50% 45%, black 35%, transparent 100%)',
+          maskImage: 'radial-gradient(ellipse 92% 84% at 50% 45%, black 38%, transparent 100%)',
           WebkitMaskImage:
-            'radial-gradient(ellipse 90% 80% at 50% 45%, black 35%, transparent 100%)',
+            'radial-gradient(ellipse 92% 84% at 50% 45%, black 38%, transparent 100%)',
         }}
-      />
+      >
+        <svg aria-hidden="true" className="h-full w-full">
+          <defs>
+            <pattern
+              id={`${uniqueId}-arch-base`}
+              width={GRID_PITCH}
+              height={GRID_PITCH}
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                d="M 10 0.5 H 134 M 0.5 10 V 134"
+                fill="none"
+                stroke={baseRail}
+                strokeWidth="0.75"
+              />
+              <path
+                d="M 48.5 6 V 138 M 96.5 6 V 138 M 6 48.5 H 138 M 6 96.5 H 138"
+                fill="none"
+                stroke={baseSubAxis}
+                strokeWidth="0.6"
+                strokeDasharray="1.5 6.5"
+              />
+              <path
+                d="M 22 122 L 122 22"
+                fill="none"
+                stroke={baseDiag}
+                strokeWidth="0.65"
+                strokeDasharray="2 7"
+              />
+              <path
+                d="M 0 0.5 H 6 M 138 0.5 H 144 M 0.5 0 V 6 M 0.5 138 V 144"
+                fill="none"
+                stroke={baseFiducial}
+                strokeWidth="1"
+              />
+              <path
+                d="M 70 72.5 H 75 M 72.5 70 V 75"
+                fill="none"
+                stroke={baseCenter}
+                strokeWidth="0.75"
+              />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill={`url(#${uniqueId}-arch-base)`} />
+        </svg>
+      </div>
+
+      {/* 1B. LUPA ÓPTICA AL CURSOR: revela trazos de construcción 45°/135°, vernier y pines nodales */}
+      <div className="exe-arch-lens absolute inset-0" aria-hidden="true">
+        <svg aria-hidden="true" className="h-full w-full">
+          <defs>
+            <pattern
+              id={`${uniqueId}-arch-lens`}
+              width={GRID_PITCH}
+              height={GRID_PITCH}
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                d="M 0 0.5 H 144 M 0.5 0 V 144 M 24.5 0 V 4 M 48.5 0 V 6 M 72.5 0 V 4 M 96.5 0 V 6 M 120.5 0 V 4 M 0 24.5 H 4 M 0 48.5 H 6 M 0 72.5 H 4 M 0 96.5 H 6 M 0 120.5 H 4"
+                fill="none"
+                stroke={lensRail}
+                strokeWidth="0.75"
+              />
+              <path
+                d="M 14 14 L 130 130 M 130 14 L 14 130"
+                fill="none"
+                stroke={lensDiag}
+                strokeWidth="0.7"
+                strokeDasharray="3 5"
+              />
+              <path
+                d="M 0 0.5 H 8 M 136 0.5 H 144 M 0.5 0 V 8 M 0.5 136 V 144"
+                fill="none"
+                stroke={lensFiducial}
+                strokeWidth="1.2"
+              />
+              <circle cx="0.5" cy="0.5" r="1.8" fill={lensPin} />
+              <circle cx="143.5" cy="0.5" r="1.8" fill={lensPin} />
+              <circle cx="0.5" cy="143.5" r="1.8" fill={lensPin} />
+              <circle cx="143.5" cy="143.5" r="1.8" fill={lensPin} />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill={`url(#${uniqueId}-arch-lens)`} />
+        </svg>
+      </div>
 
       {/* 2. GLOW ATMOSFÉRICO CONTINUO SIN CORTES HORIZONTALES */}
       <div

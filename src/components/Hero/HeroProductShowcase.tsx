@@ -26,6 +26,7 @@ import {
   CheckCircle2,
   Sparkles,
   Zap,
+  Power,
 } from 'lucide-react'
 import {
   CyberPlayIcon,
@@ -130,11 +131,32 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
   const [isMuted, setIsMuted] = useState(true)
   const [isCinemaMode, setIsCinemaMode] = useState(false)
   const [isMounted, setIsMounted] = useState(false)
+  const [powerPhase, setPowerPhase] = useState<'on' | 'off'>('on')
+  const [bootCycle, setBootCycle] = useState(0)
+  const [hasSwitchedTab, setHasSwitchedTab] = useState(false)
+  const powerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // guardrail-ok(useEffect): sync external/browser state
   useEffect(() => {
     setIsMounted(true)
+    return () => {
+      if (powerTimerRef.current) {
+        clearTimeout(powerTimerRef.current)
+      }
+    }
   }, [])
+
+  const triggerPowerCycle = useCallback(() => {
+    if (powerPhase === 'off') return
+    setPowerPhase('off')
+    if (powerTimerRef.current) {
+      clearTimeout(powerTimerRef.current)
+    }
+    powerTimerRef.current = setTimeout(() => {
+      setBootCycle((cycle) => cycle + 1)
+      setPowerPhase('on')
+    }, 320)
+  }, [powerPhase])
   const [progress, setProgress] = useState(0)
   const [currentTime, setCurrentTime] = useState('00:00')
   const [duration, setDuration] = useState('00:15')
@@ -281,12 +303,16 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
         data-product-showcase="true"
         className={`group relative w-full max-w-xl lg:max-w-2xl mx-auto ${className}`}
       >
-        {/* EFECTO 1: AURA AMBILIGHT RESPIRANTE FIJA (Ambient Glow suave sin movimiento) */}
+        {/* EFECTO 1: AURA AMBILIGHT SINCRONIZADA CON EL ENCENDIDO CRT */}
         <div
+          key={`ambilight-${bootCycle}`}
           data-ambilight="true"
-          className="absolute -inset-5 sm:-inset-7 rounded-3xl blur-3xl opacity-60 pointer-events-none transition-all duration-1000 animate-pulse"
+          className={`absolute -inset-5 sm:-inset-7 rounded-3xl blur-3xl pointer-events-none ${
+            powerPhase === 'on'
+              ? 'fx-tv-ambilight-ignite transition-colors duration-1000'
+              : 'opacity-0 scale-75 transition-all duration-200'
+          }`}
           style={{
-            animationDuration: '4s',
             background:
               activeTab === 'ecommerce'
                 ? 'radial-gradient(circle at 50% 50%, rgba(16,185,129,0.35), rgba(6,182,212,0.15), transparent 70%)'
@@ -298,8 +324,18 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
           }}
         />
 
+        {/* Haz horizontal inicial estilo tubo CRT / monitor broadcast */}
+        {powerPhase === 'on' && (
+          <div key={`beam-${bootCycle}`} aria-hidden="true" className="fx-tv-beam-line" />
+        )}
+
         {/* EFECTO 2: BORDER BEAM (Haz de luz perimetral continuo de 1px ultra-fino) */}
-        <div className="relative rounded-2xl p-px overflow-hidden shadow-[0_25px_65px_rgba(0,0,0,0.85)]">
+        <div
+          data-tv-power={powerPhase}
+          className={`relative rounded-2xl p-px overflow-hidden shadow-[0_25px_65px_rgba(0,0,0,0.85)] ${
+            powerPhase === 'on' ? 'fx-tv-power-on' : 'fx-tv-power-off'
+          }`}
+        >
           {/* Haz láser girando por el perímetro */}
           <div
             className="absolute inset-[-150%] animate-[spin_5s_linear_infinite] pointer-events-none"
@@ -311,6 +347,21 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
 
           {/* Chasis Interior Fijo de Titanio / Cristal */}
           <div className="relative rounded-[15px] bg-slate-100 dark:bg-[#060a14] border border-slate-200/75 dark:border-white/[0.07] overflow-hidden shadow-2xl transition-colors">
+            {/* Destello de fósforo y barrido raster en el encendido */}
+            {powerPhase === 'on' && (
+              <>
+                <div
+                  key={`phosphor-${bootCycle}`}
+                  aria-hidden="true"
+                  className="fx-tv-phosphor-flash pointer-events-none absolute inset-0 z-30 rounded-[inherit]"
+                />
+                <div
+                  key={`scan-${bootCycle}`}
+                  aria-hidden="true"
+                  className="fx-tv-scan-sweep pointer-events-none absolute inset-0 z-30 overflow-hidden rounded-[inherit]"
+                />
+              </>
+            )}
             {/* Barra superior de navegador estilo Chrome/Safari */}
             <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-200/80 dark:bg-[#0a0f1d] border-b border-slate-200/80 dark:border-white/[0.07] font-mono text-xs select-none transition-colors">
               {/* Botones de ventana */}
@@ -343,6 +394,24 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
                   <Maximize2 className="w-3 h-3 text-cyan-600 dark:text-cyan-400" />
                   <span>{t('showcase.cinema')}</span>
                 </button>
+
+                {/* Botón Power-Cycle para repetir encendido CRT */}
+                <button
+                  type="button"
+                  onClick={triggerPowerCycle}
+                  data-tv-power-btn="true"
+                  title={t('showcase.power_cycle')}
+                  aria-label={t('showcase.power_cycle')}
+                  className="flex items-center justify-center p-1 px-1.5 rounded-md bg-white/80 dark:bg-white/5 border border-slate-300 dark:border-white/10 hover:bg-white dark:hover:bg-white/10 transition-colors cursor-pointer shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
+                >
+                  <Power
+                    className={`w-3 h-3 transition-colors ${
+                      powerPhase === 'on'
+                        ? 'text-emerald-600 dark:text-emerald-400'
+                        : 'text-amber-500 animate-pulse'
+                    }`}
+                  />
+                </button>
               </div>
             </div>
 
@@ -362,6 +431,7 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
                     aria-selected={isActive}
                     onClick={() => {
                       setActiveTab(tab.id)
+                      setHasSwitchedTab(true)
                       setSimulatedEvent(null)
                     }}
                     className={`group relative py-2 sm:py-2.5 px-1.5 sm:px-2 text-center transition-all duration-150 cursor-pointer flex items-center justify-center gap-1 sm:gap-1.5 rounded-lg sm:rounded-xl border font-mono font-medium ${getTabButtonClasses(
@@ -394,6 +464,13 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
 
             {/* Área de Visualización Principal (16:9 NATIVO 1080p) */}
             <div className="relative aspect-video bg-black overflow-hidden">
+              {hasSwitchedTab && (
+                <div
+                  key={`tune-${activeTab}`}
+                  aria-hidden="true"
+                  className="fx-tv-channel-tune pointer-events-none absolute inset-0 z-30"
+                />
+              )}
               <AnimatePresence mode="wait">
                 {/* PESTAÑA 1: VIDEO DEMO */}
                 {activeTab === 'video' && (
@@ -585,6 +662,7 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
                         href="https://multi-tiendas-celphone.vercel.app"
                         icon={<CyberShopBagIcon size={14} />}
                         color="emerald"
+                        surface="dark"
                         compact
                       />
                     </div>
@@ -620,6 +698,7 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
                         href="https://sportmanager-playhub.vercel.app"
                         icon={<CyberPitchRadarIcon size={14} />}
                         color="cyan"
+                        surface="dark"
                         compact
                       />
                     </div>
@@ -654,6 +733,7 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
                         href="https://kobe-sand.vercel.app/"
                         icon={<RestoiaEngineIcon size={14} />}
                         color="amber"
+                        surface="dark"
                         compact
                       />
                     </div>

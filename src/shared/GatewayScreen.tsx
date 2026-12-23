@@ -194,8 +194,9 @@ export default function GatewayScreen() {
   const [langMenuOpen, setLangMenuOpen] = useState<boolean>(false)
   const langMenuRef = useRef<HTMLDivElement | null>(null)
   const gatewayRootRef = useRef<HTMLDivElement | null>(null)
-  const headlineRef = useRef<HTMLHeadingElement | null>(null)
-  const uid = useId().replace(/:/g, '')
+  const beforeSpanRef = useRef<HTMLSpanElement | null>(null)
+  const afterSpanRef = useRef<HTMLSpanElement | null>(null)
+  const uniqueId = useId().replace(/:/g, '')
 
   const forceChoose = searchParams?.get('choose') === '1'
   const activePhase = GRID_PHASES[phaseIndex] ?? GRID_PHASES[0]!
@@ -322,15 +323,20 @@ export default function GatewayScreen() {
     root.style.setProperty('--gw-mx', `${event.clientX}px`)
     root.style.setProperty('--gw-my', `${event.clientY}px`)
     root.style.setProperty('--gw-active', '1')
-    const hl = headlineRef.current
-    if (hl) {
-      const rect = hl.getBoundingClientRect()
-      const localX = `${(event.clientX - rect.left).toFixed(1)}px`
-      const localY = `${(event.clientY - rect.top).toFixed(1)}px`
-      hl.style.setProperty('--gw-hl-x', localX)
-      hl.style.setProperty('--gw-hl-y', localY)
-      root.style.setProperty('--gw-hl-x', localX)
-      root.style.setProperty('--gw-hl-y', localY)
+    const beforeSpanElement = beforeSpanRef.current
+    if (beforeSpanElement) {
+      const rect = beforeSpanElement.getBoundingClientRect()
+      beforeSpanElement.style.setProperty(
+        '--gw-hl-x',
+        `${(event.clientX - rect.left).toFixed(1)}px`
+      )
+      beforeSpanElement.style.setProperty('--gw-hl-y', `${(event.clientY - rect.top).toFixed(1)}px`)
+    }
+    const afterSpanElement = afterSpanRef.current
+    if (afterSpanElement) {
+      const rect = afterSpanElement.getBoundingClientRect()
+      afterSpanElement.style.setProperty('--gw-hl-x', `${(event.clientX - rect.left).toFixed(1)}px`)
+      afterSpanElement.style.setProperty('--gw-hl-y', `${(event.clientY - rect.top).toFixed(1)}px`)
     }
   }, [])
 
@@ -338,13 +344,16 @@ export default function GatewayScreen() {
     const root = gatewayRootRef.current
     if (root) {
       root.style.setProperty('--gw-active', '0')
-      root.style.setProperty('--gw-hl-x', '22%')
-      root.style.setProperty('--gw-hl-y', '30%')
     }
-    const hl = headlineRef.current
-    if (hl) {
-      hl.style.setProperty('--gw-hl-x', '22%')
-      hl.style.setProperty('--gw-hl-y', '30%')
+    const beforeSpanElement = beforeSpanRef.current
+    if (beforeSpanElement) {
+      beforeSpanElement.style.setProperty('--gw-hl-x', '20%')
+      beforeSpanElement.style.setProperty('--gw-hl-y', '30%')
+    }
+    const afterSpanElement = afterSpanRef.current
+    if (afterSpanElement) {
+      afterSpanElement.style.setProperty('--gw-hl-x', '68%')
+      afterSpanElement.style.setProperty('--gw-hl-y', '55%')
     }
   }, [])
 
@@ -396,7 +405,12 @@ export default function GatewayScreen() {
         >
           <svg aria-hidden="true" className="h-full w-full">
             <defs>
-              <pattern id={`${uid}-gw-base`} width="192" height="192" patternUnits="userSpaceOnUse">
+              <pattern
+                id={`${uniqueId}-gw-base`}
+                width="192"
+                height="192"
+                patternUnits="userSpaceOnUse"
+              >
                 <path
                   d="M 12 0.5 H 180 M 0.5 12 V 180"
                   fill="none"
@@ -436,7 +450,7 @@ export default function GatewayScreen() {
                 />
               </pattern>
             </defs>
-            <rect width="100%" height="100%" fill={`url(#${uid}-gw-base)`} />
+            <rect width="100%" height="100%" fill={`url(#${uniqueId}-gw-base)`} />
           </svg>
         </div>
 
@@ -447,7 +461,12 @@ export default function GatewayScreen() {
         >
           <svg aria-hidden="true" className="h-full w-full">
             <defs>
-              <pattern id={`${uid}-gw-lens`} width="192" height="192" patternUnits="userSpaceOnUse">
+              <pattern
+                id={`${uniqueId}-gw-lens`}
+                width="192"
+                height="192"
+                patternUnits="userSpaceOnUse"
+              >
                 <path
                   d="M 0 0.5 H 192 M 0.5 0 V 192 M 24.5 0 V 4 M 48.5 0 V 6 M 72.5 0 V 4 M 96.5 0 V 7 M 120.5 0 V 4 M 144.5 0 V 6 M 168.5 0 V 4 M 0 24.5 H 4 M 0 48.5 H 6 M 0 72.5 H 4 M 0 96.5 H 7 M 0 120.5 H 4 M 0 144.5 H 6 M 0 168.5 H 4"
                   fill="none"
@@ -476,7 +495,7 @@ export default function GatewayScreen() {
                 <circle cx="191.5" cy="191.5" r="1.8" fill="currentColor" fillOpacity="0.88" />
               </pattern>
             </defs>
-            <rect width="100%" height="100%" fill={`url(#${uid}-gw-lens)`} />
+            <rect width="100%" height="100%" fill={`url(#${uniqueId}-gw-lens)`} />
           </svg>
         </div>
 
@@ -734,6 +753,7 @@ export default function GatewayScreen() {
                 data-gw-plaque="true"
                 onClick={() => {
                   setPhaseIndex((prev) => (prev + 1) % GRID_PHASES.length)
+                  setLockedByUser(true)
                 }}
                 title={`${copy.heroPill} · ${copy.phases[activePhase.id]}`}
                 aria-label={`${copy.heroPill} — ${copy.phases[activePhase.id]}`}
@@ -761,13 +781,13 @@ export default function GatewayScreen() {
             </span>
           </div>
 
-          <h1
-            ref={headlineRef}
-            className="text-[clamp(1.95rem,4.1vw,3.45rem)] leading-[1.06] tracking-[-0.032em]"
-          >
+          <h1 className="text-[clamp(1.95rem,4.1vw,3.45rem)] leading-[1.06] tracking-[-0.032em]">
             <MaskReveal triggerKey={lang} innerClassName="pb-[0.08em] pe-[0.08em]">
-              <span className="gw-hero-metallic font-display font-semibold">{copy.heroBefore}</span>{' '}
+              <span ref={beforeSpanRef} className="gw-hero-metallic font-display font-semibold">
+                {copy.heroBefore}
+              </span>{' '}
               <span
+                ref={afterSpanRef}
                 className={
                   useEditorialSerif
                     ? 'gw-hero-serif-sheen font-serif italic font-normal text-[1.13em] tracking-[-0.015em]'

@@ -405,6 +405,19 @@
   );
 }
 
+[data-face='gateway'] .gw-mirror-reflection .gw-hero-metallic {
+  background-image: linear-gradient(180deg, #ffffff 0%, #f1f5f9 52%, #9aa6b8 100%);
+}
+
+[data-face='gateway'] .gw-mirror-reflection .gw-hero-serif-sheen {
+  background-image: linear-gradient(
+    108deg,
+    #f8fafc 0%,
+    color-mix(in srgb, var(--gw-accent, #3b82f6) 34%, #f8fafc) 56%,
+    #cbd5e1 100%
+  );
+}
+
 /* Placa Táctil CNC Mecanizada (relieve, zócalo empotrado, LED engastado y estrías de grip) */
 [data-face='gateway'] .gw-plaque-well {
   display: inline-flex;

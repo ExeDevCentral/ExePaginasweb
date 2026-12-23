@@ -35,7 +35,6 @@ import {
   RestoiaEngineIcon,
 } from '@/components/ui/MagnificentIcons'
 import LiveSystemLauncherButton from '@/components/ui/LiveSystemLauncherButton'
-import { prefersReducedMotion } from '@/lib/motion'
 
 type ShowcaseTab = 'video' | 'ecommerce' | 'turnos' | 'gestion'
 
@@ -148,7 +147,7 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
   }, [])
 
   const triggerPowerCycle = useCallback(() => {
-    if (prefersReducedMotion() || powerPhase === 'off') return
+    if (powerPhase === 'off') return
     setPowerPhase('off')
     if (powerTimerRef.current) {
       clearTimeout(powerTimerRef.current)
@@ -332,7 +331,6 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
 
         {/* EFECTO 2: BORDER BEAM (Haz de luz perimetral continuo de 1px ultra-fino) */}
         <div
-          key={`tv-chassis-${bootCycle}`}
           data-tv-power={powerPhase}
           className={`relative rounded-2xl p-px overflow-hidden shadow-[0_25px_65px_rgba(0,0,0,0.85)] ${
             powerPhase === 'on' ? 'fx-tv-power-on' : 'fx-tv-power-off'
@@ -353,10 +351,12 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
             {powerPhase === 'on' && (
               <>
                 <div
+                  key={`phosphor-${bootCycle}`}
                   aria-hidden="true"
                   className="fx-tv-phosphor-flash pointer-events-none absolute inset-0 z-30 rounded-[inherit]"
                 />
                 <div
+                  key={`scan-${bootCycle}`}
                   aria-hidden="true"
                   className="fx-tv-scan-sweep pointer-events-none absolute inset-0 z-30 overflow-hidden rounded-[inherit]"
                 />
@@ -400,8 +400,8 @@ export default function HeroProductShowcase({ className = '' }: Readonly<{ class
                   type="button"
                   onClick={triggerPowerCycle}
                   data-tv-power-btn="true"
-                  title="Reiniciar encendido del monitor"
-                  aria-label="Reiniciar encendido del monitor"
+                  title={t('showcase.power_cycle')}
+                  aria-label={t('showcase.power_cycle')}
                   className="flex items-center justify-center p-1 px-1.5 rounded-md bg-white/80 dark:bg-white/5 border border-slate-300 dark:border-white/10 hover:bg-white dark:hover:bg-white/10 transition-colors cursor-pointer shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
                 >
                   <Power

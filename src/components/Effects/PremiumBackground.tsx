@@ -340,7 +340,7 @@ const GRID_PITCH = 144
 export const PremiumBackground: React.FC = () => {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
-  const uid = useId().replace(/:/g, '')
+  const uniqueId = useId().replace(/:/g, '')
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const isDarkRef = useRef(isDark)
@@ -848,7 +848,7 @@ export const PremiumBackground: React.FC = () => {
         <svg aria-hidden="true" className="h-full w-full">
           <defs>
             <pattern
-              id={`${uid}-arch-base`}
+              id={`${uniqueId}-arch-base`}
               width={GRID_PITCH}
               height={GRID_PITCH}
               patternUnits="userSpaceOnUse"
@@ -887,7 +887,7 @@ export const PremiumBackground: React.FC = () => {
               />
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill={`url(#${uid}-arch-base)`} />
+          <rect width="100%" height="100%" fill={`url(#${uniqueId}-arch-base)`} />
         </svg>
       </div>
 
@@ -896,7 +896,7 @@ export const PremiumBackground: React.FC = () => {
         <svg aria-hidden="true" className="h-full w-full">
           <defs>
             <pattern
-              id={`${uid}-arch-lens`}
+              id={`${uniqueId}-arch-lens`}
               width={GRID_PITCH}
               height={GRID_PITCH}
               patternUnits="userSpaceOnUse"
@@ -926,7 +926,7 @@ export const PremiumBackground: React.FC = () => {
               <circle cx="143.5" cy="143.5" r="1.8" fill={lensPin} />
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill={`url(#${uid}-arch-lens)`} />
+          <rect width="100%" height="100%" fill={`url(#${uniqueId}-arch-lens)`} />
         </svg>
       </div>
 

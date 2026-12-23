@@ -475,6 +475,294 @@ h2 {
   z-index: 5;
 }
 
+/* ============================================================================
+   7. CRT / BROADCAST MONITOR POWER-ON (HeroProductShowcase)
+   Encendido físico de tubo/monitor (haz horizontal + expansión raster + barrido)
+   ============================================================================ */
+
+@keyframes fxTvPowerOn {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.05, 0.008, 1);
+    filter: brightness(2.5) saturate(1.35);
+  }
+  16% {
+    opacity: 1;
+    transform: scale3d(1.02, 0.014, 1);
+    filter: brightness(2.35) saturate(1.25);
+  }
+  28% {
+    opacity: 1;
+    transform: scale3d(1.02, 0.018, 1);
+    filter: brightness(2.05) saturate(1.2);
+  }
+  62% {
+    opacity: 1;
+    transform: scale3d(0.996, 1.016, 1);
+    filter: brightness(1.16) saturate(1.05);
+  }
+  80% {
+    opacity: 1;
+    transform: scale3d(1.002, 0.996, 1);
+    filter: brightness(1.03) saturate(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+    filter: brightness(1) saturate(1);
+  }
+}
+
+.fx-tv-power-on {
+  transform-origin: 50% 50%;
+  animation: fxTvPowerOn 780ms var(--fx-ease-out) both;
+  will-change: transform, opacity;
+}
+
+@keyframes fxTvPowerOff {
+  0% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+    filter: brightness(1);
+  }
+  48% {
+    opacity: 1;
+    transform: scale3d(1.02, 0.012, 1);
+    filter: brightness(2.4);
+  }
+  85% {
+    opacity: 0.92;
+    transform: scale3d(0.04, 0.01, 1);
+    filter: brightness(2.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale3d(0.01, 0.005, 1);
+    filter: brightness(2.8);
+  }
+}
+
+.fx-tv-power-off {
+  transform-origin: 50% 50%;
+  animation: fxTvPowerOff 280ms cubic-bezier(0.55, 0, 1, 0.45) both;
+  will-change: transform, opacity;
+}
+
+@keyframes fxTvBeamFlash {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scaleX(0.04);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(-50%) scaleX(1.04);
+  }
+  34% {
+    opacity: 0.96;
+    transform: translateY(-50%) scaleX(1.02);
+  }
+  58% {
+    opacity: 0;
+    transform: translateY(-50%) scaleX(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) scaleX(1.05);
+  }
+}
+
+.fx-tv-beam-line {
+  position: absolute;
+  top: 50%;
+  left: -2%;
+  right: -2%;
+  height: 3px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 35;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(6, 182, 212, 0.78) 18%,
+    rgba(16, 185, 129, 0.95) 50%,
+    rgba(6, 182, 212, 0.78) 82%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 12px rgba(6, 182, 212, 0.55),
+    0 0 26px rgba(16, 185, 129, 0.32);
+  animation: fxTvBeamFlash 780ms var(--fx-ease-out) both;
+  will-change: transform, opacity;
+}
+
+.dark .fx-tv-beam-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.9) 14%,
+    #ecfeff 50%,
+    rgba(34, 211, 238, 0.9) 86%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 16px rgba(34, 211, 238, 0.92),
+    0 0 38px rgba(56, 189, 248, 0.55);
+}
+
+@keyframes fxTvPhosphorFlash {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 0.55;
+  }
+  34% {
+    opacity: 0.45;
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fxTvPhosphorFlashDark {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 0.72;
+  }
+  34% {
+    opacity: 0.6;
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.fx-tv-phosphor-flash {
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 50%,
+    rgba(236, 254, 255, 0.92) 0%,
+    rgba(165, 243, 252, 0.48) 46%,
+    rgba(16, 185, 129, 0.14) 100%
+  );
+  animation: fxTvPhosphorFlash 780ms ease-out both;
+  will-change: opacity;
+}
+
+.dark .fx-tv-phosphor-flash {
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 50%,
+    rgba(240, 253, 255, 0.95) 0%,
+    rgba(56, 189, 248, 0.48) 48%,
+    rgba(16, 185, 129, 0.16) 100%
+  );
+  animation-name: fxTvPhosphorFlashDark;
+}
+
+@keyframes fxTvScanSweep {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  38% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  96% {
+    opacity: 0.18;
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+.fx-tv-scan-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(6, 182, 212, 0.08) 65%,
+      rgba(34, 211, 238, 0.32) 96%,
+      rgba(236, 254, 255, 0.9) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 2px,
+      rgba(6, 182, 212, 0.08) 2px,
+      rgba(6, 182, 212, 0.08) 3px
+    );
+  animation: fxTvScanSweep 780ms var(--fx-ease-out) both;
+  will-change: transform, opacity;
+}
+
+@keyframes fxTvAmbilightIgnite {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.75, 0.75, 1);
+  }
+  42% {
+    opacity: 0.85;
+    transform: scale3d(1.04, 1.04, 1);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.fx-tv-ambilight-ignite {
+  animation: fxTvAmbilightIgnite 860ms var(--fx-ease-out) both;
+  will-change: transform, opacity;
+}
+
+@keyframes fxTvChannelTune {
+  0% {
+    opacity: 0.55;
+    transform: translate3d(0, -100%, 0);
+  }
+  55% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+.fx-tv-channel-tune {
+  background:
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(34, 211, 238, 0.16) 76%,
+      rgba(236, 254, 255, 0.72) 98%,
+      transparent 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 2px,
+      rgba(255, 255, 255, 0.06) 2px,
+      rgba(255, 255, 255, 0.06) 3px
+    );
+  animation: fxTvChannelTune 260ms var(--fx-ease-out) both;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fx-border-beam,
   .fx-blur-word,
@@ -484,11 +772,21 @@ h2 {
   .fx-seam-flow-x-rev,
   .fx-seam-flow-y,
   .fx-ambient-breathe,
-  .fx-footer-horizon::before {
+  .fx-footer-horizon::before,
+  .fx-tv-power-on,
+  .fx-tv-power-off,
+  .fx-tv-ambilight-ignite {
     animation: none !important;
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
+  }
+
+  .fx-tv-beam-line,
+  .fx-tv-phosphor-flash,
+  .fx-tv-scan-sweep,
+  .fx-tv-channel-tune {
+    display: none !important;
   }
 
   .fx-spotlight:hover,

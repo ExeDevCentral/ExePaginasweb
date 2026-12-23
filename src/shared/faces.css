@@ -76,9 +76,31 @@
 
 [data-face='v2'] .v2-blueprint-hero {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.038) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.038) 1px, transparent 1px);
-  background-size: 32px 32px;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M 8 0.5 H 88 M 0.5 8 V 88' fill='none' stroke='rgba(15,23,42,0.06)' stroke-width='0.75'/%3E%3Cpath d='M 32.5 5 V 91 M 64.5 5 V 91 M 5 32.5 H 91 M 5 64.5 H 91' fill='none' stroke='rgba(15,23,42,0.036)' stroke-width='0.6' stroke-dasharray='1.5 5.5'/%3E%3Cpath d='M 14 82 L 82 14' fill='none' stroke='rgba(4,120,87,0.055)' stroke-width='0.65' stroke-dasharray='2 6'/%3E%3Cpath d='M 0 0.5 H 5 M 91 0.5 H 96 M 0.5 0 V 5 M 0.5 91 V 96' fill='none' stroke='rgba(15,23,42,0.16)' stroke-width='1'/%3E%3Ccircle cx='0.5' cy='0.5' r='1.1' fill='rgba(4,120,87,0.32)'/%3E%3Ccircle cx='95.5' cy='0.5' r='1.1' fill='rgba(4,120,87,0.32)'/%3E%3Ccircle cx='0.5' cy='95.5' r='1.1' fill='rgba(4,120,87,0.32)'/%3E%3Ccircle cx='95.5' cy='95.5' r='1.1' fill='rgba(4,120,87,0.32)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 68% 62% at 100% 0%, rgba(4, 120, 87, 0.045), transparent 65%);
+  background-size:
+    96px 96px,
+    100% 100%;
+  background-repeat: repeat, no-repeat;
+}
+
+/* Lupa óptica de plano: revela trazos de construcción únicamente alrededor del cursor */
+.exe-arch-lens {
+  opacity: var(--grid-active, 0);
+  -webkit-mask-image: radial-gradient(
+    340px circle at var(--grid-mx, -999px) var(--grid-my, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 48%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    340px circle at var(--grid-mx, -999px) var(--grid-my, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 48%,
+    transparent 100%
+  );
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
 }
 
 @keyframes v2PricePulse {
@@ -165,75 +187,70 @@
   color: #f2f2ee;
 }
 
-/* Capas de cuadrícula arquitectónica de doble escala (64px menor + 256px estructural)
-   Animadas exclusivamente por opacidad en GPU para 0 repaints y máxima fluidez. */
+/* Capas atmosféricas asimétricas por fase psicológica (animadas solo por opacidad en GPU) */
 [data-face='gateway'] .gw-grid-layer {
-  mask-image: radial-gradient(ellipse 92% 78% at 38% 34%, #000 30%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+  will-change: opacity;
+}
+
+[data-face='gateway'] .gw-plate-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 94% 82% at 42% 36%,
+    #000 32%,
+    rgba(0, 0, 0, 0.45) 70%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 94% 82% at 42% 36%,
+    #000 32%,
+    rgba(0, 0, 0, 0.45) 70%,
+    transparent 100%
+  );
+}
+
+[data-face='gateway'] .gw-arch-lens {
+  opacity: var(--gw-active, 0);
+  -webkit-mask-image: radial-gradient(
+    360px circle at var(--gw-mx, -999px) var(--gw-my, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 48%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    360px circle at var(--gw-mx, -999px) var(--gw-my, -999px),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 48%,
+    transparent 100%
+  );
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity;
 }
 
 /* 01 · Azul Cobalto Institucional — Confianza & Autoridad Técnica */
 [data-face='gateway'] .gw-grid-trust {
   background-image:
-    linear-gradient(to right, rgba(59, 130, 246, 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(59, 130, 246, 0.16) 1px, transparent 1px),
-    linear-gradient(to right, rgba(59, 130, 246, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(59, 130, 246, 0.065) 1px, transparent 1px),
-    radial-gradient(circle at 32% 24%, rgba(37, 99, 235, 0.11), transparent 58%);
-  background-size:
-    256px 256px,
-    256px 256px,
-    64px 64px,
-    64px 64px,
-    100% 100%;
+    radial-gradient(ellipse 62% 52% at 28% 22%, rgba(37, 99, 235, 0.14), transparent 62%),
+    radial-gradient(ellipse 46% 44% at 84% 76%, rgba(59, 130, 246, 0.085), transparent 68%);
 }
 
 /* 02 · Verde Jade de Bóveda — Seguridad & Integridad Operativa */
 [data-face='gateway'] .gw-grid-security {
   background-image:
-    linear-gradient(to right, rgba(16, 185, 129, 0.15) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.15) 1px, transparent 1px),
-    linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
-    radial-gradient(circle at 36% 28%, rgba(5, 150, 105, 0.11), transparent 58%);
-  background-size:
-    256px 256px,
-    256px 256px,
-    64px 64px,
-    64px 64px,
-    100% 100%;
+    radial-gradient(ellipse 62% 52% at 34% 26%, rgba(5, 150, 105, 0.14), transparent 62%),
+    radial-gradient(ellipse 46% 44% at 82% 72%, rgba(16, 185, 129, 0.08), transparent 68%);
 }
 
 /* 03 · Petróleo Ártico — Previsibilidad & Exactitud de Plano */
 [data-face='gateway'] .gw-grid-predictability {
   background-image:
-    linear-gradient(to right, rgba(14, 165, 233, 0.15) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(14, 165, 233, 0.15) 1px, transparent 1px),
-    linear-gradient(to right, rgba(20, 184, 166, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 184, 166, 0.065) 1px, transparent 1px),
-    radial-gradient(circle at 40% 26%, rgba(2, 132, 199, 0.11), transparent 58%);
-  background-size:
-    256px 256px,
-    256px 256px,
-    64px 64px,
-    64px 64px,
-    100% 100%;
+    radial-gradient(ellipse 62% 52% at 38% 24%, rgba(2, 132, 199, 0.14), transparent 62%),
+    radial-gradient(ellipse 48% 44% at 80% 78%, rgba(20, 184, 166, 0.085), transparent 68%);
 }
 
 /* 04 · Acero Templado — Estabilidad & Permanencia Estructural */
 [data-face='gateway'] .gw-grid-stability {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.15) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.15) 1px, transparent 1px),
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    radial-gradient(circle at 34% 26%, rgba(100, 116, 139, 0.12), transparent 58%);
-  background-size:
-    256px 256px,
-    256px 256px,
-    64px 64px,
-    64px 64px,
-    100% 100%;
+    radial-gradient(ellipse 62% 52% at 32% 24%, rgba(100, 116, 139, 0.15), transparent 62%),
+    radial-gradient(ellipse 46% 44% at 82% 74%, rgba(148, 163, 184, 0.085), transparent 68%);
 }
 
 @keyframes gwBeamSlide {
@@ -263,6 +280,264 @@
 
 [data-face='gateway'] .gw-dot-breathe {
   animation: gwDotBreathe 2.8s ease-in-out infinite;
+}
+
+/* Titleplate Editorial de Obsidiana: tipografía metálica con reflejo vivo al cursor,
+   costura especular de horizonte y eco invertido sobre vidrio oscuro. */
+[data-face='gateway'] .gw-hero-metallic {
+  display: inline;
+  background-image:
+    radial-gradient(
+      240px circle at var(--gw-hl-x, 20%) var(--gw-hl-y, 30%),
+      rgba(255, 255, 255, 1) 0%,
+      color-mix(in srgb, var(--gw-accent, #3b82f6) 52%, #ffffff) 32%,
+      transparent 68%
+    ),
+    linear-gradient(180deg, #ffffff 0%, #f1f5f9 52%, #9aa6b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.06));
+}
+
+[data-face='gateway'] .gw-hero-serif-sheen {
+  display: inline;
+  padding-right: 0.08em;
+  padding-bottom: 0.06em;
+  background-image:
+    radial-gradient(
+      260px circle at var(--gw-hl-x, 68%) var(--gw-hl-y, 55%),
+      #ffffff 0%,
+      color-mix(in srgb, var(--gw-accent, #3b82f6) 72%, #ffffff) 36%,
+      transparent 72%
+    ),
+    linear-gradient(
+      108deg,
+      #f8fafc 0%,
+      color-mix(in srgb, var(--gw-accent, #3b82f6) 34%, #f8fafc) 56%,
+      #cbd5e1 100%
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes gwHorizonGlint {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+  16% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(520%, 0, 0);
+    opacity: 0;
+  }
+}
+
+[data-face='gateway'] .gw-horizon-seam {
+  position: relative;
+  height: 1px;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--gw-accent, #3b82f6) 78%, #ffffff) 0%,
+    rgba(255, 255, 255, 0.34) 34%,
+    rgba(255, 255, 255, 0.08) 68%,
+    transparent 100%
+  );
+  transition: background 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-face='gateway'] .gw-horizon-seam::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--gw-accent, #3b82f6) 72%, #ffffff) 48%,
+    #ffffff 62%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px color-mix(in srgb, var(--gw-accent, #3b82f6) 55%, transparent);
+  animation: gwHorizonGlint 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+[data-face='gateway'] .gw-mirror-stage {
+  position: relative;
+  height: 1.75rem;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 56% 100% at 24% 0%,
+    color-mix(in srgb, var(--gw-accent, #3b82f6) 15%, transparent),
+    transparent 76%
+  );
+}
+
+[data-face='gateway'] .gw-mirror-reflection {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  transform: scaleY(-1);
+  transform-origin: 50% 50%;
+  opacity: 0.17;
+  filter: blur(0.5px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.22) 52%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.22) 52%,
+    transparent 100%
+  );
+}
+
+/* Placa Táctil CNC Mecanizada (relieve, zócalo empotrado, LED engastado y estrías de grip) */
+[data-face='gateway'] .gw-plaque-well {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #03050a 0%, #070b14 100%);
+  border: 1px solid rgba(0, 0, 0, 0.82);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.94),
+    inset 0 1px 1px rgba(0, 0, 0, 0.98),
+    0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+[data-face='gateway'] .gw-plaque-keycap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.65rem 0.36rem 0.55rem;
+  border-radius: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(180deg, #212a3d 0%, #141a28 46%, #0b0f19 100%);
+  border: 1px solid color-mix(in srgb, var(--gw-accent, #3b82f6) 28%, rgba(255, 255, 255, 0.14));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.88),
+    inset 1px 0 0 rgba(255, 255, 255, 0.07),
+    inset -1px 0 0 rgba(255, 255, 255, 0.05),
+    0 2px 0 #04060c,
+    0 3px 0 rgba(255, 255, 255, 0.05),
+    0 7px 14px -3px rgba(0, 0, 0, 0.9),
+    0 0 16px -4px color-mix(in srgb, var(--gw-accent, #3b82f6) 45%, transparent);
+  text-shadow:
+    0 -1px 0 rgba(0, 0, 0, 0.9),
+    0 0 12px color-mix(in srgb, var(--gw-accent, #3b82f6) 35%, transparent);
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 200ms ease;
+}
+
+[data-face='gateway'] .gw-plaque-keycap::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.14) 48%,
+    color-mix(in srgb, var(--gw-accent, #3b82f6) 24%, transparent) 54%,
+    transparent 76%
+  );
+  transform: translate3d(-130%, 0, 0);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  [data-face='gateway'] .gw-plaque-keycap:hover {
+    transform: translate3d(0, -0.5px, 0);
+    border-color: color-mix(in srgb, var(--gw-accent, #3b82f6) 48%, rgba(255, 255, 255, 0.22));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.38),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.88),
+      inset 1px 0 0 rgba(255, 255, 255, 0.1),
+      inset -1px 0 0 rgba(255, 255, 255, 0.07),
+      0 2.5px 0 #04060c,
+      0 3.5px 0 rgba(255, 255, 255, 0.06),
+      0 9px 16px -3px rgba(0, 0, 0, 0.92),
+      0 0 20px -3px color-mix(in srgb, var(--gw-accent, #3b82f6) 62%, transparent);
+  }
+
+  [data-face='gateway'] .gw-plaque-keycap:hover::before {
+    transform: translate3d(130%, 0, 0);
+  }
+}
+
+[data-face='gateway'] .gw-plaque-keycap:active {
+  transform: translate3d(0, 2px, 0);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 #04060c,
+    0 1px 2px rgba(0, 0, 0, 0.92),
+    0 0 12px -2px color-mix(in srgb, var(--gw-accent, #3b82f6) 55%, transparent);
+}
+
+[data-face='gateway'] .gw-plaque-keycap:focus-visible {
+  outline: 2px solid var(--gw-accent, #3b82f6);
+  outline-offset: 3px;
+}
+
+[data-face='gateway'] .gw-plaque-led {
+  position: relative;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  background: radial-gradient(
+    circle at 34% 28%,
+    #ffffff 0%,
+    var(--gw-accent, #3b82f6) 48%,
+    color-mix(in srgb, var(--gw-accent, #3b82f6) 38%, #020408) 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    0 0 0 1.5px rgba(0, 0, 0, 0.88),
+    0 0 0 2.5px rgba(255, 255, 255, 0.08),
+    0 0 9px color-mix(in srgb, var(--gw-accent, #3b82f6) 85%, transparent);
+}
+
+[data-face='gateway'] .gw-plaque-knurl {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 11px;
+  padding-inline-start: 0.35rem;
+  margin-inline-start: 0.15rem;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-face='gateway'] .gw-plaque-knurl span {
+  width: 1px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.14);
 }
 
 /* Umbral de versiones (FaceReturnDock): la puerta se abre desde el borde inferior */
@@ -300,6 +575,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .exe-arch-lens,
+  [data-face='gateway'] .gw-arch-lens {
+    opacity: 0 !important;
+  }
+
+  [data-face='gateway'] .gw-horizon-seam::after,
+  [data-face='gateway'] .gw-plaque-keycap::before {
+    display: none !important;
+  }
+
   .face-dock-panel {
     animation: none;
   }

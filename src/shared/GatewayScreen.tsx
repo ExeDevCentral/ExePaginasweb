@@ -7,7 +7,15 @@
  */
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { ArrowUpRight, Check } from 'lucide-react'
@@ -80,6 +88,24 @@ const GRID_PHASES: readonly GridTonePhase[] = [
 ]
 
 const PHASE_INTERVAL_MS = 6000
+
+const COMPASS_CX = 1180
+const COMPASS_CY = 210
+const COMPASS_OUTER_R = 360
+const COMPASS_INNER_R = 255
+const COMPASS_TICKS = Array.from({ length: 24 }, (_, idx) => {
+  const rad = (idx * 15 * Math.PI) / 180
+  const isMajor = idx % 3 === 0
+  const len = isMajor ? 11 : 6
+  const x1 = (COMPASS_CX + Math.cos(rad) * (COMPASS_OUTER_R - len)).toFixed(1)
+  const y1 = (COMPASS_CY + Math.sin(rad) * (COMPASS_OUTER_R - len)).toFixed(1)
+  const x2 = (COMPASS_CX + Math.cos(rad) * COMPASS_OUTER_R).toFixed(1)
+  const y2 = (COMPASS_CY + Math.sin(rad) * COMPASS_OUTER_R).toFixed(1)
+  return { x1, y1, x2, y2, isMajor }
+})
+
+const TOP_RULER_TICKS = Array.from({ length: 27 }, (_, idx) => 96 + idx * 48)
+const LEFT_RULER_TICKS = Array.from({ length: 15 }, (_, idx) => 96 + idx * 48)
 
 function readArgentinaClock(): LocalDeskClock {
   try {
@@ -167,6 +193,9 @@ export default function GatewayScreen() {
   const [detectionSource, setDetectionSource] = useState<DetectionSource>('fallback')
   const [langMenuOpen, setLangMenuOpen] = useState<boolean>(false)
   const langMenuRef = useRef<HTMLDivElement | null>(null)
+  const gatewayRootRef = useRef<HTMLDivElement | null>(null)
+  const headlineRef = useRef<HTMLHeadingElement | null>(null)
+  const uid = useId().replace(/:/g, '')
 
   const forceChoose = searchParams?.get('choose') === '1'
   const activePhase = GRID_PHASES[phaseIndex] ?? GRID_PHASES[0]!
@@ -286,6 +315,48 @@ export default function GatewayScreen() {
     router.prefetch(`/${target}`)
   }
 
+  const handlePointerMove = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || prefersReducedMotionNow()) return
+    const root = gatewayRootRef.current
+    if (!root) return
+    root.style.setProperty('--gw-mx', `${event.clientX}px`)
+    root.style.setProperty('--gw-my', `${event.clientY}px`)
+    root.style.setProperty('--gw-active', '1')
+    const hl = headlineRef.current
+    if (hl) {
+      const rect = hl.getBoundingClientRect()
+      const localX = `${(event.clientX - rect.left).toFixed(1)}px`
+      const localY = `${(event.clientY - rect.top).toFixed(1)}px`
+      hl.style.setProperty('--gw-hl-x', localX)
+      hl.style.setProperty('--gw-hl-y', localY)
+      root.style.setProperty('--gw-hl-x', localX)
+      root.style.setProperty('--gw-hl-y', localY)
+    }
+  }, [])
+
+  const handlePointerLeave = useCallback(() => {
+    const root = gatewayRootRef.current
+    if (root) {
+      root.style.setProperty('--gw-active', '0')
+      root.style.setProperty('--gw-hl-x', '22%')
+      root.style.setProperty('--gw-hl-y', '30%')
+    }
+    const hl = headlineRef.current
+    if (hl) {
+      hl.style.setProperty('--gw-hl-x', '22%')
+      hl.style.setProperty('--gw-hl-y', '30%')
+    }
+  }, [])
+
+  const useEditorialSerif = lang !== 'ar' && lang !== 'zh-CN'
+
+  const ambientShiftClass =
+    hoveredDoor === 'classic'
+      ? '-translate-x-[5%]'
+      : hoveredDoor === 'v2'
+        ? 'translate-x-[5%]'
+        : 'translate-x-0'
+
   const gridTemplateClass =
     hoveredDoor === 'classic'
       ? 'md:grid-cols-[1.14fr_0.86fr]'
@@ -295,20 +366,202 @@ export default function GatewayScreen() {
 
   return (
     <div
+      ref={gatewayRootRef}
       data-face="gateway"
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       className="relative flex min-h-[100dvh] flex-col justify-between bg-[#080b11] text-[#f2f2ee] selection:bg-blue-500/25 selection:text-white"
     >
-      {/* Cuadrícula arquitectónica de doble escala con transición GPU previsible (1.8s) */}
+      {/* Fondo arquitectónico de plano: atmósferas reactivas + retícula fiducial 192px + lupa óptica + compás */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-        {GRID_PHASES.map((phase, idx) => (
-          <div
-            key={phase.id}
-            className={`gw-grid-layer ${phase.layerClass} absolute inset-0 transition-opacity duration-[1800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              idx === phaseIndex ? 'opacity-100' : 'opacity-0'
-            }`}
+        {/* Capa 1: Atmósferas asimétricas por fase psicológica con desplazamiento sutil hacia la puerta activa */}
+        <div
+          className={`absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${ambientShiftClass}`}
+        >
+          {GRID_PHASES.map((phase, idx) => (
+            <div
+              key={phase.id}
+              className={`gw-grid-layer ${phase.layerClass} absolute inset-0 transition-opacity duration-[1800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                idx === phaseIndex ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          ))}
+        </div>
+
+        {/* Capa 2: Retícula cartográfica de paso 192px (rieles cortados, sub-ejes 48px, diagonal 45° y cruces fiduciales) */}
+        <div
+          className="gw-plate-mask absolute inset-0 transition-colors duration-[1800ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{ color: activePhase.accentHex }}
+        >
+          <svg aria-hidden="true" className="h-full w-full">
+            <defs>
+              <pattern id={`${uid}-gw-base`} width="192" height="192" patternUnits="userSpaceOnUse">
+                <path
+                  d="M 12 0.5 H 180 M 0.5 12 V 180"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeOpacity="0.16"
+                  strokeWidth="0.75"
+                />
+                <path
+                  d="M 48.5 8 V 184 M 96.5 8 V 184 M 144.5 8 V 184 M 8 48.5 H 184 M 8 96.5 H 184 M 8 144.5 H 184"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeOpacity="0.075"
+                  strokeWidth="0.6"
+                  strokeDasharray="1.5 6.5"
+                />
+                <path
+                  d="M 24 168 L 168 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeOpacity="0.065"
+                  strokeWidth="0.65"
+                  strokeDasharray="2 8"
+                />
+                <path
+                  d="M 0 0.5 H 7 M 185 0.5 H 192 M 0.5 0 V 7 M 0.5 185 V 192"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeOpacity="0.34"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M 94 96.5 H 99 M 96.5 94 V 99"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeOpacity="0.18"
+                  strokeWidth="0.75"
+                />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill={`url(#${uid}-gw-base)`} />
+          </svg>
+        </div>
+
+        {/* Capa 3: Lupa óptica al cursor (diagonales X 45°/135°, marcas vernier y pines nodales) */}
+        <div
+          className="gw-arch-lens absolute inset-0 transition-colors duration-[1800ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{ color: activePhase.accentHex }}
+        >
+          <svg aria-hidden="true" className="h-full w-full">
+            <defs>
+              <pattern id={`${uid}-gw-lens`} width="192" height="192" patternUnits="userSpaceOnUse">
+                <path
+                  d="M 0 0.5 H 192 M 0.5 0 V 192 M 24.5 0 V 4 M 48.5 0 V 6 M 72.5 0 V 4 M 96.5 0 V 7 M 120.5 0 V 4 M 144.5 0 V 6 M 168.5 0 V 4 M 0 24.5 H 4 M 0 48.5 H 6 M 0 72.5 H 4 M 0 96.5 H 7 M 0 120.5 H 4 M 0 144.5 H 6 M 0 168.5 H 4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeOpacity="0.28"
+                  strokeWidth="0.75"
+                />
+                <path
+                  d="M 16 16 L 176 176 M 176 16 L 16 176"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeOpacity="0.24"
+                  strokeWidth="0.7"
+                  strokeDasharray="3 5"
+                />
+                <path
+                  d="M 0 0.5 H 9 M 183 0.5 H 192 M 0.5 0 V 9 M 0.5 183 V 192"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeOpacity="0.72"
+                  strokeWidth="1.2"
+                />
+                <circle cx="0.5" cy="0.5" r="1.8" fill="currentColor" fillOpacity="0.88" />
+                <circle cx="191.5" cy="0.5" r="1.8" fill="currentColor" fillOpacity="0.88" />
+                <circle cx="0.5" cy="191.5" r="1.8" fill="currentColor" fillOpacity="0.88" />
+                <circle cx="191.5" cy="191.5" r="1.8" fill="currentColor" fillOpacity="0.88" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill={`url(#${uid}-gw-lens)`} />
+          </svg>
+        </div>
+
+        {/* Capa 4: Compás de plano asimétrico, reglas vernier perimetrales y coordenada de Rosario */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
+          className="absolute inset-0 hidden h-full w-full transition-colors duration-[1800ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:block"
+          style={{ color: activePhase.accentHex }}
+        >
+          <circle
+            cx={COMPASS_CX}
+            cy={COMPASS_CY}
+            r={COMPASS_OUTER_R}
+            fill="none"
+            stroke="currentColor"
+            strokeOpacity="0.15"
+            strokeWidth="0.85"
           />
-        ))}
+          <circle
+            cx={COMPASS_CX}
+            cy={COMPASS_CY}
+            r={COMPASS_INNER_R}
+            fill="none"
+            stroke="currentColor"
+            strokeOpacity="0.1"
+            strokeWidth="0.75"
+            strokeDasharray="3 9"
+          />
+          {COMPASS_TICKS.map((tick, idx) => (
+            <line
+              key={idx}
+              x1={tick.x1}
+              y1={tick.y1}
+              x2={tick.x2}
+              y2={tick.y2}
+              stroke="currentColor"
+              strokeOpacity={tick.isMajor ? 0.24 : 0.12}
+              strokeWidth={tick.isMajor ? 1 : 0.7}
+            />
+          ))}
+          <path
+            d={`M ${COMPASS_CX - 10} ${COMPASS_CY} H ${COMPASS_CX + 10} M ${COMPASS_CX} ${COMPASS_CY - 10} V ${COMPASS_CY + 10}`}
+            stroke="currentColor"
+            strokeOpacity="0.22"
+            strokeWidth="0.8"
+          />
+          {TOP_RULER_TICKS.map((x, idx) => (
+            <line
+              key={`top-${x}`}
+              x1={x}
+              y1={0}
+              x2={x}
+              y2={idx % 4 === 0 ? 11 : 6}
+              stroke="currentColor"
+              strokeOpacity="0.16"
+              strokeWidth="0.75"
+            />
+          ))}
+          {LEFT_RULER_TICKS.map((y, idx) => (
+            <line
+              key={`left-${y}`}
+              x1={0}
+              y1={y}
+              x2={idx % 4 === 0 ? 11 : 6}
+              y2={y}
+              stroke="currentColor"
+              strokeOpacity="0.16"
+              strokeWidth="0.75"
+            />
+          ))}
+          <text
+            x="1392"
+            y="784"
+            textAnchor="end"
+            fill="currentColor"
+            fillOpacity="0.22"
+            fontSize="10"
+            letterSpacing="0.16em"
+            fontFamily="var(--font-mono), ui-monospace, monospace"
+          >
+            32°57′S · 60°38′W
+          </text>
+        </svg>
       </div>
 
       {/* Cabecera Editorial Minimalista */}
@@ -468,22 +721,86 @@ export default function GatewayScreen() {
         tabIndex={-1}
         className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center px-5 py-6 focus:outline-none sm:px-10 sm:py-8"
       >
-        <div className="mb-6 max-w-3xl sm:mb-8">
-          <h1 className="text-[clamp(1.85rem,3.9vw,3.35rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#f2f2ee]">
-            <MaskReveal triggerKey={lang}>
-              {copy.heroBefore}{' '}
-              <span
-                className={`mx-1 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 align-middle font-mono text-[clamp(0.72rem,1.1vw,0.88rem)] font-normal tracking-normal transition-colors duration-1000 ${activePhase.badgeTextClass}`}
+        {/* Titleplate Editorial de Obsidiana: datum line + tipografía dual con reflejo especular + costura de horizonte y eco */}
+        <div
+          className="mb-5 max-w-4xl sm:mb-7"
+          style={{ '--gw-accent': activePhase.accentHex } as CSSProperties}
+        >
+          {/* Línea de datum arquitectónica superior */}
+          <div className="mb-3 flex items-center gap-3">
+            <span className="gw-plaque-well">
+              <button
+                type="button"
+                data-gw-plaque="true"
+                onClick={() => {
+                  setPhaseIndex((prev) => (prev + 1) % GRID_PHASES.length)
+                }}
+                title={`${copy.heroPill} · ${copy.phases[activePhase.id]}`}
+                aria-label={`${copy.heroPill} — ${copy.phases[activePhase.id]}`}
+                className={`gw-plaque-keycap font-mono text-[11px] font-semibold tracking-[0.08em] ${activePhase.badgeTextClass}`}
               >
-                <span
-                  className={`gw-dot-breathe h-1.5 w-1.5 rounded-full transition-colors duration-1000 ${activePhase.dotBgClass}`}
-                />
-                {copy.heroPill}
-              </span>{' '}
-              {copy.heroAfter}
+                <span className="gw-plaque-led gw-dot-breathe" aria-hidden="true" />
+                <span className="relative z-10">{copy.heroPill}</span>
+                <span className="gw-plaque-knurl" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+              </button>
+            </span>
+            <span
+              aria-hidden="true"
+              className="h-px w-20 sm:w-32"
+              style={{
+                background:
+                  'linear-gradient(90deg, var(--gw-accent), rgba(255,255,255,0.14) 60%, transparent)',
+              }}
+            />
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+              {copy.phases[activePhase.id]}
+            </span>
+          </div>
+
+          <h1
+            ref={headlineRef}
+            className="text-[clamp(1.95rem,4.1vw,3.45rem)] leading-[1.06] tracking-[-0.032em]"
+          >
+            <MaskReveal triggerKey={lang} innerClassName="pb-[0.08em] pe-[0.08em]">
+              <span className="gw-hero-metallic font-display font-semibold">{copy.heroBefore}</span>{' '}
+              <span
+                className={
+                  useEditorialSerif
+                    ? 'gw-hero-serif-sheen font-serif italic font-normal text-[1.13em] tracking-[-0.015em]'
+                    : 'gw-hero-serif-sheen font-display font-semibold'
+                }
+              >
+                {copy.heroAfter}
+              </span>
             </MaskReveal>
           </h1>
-          <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-zinc-400 sm:text-base">
+
+          {/* Costura especular de horizonte + eco reflejado sobre vidrio obsidiana */}
+          <div aria-hidden="true" className="pointer-events-none select-none">
+            <div className="gw-horizon-seam mt-2.5 w-full max-w-[660px]" />
+            <div className="gw-mirror-stage hidden max-w-4xl sm:block">
+              <div className="gw-mirror-reflection pb-[0.08em] pe-[0.08em] text-[clamp(1.95rem,4.1vw,3.45rem)] leading-[1.06] tracking-[-0.032em]">
+                <span className="gw-hero-metallic font-display font-semibold">
+                  {copy.heroBefore}
+                </span>{' '}
+                <span
+                  className={
+                    useEditorialSerif
+                      ? 'gw-hero-serif-sheen font-serif italic font-normal text-[1.13em] tracking-[-0.015em]'
+                      : 'gw-hero-serif-sheen font-display font-semibold'
+                  }
+                >
+                  {copy.heroAfter}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <p className="mt-2.5 max-w-[58ch] border-s border-white/15 ps-3.5 text-sm leading-relaxed text-zinc-300/85 sm:mt-1.5 sm:text-[15px]">
             {copy.heroSubtitle}
           </p>
         </div>

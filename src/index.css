@@ -611,29 +611,40 @@
     animation: none;
   }
 
+  ::view-transition-group(mega-panel-layer) {
+    animation: none;
+    z-index: 95;
+  }
+
+  ::view-transition-old(mega-panel-layer) {
+    display: none;
+  }
+
+  ::view-transition-new(mega-panel-layer) {
+    animation: none;
+  }
+
   ::view-transition-old(.page-exit) {
-    animation: 150ms cubic-bezier(0.22, 1, 0.36, 1) both exe-page-fade-out;
+    animation: 180ms cubic-bezier(0.32, 0, 0.67, 0) both exe-page-fade-out;
   }
 
   ::view-transition-new(.page-enter) {
-    animation: 240ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both exe-page-fade-in;
+    animation: 300ms cubic-bezier(0.16, 1, 0.3, 1) 65ms both exe-page-fade-in;
   }
 
   @keyframes exe-page-fade-out {
     from {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
     }
     to {
       opacity: 0;
-      transform: translate3d(0, -6px, 0);
     }
   }
 
   @keyframes exe-page-fade-in {
     from {
       opacity: 0;
-      transform: translate3d(0, 8px, 0);
+      transform: translate3d(0, 5px, 0);
     }
     to {
       opacity: 1;
@@ -988,6 +999,39 @@
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
   }
+}
+
+/* Fallback scrollbar estilizado global + ocultamiento limpio cuando KineticScrollRail está activo */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--brand) 38%, transparent) transparent;
+}
+html::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--brand) 55%, transparent),
+    color-mix(in oklab, var(--accent-cyan) 48%, transparent)
+  );
+  border-radius: 9999px;
+}
+html::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--brand) 78%, transparent);
+}
+html.exe-kinetic-rail-active {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html.exe-kinetic-rail-active::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
 
 /* Scrollbars finas y ocultas (usadas en chat, tabs y paneles) */
@@ -1950,7 +1994,7 @@
 }
 
 /* ==============================================================
-   ANIMACIÓN CYBER NEON PARA EL LOGO EXE (LÁSER RECORRIENDO Y SALTANDO E -> X -> E -> .)
+   ANIMACIÓN CYBER NEON PARA EL LOGO EXE (LÁSER COAXIAL ULTRA-FINO E -> X -> E -> .)
    ============================================================== */
 @keyframes laserHopE1 {
   0% {
@@ -1966,7 +2010,7 @@
   }
   31%,
   100% {
-    stroke-dashoffset: -28;
+    stroke-dashoffset: -20;
     opacity: 0;
   }
 }
@@ -1986,7 +2030,7 @@
   }
   37%,
   100% {
-    stroke-dashoffset: -35;
+    stroke-dashoffset: -24;
     opacity: 0;
   }
 }
@@ -2006,7 +2050,7 @@
   }
   61%,
   100% {
-    stroke-dashoffset: -28;
+    stroke-dashoffset: -20;
     opacity: 0;
   }
 }
@@ -2026,7 +2070,7 @@
   }
   67%,
   100% {
-    stroke-dashoffset: -35;
+    stroke-dashoffset: -24;
     opacity: 0;
   }
 }
@@ -2046,7 +2090,7 @@
   }
   91%,
   100% {
-    stroke-dashoffset: -28;
+    stroke-dashoffset: -20;
     opacity: 0;
   }
 }
@@ -2066,7 +2110,7 @@
   }
   95%,
   100% {
-    stroke-dashoffset: -35;
+    stroke-dashoffset: -24;
     opacity: 0;
   }
 }
@@ -2077,14 +2121,41 @@
     filter: drop-shadow(0 0 0px rgba(239, 68, 68, 0));
     transform: scale(1);
   }
-  90% {
-    filter: drop-shadow(0 0 12px rgba(239, 68, 68, 1)) drop-shadow(0 0 22px rgba(239, 68, 68, 0.85));
-    transform: scale(1.18);
+  89% {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9))
+      drop-shadow(0 0 14px rgba(239, 68, 68, 1))
+      drop-shadow(0 0 26px rgba(244, 63, 94, 0.85));
+    transform: scale(1.16);
   }
   98%,
   100% {
     filter: drop-shadow(0 0 0px rgba(239, 68, 68, 0));
     transform: scale(1);
+  }
+}
+
+@keyframes cyberRedShockwave {
+  0%,
+  84% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  87% {
+    opacity: 0.95;
+    transform: scale(1.02);
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exe-logo-beam,
+  .exe-logo-shockwave {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }
 

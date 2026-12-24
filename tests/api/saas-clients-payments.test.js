@@ -162,7 +162,7 @@ describe('🛡️ SUITE DE PRUEBAS RIGUROSA: Clientes, Tokens, Lista de Pagos, M
               purchase_units: [
                 {
                   custom_id: 'mantenimiento-avanzado|nuevo.cliente@empresa.com|saas',
-                  amount: { value: '55.00', currency_code: 'USD' },
+                  amount: { value: '79.00', currency_code: 'USD' },
                   description: 'Plan Mantenimiento Pro',
                   payments: { captures: [{ id: 'CAPTURE_999', status: 'COMPLETED' }] },
                 },

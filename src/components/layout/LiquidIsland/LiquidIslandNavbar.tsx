@@ -6,12 +6,18 @@
  */
 'use client'
 
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useLayoutEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import { ti } from '@/core/i18n/typedT'
-import { motion, useMotionValue, useReducedMotion } from 'framer-motion'
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  type AnimationPlaybackControls,
+} from 'framer-motion'
 import { CyberChevron, CyberBurgerIcon } from '@/components/ui/MagnificentIcons'
 
 import { useNavScroll } from './useNavScroll'
@@ -32,6 +38,12 @@ import {
 } from '@/components/shared/scrollUtils'
 import { trackEvent } from '@/core/analytics/trackEvent'
 
+type NavItemId = 'soluciones' | 'linux' | 'casos' | 'planes' | 'contacto'
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
+const PILL_SPRING = { type: 'spring' as const, stiffness: 340, damping: 32, mass: 0.75 }
+const PILL_FADE = { duration: 0.18, ease: [0.16, 1, 0.3, 1] as const }
+
 export interface LiquidIslandNavbarProps {
   expandOnScrollUp?: boolean
 }
@@ -39,7 +51,7 @@ export interface LiquidIslandNavbarProps {
 export default function LiquidIslandNavbar({
   expandOnScrollUp = false,
 }: Readonly<LiquidIslandNavbarProps>) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const pathname = usePathname()
   const reduceMotion = Boolean(useReducedMotion())
 
@@ -47,10 +59,11 @@ export default function LiquidIslandNavbar({
 
   // Estados interactivos
   const [megaPanelOpen, setMegaPanelOpen] = useState(false)
-  const [hoveredLink, setHoveredLink] = useState<string | null>(null)
+  const [hoveredLink, setHoveredLink] = useState<NavItemId | null>(null)
+  const [pendingNav, setPendingNav] = useState<{ id: NavItemId; fromPath: string } | null>(null)
   const [contactInView, setContactInView] = useState(false)
 
-  // Scroll-spy de la sección de contacto en Classic
+  // Scroll-spy de la sección de contacto en Classic (observa todos los candidatos y filtra el nodo visible)
   // guardrail-ok(useEffect): scroll/resize listener for navbar state
   useEffect(() => {
     if (pathname !== '/classic') {
@@ -58,26 +71,137 @@ export default function LiquidIslandNavbar({
       return
     }
 
-    const target = resolveAnchorElement('contact')
-    if (!target) return
+    const candidates = Array.from(document.querySelectorAll<HTMLElement>('[id="contact"]'))
+    if (candidates.length === 0) return
 
     const observer = new IntersectionObserver(
-      (entries) => setContactInView(Boolean(entries[0]?.isIntersecting)),
+      (entries) => {
+        const activeTarget = resolveAnchorElement('contact')
+        const matchingEntry = entries.find((entry) => entry.target === activeTarget)
+        if (!matchingEntry) return
+        const isVisible = Boolean(matchingEntry.isIntersecting)
+        setContactInView(isVisible)
+        if (isVisible) {
+          setPendingNav((prev) => (prev?.id === 'contacto' ? null : prev))
+        }
+      },
       { rootMargin: '-96px 0px -45% 0px', threshold: 0 }
     )
 
-    observer.observe(target)
+    for (const candidate of candidates) {
+      observer.observe(candidate)
+    }
     return () => observer.disconnect()
   }, [pathname])
 
-  // Referencias para accesibilidad y spotlight
+  // Referencias para accesibilidad, spotlight y cápsula líquida única
   const navRef = useRef<HTMLElement>(null)
+  const linksRowRef = useRef<HTMLDivElement>(null)
   const solutionsBtnRef = useRef<HTMLButtonElement>(null)
   const mobileBtnRef = useRef<HTMLButtonElement>(null)
+  const navItemRefs = useRef<Partial<Record<NavItemId, HTMLElement | null>>>({})
+  const pillControlsRef = useRef<AnimationPlaybackControls[]>([])
 
   // Spotlight interactivo que sigue al cursor (MotionValues: 0 re-renders)
   const mouseX = useMotionValue(-500)
   const mouseY = useMotionValue(-500)
+
+  // Cápsula deslizante única (MotionValues: 0 re-renders, 0 colisiones de layoutId)
+  const pillX = useMotionValue(0)
+  const pillWidth = useMotionValue(0)
+  const pillOpacity = useMotionValue(0)
+
+  const committedActiveId: NavItemId | null = megaPanelOpen
+    ? 'soluciones'
+    : pathname === '/classic' && contactInView
+      ? 'contacto'
+      : pathname === '/soluciones'
+        ? 'soluciones'
+        : pathname === '/linux'
+          ? 'linux'
+          : pathname === '/portafolio'
+            ? 'casos'
+            : pathname === '/precios'
+              ? 'planes'
+              : null
+
+  const effectivePendingId: NavItemId | null = (() => {
+    if (!pendingNav) return null
+    if (pendingNav.id === 'contacto') {
+      if (pathname === '/classic' && contactInView) return null
+      if (pathname !== pendingNav.fromPath && pathname !== '/classic') return null
+      return 'contacto'
+    }
+    return pathname === pendingNav.fromPath ? pendingNav.id : null
+  })()
+
+  const activeNavId: NavItemId | null = megaPanelOpen
+    ? 'soluciones'
+    : (effectivePendingId ?? committedActiveId)
+  const highlightedNavId: NavItemId | null = hoveredLink ?? activeNavId
+
+  useIsomorphicLayoutEffect(() => {
+    const stopControls = () => {
+      for (const ctrl of pillControlsRef.current) {
+        ctrl.stop()
+      }
+      pillControlsRef.current = []
+    }
+
+    const syncPill = (instant: boolean) => {
+      stopControls()
+      if (!highlightedNavId) {
+        if (instant || reduceMotion) {
+          pillOpacity.jump(0)
+          return
+        }
+        pillControlsRef.current = [animate(pillOpacity, 0, PILL_FADE)]
+        return
+      }
+
+      const targetEl = navItemRefs.current[highlightedNavId]
+      if (!targetEl) {
+        pillOpacity.jump(0)
+        return
+      }
+
+      const nextX = targetEl.offsetLeft
+      const nextW = targetEl.offsetWidth
+      const wasHidden = pillOpacity.get() <= 0.06
+
+      if (instant || reduceMotion || wasHidden) {
+        pillX.jump(nextX)
+        pillWidth.jump(nextW)
+        if (instant || reduceMotion) {
+          pillOpacity.jump(1)
+          return
+        }
+        pillControlsRef.current = [animate(pillOpacity, 1, PILL_FADE)]
+        return
+      }
+
+      pillControlsRef.current = [
+        animate(pillX, nextX, PILL_SPRING),
+        animate(pillWidth, nextW, PILL_SPRING),
+        animate(pillOpacity, 1, PILL_FADE),
+      ]
+    }
+
+    syncPill(false)
+
+    const row = linksRowRef.current
+    if (!row || typeof ResizeObserver === 'undefined') {
+      return stopControls
+    }
+
+    const observer = new ResizeObserver(() => syncPill(true))
+    observer.observe(row)
+
+    return () => {
+      observer.disconnect()
+      stopControls()
+    }
+  }, [highlightedNavId, reduceMotion, i18n.language, pillX, pillWidth, pillOpacity])
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (reduceMotion || !navRef.current) return
@@ -90,6 +214,12 @@ export default function LiquidIslandNavbar({
     mouseX.set(-500)
     mouseY.set(-500)
     setHoveredLink(null)
+  }
+
+  const handleLinksBlur = (e: React.FocusEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      setHoveredLink(null)
+    }
   }
 
   // Previene keys crudas si falta la traducción
@@ -141,6 +271,7 @@ export default function LiquidIslandNavbar({
               href="/classic"
               onClick={(e) => {
                 setMegaPanelOpen(false)
+                setPendingNav(null)
                 if (pathname === '/classic' || pathname === '/' || pathname === '') {
                   e.preventDefault()
                   cancelActiveAnchorScroll({ stopInFlight: false })
@@ -163,35 +294,42 @@ export default function LiquidIslandNavbar({
             </Link>
           </div>
 
-          {/* CENTRO: Links de navegación (estables y continuos en desktop lg:flex) */}
+          {/* CENTRO: Links de navegación con cápsula deslizante única */}
           <div className="hidden lg:flex items-center justify-center min-w-0">
-            <div className="flex items-center gap-0.5 xl:gap-1.5">
+            <div
+              ref={linksRowRef}
+              onMouseLeave={() => setHoveredLink(null)}
+              onBlur={handleLinksBlur}
+              className="relative flex items-center gap-0.5 xl:gap-1.5"
+            >
+              {/* Cápsula líquida única (sin peleas de layoutId ni parpadeo en huecos) */}
+              <motion.span
+                aria-hidden="true"
+                style={{ x: pillX, width: pillWidth, opacity: pillOpacity }}
+                className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-cyan-500/12 dark:bg-cyan-400/[0.12] border border-cyan-500/25 dark:border-cyan-400/25 shadow-[0_0_14px_rgba(34,211,238,0.12)] -z-10"
+              />
+
               {/* Botón trigger del Mega Panel de Soluciones */}
               <div className="relative">
                 <button
-                  ref={solutionsBtnRef}
+                  ref={(el) => {
+                    solutionsBtnRef.current = el
+                    navItemRefs.current.soluciones = el
+                  }}
                   type="button"
                   onClick={() => setMegaPanelOpen((prev) => !prev)}
                   onMouseEnter={() => setHoveredLink('soluciones')}
-                  onMouseLeave={() => setHoveredLink(null)}
+                  onFocus={() => setHoveredLink('soluciones')}
                   aria-expanded={megaPanelOpen}
                   aria-controls="mega-panel-palette"
-                  className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full select-none transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 cursor-pointer ${
-                    megaPanelOpen || hoveredLink === 'soluciones' || pathname === '/soluciones'
-                      ? 'text-cyan-600 dark:text-cyan-300 font-bold'
-                      : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                  className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full select-none transition-colors duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 cursor-pointer ${
+                    highlightedNavId === 'soluciones'
+                      ? 'text-cyan-600 dark:text-cyan-300'
+                      : activeNavId === 'soluciones'
+                        ? 'text-cyan-700/85 dark:text-cyan-300/85'
+                        : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
                   }`}
                 >
-                  {/* Blob compartido layoutId="nav-blob" */}
-                  {(hoveredLink === 'soluciones' ||
-                    megaPanelOpen ||
-                    pathname === '/soluciones') && (
-                    <motion.span
-                      {...(!reduceMotion ? { layoutId: 'nav-blob' } : {})}
-                      className="pointer-events-none absolute inset-0 rounded-full bg-cyan-500/10 dark:bg-white/10 border border-cyan-500/25 dark:border-cyan-400/20 shadow-xs -z-10"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
                   <span className="whitespace-nowrap">
                     {getNavLabel('nav.soluciones', 'Soluciones')}
                   </span>
@@ -203,34 +341,59 @@ export default function LiquidIslandNavbar({
               <NavLink
                 href="/linux"
                 label={getNavLabel('nav.linux', 'Linux')}
-                isActive={pathname === '/linux'}
+                isActive={activeNavId === 'linux'}
                 isHovered={hoveredLink === 'linux'}
+                isHighlighted={highlightedNavId === 'linux'}
+                disableInternalBlob
+                linkRef={(el) => {
+                  navItemRefs.current.linux = el
+                }}
                 onHover={() => setHoveredLink('linux')}
-                onLeave={() => setHoveredLink(null)}
-                onClick={() => setMegaPanelOpen(false)}
+                onClick={() => {
+                  setMegaPanelOpen(false)
+                  if (pathname !== '/linux') {
+                    setPendingNav({ id: 'linux', fromPath: pathname || '/' })
+                  }
+                }}
               />
 
               {/* Casos / Portafolio */}
               <NavLink
                 href="/portafolio"
                 label={getNavLabel('nav.casos', 'Casos de Éxito')}
-                isActive={pathname === '/portafolio'}
+                isActive={activeNavId === 'casos'}
                 isHovered={hoveredLink === 'casos'}
+                isHighlighted={highlightedNavId === 'casos'}
+                disableInternalBlob
+                linkRef={(el) => {
+                  navItemRefs.current.casos = el
+                }}
                 onHover={() => setHoveredLink('casos')}
-                onLeave={() => setHoveredLink(null)}
-                onClick={() => setMegaPanelOpen(false)}
+                onClick={() => {
+                  setMegaPanelOpen(false)
+                  if (pathname !== '/portafolio') {
+                    setPendingNav({ id: 'casos', fromPath: pathname || '/' })
+                  }
+                }}
               />
 
               {/* Planes / Precios */}
               <NavLink
                 href="/precios"
                 label={getNavLabel('nav.planes', 'Planes')}
-                isActive={pathname === '/precios'}
+                isActive={activeNavId === 'planes'}
                 isHovered={hoveredLink === 'planes'}
+                isHighlighted={highlightedNavId === 'planes'}
+                disableInternalBlob
+                linkRef={(el) => {
+                  navItemRefs.current.planes = el
+                }}
                 onHover={() => setHoveredLink('planes')}
-                onLeave={() => setHoveredLink(null)}
                 onClick={() => {
                   setMegaPanelOpen(false)
+                  if (pathname !== '/precios') {
+                    setPendingNav({ id: 'planes', fromPath: pathname || '/' })
+                  }
                   trackEvent('pricing_plan_clicked', { source: 'navbar' })
                 }}
               />
@@ -238,14 +401,20 @@ export default function LiquidIslandNavbar({
               {/* Contacto directo */}
               <NavLink
                 href="/classic#contact"
+                scroll={false}
                 label={getNavLabel('nav.contacto', 'Contacto')}
-                isActive={contactInView}
+                isActive={activeNavId === 'contacto'}
                 ariaCurrent="location"
                 isHovered={hoveredLink === 'contacto'}
+                isHighlighted={highlightedNavId === 'contacto'}
+                disableInternalBlob
+                linkRef={(el) => {
+                  navItemRefs.current.contacto = el
+                }}
                 onHover={() => setHoveredLink('contacto')}
-                onLeave={() => setHoveredLink(null)}
                 onClick={(e) => {
                   setMegaPanelOpen(false)
+                  setPendingNav({ id: 'contacto', fromPath: pathname || '/' })
                   trackEvent('hero_cta_contact_clicked', { source: 'navbar' })
                   if (resolveAnchorElement('contact')) {
                     e.preventDefault()
@@ -310,6 +479,7 @@ export default function LiquidIslandNavbar({
                 href="/cotizador"
                 onClick={() => {
                   setMegaPanelOpen(false)
+                  setPendingNav(null)
                   trackEvent('cotizador_plan_selected', { source: 'navbar_magnetic_cta' })
                 }}
               />

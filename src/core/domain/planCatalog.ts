@@ -3,6 +3,8 @@
  * Todos los derechos reservados.
  * Prohibida su reproducción total o parcial sin autorización.
  */
+import { MAINTENANCE_PLANS, type MaintenancePlanId } from '@/shared/pricing-catalog'
+
 export type PlanTier = 'basico' | 'avanzado' | 'premium' | 'none'
 
 /** IDs de la tienda (/tienda) — misma fuente que StorePage */
@@ -10,7 +12,7 @@ export const STORE_PLAN_IDS = [
   'mantenimiento-basico',
   'mantenimiento-avanzado',
   'mantenimiento-premium',
-] as const
+] as const satisfies readonly MaintenancePlanId[]
 
 export type StorePlanId = (typeof STORE_PLAN_IDS)[number]
 
@@ -22,29 +24,16 @@ export type PlanCatalogEntry = {
   precioUSD: number
 }
 
-export const PLAN_CATALOG: PlanCatalogEntry[] = [
-  {
-    id: 'mantenimiento-basico',
-    tier: 'basico',
-    nombre: 'Abono Básico',
-    precio: 32000,
-    precioUSD: 28,
-  },
-  {
-    id: 'mantenimiento-avanzado',
-    tier: 'avanzado',
-    nombre: 'Abono Avanzado',
-    precio: 65000,
-    precioUSD: 55,
-  },
-  {
-    id: 'mantenimiento-premium',
-    tier: 'premium',
-    nombre: 'Abono Premium',
-    precio: 195000,
-    precioUSD: 140,
-  },
-]
+export const PLAN_CATALOG: PlanCatalogEntry[] = STORE_PLAN_IDS.map((id) => {
+  const plan = MAINTENANCE_PLANS[id]
+  return {
+    id: plan.id,
+    tier: plan.tier,
+    nombre: plan.nombre,
+    precio: plan.numericARS,
+    precioUSD: plan.numericUsdAr,
+  }
+})
 
 export function tierFromStorePlanId(planId: string | null | undefined): PlanTier {
   const entry = PLAN_CATALOG.find((p) => p.id === planId)

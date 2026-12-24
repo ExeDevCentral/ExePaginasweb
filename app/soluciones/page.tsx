@@ -22,7 +22,7 @@ const DemoZone = dynamic(() => import('@/components/DemoZone/DemoZone'), {
   loading: () => <PageLoading />,
 })
 const ContactSection = dynamic(() => import('@/components/landing/ContactSection'), {
-  loading: () => <div className="h-40" />,
+  loading: () => <section id="contact" className="h-40 scroll-mt-24" />,
 })
 
 function PageLoading() {

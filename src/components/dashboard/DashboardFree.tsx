@@ -128,8 +128,9 @@ export default function DashboardFree({
   const handleDirectPlanActivate = (tierKey: 'basico' | 'avanzado' | 'premium', planId: string) => {
     const entry = PLAN_CATALOG.find((c) => c.id === planId)
     const planTheme = PLAN_THEMES[tierKey]
-    const rawARS = entry?.precio ?? 32000
-    const rawUSD = entry?.precioUSD ?? 28
+    const fallbackPlan = PLAN_CATALOG[0]!
+    const rawARS = entry?.precio ?? fallbackPlan.precio
+    const rawUSD = entry?.precioUSD ?? fallbackPlan.precioUSD
     const matchIcon = PREVIEW_TIERS.find((p) => p.tier === tierKey)?.cyberIcon ?? CyberPlanBasic
 
     if (onSelectCheckoutPlan) {

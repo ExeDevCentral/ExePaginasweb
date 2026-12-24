@@ -8,17 +8,12 @@ import { z } from 'zod'
 import { isSupabaseAdminConfigured, supabaseAdmin as db } from '@/lib/supabase/admin'
 import { checkRateLimit, clientIp } from '@/lib/server/rateLimit'
 import { readJsonBody, validateFetchMetadata } from '@/lib/server/requestSecurity'
-
-const PLAN_MONTOS_ARS: Record<string, number> = {
-  'mantenimiento-basico': 32000,
-  'mantenimiento-avanzado': 65000,
-  'mantenimiento-premium': 195000,
-}
+import { catalogEntryById, STORE_PLAN_IDS } from '@/core/domain/planCatalog'
 
 const RegisterTransferSchema = z.object({
   email: z.string().trim().email().max(255),
   fullName: z.string().trim().max(100).nullish(),
-  planSlug: z.enum(['mantenimiento-basico', 'mantenimiento-avanzado', 'mantenimiento-premium']),
+  planSlug: z.enum(STORE_PLAN_IDS),
   planNombre: z.string().trim().max(100).nullish(),
   tipoProyecto: z.string().trim().max(50).nullish(),
 })
@@ -135,7 +130,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, pagoId: existingPayment.id, duplicate: true })
     }
 
-    const monto = PLAN_MONTOS_ARS[planSlug]
+    const monto = catalogEntryById(planSlug)?.precio
     if (!monto) {
       return NextResponse.json({ error: `Plan desconocido: ${planSlug}` }, { status: 400 })
     }
@@ -161,7 +156,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'No se pudo registrar la transferencia.' }, { status: 500 })
     }
 
-    console.log('[register-transfer] Transferencia pendiente registrada:', pago.id)
     return NextResponse.json({ ok: true, pagoId: pago.id })
   } catch (err) {
     console.error('[register-transfer] Error:', err)

@@ -67,7 +67,7 @@ import {
 type CellState = 'checking' | 'ok'
 
 interface ServicePlanBase {
-  id: Exclude<ServiceRateCard['id'], 'linux-lan-server'>
+  id: 'landing-express' | 'tienda-turnos' | 'saas-medida' | 'automatizacion-ia' | 'linux-pos'
   code: string
   recommended: boolean
   isLinuxSpecial?: boolean

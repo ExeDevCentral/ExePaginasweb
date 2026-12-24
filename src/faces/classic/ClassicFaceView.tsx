@@ -4,7 +4,7 @@
  */
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import ErrorBoundary from '@/components/layout/ErrorBoundary'
 import SiteHeader from '@/components/layout/SiteHeader'
@@ -19,6 +19,8 @@ import {
 } from '@/shared/scrollUtils'
 import ContactTabs from '@/components/chat/ContactTabs'
 
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
+
 const DeferredChatWidget = dynamic(() => import('@/components/chat/DeferredChatWidget'), {
   ssr: false,
 })
@@ -28,22 +30,8 @@ type ViewportMode = 'ssr' | 'mobile' | 'desktop'
 export default function ClassicFaceView() {
   const [viewportMode, setViewportMode] = useState<ViewportMode>('ssr')
 
-  // guardrail-ok(useEffect): restaura anclas tras resolver el viewport y conserva el inicio limpio sin hash
-  useEffect(() => {
-    if (typeof window === 'undefined' || viewportMode === 'ssr') return
-
-    if (window.location.hash === '#contact') {
-      return scrollToAnchorWithSettle('#contact', { offset: NAVBAR_SCROLL_OFFSET })
-    }
-
-    if (!window.location.hash) {
-      resetScrollToTop()
-    }
-    return undefined
-  }, [viewportMode])
-
-  // guardrail-ok(useEffect): sincroniza rama móvil vs escritorio mediante matchMedia para montar un único árbol activo
-  useEffect(() => {
+  // Sincroniza rama móvil vs escritorio antes del primer paint para evitar nodos #contact ocultos duplicados
+  useIsomorphicLayoutEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
 
     const mql = window.matchMedia('(min-width: 768px)')
@@ -60,6 +48,23 @@ export default function ClassicFaceView() {
     mql.addEventListener('change', handleChange)
     return () => mql.removeEventListener('change', handleChange)
   }, [])
+
+  // Restaura anclas antes del primer paint tras resolver el viewport y conserva el inicio limpio sin hash
+  useIsomorphicLayoutEffect(() => {
+    if (typeof window === 'undefined' || viewportMode === 'ssr') return
+
+    if (window.location.hash === '#contact') {
+      return scrollToAnchorWithSettle('#contact', {
+        offset: NAVBAR_SCROLL_OFFSET,
+        immediate: true,
+      })
+    }
+
+    if (!window.location.hash) {
+      resetScrollToTop()
+    }
+    return undefined
+  }, [viewportMode])
 
   const showMobile = viewportMode === 'ssr' || viewportMode === 'mobile'
   const showDesktop = viewportMode === 'ssr' || viewportMode === 'desktop'

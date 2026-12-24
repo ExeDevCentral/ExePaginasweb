@@ -308,7 +308,16 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-background text-foreground antialiased selection:bg-brand selection:text-white">
+      <body
+        id="exe-scroll-viewport"
+        className="min-h-screen bg-background text-foreground antialiased selection:bg-brand selection:text-white"
+      >
+        <a
+          href="#inicio"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:rounded-lg focus:bg-foreground focus:px-4 focus:py-2 focus:text-xs focus:font-mono focus:font-bold focus:text-background focus:shadow-lg"
+        >
+          Saltar al contenido principal
+        </a>
         {primaryTagId && (
           <>
             <Script

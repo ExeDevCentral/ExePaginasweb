@@ -18,22 +18,26 @@ import { toast } from 'sonner'
 import {
   ArrowLeft,
   ArrowRight,
-  BarChart3,
   Calendar,
   Check,
   Code2,
   Layout,
   Send,
+  Server,
   ShoppingCart,
+  Sparkles,
   Terminal,
 } from 'lucide-react'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import { trackEvent } from '@/core/analytics/trackEvent'
 import {
+  calculateQuoteTotalCents,
   formatQuoteMoney,
   getAddonPriceCents,
+  getIncludedAddonsForProject,
   getProjectMonthlyPrice,
   getProjectPriceCents,
+  isAddonApplicableToProject,
 } from '@/shared/quote-pricing'
 
 type Currency = 'ARS' | 'USD'
@@ -104,11 +108,13 @@ interface ProjectTypeOption {
 
 const PROJECT_TYPES: readonly ProjectTypeOption[] = [
   { id: 'landing', label: 'Landing Page', icon: Layout },
+  { id: 'institucional', label: 'Sitio Institucional', icon: Layout },
+  { id: 'reservas', label: 'Turnos / Reservas', icon: Calendar },
   { id: 'ecommerce', label: 'Tienda Online', icon: ShoppingCart },
-  { id: 'reservas', label: 'Turnos / Canchas', icon: Calendar },
-  { id: 'webapp', label: 'Sistema SaaS', icon: Code2 },
-  { id: 'crm', label: 'Panel / CRM', icon: BarChart3 },
+  { id: 'automatizacion', label: 'Automatización IA', icon: Sparkles },
+  { id: 'webapp', label: 'SaaS / Panel / CRM', icon: Code2 },
   { id: 'linux-pos', label: 'Linux POS', icon: Terminal },
+  { id: 'edge-server', label: 'Servidor Local LAN', icon: Server },
 ]
 
 interface FeatureModule {
@@ -148,7 +154,7 @@ export default function MobileQuoteView() {
   const [currency, setCurrency] = useState<Currency>('ARS')
   const [step, setStep] = useState<0 | 1 | 2>(0)
   const [selectedTypeId, setSelectedTypeId] = useState<string>('ecommerce')
-  const [selectedModules, setSelectedModules] = useState<Set<string>>(new Set(['payments']))
+  const [selectedModules, setSelectedModules] = useState<Set<string>>(new Set())
   const [expandedPlanId, setExpandedPlanId] = useState<string>('ecommerce')
 
   const [name, setName] = useState('')
@@ -180,13 +186,37 @@ export default function MobileQuoteView() {
     [selectedTypeId]
   )
 
+  const includedModules = useMemo(
+    () => new Set(getIncludedAddonsForProject(selectedType.id)),
+    [selectedType.id]
+  )
+
+  const applicableModules = useMemo(
+    () => FEATURE_MODULES.filter((mod) => isAddonApplicableToProject(mod.id, selectedType.id)),
+    [selectedType.id]
+  )
+
   const formattedTotal = useMemo(() => {
-    let cents = getProjectPriceCents(selectedType.id, currency)
-    for (const id of selectedModules) cents += getAddonPriceCents(id, currency)
+    const cents = calculateQuoteTotalCents(selectedType.id, selectedModules, 'template', currency)
     return formatQuoteMoney(cents, currency)
-  }, [selectedType, selectedModules, currency])
+  }, [selectedType.id, selectedModules, currency])
+
+  const handleSelectType = (typeId: string) => {
+    setSelectedTypeId(typeId)
+    const included = new Set(getIncludedAddonsForProject(typeId))
+    setSelectedModules((prev) => {
+      const next = new Set<string>()
+      for (const id of prev) {
+        if (!included.has(id) && isAddonApplicableToProject(id, typeId)) {
+          next.add(id)
+        }
+      }
+      return next
+    })
+  }
 
   const toggleModule = (id: string) => {
+    if (includedModules.has(id)) return
     setSelectedModules((prev) => {
       const next = new Set(prev)
       if (next.has(id)) next.delete(id)
@@ -204,8 +234,11 @@ export default function MobileQuoteView() {
   }
 
   const selectedModuleLabels = useMemo(
-    () => FEATURE_MODULES.filter((m) => selectedModules.has(m.id)).map((m) => m.label),
-    [selectedModules]
+    () =>
+      applicableModules
+        .filter((m) => selectedModules.has(m.id) && !includedModules.has(m.id))
+        .map((m) => m.label),
+    [applicableModules, selectedModules, includedModules]
   )
 
   const buildWhatsAppMessage = () => {
@@ -458,7 +491,7 @@ export default function MobileQuoteView() {
                       <button
                         key={pt.id}
                         type="button"
-                        onClick={() => setSelectedTypeId(pt.id)}
+                        onClick={() => handleSelectType(pt.id)}
                         className={`p-3.5 rounded-2xl border text-left transition-all active:scale-[0.98] cursor-pointer space-y-2 ${
                           active
                             ? 'bg-emerald-500/12 border-emerald-500/50 text-foreground shadow-xs'
@@ -491,17 +524,21 @@ export default function MobileQuoteView() {
                   <p className="text-xs text-muted-foreground">
                     Sumá solo lo que tu operación necesita:
                   </p>
-                  {FEATURE_MODULES.map((mod) => {
-                    const checked = selectedModules.has(mod.id)
+                  {applicableModules.map((mod) => {
+                    const isIncluded = includedModules.has(mod.id)
+                    const checked = isIncluded || selectedModules.has(mod.id)
                     return (
                       <button
                         key={mod.id}
                         type="button"
+                        disabled={isIncluded}
                         onClick={() => toggleModule(mod.id)}
-                        className={`w-full p-3.5 rounded-2xl border flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] cursor-pointer ${
-                          checked
-                            ? 'bg-emerald-500/12 border-emerald-500/45 text-foreground'
-                            : 'bg-white dark:bg-[#0b101d] border-slate-200/80 dark:border-white/10 text-foreground'
+                        className={`w-full p-3.5 rounded-2xl border flex items-center justify-between gap-3 text-left transition-all ${
+                          isIncluded
+                            ? 'bg-emerald-500/10 border-emerald-500/35 text-foreground cursor-default'
+                            : checked
+                              ? 'bg-emerald-500/12 border-emerald-500/45 text-foreground active:scale-[0.99] cursor-pointer'
+                              : 'bg-white dark:bg-[#0b101d] border-slate-200/80 dark:border-white/10 text-foreground active:scale-[0.99] cursor-pointer'
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
@@ -516,9 +553,15 @@ export default function MobileQuoteView() {
                           </span>
                           <span className="text-xs font-semibold truncate">{mod.label}</span>
                         </div>
-                        <span className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
-                          +{formatQuoteMoney(getAddonPriceCents(mod.id, currency), currency)}
-                        </span>
+                        {isIncluded ? (
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 shrink-0">
+                            Incluido
+                          </span>
+                        ) : (
+                          <span className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
+                            +{formatQuoteMoney(getAddonPriceCents(mod.id, currency), currency)}
+                          </span>
+                        )}
                       </button>
                     )
                   })}

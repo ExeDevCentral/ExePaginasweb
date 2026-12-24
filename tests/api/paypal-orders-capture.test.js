@@ -139,7 +139,7 @@ function defaultCapturedOrder() {
     purchase_units: [
       {
         custom_id: 'mantenimiento-avanzado|cliente@test.com|ecommerce',
-        amount: { value: '55.00', currency_code: 'USD' },
+        amount: { value: '79.00', currency_code: 'USD' },
         description: 'Abono Avanzado',
         payments: { captures: [{ id: 'CAPTURE_1', status: 'COMPLETED' }] },
       },
@@ -190,7 +190,7 @@ describe('💳 PayPal Orders v2: creación y captura server-side', () => {
       expect(createCall).toBeTruthy()
       const body = JSON.parse(createCall[1].body)
       expect(body.intent).toBe('CAPTURE')
-      expect(body.purchase_units[0].amount).toEqual({ currency_code: 'USD', value: '28.00' })
+      expect(body.purchase_units[0].amount).toEqual({ currency_code: 'USD', value: '49.00' })
       expect(body.purchase_units[0].custom_id).toBe(
         'mantenimiento-basico|cliente@test.com|mantenimiento'
       )
@@ -416,7 +416,7 @@ describe('💳 PayPal Orders v2: creación y captura server-side', () => {
         resource: {
           id: 'NO_MATCH_CAPTURE_ID',
           supplementary_data: { related_ids: { order_id: 'PAYPAL_ORDER_REF_1' } },
-          amount: { value: '28.00' },
+          amount: { value: '49.00' },
         },
       })
 

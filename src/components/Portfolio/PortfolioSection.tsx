@@ -8,6 +8,7 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
+import { createRevealTransition, MOTION } from '@/lib/motion'
 import { ti } from '@/core/i18n/typedT'
 import {
   Calendar,
@@ -82,9 +83,10 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
         {/* Encabezado Editorial Técnico */}
         <div className="text-center mb-14">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: MOTION.reveal.y }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={MOTION.reveal.viewport}
+            transition={createRevealTransition(0)}
             className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] border border-slate-900/[0.1] dark:border-white/[0.11] bg-slate-950/[0.03] dark:bg-white/[0.04] backdrop-blur-md mb-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] select-none"
           >
             <span
@@ -104,10 +106,10 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: MOTION.reveal.y }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+            viewport={MOTION.reveal.viewport}
+            transition={createRevealTransition(0.05)}
             className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-foreground mb-4"
           >
             {t('portfolio.heading_prefix')}{' '}
@@ -115,10 +117,10 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: MOTION.reveal.y }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
+            viewport={MOTION.reveal.viewport}
+            transition={createRevealTransition(0.09)}
             className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto"
           >
             {t('portfolio.subtitulo')}
@@ -126,10 +128,10 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
 
           {/* Acceso a CV Profesional */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: MOTION.reveal.y }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
+            viewport={MOTION.reveal.viewport}
+            transition={createRevealTransition(0.13)}
             className="mt-6 flex flex-wrap items-center justify-center gap-3"
           >
             <HudButton
@@ -420,9 +422,10 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
         ) : (
           /* Vista destacada cuando no hay proyectos individuales en lista */
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: MOTION.reveal.y }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={MOTION.reveal.viewport}
+            transition={createRevealTransition(0.06)}
             className="max-w-4xl mx-auto rounded-3xl border border-accent-cyan/30 bg-card/70 backdrop-blur-2xl p-8 sm:p-12 shadow-2xl relative overflow-hidden text-center"
           >
             <div className="absolute top-0 right-0 w-80 h-80 bg-accent-cyan/10 rounded-full blur-[90px] pointer-events-none" />

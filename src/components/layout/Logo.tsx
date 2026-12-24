@@ -85,7 +85,21 @@ export const Logo: React.FC<LogoProps> = ({
           d="M 480 0 L 342.5 0 L 374 42 L 438 42 L 438 79 L 385 79 L 385 121 L 438 121 L 438 158 L 374 158 L 342.5 200 L 480 200 Z"
           fill="currentColor"
         />
-        {/* Red Square Dot */}
+        {/* Red Square Dot + Shockwave */}
+        {showLaser && (
+          <rect
+            x="491"
+            y="163"
+            width="39"
+            height="39"
+            rx="4"
+            fill="none"
+            stroke="#ff6b81"
+            strokeWidth="2.0"
+            style={{ transformOrigin: '510.5px 182.5px' }}
+            className="exe-logo-shockwave animate-[cyberRedShockwave_3.8s_cubic-bezier(0.22,1,0.36,1)_infinite]"
+          />
+        )}
         <rect
           x="493"
           y="165"
@@ -94,66 +108,129 @@ export const Logo: React.FC<LogoProps> = ({
           fill="#EF4444"
           rx="4"
           style={showLaser ? { transformOrigin: '510.5px 182.5px' } : undefined}
-          className={showLaser ? 'animate-[cyberRedPulse_4.8s_ease-in-out_infinite]' : undefined}
+          className={
+            showLaser
+              ? 'exe-logo-beam animate-[cyberRedPulse_3.8s_ease-in-out_infinite]'
+              : undefined
+          }
         />
         {showLaser && (
           <g className="pointer-events-none">
+            {/* Halo cromático ultra-fino */}
             <path
               d="M 20 0 L 157.5 0 L 126 42 L 62 42 L 62 79 L 115 79 L 115 121 L 62 121 L 62 158 L 126 158 L 157.5 200 L 20 200 Z"
               pathLength={100}
               stroke={`url(#${laserId})`}
-              strokeWidth="6"
+              strokeWidth="4.4"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="animate-[laserHopE1_4.8s_linear_infinite]"
-              style={{ strokeDasharray: '26 74', strokeDashoffset: 100 }}
+              className="exe-logo-beam animate-[laserHopE1_3.8s_linear_infinite]"
+              style={{ strokeDasharray: '18 82', strokeDashoffset: 100 }}
             />
             <path
               d="M 148 4 Q 164 -28 178 4"
               pathLength={100}
               stroke="#22d3ee"
-              strokeWidth="5"
+              strokeWidth="2.8"
               strokeLinecap="round"
-              className="animate-[laserJump1_4.8s_ease-out_infinite]"
-              style={{ strokeDasharray: '35 65', strokeDashoffset: 100 }}
+              className="exe-logo-beam animate-[laserJump1_3.8s_ease-out_infinite]"
+              style={{ strokeDasharray: '24 76', strokeDashoffset: 100 }}
             />
             <path
               d="M 170 0 L 212 0 L 250 64.4 L 288 0 L 330 0 L 271 100 L 330 200 L 288 200 L 250 135.6 L 212 200 L 170 200 L 229 100 Z"
               pathLength={100}
               stroke={`url(#${laserXId})`}
-              strokeWidth="6"
+              strokeWidth="4.4"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="animate-[laserHopX_4.8s_linear_infinite]"
-              style={{ strokeDasharray: '26 74', strokeDashoffset: 100 }}
+              className="exe-logo-beam animate-[laserHopX_3.8s_linear_infinite]"
+              style={{ strokeDasharray: '18 82', strokeDashoffset: 100 }}
             />
             <path
               d="M 322 4 Q 338 -28 352 4"
               pathLength={100}
-              stroke="#facc15"
-              strokeWidth="5"
+              stroke="#fde047"
+              strokeWidth="2.8"
               strokeLinecap="round"
-              className="animate-[laserJump2_4.8s_ease-out_infinite]"
-              style={{ strokeDasharray: '35 65', strokeDashoffset: 100 }}
+              className="exe-logo-beam animate-[laserJump2_3.8s_ease-out_infinite]"
+              style={{ strokeDasharray: '24 76', strokeDashoffset: 100 }}
             />
             <path
               d="M 480 0 L 342.5 0 L 374 42 L 438 42 L 438 79 L 385 79 L 385 121 L 438 121 L 438 158 L 374 158 L 342.5 200 L 480 200 Z"
               pathLength={100}
               stroke={`url(#${laserId})`}
-              strokeWidth="6"
+              strokeWidth="4.4"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="animate-[laserHopE2_4.8s_linear_infinite]"
-              style={{ strokeDasharray: '26 74', strokeDashoffset: 100 }}
+              className="exe-logo-beam animate-[laserHopE2_3.8s_linear_infinite]"
+              style={{ strokeDasharray: '18 82', strokeDashoffset: 100 }}
             />
             <path
               d="M 476 188 Q 492 150 508 170"
               pathLength={100}
-              stroke="#ef4444"
-              strokeWidth="5"
+              stroke="#fb7185"
+              strokeWidth="2.8"
               strokeLinecap="round"
-              className="animate-[laserJump3_4.8s_ease-out_infinite]"
-              style={{ strokeDasharray: '35 65', strokeDashoffset: 100 }}
+              className="exe-logo-beam animate-[laserJump3_3.8s_ease-out_infinite]"
+              style={{ strokeDasharray: '24 76', strokeDashoffset: 100 }}
+            />
+            {/* Filamento quirúrgico blanco coaxial */}
+            <path
+              d="M 20 0 L 157.5 0 L 126 42 L 62 42 L 62 79 L 115 79 L 115 121 L 62 121 L 62 158 L 126 158 L 157.5 200 L 20 200 Z"
+              pathLength={100}
+              stroke="#ffffff"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="exe-logo-beam animate-[laserHopE1_3.8s_linear_infinite]"
+              style={{ strokeDasharray: '18 82', strokeDashoffset: 100 }}
+            />
+            <path
+              d="M 148 4 Q 164 -28 178 4"
+              pathLength={100}
+              stroke="#ffffff"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              className="exe-logo-beam animate-[laserJump1_3.8s_ease-out_infinite]"
+              style={{ strokeDasharray: '24 76', strokeDashoffset: 100 }}
+            />
+            <path
+              d="M 170 0 L 212 0 L 250 64.4 L 288 0 L 330 0 L 271 100 L 330 200 L 288 200 L 250 135.6 L 212 200 L 170 200 L 229 100 Z"
+              pathLength={100}
+              stroke="#ffffff"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="exe-logo-beam animate-[laserHopX_3.8s_linear_infinite]"
+              style={{ strokeDasharray: '18 82', strokeDashoffset: 100 }}
+            />
+            <path
+              d="M 322 4 Q 338 -28 352 4"
+              pathLength={100}
+              stroke="#ffffff"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              className="exe-logo-beam animate-[laserJump2_3.8s_ease-out_infinite]"
+              style={{ strokeDasharray: '24 76', strokeDashoffset: 100 }}
+            />
+            <path
+              d="M 480 0 L 342.5 0 L 374 42 L 438 42 L 438 79 L 385 79 L 385 121 L 438 121 L 438 158 L 374 158 L 342.5 200 L 480 200 Z"
+              pathLength={100}
+              stroke="#ffffff"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="exe-logo-beam animate-[laserHopE2_3.8s_linear_infinite]"
+              style={{ strokeDasharray: '18 82', strokeDashoffset: 100 }}
+            />
+            <path
+              d="M 476 188 Q 492 150 508 170"
+              pathLength={100}
+              stroke="#ffffff"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              className="exe-logo-beam animate-[laserJump3_3.8s_ease-out_infinite]"
+              style={{ strokeDasharray: '24 76', strokeDashoffset: 100 }}
             />
           </g>
         )}

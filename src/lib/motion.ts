@@ -38,7 +38,21 @@ export const MOTION = {
     radiusPx: 80,
     maxOffsetPx: 8,
   },
+  reveal: {
+    y: 10,
+    duration: 0.62,
+    stagger: 0.06,
+    viewport: { once: true, amount: 0.08 } as const,
+  },
 } as const
+
+export function createRevealTransition(delay = 0) {
+  return {
+    duration: MOTION.reveal.duration,
+    delay,
+    ease: MOTION.ease.out,
+  }
+}
 
 export function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false

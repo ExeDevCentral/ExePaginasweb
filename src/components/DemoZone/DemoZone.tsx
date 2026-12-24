@@ -23,6 +23,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import HudButton from '@/components/HudButton'
+import { createRevealTransition, MOTION } from '@/lib/motion'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { useIsMobile } from '../../hooks/useIsMobile'
@@ -613,10 +614,10 @@ const DemoZone = () => {
         {/* Section Header */}
         <motion.div
           className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: MOTION.reveal.y }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          viewport={MOTION.reveal.viewport}
+          transition={createRevealTransition(0)}
         >
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 font-montserrat">
             <span className="bg-gradient-to-r from-cyan-600 via-slate-900 to-pink-600 dark:from-accent-cyan dark:via-white dark:to-accent-magenta bg-clip-text text-transparent">
@@ -654,9 +655,10 @@ const DemoZone = () => {
 
         <motion.div
           className="mb-12 grid gap-6 md:grid-cols-2"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: MOTION.reveal.y }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={MOTION.reveal.viewport}
+          transition={createRevealTransition(0.08)}
         >
           {PROJECTS.map((project) => (
             <TiltCard

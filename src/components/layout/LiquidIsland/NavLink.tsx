@@ -14,6 +14,10 @@ export interface NavLinkProps {
   label: string
   isActive?: boolean
   isHovered?: boolean
+  isHighlighted?: boolean
+  disableInternalBlob?: boolean
+  scroll?: boolean
+  linkRef?: React.Ref<HTMLAnchorElement>
   onHover?: () => void
   onLeave?: () => void
   onClick?: React.MouseEventHandler<HTMLAnchorElement>
@@ -30,6 +34,10 @@ export default function NavLink({
   label,
   isActive = false,
   isHovered = false,
+  isHighlighted,
+  disableInternalBlob = false,
+  scroll,
+  linkRef,
   onHover,
   onLeave,
   onClick,
@@ -40,21 +48,26 @@ export default function NavLink({
   ariaCurrent = 'page',
 }: Readonly<NavLinkProps>) {
   const reduceMotion = Boolean(useReducedMotion())
-  const showBlob = isHovered || isActive
+  const highlighted = isHighlighted ?? (isHovered || isActive)
+  const showBlob = !disableInternalBlob && (isHovered || isActive)
 
   return (
     <Link
       href={href}
+      {...(linkRef ? { ref: linkRef } : {})}
+      {...(typeof scroll === 'boolean' ? { scroll } : {})}
       {...(onClick ? { onClick } : {})}
       {...(onHover ? { onMouseEnter: onHover, onFocus: onHover } : {})}
       {...(onLeave ? { onMouseLeave: onLeave, onBlur: onLeave } : {})}
       {...(typeof ariaExpanded === 'boolean' ? { 'aria-expanded': ariaExpanded } : {})}
       {...(ariaControls ? { 'aria-controls': ariaControls } : {})}
       {...(isActive ? { 'aria-current': ariaCurrent } : {})}
-      className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full select-none transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 ${
-        showBlob
-          ? 'text-cyan-600 dark:text-cyan-300 font-bold'
-          : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+      className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full select-none transition-colors duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 ${
+        highlighted
+          ? 'text-cyan-600 dark:text-cyan-300'
+          : isActive
+            ? 'text-cyan-700/85 dark:text-cyan-300/85'
+            : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
       } ${className}`}
     >
       {/* 1. Estela elástica retardada (Liquid Trail con spring más lento que se estira al viajar) */}

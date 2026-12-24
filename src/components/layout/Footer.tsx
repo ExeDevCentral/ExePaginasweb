@@ -153,6 +153,7 @@ const Footer = ({ showContactControls = false }: { showContactControls?: boolean
               ))}
               <Link
                 href="/classic#contact"
+                scroll={false}
                 className="fx-underline-glide w-fit text-sm text-slate-700 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
               >
                 {safeT('nav.contacto', 'Contacto')}

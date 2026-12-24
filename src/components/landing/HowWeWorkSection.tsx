@@ -24,6 +24,7 @@ import { CyberKineticArrowIcon, CyberPitchRadarIcon } from '@/components/ui/Magn
 import HudButton from '@/components/HudButton'
 import LiveSystemLauncherButton from '@/components/ui/LiveSystemLauncherButton'
 import ArchitecturalTag from '@/components/ui/ArchitecturalTag'
+import { createRevealTransition, MOTION } from '@/lib/motion'
 
 interface StepItem {
   step: string
@@ -175,136 +176,140 @@ export default function HowWeWorkSection() {
           return (
             <motion.div
               key={item.step}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: MOTION.reveal.y }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-              className={`fx-card-lift fx-sheen-card group relative rounded-2xl p-6 sm:p-7 bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border ${item.border} shadow-[0_12px_32px_-10px_rgba(0,0,0,0.06),0_4px_16px_rgba(0,0,0,0.02)] ${item.hoverShadow} flex flex-col justify-between overflow-hidden`}
+              viewport={MOTION.reveal.viewport}
+              transition={createRevealTransition(idx * 0.07)}
+              className="flex"
             >
-              {/* Haz láser perimetral superior (efecto visual holográfico continuo) */}
               <div
-                className={`pointer-events-none absolute top-0 inset-x-0 h-0.75 bg-linear-to-r from-transparent ${item.laser} to-transparent group-hover:h-1 transition-all duration-300`}
-              />
-
-              {/* Resplandor radial interno interactivo suave */}
-              <div
-                className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{
-                  background: `radial-gradient(350px circle at 50% 0%, ${item.spotlight}, transparent 70%)`,
-                }}
-              />
-
-              {/* Marcas de esquina técnicas (+) con brillo sutil */}
-              <span
-                className={`absolute top-2 left-2 font-mono text-[10px] text-slate-300 dark:text-white/20 select-none pointer-events-none ${item.cornerHover} transition-colors`}
+                className={`fx-card-lift fx-sheen-card group relative flex-1 rounded-2xl p-6 sm:p-7 bg-white/95 dark:bg-[#0c1224]/90 backdrop-blur-xl border ${item.border} shadow-[0_12px_32px_-10px_rgba(0,0,0,0.06),0_4px_16px_rgba(0,0,0,0.02)] ${item.hoverShadow} flex flex-col justify-between overflow-hidden`}
               >
-                +
-              </span>
-              <span
-                className={`absolute top-2 right-2 font-mono text-[10px] text-slate-300 dark:text-white/20 select-none pointer-events-none ${item.cornerHover} transition-colors`}
-              >
-                +
-              </span>
-              <span
-                className={`absolute bottom-2 left-2 font-mono text-[10px] text-slate-300 dark:text-white/20 select-none pointer-events-none ${item.cornerHover} transition-colors`}
-              >
-                +
-              </span>
-              <span
-                className={`absolute bottom-2 right-2 font-mono text-[10px] text-slate-300 dark:text-white/20 select-none pointer-events-none ${item.cornerHover} transition-colors`}
-              >
-                +
-              </span>
-
-              <div>
-                {/* Cabecera técnica de lámina: Fase + Badge */}
-                <div className="flex items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-200/80 dark:border-white/10">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`font-mono text-2xl font-black text-slate-400 dark:text-white/30 ${item.numColor} transition-colors select-none`}
-                    >
-                      {item.step}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-white/40">
-                      {item.phase}
-                    </span>
-                  </div>
-                  <ArchitecturalTag label={item.badge} tone={item.tone} />
-                </div>
-
-                {/* Ícono de cota */}
+                {/* Haz láser perimetral superior (efecto visual holográfico continuo) */}
                 <div
-                  className={`w-11 h-11 rounded-xl flex items-center justify-center mb-4 border transition-transform duration-300 group-hover:scale-110 ${item.iconStyle}`}
+                  className={`pointer-events-none absolute top-0 inset-x-0 h-0.75 bg-linear-to-r from-transparent ${item.laser} to-transparent group-hover:h-1 transition-all duration-300`}
+                />
+
+                {/* Resplandor radial interno interactivo suave */}
+                <div
+                  className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{
+                    background: `radial-gradient(350px circle at 50% 0%, ${item.spotlight}, transparent 70%)`,
+                  }}
+                />
+
+                {/* Marcas de esquina técnicas (+) con brillo sutil */}
+                <span
+                  className={`absolute top-2 left-2 font-mono text-[10px] text-slate-300 dark:text-white/20 select-none pointer-events-none ${item.cornerHover} transition-colors`}
                 >
-                  <Icon className="w-5 h-5" />
+                  +
+                </span>
+                <span
+                  className={`absolute top-2 right-2 font-mono text-[10px] text-slate-300 dark:text-white/20 select-none pointer-events-none ${item.cornerHover} transition-colors`}
+                >
+                  +
+                </span>
+                <span
+                  className={`absolute bottom-2 left-2 font-mono text-[10px] text-slate-300 dark:text-white/20 select-none pointer-events-none ${item.cornerHover} transition-colors`}
+                >
+                  +
+                </span>
+                <span
+                  className={`absolute bottom-2 right-2 font-mono text-[10px] text-slate-300 dark:text-white/20 select-none pointer-events-none ${item.cornerHover} transition-colors`}
+                >
+                  +
+                </span>
+
+                <div>
+                  {/* Cabecera técnica de lámina: Fase + Badge */}
+                  <div className="flex items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-200/80 dark:border-white/10">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`font-mono text-2xl font-black text-slate-400 dark:text-white/30 ${item.numColor} transition-colors select-none`}
+                      >
+                        {item.step}
+                      </span>
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-white/40">
+                        {item.phase}
+                      </span>
+                    </div>
+                    <ArchitecturalTag label={item.badge} tone={item.tone} />
+                  </div>
+
+                  {/* Ícono de cota */}
+                  <div
+                    className={`w-11 h-11 rounded-xl flex items-center justify-center mb-4 border transition-transform duration-300 group-hover:scale-110 ${item.iconStyle}`}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+
+                  {/* Título y subtítulo */}
+                  <h3 className="text-lg font-bold text-slate-950 dark:text-white tracking-tight">
+                    {item.title}
+                  </h3>
+                  <p className="text-[11px] font-mono uppercase tracking-wider mt-1 font-semibold text-slate-600 dark:text-slate-400">
+                    {item.subtitle}
+                  </p>
+
+                  {/* Descripción */}
+                  <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {item.desc}
+                  </p>
+
+                  {/* Especificaciones clave */}
+                  <ul className="mt-5 space-y-2 border-t border-slate-200/80 dark:border-white/10 pt-4">
+                    {item.points.map((pt) => (
+                      <li
+                        key={pt}
+                        className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                {/* Título y subtítulo */}
-                <h3 className="text-lg font-bold text-slate-950 dark:text-white tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="text-[11px] font-mono uppercase tracking-wider mt-1 font-semibold text-slate-600 dark:text-slate-400">
-                  {item.subtitle}
-                </p>
-
-                {/* Descripción */}
-                <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {item.desc}
-                </p>
-
-                {/* Especificaciones clave */}
-                <ul className="mt-5 space-y-2 border-t border-slate-200/80 dark:border-white/10 pt-4">
-                  {item.points.map((pt) => (
-                    <li
-                      key={pt}
-                      className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Botón directo en cada fase */}
-              <div className="mt-5 pt-3 border-t border-slate-200/80 dark:border-white/10">
-                {item.step === '01' && (
-                  <LiveSystemLauncherButton
-                    label={t('how_we_work.step1_btn_label')}
-                    sublabel={t('how_we_work.step1_btn_sublabel')}
-                    href={whatsappUrl}
-                    icon={
-                      <PhoneCall size={14} className="text-emerald-600 dark:text-emerald-400" />
-                    }
-                    color="emerald"
-                    compact
-                    className="w-full justify-between"
-                  />
-                )}
-                {item.step === '02' && (
-                  <LiveSystemLauncherButton
-                    label={t('how_we_work.step2_btn_label')}
-                    sublabel={t('how_we_work.step2_btn_sublabel')}
-                    href="https://celstore.com/catalogo"
-                    icon={
-                      <LayoutDashboard size={14} className="text-amber-600 dark:text-amber-400" />
-                    }
-                    color="amber"
-                    compact
-                    className="w-full justify-between"
-                  />
-                )}
-                {item.step === '03' && (
-                  <LiveSystemLauncherButton
-                    label={t('how_we_work.step3_btn_label')}
-                    sublabel={t('how_we_work.step3_btn_sublabel')}
-                    href="https://sportmanager-playhub.vercel.app"
-                    icon={<CyberPitchRadarIcon size={14} />}
-                    color="cyan"
-                    compact
-                    className="w-full justify-between"
-                  />
-                )}
+                {/* Botón directo en cada fase */}
+                <div className="mt-5 pt-3 border-t border-slate-200/80 dark:border-white/10">
+                  {item.step === '01' && (
+                    <LiveSystemLauncherButton
+                      label={t('how_we_work.step1_btn_label')}
+                      sublabel={t('how_we_work.step1_btn_sublabel')}
+                      href={whatsappUrl}
+                      icon={
+                        <PhoneCall size={14} className="text-emerald-600 dark:text-emerald-400" />
+                      }
+                      color="emerald"
+                      compact
+                      className="w-full justify-between"
+                    />
+                  )}
+                  {item.step === '02' && (
+                    <LiveSystemLauncherButton
+                      label={t('how_we_work.step2_btn_label')}
+                      sublabel={t('how_we_work.step2_btn_sublabel')}
+                      href="https://celstore.com/catalogo"
+                      icon={
+                        <LayoutDashboard size={14} className="text-amber-600 dark:text-amber-400" />
+                      }
+                      color="amber"
+                      compact
+                      className="w-full justify-between"
+                    />
+                  )}
+                  {item.step === '03' && (
+                    <LiveSystemLauncherButton
+                      label={t('how_we_work.step3_btn_label')}
+                      sublabel={t('how_we_work.step3_btn_sublabel')}
+                      href="https://sportmanager-playhub.vercel.app"
+                      icon={<CyberPitchRadarIcon size={14} />}
+                      color="cyan"
+                      compact
+                      className="w-full justify-between"
+                    />
+                  )}
+                </div>
               </div>
             </motion.div>
           )

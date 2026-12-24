@@ -37,6 +37,7 @@ import { toast } from 'sonner'
 import { getWhatsAppUrl, DISPLAY_WHATSAPP_NUMBER } from '../../core/utils/whatsappUtils'
 import { inspectUserMessage, sanitizeVisitorName } from '@/core/ai/securityGuard'
 import { trackEvent } from '@/core/analytics/trackEvent'
+import { UNIFIED_PRICING } from '@/shared/pricing-catalog'
 import Logo from '../layout/Logo'
 import HudButton from '../HudButton'
 
@@ -319,7 +320,7 @@ function buildClientFallback(text: string, visitorName?: string): string {
     lowerText.includes('cotiz') ||
     lowerText.includes('costo')
   ) {
-    return `${namePrefix}Nuestros valores base de referencia son:\n\n• Landing Page de Alta Conversión: desde $450.000 ARS\n• Tienda Online E-Commerce: desde $750.000 ARS\n• Sistemas y Paneles SaaS a medida: presupuesto personalizado.\n\nTodo con 100% código propio y automatizaciones n8n disponibles. ¿Querés que te preparemos una propuesta formal? Tu ticket asignado es [${ticket}].`
+    return `${namePrefix}Nuestros valores base de referencia (PyME AR) son:\n\n• Landing Page: ${UNIFIED_PRICING['landing-express'].setup.ARS_PYME} ARS\n• Sitio Web Institucional: ${UNIFIED_PRICING['sitio-institucional'].setup.ARS_PYME} ARS\n• Sistema de Reservas / Turnos: ${UNIFIED_PRICING['sistema-reservas'].setup.ARS_PYME} ARS\n• Tienda Online E-Commerce: ${UNIFIED_PRICING['tienda-turnos'].setup.ARS_PYME} ARS\n• Automatización IA & n8n: ${UNIFIED_PRICING['automatizacion-ia'].setup.ARS_PYME} ARS\n• Terminal Linux POS: ${UNIFIED_PRICING['linux-pos'].setup.ARS_PYME} ARS\n• Aplicación Web / SaaS / CRM a medida: ${UNIFIED_PRICING['saas-medida'].setup.ARS_PYME} ARS.\n\nTodo con 100% código propio y mantenimiento mensual opcional. ¿Querés que te preparemos una propuesta formal? Tu ticket asignado es [${ticket}].`
   }
 
   if (

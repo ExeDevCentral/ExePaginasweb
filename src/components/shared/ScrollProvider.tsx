@@ -5,7 +5,7 @@
  */
 'use client'
 
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useLayoutEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
 import {
@@ -17,6 +17,8 @@ import {
   scrollToAnchorWithSettle,
   setGlobalLenis,
 } from './scrollUtils'
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
 export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname()
@@ -72,9 +74,8 @@ export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     }
   }, [])
 
-  // Sincronización de scroll al cambiar de ruta o aterrizar con #hash (incluyendo componentes lazy/dynamic)
-  // guardrail-ok(useEffect): sincroniza posición de scroll y anclas al cambiar de ruta en App Router
-  useEffect(() => {
+  // Sincronización pre-paint de scroll al cambiar de ruta o aterrizar con #hash (evita flashes en Inicio y snapshots de ViewTransition)
+  useIsomorphicLayoutEffect(() => {
     if (typeof window === 'undefined') return
 
     const currentHash = window.location.hash
@@ -82,7 +83,11 @@ export const ScrollProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     prevPathnameRef.current = pathname
 
     if (currentHash && currentHash.length > 1) {
-      return scrollToAnchorWithSettle(currentHash, { offset: NAVBAR_SCROLL_OFFSET })
+      const isCrossRouteOrInitialHash = prevPath === null || prevPath !== pathname
+      return scrollToAnchorWithSettle(currentHash, {
+        offset: NAVBAR_SCROLL_OFFSET,
+        immediate: isCrossRouteOrInitialHash,
+      })
     }
 
     if (prevPath !== null && prevPath !== pathname) {

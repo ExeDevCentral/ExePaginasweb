@@ -8,13 +8,18 @@
  */
 'use client'
 
-import React from 'react'
+import React, { useContext } from 'react'
 import LiquidIslandNavbar from './LiquidIsland/LiquidIslandNavbar'
+import { SiteHeaderPersistenceContext } from './siteHeaderPersistence'
 
 export interface SiteHeaderProps {
   expandOnScrollUp?: boolean
 }
 
 export default function SiteHeader({ expandOnScrollUp = false }: SiteHeaderProps) {
+  const isPersistedInShell = useContext(SiteHeaderPersistenceContext)
+  if (isPersistedInShell) {
+    return null
+  }
   return <LiquidIslandNavbar expandOnScrollUp={expandOnScrollUp} />
 }

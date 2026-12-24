@@ -8,29 +8,35 @@
  */
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useLayoutEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import BrandLoader from './BrandLoader'
 
-export default function BrandIntroSplash() {
-  const [showSplash, setShowSplash] = useState(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        return !sessionStorage.getItem('exe_splash_seen')
-      } catch {
-        return false
-      }
-    }
-    return true
-  })
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
-  useEffect(() => {
-    if (!showSplash) return
+export default function BrandIntroSplash() {
+  const [showSplash, setShowSplash] = useState(false)
+
+  // Evalúa hash y sessionStorage tras el useInsertionEffect del router (pre-paint)
+  // para evitar que el splash tape llegadas cross-route a /classic#contact.
+  useIsomorphicLayoutEffect(() => {
     try {
-      sessionStorage.setItem('exe_splash_seen', 'true')
+      if (window.location.hash) {
+        sessionStorage.setItem('exe_splash_seen', 'true')
+        return
+      }
+      if (!sessionStorage.getItem('exe_splash_seen')) {
+        sessionStorage.setItem('exe_splash_seen', 'true')
+        setShowSplash(true)
+      }
     } catch {
       // Storage might be restricted in private/sandbox mode
     }
+  }, [])
+
+  // guardrail-ok(useEffect): temporizador de cierre de splash inicial
+  useEffect(() => {
+    if (!showSplash) return
 
     const timer = setTimeout(() => {
       setShowSplash(false)

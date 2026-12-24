@@ -227,6 +227,46 @@ describe('scrollToAnchorWithSettle & resetScrollToTop', () => {
     expect(lenisScrollTo).toHaveBeenCalledTimes(1)
     expect(lenisScrollTo).toHaveBeenCalledWith(0, { immediate: true, force: true })
   })
+
+  it('con immediate:true posiciona sincronicamente en 0ms sin animar desde Inicio', () => {
+    let contactTop = 3800
+    const contactEl = {
+      getBoundingClientRect: () => ({ top: contactTop, bottom: contactTop + 600, height: 600 }),
+    } as unknown as HTMLElement
+
+    const windowScrollTo = vi.fn((_x: number, y: number) => {
+      contactTop = 3800 - y
+    })
+    const lenisScrollTo = vi.fn()
+    setGlobalLenis({ scrollTo: lenisScrollTo } as unknown as Lenis)
+
+    globalThis.window = {
+      location: { href: '' },
+      scrollY: 0,
+      innerHeight: 900,
+      scrollTo: windowScrollTo,
+    } as unknown as Window & typeof globalThis
+    globalThis.document = {
+      documentElement: { scrollHeight: 5000 },
+      querySelector: vi.fn(() => contactEl),
+      querySelectorAll: vi.fn(() => [contactEl]),
+    } as unknown as Document
+
+    scrollToAnchorWithSettle('#contact', { offset: NAVBAR_SCROLL_OFFSET, immediate: true })
+
+    // Sincronico en el primer tick (0ms, sin esperar 30ms ni animar duration 0.85s)
+    expect(windowScrollTo).toHaveBeenCalledTimes(1)
+    expect(windowScrollTo).toHaveBeenCalledWith(0, 3800 + NAVBAR_SCROLL_OFFSET)
+    expect(lenisScrollTo).toHaveBeenCalledTimes(1)
+    expect(lenisScrollTo).toHaveBeenCalledWith(3800 + NAVBAR_SCROLL_OFFSET, {
+      immediate: true,
+      force: true,
+    })
+
+    // Verifica que el settle silencioso no vuelve a llamar si ya esta alineado
+    vi.advanceTimersByTime(120)
+    expect(windowScrollTo).toHaveBeenCalledTimes(1)
+  })
 })
 
 describe('Scroll, anchor & view-transition regression guards', () => {

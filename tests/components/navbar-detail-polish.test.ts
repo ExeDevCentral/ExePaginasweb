@@ -101,4 +101,35 @@ describe('NavLink: semántica de estado activo', () => {
     expect(content).toMatch(/aria-current/)
     expect(content).toMatch(/ariaCurrent/)
   })
+
+  it('mantiene font-semibold estable sin salto a font-bold y soporta scroll opcional', () => {
+    expect(content).not.toContain('font-bold')
+    expect(content).toContain('scroll?: boolean')
+    expect(content).toContain('disableInternalBlob?: boolean')
+  })
+})
+
+describe('Navbar: persistencia entre rutas y cápsula continua', () => {
+  it('monta LiquidIslandNavbar de forma persistente en app/providers.tsx usando SiteHeaderPersistenceContext', () => {
+    const providers = read('app/providers.tsx')
+    const siteHeader = read('src/components/layout/SiteHeader.tsx')
+    const persistence = read('src/components/layout/siteHeaderPersistence.ts')
+
+    expect(persistence).toContain('SiteHeaderPersistenceContext')
+    expect(persistence).toContain('shouldRenderPersistentSiteHeader')
+    expect(siteHeader).toContain('SiteHeaderPersistenceContext')
+    expect(providers).toContain('SiteHeaderPersistenceContext.Provider')
+    expect(providers).toContain('<LiquidIslandNavbar />')
+  })
+
+  it('desactiva scroll por defecto en /classic#contact, mantiene font-semibold y agrupa onMouseLeave en el riel', () => {
+    const navbar = read(NAVBAR)
+
+    expect(navbar).toMatch(/href="\/classic#contact"[\s\S]{0,80}scroll=\{false\}/)
+    expect(navbar).not.toContain('font-bold')
+    expect(navbar).not.toContain('layoutId="nav-blob"')
+    expect(navbar).toMatch(
+      /ref=\{linksRowRef\}[\s\S]{0,80}onMouseLeave=\{\(\) => setHoveredLink\(null\)\}/
+    )
+  })
 })

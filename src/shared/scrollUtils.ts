@@ -161,32 +161,41 @@ export function scrollToElementWithOffset(
   el: HTMLElement,
   offset = NAVBAR_SCROLL_OFFSET,
   duration = HASH_SCROLL_DURATION,
-  onComplete?: () => void
+  onComplete?: () => void,
+  options?: { immediate?: boolean }
 ): ReturnType<typeof setTimeout> | null {
   if (typeof window === 'undefined') return null
   const top = Math.max(0, el.getBoundingClientRect().top + (window.scrollY || 0) + offset)
-  const reduced = prefersReducedMotion()
+  const immediate = Boolean(options?.immediate) || prefersReducedMotion()
 
-  if (globalLenis) {
-    globalLenis.scrollTo(
-      top,
-      reduced
-        ? { immediate: true, ...(onComplete ? { onComplete } : {}) }
-        : { duration, ...(onComplete ? { onComplete } : {}) }
-    )
+  if (immediate) {
+    if (typeof window.scrollTo === 'function') {
+      window.scrollTo(0, top)
+    }
+    if (globalLenis) {
+      globalLenis.scrollTo(top, { immediate: true, force: true })
+    }
+    if (onComplete) {
+      return setTimeout(onComplete, 0)
+    }
     return null
   }
 
-  window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' })
+  if (globalLenis) {
+    globalLenis.scrollTo(top, { duration, ...(onComplete ? { onComplete } : {}) })
+    return null
+  }
+
+  window.scrollTo({ top, behavior: 'smooth' })
   if (onComplete) {
-    return setTimeout(onComplete, reduced ? 0 : (duration + 0.12) * 1000)
+    return setTimeout(onComplete, (duration + 0.12) * 1000)
   }
   return null
 }
 
 export function scrollToAnchorWithSettle(
   rawHash: string,
-  options?: { offset?: number; duration?: number }
+  options?: { offset?: number; duration?: number; immediate?: boolean }
 ): () => void {
   if (typeof window === 'undefined' || typeof document === 'undefined') return () => {}
   let cleanId = ''
@@ -199,6 +208,7 @@ export function scrollToAnchorWithSettle(
 
   const offset = options?.offset ?? NAVBAR_SCROLL_OFFSET
   const duration = options?.duration ?? HASH_SCROLL_DURATION
+  const immediate = Boolean(options?.immediate)
 
   activeAnchorScrollCleanup?.(false)
 
@@ -242,10 +252,45 @@ export function scrollToAnchorWithSettle(
 
   activeAnchorScrollCleanup = cleanup
 
+  const isPinnedAtBottom = (settledTop: number) => {
+    const scrollHeight = document.documentElement?.scrollHeight ?? 0
+    const viewportHeight = window.innerHeight || 0
+    return (
+      scrollHeight > 0 &&
+      viewportHeight > 0 &&
+      (window.scrollY || 0) + viewportHeight >= scrollHeight - 2 &&
+      settledTop > -offset
+    )
+  }
+
+  const positionImmediately = (target: HTMLElement) => {
+    if (cancelled) return
+    hasStartedScroll = true
+    scrollToElementWithOffset(target, offset, 0, undefined, { immediate: true })
+    settleTimerId = setTimeout(() => {
+      if (cancelled) return
+      const settled = resolveAnchorElement(cleanId)
+      if (settled && settled.getBoundingClientRect().height > 0) {
+        const settledTop = settled.getBoundingClientRect().top
+        if (!isPinnedAtBottom(settledTop) && Math.abs(settledTop + offset) > 12) {
+          scrollToElementWithOffset(settled, offset, 0, undefined, { immediate: true })
+        }
+      }
+      if (activeAnchorScrollCleanup === cleanup) {
+        activeAnchorScrollCleanup = null
+      }
+    }, 80)
+  }
+
   const runScroll = () => {
     if (cancelled) return
     const target = resolveAnchorElement(cleanId)
     if (target && target.getBoundingClientRect().height > 0) {
+      if (immediate) {
+        positionImmediately(target)
+        return
+      }
+
       const execute = () => {
         if (cancelled) return
         hasStartedScroll = true
@@ -256,14 +301,7 @@ export function scrollToAnchorWithSettle(
             const settled = resolveAnchorElement(cleanId)
             if (settled && settled.getBoundingClientRect().height > 0) {
               const settledTop = settled.getBoundingClientRect().top
-              const scrollHeight = document.documentElement?.scrollHeight ?? 0
-              const viewportHeight = window.innerHeight || 0
-              const isPinnedAtBottom =
-                scrollHeight > 0 &&
-                viewportHeight > 0 &&
-                (window.scrollY || 0) + viewportHeight >= scrollHeight - 2 &&
-                settledTop > -offset
-              if (!isPinnedAtBottom && Math.abs(settledTop + offset) > 16) {
+              if (!isPinnedAtBottom(settledTop) && Math.abs(settledTop + offset) > 16) {
                 fallbackCompleteTimerId = scrollToElementWithOffset(settled, offset, 0.45, () => {
                   if (activeAnchorScrollCleanup === cleanup) {
                     activeAnchorScrollCleanup = null
@@ -289,11 +327,15 @@ export function scrollToAnchorWithSettle(
 
     attempts += 1
     if (attempts < 35) {
-      timerId = setTimeout(runScroll, 80)
+      timerId = setTimeout(runScroll, immediate ? 32 : 80)
     }
   }
 
-  timerId = setTimeout(runScroll, 30)
+  if (immediate) {
+    runScroll()
+  } else {
+    timerId = setTimeout(runScroll, 30)
+  }
   return () => cleanup(true)
 }
 

@@ -16,6 +16,11 @@ import { PostHogProvider } from '@/lib/posthog/PostHogProvider'
 import dynamic from 'next/dynamic'
 import ThemedToaster from '@/components/shared/ThemedToaster'
 import ScrollProvider from '@/components/shared/ScrollProvider'
+import LiquidIslandNavbar from '@/components/layout/LiquidIsland/LiquidIslandNavbar'
+import {
+  SiteHeaderPersistenceContext,
+  shouldRenderPersistentSiteHeader,
+} from '@/components/layout/siteHeaderPersistence'
 import i18n, { syncHtmlLangAttributes } from '@/core/i18n/config'
 import { detectClientLanguage } from '@/core/i18n/languageDetector'
 
@@ -48,6 +53,7 @@ const KineticScrollRail = dynamic(() => import('@/components/layout/KineticScrol
 export default function Providers({ children }: { readonly children: React.ReactNode }) {
   const pathname = usePathname()
   const isIsolatedFace = pathname === '/' || pathname?.startsWith('/v2')
+  const showPersistentSiteHeader = !isIsolatedFace && shouldRenderPersistentSiteHeader(pathname)
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -114,16 +120,17 @@ export default function Providers({ children }: { readonly children: React.React
                   {children}
                 </>
               ) : (
-                <>
+                <SiteHeaderPersistenceContext.Provider value={showPersistentSiteHeader}>
                   <LaserScrollBeam />
                   <AnimatedFavicon />
                   <PremiumBackground />
                   <MouseSpotlight />
                   <ThemedToaster />
                   <CommandPalette />
+                  {showPersistentSiteHeader && <LiquidIslandNavbar />}
                   {children}
                   <MobileBottomNav />
-                </>
+                </SiteHeaderPersistenceContext.Provider>
               )}
             </ScrollProvider>
           </PostHogProvider>

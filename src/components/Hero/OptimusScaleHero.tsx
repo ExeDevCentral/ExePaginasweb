@@ -79,7 +79,8 @@ export const OptimusScaleHero: React.FC = () => {
   const { t } = useTranslation()
   const [wordIndex, setWordIndex] = useState(0)
   const shouldReduceMotion = useReducedMotion()
-  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 })
+  const auraRef = useRef<HTMLDivElement>(null)
+  const heroRectRef = useRef<{ left: number; top: number } | null>(null)
 
   const safeT = (key: string, fallback: string): string => {
     const res = t(key, fallback)
@@ -124,9 +125,29 @@ export const OptimusScaleHero: React.FC = () => {
     return () => clearInterval(interval)
   }, [rotatingWords.length, shouldReduceMotion])
 
-  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+  const handleHeroMouseEnter = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
-    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+    heroRectRef.current = { left: rect.left, top: rect.top }
+  }
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (shouldReduceMotion || !auraRef.current) return
+    if (!heroRectRef.current) {
+      const rect = e.currentTarget.getBoundingClientRect()
+      heroRectRef.current = { left: rect.left, top: rect.top }
+    }
+    auraRef.current.style.setProperty(
+      '--hero-mx',
+      `${(e.clientX - heroRectRef.current.left).toFixed(1)}px`
+    )
+    auraRef.current.style.setProperty(
+      '--hero-my',
+      `${(e.clientY - heroRectRef.current.top).toFixed(1)}px`
+    )
+  }
+
+  const handleHeroMouseLeave = () => {
+    heroRectRef.current = null
   }
 
   return (
@@ -138,15 +159,19 @@ export const OptimusScaleHero: React.FC = () => {
         id="hero"
         ref={heroRef}
         aria-label="Hero principal"
+        onMouseEnter={handleHeroMouseEnter}
         onMouseMove={handleHeroMouseMove}
+        onMouseLeave={handleHeroMouseLeave}
         className="relative min-h-[calc(100vh-68px)] flex flex-col justify-between pt-24 sm:pt-28 pb-24 overflow-hidden"
       >
         {/* Aura radial interactiva suave con decaimiento lumínico en scroll y máscara vertical sin cortes */}
         <motion.div
+          ref={auraRef}
           className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
           style={{
             opacity: auraIntensity,
-            background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(6, 182, 212, 0.05), transparent 70%)`,
+            background:
+              'radial-gradient(650px circle at var(--hero-mx, -1000px) var(--hero-my, -1000px), rgba(6, 182, 212, 0.05), transparent 70%)',
             maskImage: 'linear-gradient(to bottom, black 0%, black 75%, transparent 100%)',
             WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 75%, transparent 100%)',
           }}

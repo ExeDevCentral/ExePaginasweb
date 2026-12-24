@@ -2,11 +2,12 @@
   position: fixed;
   z-index: 35;
   top: 50%;
-  right: 0;
+  right: var(--kinetic-rail-width, 0px);
   display: flex;
   flex-direction: column;
   gap: 5px;
   transform: translateY(-50%);
+  transition: right 200ms ease;
 }
 
 .tab {

@@ -8,7 +8,7 @@
  */
 'use client'
 
-import React, { useState } from 'react'
+import React, { useRef } from 'react'
 import Link from 'next/link'
 import { CyberArrowRight } from '@/components/ui/MagnificentIcons'
 import LiveSystemLauncherButton from '@/components/ui/LiveSystemLauncherButton'
@@ -118,45 +118,55 @@ export default function CyberTerminalCard({
   className = '',
   ariaLabel,
 }: Readonly<CyberTerminalCardProps>) {
-  const [mousePos, setMousePos] = useState({ x: -500, y: -500 })
-  const [isHovered, setIsHovered] = useState(false)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const rectRef = useRef<{ left: number; top: number } | null>(null)
 
   const theme = COLOR_MAP[color] ?? COLOR_MAP.cyan
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
-    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+    rectRef.current = { left: rect.left, top: rect.top }
+  }
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = cardRef.current
+    if (!el) return
+    if (!rectRef.current) {
+      const rect = e.currentTarget.getBoundingClientRect()
+      rectRef.current = { left: rect.left, top: rect.top }
+    }
+    el.style.setProperty('--card-mx', `${(e.clientX - rectRef.current.left).toFixed(1)}px`)
+    el.style.setProperty('--card-my', `${(e.clientY - rectRef.current.top).toFixed(1)}px`)
+  }
+
+  const handleMouseLeave = () => {
+    rectRef.current = null
+    cardRef.current?.style.setProperty('--card-mx', '-500px')
+    cardRef.current?.style.setProperty('--card-my', '-500px')
   }
 
   return (
     <div
+      ref={cardRef}
       role="region"
       aria-label={title}
       data-cyber-chassis="true"
       data-cyber-color={color}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => {
-        setIsHovered(false)
-        setMousePos({ x: -500, y: -500 })
-      }}
-      className={`group relative flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white/95 dark:bg-[#0c1224]/90 border ${theme.border} backdrop-blur-2xl transition-all duration-300 shadow-[0_12px_32px_-10px_rgba(0,0,0,0.06),0_4px_16px_rgba(0,0,0,0.02)] hover:shadow-2xl hover:-translate-y-1.5 overflow-hidden ${className}`}
-      style={{
-        boxShadow: isHovered
-          ? `0 24px 50px -12px ${theme.glowWide}, 0 0 35px ${theme.glowLight}`
-          : undefined,
-      }}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className={`group relative flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white/95 dark:bg-[#0c1224]/90 border ${theme.border} backdrop-blur-2xl transition-[transform,box-shadow,border-color] duration-300 shadow-[0_12px_32px_-10px_rgba(0,0,0,0.06),0_4px_16px_rgba(0,0,0,0.02)] hover:shadow-2xl hover:-translate-y-1.5 overflow-hidden ${className}`}
     >
       {/* Haz láser perimetral superior con color propio de la tarjeta */}
       <div
-        className={`pointer-events-none absolute top-0 inset-x-0 h-0.75 bg-linear-to-r from-transparent ${theme.laser} to-transparent group-hover:h-1 transition-all duration-300`}
+        className={`pointer-events-none absolute top-0 inset-x-0 h-0.75 bg-linear-to-r from-transparent ${theme.laser} to-transparent group-hover:h-1 transition-[height] duration-300`}
       />
 
       {/* 1. Fondo de pistas de circuito PCB y resplandor reactivo al cursor calibrado para ambos temas */}
       <div
         className="pointer-events-none absolute inset-0 opacity-40 dark:opacity-40 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          background: `radial-gradient(420px circle at ${mousePos.x}px ${mousePos.y}px, ${theme.glowLight}, transparent 70%)`,
+          background: `radial-gradient(420px circle at var(--card-mx, -500px) var(--card-my, -500px), ${theme.glowLight}, transparent 70%)`,
         }}
       />
 

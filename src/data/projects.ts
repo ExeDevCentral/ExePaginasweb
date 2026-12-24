@@ -62,7 +62,7 @@ export const INITIAL_PROJECTS: Project[] = [
     client: 'RESTOia · Gastronomía de Alta Precisión',
     description:
       'Suite gastronómica integral para restaurantes y bistrós: plano de salón interactivo (POS), cocina KDS multi-estación en vivo, inventario FEFO con control de vencimientos, arqueo ciego Z protegido por PIN, facturación electrónica ARCA, ruteo de impresoras térmicas, exportación Excel/Power BI, copiloto IA con RBAC y auditoría criptográfica SHA-256.',
-    image: '/portfolio/restoai-v2.webp',
+    image: '/portfolio/restoai.webp',
     tags: ['React 19', 'POS & KDS', 'FEFO', 'ARCA / Z', 'Copiloto IA', 'SHA-256'],
     metrics: [
       { label: 'Suite', value: 'POS + KDS' },

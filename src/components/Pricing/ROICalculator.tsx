@@ -6,6 +6,8 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
+import { createRevealTransition, MOTION } from '@/lib/motion'
+import { MAINTENANCE_PLANS, UNIFIED_PRICING } from '@/shared/pricing-catalog'
 import {
   CyberCalculatorIcon,
   CyberHourglass,
@@ -21,26 +23,32 @@ export default function ROICalculator({ currency }: ROICalculatorProps) {
   const { t } = useTranslation()
   const [hours, setHours] = useState(15) // Horas semanales perdidas
 
-  // Costos por hora configurables según la moneda
-  const defaultHourlyCost = currency === 'ARS' ? 3500 : 30
-  const minHourlyCost = currency === 'ARS' ? 1000 : 10
-  const maxHourlyCost = currency === 'ARS' ? 10000 : 100
-  const stepHourlyCost = currency === 'ARS' ? 500 : 5
+  // Costos por hora configurables según la moneda (referencia Dic 2026)
+  const defaultHourlyCost = currency === 'ARS' ? 8000 : 35
+  const minHourlyCost = currency === 'ARS' ? 3000 : 15
+  const maxHourlyCost = currency === 'ARS' ? 25000 : 120
+  const stepHourlyCost = currency === 'ARS' ? 1000 : 5
 
   const [hourlyCost, setHourlyCost] = useState(defaultHourlyCost)
 
   // guardrail-ok(useEffect): reset hourlyCost default when currency prop changes
   React.useEffect(() => {
-    setHourlyCost(currency === 'ARS' ? 3500 : 30)
+    setHourlyCost(currency === 'ARS' ? 8000 : 35)
   }, [currency])
 
   // Cálculos
   const yearlyHoursSaved = hours * 52
   const yearlyMoneySaved = yearlyHoursSaved * hourlyCost
 
-  // Costo promedio anual estimado de nuestro servicio (setup + mantenimiento)
-  const ourEstimatedSetup = currency === 'ARS' ? 450000 : 900
-  const ourEstimatedMonthly = currency === 'ARS' ? 25000 : 50
+  // Costo promedio anual estimado de nuestro servicio (SSOT setup + mantenimiento básico)
+  const ourEstimatedSetup =
+    currency === 'ARS'
+      ? UNIFIED_PRICING['landing-express'].setup.numericARS
+      : UNIFIED_PRICING['landing-express'].setup.numericUsdIntl
+  const ourEstimatedMonthly =
+    currency === 'ARS'
+      ? MAINTENANCE_PLANS['mantenimiento-basico'].numericARS
+      : MAINTENANCE_PLANS['mantenimiento-basico'].numericUsdIntl
   const ourYearlyCost = ourEstimatedSetup + ourEstimatedMonthly * 12
 
   // Retorno de Inversión %
@@ -49,9 +57,10 @@ export default function ROICalculator({ currency }: ROICalculatorProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: MOTION.reveal.y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      viewport={MOTION.reveal.viewport}
+      transition={createRevealTransition(0.04)}
       className="max-w-4xl mx-auto rounded-[2.5rem] bg-card border border-border p-8 md:p-12 relative overflow-hidden shadow-2xl"
     >
       <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-accent-cyan/5 blur-[100px] pointer-events-none" />

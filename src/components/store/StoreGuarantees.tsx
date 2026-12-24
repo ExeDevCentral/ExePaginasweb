@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/MagnificentIcons'
 import { useTranslation } from 'react-i18next'
 import { storeAudio } from '../../core/utils/storeAudio'
+import { createRevealTransition, MOTION } from '@/lib/motion'
 
 export const StoreGuarantees: React.FC = () => {
   const { t } = useTranslation()
@@ -56,11 +57,11 @@ export const StoreGuarantees: React.FC = () => {
       {/* 3 Trust Pillars */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: MOTION.reveal.y }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="rounded-3xl bg-card/70 backdrop-blur-xl border border-border/80 p-6 sm:p-8 shadow-xl relative overflow-hidden group hover:border-accent-cyan/50 transition-all duration-300"
+          viewport={MOTION.reveal.viewport}
+          transition={createRevealTransition(0)}
+          className="rounded-3xl bg-card/70 backdrop-blur-xl border border-border/80 p-6 sm:p-8 shadow-xl relative overflow-hidden group hover:border-accent-cyan/50 transition-[border-color,box-shadow] duration-300"
         >
           <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
             <CyberRocketLaunch size={24} className="text-cyan-600 dark:text-cyan-400" />
@@ -70,11 +71,11 @@ export const StoreGuarantees: React.FC = () => {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: MOTION.reveal.y }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="rounded-3xl bg-card/70 backdrop-blur-xl border border-border/80 p-6 sm:p-8 shadow-xl relative overflow-hidden group hover:border-emerald-500/50 transition-all duration-300"
+          viewport={MOTION.reveal.viewport}
+          transition={createRevealTransition(0.06)}
+          className="rounded-3xl bg-card/70 backdrop-blur-xl border border-border/80 p-6 sm:p-8 shadow-xl relative overflow-hidden group hover:border-emerald-500/50 transition-[border-color,box-shadow] duration-300"
         >
           <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
             <CyberServerUptime size={24} className="text-emerald-600 dark:text-emerald-400" />
@@ -84,11 +85,11 @@ export const StoreGuarantees: React.FC = () => {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: MOTION.reveal.y }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="rounded-3xl bg-card/70 backdrop-blur-xl border border-border/80 p-6 sm:p-8 shadow-xl relative overflow-hidden group hover:border-pink-500/50 transition-all duration-300"
+          viewport={MOTION.reveal.viewport}
+          transition={createRevealTransition(0.12)}
+          className="rounded-3xl bg-card/70 backdrop-blur-xl border border-border/80 p-6 sm:p-8 shadow-xl relative overflow-hidden group hover:border-pink-500/50 transition-[border-color,box-shadow] duration-300"
         >
           <div className="w-12 h-12 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
             <CyberRealPropertyShield size={24} className="text-pink-600 dark:text-pink-400" />

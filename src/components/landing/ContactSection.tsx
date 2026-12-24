@@ -13,6 +13,7 @@ import { toast } from 'sonner'
 import { getWhatsAppUrl, DISPLAY_WHATSAPP_NUMBER } from '../../core/utils/whatsappUtils'
 import { trackEvent } from '@/core/analytics/trackEvent'
 import HudButton from '@/components/HudButton'
+import { createRevealTransition, MOTION } from '@/lib/motion'
 
 function getChannelStyles(tone: string) {
   if (tone === 'brand') {
@@ -176,10 +177,10 @@ const ContactSection = () => {
       <div className="relative mx-auto max-w-6xl">
         {/* Header Editorial / Plano */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: MOTION.reveal.y }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          viewport={MOTION.reveal.viewport}
+          transition={createRevealTransition(0)}
           className="mb-12"
         >
           <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] bg-slate-950/[0.03] dark:bg-white/[0.04] border border-slate-900/[0.1] dark:border-white/[0.11] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] mb-4 select-none">
@@ -211,11 +212,11 @@ const ContactSection = () => {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* FORM — Lámina Principal */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, y: MOTION.reveal.y }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-2 rounded-2xl border border-slate-200/90 dark:border-white/[0.08] bg-white/95 dark:bg-[#090e1a]/95 backdrop-blur-xl p-6 sm:p-8 shadow-[0_12px_36px_-12px_rgba(15,23,42,0.08)] hover:border-cyan-500/40 transition-all duration-300 relative overflow-hidden"
+            viewport={MOTION.reveal.viewport}
+            transition={createRevealTransition(0.06)}
+            className="lg:col-span-2 rounded-2xl border border-slate-200/90 dark:border-white/[0.08] bg-white/95 dark:bg-[#090e1a]/95 backdrop-blur-xl p-6 sm:p-8 shadow-[0_12px_36px_-12px_rgba(15,23,42,0.08)] hover:border-cyan-500/40 transition-[border-color,box-shadow] duration-300 relative overflow-hidden"
           >
             {/* Haz láser perimetral superior de 1px */}
             <div className="pointer-events-none absolute top-0 inset-x-0 h-px bg-linear-to-r from-transparent via-cyan-500/70 to-transparent" />
@@ -308,6 +309,8 @@ const ContactSection = () => {
                   <div className="group relative">
                     <input
                       id="contact-name"
+                      name="name"
+                      autoComplete="name"
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
@@ -326,6 +329,8 @@ const ContactSection = () => {
                   <div className="group relative">
                     <input
                       id="contact-phone"
+                      name="phone"
+                      autoComplete="tel"
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
@@ -343,6 +348,9 @@ const ContactSection = () => {
                   <div className="group relative">
                     <input
                       id="contact-email"
+                      name="email"
+                      autoComplete="email"
+                      spellCheck={false}
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -424,7 +432,11 @@ const ContactSection = () => {
                   </label>
                 </div>
 
-                {status === 'error' && <p className="text-xs font-mono text-state">{feedback}</p>}
+                {status === 'error' && (
+                  <p role="status" aria-live="polite" className="text-xs font-mono text-state">
+                    {feedback}
+                  </p>
+                )}
 
                 <HudButton
                   type="submit"
@@ -449,55 +461,53 @@ const ContactSection = () => {
           </motion.div>
 
           {/* RIGHT COLUMN — Canales de comunicación directa */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col gap-4"
-          >
+          <div className="flex flex-col gap-4">
             {channels.map((ch, i) => {
               const Icon = ch.icon
               const styles = getChannelStyles(ch.tone)
 
               return (
-                <motion.a
+                <motion.div
                   key={ch.id}
-                  href={ch.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group relative flex flex-1 flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-white/[0.08] bg-white/95 dark:bg-[#090e1a]/95 backdrop-blur-xl p-5.5 ${styles.hoverBorder} shadow-[0_10px_28px_-10px_rgba(15,23,42,0.07)] ${styles.hoverShadow} transition-all duration-300 hover:-translate-y-1 overflow-hidden`}
-                  initial={{ opacity: 0, y: 15 }}
+                  initial={{ opacity: 0, y: MOTION.reveal.y }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 + 0.1 }}
+                  viewport={MOTION.reveal.viewport}
+                  transition={createRevealTransition(0.1 + i * MOTION.reveal.stagger)}
+                  className="flex flex-1"
                 >
-                  {/* Haz láser de borde */}
-                  <div
-                    className={`pointer-events-none absolute top-0 inset-x-0 h-px bg-linear-to-r from-transparent ${styles.laser} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
-                  />
-
-                  <div
-                    className={`mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-all duration-300 group-hover:scale-105 ${styles.iconBox}`}
+                  <a
+                    href={ch.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group relative flex flex-1 flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-white/[0.08] bg-white/95 dark:bg-[#090e1a]/95 backdrop-blur-xl p-5.5 ${styles.hoverBorder} shadow-[0_10px_28px_-10px_rgba(15,23,42,0.07)] ${styles.hoverShadow} transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 overflow-hidden`}
                   >
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-white/50 mb-1">
-                      {ch.tag}
-                    </p>
-                    <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug break-all group-hover:text-brand dark:group-hover:text-emerald-400 transition-colors">
-                      {ch.value}
-                    </p>
-                  </div>
-                  <div className="mt-3.5 flex items-center gap-1.5 font-mono text-xs font-bold text-brand dark:text-emerald-400 transition-all duration-200 group-hover:translate-x-1">
-                    <span>{t('contact.abrir')}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </div>
-                </motion.a>
+                    {/* Haz láser de borde */}
+                    <div
+                      className={`pointer-events-none absolute top-0 inset-x-0 h-px bg-linear-to-r from-transparent ${styles.laser} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
+                    />
+
+                    <div
+                      className={`mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${styles.iconBox}`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-white/50 mb-1">
+                        {ch.tag}
+                      </p>
+                      <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug break-all group-hover:text-brand dark:group-hover:text-emerald-400 transition-colors">
+                        {ch.value}
+                      </p>
+                    </div>
+                    <div className="mt-3.5 flex items-center gap-1.5 font-mono text-xs font-bold text-brand dark:text-emerald-400 transition-transform duration-200 group-hover:translate-x-1">
+                      <span>{t('contact.abrir')}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </div>
+                  </a>
+                </motion.div>
               )
             })}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

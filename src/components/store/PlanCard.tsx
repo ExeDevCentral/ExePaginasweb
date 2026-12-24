@@ -6,10 +6,9 @@
 'use client'
 
 import React, { useRef, useState, useEffect } from 'react'
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
-import { ArrowRight, type LucideIcon } from 'lucide-react'
+import { motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { ArrowRight, Layers, type LucideIcon } from 'lucide-react'
 import {
-  CyberCheckMark,
   CyberRealPropertyShield,
   CyberMetricLightning,
   CyberSparkleIcon,
@@ -17,6 +16,29 @@ import {
 import { useTranslation } from 'react-i18next'
 import { storeAudio } from '../../core/utils/storeAudio'
 import HudButton from '@/components/HudButton'
+import { createRevealTransition, MOTION } from '@/lib/motion'
+
+function getPlanAccent(planId: string) {
+  if (planId === 'mantenimiento-avanzado') {
+    return {
+      rgb: '139, 92, 246',
+      badgeClass: 'bg-violet-500/12 text-violet-700 dark:text-violet-300 border-violet-500/30',
+      iconClass: 'text-violet-600 dark:text-violet-400',
+    }
+  }
+  if (planId === 'mantenimiento-premium') {
+    return {
+      rgb: '217, 70, 239',
+      badgeClass: 'bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300 border-fuchsia-500/30',
+      iconClass: 'text-fuchsia-600 dark:text-fuchsia-400',
+    }
+  }
+  return {
+    rgb: '6, 182, 212',
+    badgeClass: 'bg-cyan-500/12 text-cyan-700 dark:text-cyan-300 border-cyan-500/30',
+    iconClass: 'text-cyan-600 dark:text-cyan-400',
+  }
+}
 
 export interface PlanData {
   id: string
@@ -46,16 +68,16 @@ interface PlanCardProps {
 export default function PlanCard({ plan, index, currency, isAnnual, onSelect }: PlanCardProps) {
   const { t } = useTranslation()
   const cardRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
+  const isListInView = useInView(listRef, { once: true, amount: 0.15 })
   const [isButtonHovered, setIsButtonHovered] = useState(false)
+  const accent = getPlanAccent(plan.id)
 
-  // 3D Motion Values
+  // Spotlight pointer coordinates (sin tilt 3D para mantener texto 100% nítido)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
 
-  // Spring physics for buttery-smooth tilt
-  const springConfig = { damping: 25, stiffness: 220 }
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [10, -10]), springConfig)
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-10, 10]), springConfig)
+  const springConfig = { damping: 28, stiffness: 210 }
   const glareX = useSpring(useTransform(x, [-0.5, 0.5], [0, 100]), springConfig)
   const glareY = useSpring(useTransform(y, [-0.5, 0.5], [0, 100]), springConfig)
 
@@ -99,37 +121,21 @@ export default function PlanCard({ plan, index, currency, isAnnual, onSelect }: 
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: MOTION.reveal.y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ delay: index * 0.15, type: 'spring', damping: 25 }}
+      viewport={MOTION.reveal.viewport}
+      transition={createRevealTransition(index * 0.08)}
       className="relative w-full group pt-6"
-      style={{ perspective: 1200 }}
     >
       <motion.div
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        animate={
-          isButtonHovered
-            ? {
-                rotateX: 0,
-                rotateY: 0,
-                y: -8,
-                scale: 1.02,
-              }
-            : {
-                y: 0,
-                scale: 1,
-              }
-        }
-        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        style={{
-          rotateX: isButtonHovered ? 0 : rotateX,
-          rotateY: isButtonHovered ? 0 : rotateY,
-          transformStyle: 'preserve-3d',
+        animate={{
+          y: isButtonHovered ? -6 : 0,
         }}
+        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
         className="relative transition-shadow duration-300"
       >
         {/* Glow de fondo calibrado y nítido */}
@@ -159,7 +165,7 @@ export default function PlanCard({ plan, index, currency, isAnnual, onSelect }: 
 
         {/* Tarjeta Principal Adaptativa con Alto Contraste */}
         <div
-          className={`relative rounded-2xl bg-white/95 dark:bg-[#0c0e1a]/90 border backdrop-blur-xl p-6 sm:p-8 flex flex-col text-left transition-all duration-300 shadow-xl overflow-hidden ${
+          className={`relative rounded-2xl bg-white dark:bg-[#0c0e1a] border p-6 sm:p-8 flex flex-col text-left transition-all duration-300 shadow-xl overflow-hidden ${
             isButtonHovered
               ? plan.popular
                 ? 'border-purple-400 ring-1 ring-purple-400/50 shadow-purple-500/10'
@@ -169,14 +175,14 @@ export default function PlanCard({ plan, index, currency, isAnnual, onSelect }: 
                 : 'border-slate-200/90 dark:border-white/10 hover:border-accent-cyan/50'
           }`}
         >
-          {/* Reflejo Especular Holográfico Interactivo */}
+          {/* Reflejo Especular Holográfico Interactivo (debajo del texto, sin velo difuso) */}
           <motion.div
-            className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
+            className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"
             style={{
               background: useTransform(
                 [glareX, glareY],
                 ([gx, gy]) =>
-                  `radial-gradient(circle 350px at ${gx}% ${gy}%, rgba(255,255,255,0.18), transparent 70%)`
+                  `radial-gradient(circle 350px at ${gx}% ${gy}%, rgba(255,255,255,0.09), transparent 70%)`
               ),
             }}
           />
@@ -221,11 +227,11 @@ export default function PlanCard({ plan, index, currency, isAnnual, onSelect }: 
 
           {/* Caja de Precio Dinámica */}
           <div className="relative z-20 mb-6 p-4 rounded-xl bg-muted/40 border border-border shadow-xs">
-            <div className="flex items-baseline gap-2">
-              <span className="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white font-montserrat tracking-tight">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="text-3xl sm:text-4xl xl:text-[2.45rem] font-black text-slate-900 dark:text-white font-montserrat tracking-tight tabular-nums">
                 {formattedPrice}
               </span>
-              <span className="text-cyan-700 dark:text-cyan-400 font-extrabold text-sm">
+              <span className="text-cyan-700 dark:text-cyan-400 font-extrabold text-xs sm:text-sm whitespace-nowrap">
                 {currency}
                 {t('store.period_month')}
               </span>
@@ -250,24 +256,65 @@ export default function PlanCard({ plan, index, currency, isAnnual, onSelect }: 
             )}
           </div>
 
-          {/* Lista de Prestaciones */}
-          <div className="relative z-20 flex-1 mb-8">
-            <p className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground mb-3">
+          {/* Lista de Prestaciones con Tilde SVG Auto-Dibujable y Herencia de Plan */}
+          <div
+            className="relative z-20 flex-1 mb-8"
+            style={{ ['--plan-accent-rgb' as string]: accent.rgb }}
+          >
+            <p className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-muted-foreground mb-3.5">
               {t('store.incluye_plan')}
             </p>
-            <ul className="space-y-3">
-              {plan.features.map((feature, i) => (
-                <li key={i} className="flex items-start gap-3 group/feat">
-                  <div
-                    className={`mt-0.5 shrink-0 w-4 h-4 rounded-full bg-linear-to-br ${plan.color} flex items-center justify-center shadow-sm group-hover/feat:scale-110 transition-transform`}
+            <ul ref={listRef} data-ticked={isListInView ? 'true' : 'false'} className="space-y-1.5">
+              {plan.features.map((feature, i) => {
+                const isInherited = i === 0 && plan.id !== 'mantenimiento-basico'
+                if (isInherited) {
+                  return (
+                    <li
+                      key={`${plan.id}-feat-${i}`}
+                      className="fx-plan-inherit-pill mb-2.5 flex items-center justify-between gap-2.5 rounded-xl px-3 py-2.5"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <Layers
+                          className={`w-4 h-4 shrink-0 ${accent.iconClass}`}
+                          aria-hidden="true"
+                        />
+                        <span className="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-white leading-snug">
+                          {feature}
+                        </span>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-full border px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider ${accent.badgeClass}`}
+                      >
+                        + BASE
+                      </span>
+                    </li>
+                  )
+                }
+
+                return (
+                  <li
+                    key={`${plan.id}-feat-${i}`}
+                    style={{ ['--feat-idx' as string]: i }}
+                    className="fx-plan-option flex items-start gap-3 rounded-xl px-2.5 py-2"
                   >
-                    <CyberCheckMark size={14} className="text-white" />
-                  </div>
-                  <span className="text-sm text-slate-800 dark:text-slate-200 font-medium group-hover/feat:text-foreground transition-colors">
-                    {feature}
-                  </span>
-                </li>
-              ))}
+                    <span className="fx-plan-tick mt-0.5" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                        <path
+                          className="fx-plan-tick-path"
+                          d="M3.5 8.5L6.5 11.5L12.5 5"
+                          stroke="currentColor"
+                          strokeWidth="2.1"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span className="text-sm text-slate-800 dark:text-slate-200 font-medium leading-snug">
+                      {feature}
+                    </span>
+                  </li>
+                )
+              })}
             </ul>
           </div>
 

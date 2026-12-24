@@ -2,10 +2,10 @@
 
 /**
  * © 2026 Exequiel Echevarria — ExePaginasWeb
- * CyberNeonLogo: Animación cinemática nativa en SVG/GPU para el isotipo de marca.
+ * CyberNeonLogo: Animación cinemática coaxial ultra-fina en SVG/GPU para el isotipo de marca.
  * - Basado en los vectores matemáticos exactos de public/logo.svg (E, X, E + punto rojo).
- * - Ciclo orgánico de 6 segundos: 4.6s de reposo nítido + 1.4s de ignición por trazo láser y neón.
- * - Cero pérdida de calidad en pantallas Retina y 60 FPS garantizados por CSS GPU.
+ * - Doble capa coaxial: halo cromático de precisión (5.2px) + núcleo blanco quirúrgico (2.0px).
+ * - Onda de choque fotónica sincronizada al impactar el punto rojo (ciclo ágil de 3.8s).
  */
 import React, { useId } from 'react'
 
@@ -15,6 +15,16 @@ interface CyberNeonLogoProps {
   className?: string
   alt?: string
 }
+
+const PATH_E1 =
+  'M 20 0 L 157.5 0 L 126 42 L 62 42 L 62 79 L 115 79 L 115 121 L 62 121 L 62 158 L 126 158 L 157.5 200 L 20 200 Z'
+const PATH_X =
+  'M 170 0 L 212 0 L 250 64.4 L 288 0 L 330 0 L 271 100 L 330 200 L 288 200 L 250 135.6 L 212 200 L 170 200 L 229 100 Z'
+const PATH_E2 =
+  'M 480 0 L 342.5 0 L 374 42 L 438 42 L 438 79 L 385 79 L 385 121 L 438 121 L 438 158 L 374 158 L 342.5 200 L 480 200 Z'
+const JUMP_1 = 'M 148 4 Q 164 -28 178 4'
+const JUMP_2 = 'M 322 4 Q 338 -28 352 4'
+const JUMP_3 = 'M 476 188 Q 492 150 508 170'
 
 export const CyberNeonLogo: React.FC<CyberNeonLogoProps> = ({
   size = 44,
@@ -55,135 +65,191 @@ export const CyberNeonLogo: React.FC<CyberNeonLogoProps> = ({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="w-full h-full overflow-visible transform-gpu"
-        style={{ filter: 'drop-shadow(0 0 10px rgba(6,182,212,0.35))' }}
+        style={{ filter: 'drop-shadow(0 0 8px rgba(56,189,248,0.28))' }}
       >
         <defs>
-          {/* Gradiente electromagnético de alto contraste para el haz del láser */}
+          {/* Gradientes fotónicos de alto impacto para el halo coaxial */}
           <linearGradient id={laserId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#0891b2" stopOpacity="0.45" />
-            <stop offset="45%" stopColor="#06b6d4" stopOpacity="1" />
-            <stop offset="85%" stopColor="#22d3ee" stopOpacity="1" />
-            <stop offset="100%" stopColor="#ec4899" stopOpacity="1" />
+            <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.65" />
+            <stop offset="38%" stopColor="#38bdf8" stopOpacity="1" />
+            <stop offset="72%" stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="100%" stopColor="#e879f9" stopOpacity="1" />
           </linearGradient>
           <linearGradient id={laserXId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.6" />
-            <stop offset="50%" stopColor="#f43f5e" stopOpacity="1" />
-            <stop offset="100%" stopColor="#22d3ee" stopOpacity="1" />
+            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.85" />
+            <stop offset="38%" stopColor="#fde047" stopOpacity="1" />
+            <stop offset="72%" stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="100%" stopColor="#f43f5e" stopOpacity="1" />
           </linearGradient>
 
-          {/* Filtro de resplandor de neón intenso */}
+          {/* Filtro doble escala nítido: aura estrecha + halo fotónico suave */}
           <filter id={glowId} x="-35%" y="-45%" width="170%" height="190%">
-            <feGaussianBlur stdDeviation="5" result="coloredBlur" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="tightGlow" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="4.8" result="wideGlow" />
             <feMerge>
-              <feMergeNode in="coloredBlur" />
-              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="wideGlow" />
+              <feMergeNode in="tightGlow" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
         </defs>
 
-        {/* ==============================================================
-            CAPA 1: CUERPO PRINCIPAL DEL LOGO (SÓLIDO, BLANCO Y AMBAR)
-           ============================================================== */}
-        <g className="transition-opacity duration-300">
-          {/* E Izquierda */}
-          <path
-            d="M 20 0 L 157.5 0 L 126 42 L 62 42 L 62 79 L 115 79 L 115 121 L 62 121 L 62 158 L 126 158 L 157.5 200 L 20 200 Z"
-            className="fill-slate-900 dark:fill-white"
+        {/* CAPA 1: CUERPO PRINCIPAL DEL LOGO CON CONTORNO ESPECULAR FINO */}
+        <g
+          className="transition-opacity duration-300 text-slate-900 dark:text-white"
+          stroke="currentColor"
+          strokeOpacity="0.14"
+          strokeWidth="1.2"
+          strokeLinejoin="round"
+        >
+          <path d={PATH_E1} className="fill-slate-900 dark:fill-white" />
+          <path d={PATH_X} className="fill-yellow-500 dark:fill-yellow-400" />
+          <path d={PATH_E2} className="fill-slate-900 dark:fill-white" />
+          {/* Onda de choque fotónica en el punto rojo */}
+          <rect
+            x="491"
+            y="163"
+            width="39"
+            height="39"
+            rx="4"
+            fill="none"
+            stroke="#ff6b81"
+            strokeOpacity="1"
+            strokeWidth="2.2"
+            style={{ transformOrigin: '510.5px 182.5px' }}
+            className="exe-logo-shockwave animate-[cyberRedShockwave_3.8s_cubic-bezier(0.22,1,0.36,1)_infinite]"
           />
-          {/* X Central */}
-          <path
-            d="M 170 0 L 212 0 L 250 64.4 L 288 0 L 330 0 L 271 100 L 330 200 L 288 200 L 250 135.6 L 212 200 L 170 200 L 229 100 Z"
-            className="fill-yellow-500 dark:fill-yellow-400"
-          />
-          {/* E Derecha (Espejada) */}
-          <path
-            d="M 480 0 L 342.5 0 L 374 42 L 438 42 L 438 79 L 385 79 L 385 121 L 438 121 L 438 158 L 374 158 L 342.5 200 L 480 200 Z"
-            className="fill-slate-900 dark:fill-white"
-          />
-          {/* Cuadrado Rojo de Acento */}
           <rect
             x="493"
             y="165"
             width="35"
             height="35"
             rx="3"
+            stroke="none"
             style={{ transformOrigin: '510.5px 182.5px' }}
-            className="fill-red-500 animate-[cyberRedPulse_4.8s_ease-in-out_infinite]"
+            className="fill-red-500 exe-logo-beam animate-[cyberRedPulse_3.8s_ease-in-out_infinite]"
           />
         </g>
 
-        {/* ==============================================================
-            CAPA 2: LÁSER DE NEÓN RECORRIENDO Y SALTANDO E -> X -> E -> .
-           ============================================================== */}
+        {/* CAPA 2A: HALO CROMÁTICO FINO (5.2px letras / 3.2px saltos) */}
         <g filter={`url(#${glowId})`} className="pointer-events-none">
-          {/* 1. E Izquierda */}
           <path
-            d="M 20 0 L 157.5 0 L 126 42 L 62 42 L 62 79 L 115 79 L 115 121 L 62 121 L 62 158 L 126 158 L 157.5 200 L 20 200 Z"
+            d={PATH_E1}
             pathLength={100}
             stroke={`url(#${laserId})`}
-            strokeWidth="13"
+            strokeWidth="5.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="animate-[laserHopE1_4.8s_linear_infinite]"
-            style={{ strokeDasharray: '28 72', strokeDashoffset: 100 }}
+            className="exe-logo-beam animate-[laserHopE1_3.8s_linear_infinite]"
+            style={{ strokeDasharray: '18 82', strokeDashoffset: 100 }}
           />
-
-          {/* Salto 1: Arco eléctrico de E -> X */}
           <path
-            d="M 148 4 Q 164 -28 178 4"
+            d={JUMP_1}
             pathLength={100}
             stroke="#22d3ee"
-            strokeWidth="10"
+            strokeWidth="3.2"
             strokeLinecap="round"
-            className="animate-[laserJump1_4.8s_ease-out_infinite]"
-            style={{ strokeDasharray: '38 62', strokeDashoffset: 100 }}
+            className="exe-logo-beam animate-[laserJump1_3.8s_ease-out_infinite]"
+            style={{ strokeDasharray: '24 76', strokeDashoffset: 100 }}
           />
-
-          {/* 2. X Central */}
           <path
-            d="M 170 0 L 212 0 L 250 64.4 L 288 0 L 330 0 L 271 100 L 330 200 L 288 200 L 250 135.6 L 212 200 L 170 200 L 229 100 Z"
+            d={PATH_X}
             pathLength={100}
             stroke={`url(#${laserXId})`}
-            strokeWidth="13"
+            strokeWidth="5.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="animate-[laserHopX_4.8s_linear_infinite]"
-            style={{ strokeDasharray: '28 72', strokeDashoffset: 100 }}
+            className="exe-logo-beam animate-[laserHopX_3.8s_linear_infinite]"
+            style={{ strokeDasharray: '18 82', strokeDashoffset: 100 }}
           />
-
-          {/* Salto 2: Arco eléctrico de X -> E */}
           <path
-            d="M 322 4 Q 338 -28 352 4"
+            d={JUMP_2}
             pathLength={100}
-            stroke="#facc15"
-            strokeWidth="10"
+            stroke="#fde047"
+            strokeWidth="3.2"
             strokeLinecap="round"
-            className="animate-[laserJump2_4.8s_ease-out_infinite]"
-            style={{ strokeDasharray: '38 62', strokeDashoffset: 100 }}
+            className="exe-logo-beam animate-[laserJump2_3.8s_ease-out_infinite]"
+            style={{ strokeDasharray: '24 76', strokeDashoffset: 100 }}
           />
-
-          {/* 3. E Derecha */}
           <path
-            d="M 480 0 L 342.5 0 L 374 42 L 438 42 L 438 79 L 385 79 L 385 121 L 438 121 L 438 158 L 374 158 L 342.5 200 L 480 200 Z"
+            d={PATH_E2}
             pathLength={100}
             stroke={`url(#${laserId})`}
-            strokeWidth="13"
+            strokeWidth="5.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="animate-[laserHopE2_4.8s_linear_infinite]"
-            style={{ strokeDasharray: '28 72', strokeDashoffset: 100 }}
+            className="exe-logo-beam animate-[laserHopE2_3.8s_linear_infinite]"
+            style={{ strokeDasharray: '18 82', strokeDashoffset: 100 }}
           />
-
-          {/* Salto 3: Arco eléctrico de E -> Punto Rojo */}
           <path
-            d="M 476 188 Q 492 150 508 170"
+            d={JUMP_3}
             pathLength={100}
-            stroke="#ef4444"
-            strokeWidth="10"
+            stroke="#fb7185"
+            strokeWidth="3.2"
             strokeLinecap="round"
-            className="animate-[laserJump3_4.8s_ease-out_infinite]"
-            style={{ strokeDasharray: '38 62', strokeDashoffset: 100 }}
+            className="exe-logo-beam animate-[laserJump3_3.8s_ease-out_infinite]"
+            style={{ strokeDasharray: '24 76', strokeDashoffset: 100 }}
+          />
+        </g>
+
+        {/* CAPA 2B: FILAMENTO QUIRÚRGICO BLANCO (2.0px letras / 1.3px saltos, sin blur) */}
+        <g className="pointer-events-none">
+          <path
+            d={PATH_E1}
+            pathLength={100}
+            stroke="#ffffff"
+            strokeWidth="2.0"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="exe-logo-beam animate-[laserHopE1_3.8s_linear_infinite]"
+            style={{ strokeDasharray: '18 82', strokeDashoffset: 100 }}
+          />
+          <path
+            d={JUMP_1}
+            pathLength={100}
+            stroke="#ffffff"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            className="exe-logo-beam animate-[laserJump1_3.8s_ease-out_infinite]"
+            style={{ strokeDasharray: '24 76', strokeDashoffset: 100 }}
+          />
+          <path
+            d={PATH_X}
+            pathLength={100}
+            stroke="#ffffff"
+            strokeWidth="2.0"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="exe-logo-beam animate-[laserHopX_3.8s_linear_infinite]"
+            style={{ strokeDasharray: '18 82', strokeDashoffset: 100 }}
+          />
+          <path
+            d={JUMP_2}
+            pathLength={100}
+            stroke="#ffffff"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            className="exe-logo-beam animate-[laserJump2_3.8s_ease-out_infinite]"
+            style={{ strokeDasharray: '24 76', strokeDashoffset: 100 }}
+          />
+          <path
+            d={PATH_E2}
+            pathLength={100}
+            stroke="#ffffff"
+            strokeWidth="2.0"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="exe-logo-beam animate-[laserHopE2_3.8s_linear_infinite]"
+            style={{ strokeDasharray: '18 82', strokeDashoffset: 100 }}
+          />
+          <path
+            d={JUMP_3}
+            pathLength={100}
+            stroke="#ffffff"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            className="exe-logo-beam animate-[laserJump3_3.8s_ease-out_infinite]"
+            style={{ strokeDasharray: '24 76', strokeDashoffset: 100 }}
           />
         </g>
       </svg>

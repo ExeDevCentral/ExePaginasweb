@@ -32,6 +32,7 @@ import { useRouter } from 'next/navigation'
 import HudButton from '@/components/HudButton'
 import { useTypewriter } from '../../hooks/useTypewriter'
 import { PLAN_CATALOG } from '../../core/domain/planCatalog'
+import { MAINTENANCE_PLANS, UNIFIED_PRICING } from '@/shared/pricing-catalog'
 import { useTheme } from '../../core/theme/ThemeContext'
 import LanguageSwitcher from '../layout/LanguageSwitcher'
 import type { PlanData } from './PlanCard'
@@ -44,6 +45,7 @@ import StoreGuarantees from './StoreGuarantees'
 import { storeAudio } from '../../core/utils/storeAudio'
 import { getWhatsAppUrl } from '../../core/utils/whatsappUtils'
 import { toast } from 'sonner'
+import { createRevealTransition, MOTION } from '@/lib/motion'
 
 const formatARS = (n: number) => '$' + n.toLocaleString('es-AR').replaceAll(',', '.')
 const formatUSD = (n: number) => '$' + n
@@ -386,8 +388,18 @@ export default function StorePage() {
                   </p>
                   <div className="mt-4 text-2xl font-mono font-black text-foreground">
                     {currency === 'ARS'
-                      ? formatARS(isAnnual ? Math.round(32000 * 0.8) : 32000)
-                      : formatUSD(isAnnual ? Math.round(28 * 0.8) : 28)}
+                      ? formatARS(
+                          isAnnual
+                            ? Math.round(MAINTENANCE_PLANS['mantenimiento-basico'].numericARS * 0.8)
+                            : MAINTENANCE_PLANS['mantenimiento-basico'].numericARS
+                        )
+                      : formatUSD(
+                          isAnnual
+                            ? Math.round(
+                                MAINTENANCE_PLANS['mantenimiento-basico'].numericUsdAr * 0.8
+                              )
+                            : MAINTENANCE_PLANS['mantenimiento-basico'].numericUsdAr
+                        )}
                     <span className="text-xs font-normal text-muted-foreground"> /mes</span>
                   </div>
                 </div>
@@ -426,7 +438,9 @@ export default function StorePage() {
                     ESC/POS, $0 licencias y pendrive físico de rescate.
                   </p>
                   <div className="mt-4 text-2xl font-mono font-black text-foreground">
-                    {currency === 'ARS' ? '$350.000' : 'u$s 320'}
+                    {currency === 'ARS'
+                      ? UNIFIED_PRICING['linux-pos'].setup.ARS_PYME
+                      : UNIFIED_PRICING['linux-pos'].setup.USD_INTL}
                     <span className="text-xs font-normal text-muted-foreground">
                       {' '}
                       {t('store.one_time_short')}
@@ -460,7 +474,9 @@ export default function StorePage() {
                     nube para operar sin depender de internet.
                   </p>
                   <div className="mt-4 text-2xl font-mono font-black text-foreground">
-                    {currency === 'ARS' ? '$680.000' : 'u$s 620'}
+                    {currency === 'ARS'
+                      ? UNIFIED_PRICING['linux-lan-server'].setup.ARS_PYME
+                      : UNIFIED_PRICING['linux-lan-server'].setup.USD_INTL}
                     <span className="text-xs font-normal text-muted-foreground">
                       {' '}
                       {t('store.one_time_short')}
@@ -487,10 +503,10 @@ export default function StorePage() {
         {/* VIP CLIENT PORTAL & CONCIERGE CTA */}
         <section className="flex justify-center pb-16">
           <motion.div
-            initial={{ scale: 0.95, opacity: 0, y: 20 }}
-            whileInView={{ scale: 1, opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+            initial={{ opacity: 0, y: MOTION.reveal.y }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={MOTION.reveal.viewport}
+            transition={createRevealTransition(0.04)}
             className="relative bg-card/85 backdrop-blur-xl border border-border/80 rounded-2xl p-8 sm:p-12 shadow-xl max-w-xl w-full text-center overflow-hidden"
           >
             {/* Ambient Background Aura */}
@@ -498,10 +514,10 @@ export default function StorePage() {
             <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-purple-500/15 rounded-full blur-3xl pointer-events-none" />
 
             <motion.div
-              initial={{ scale: 0, rotate: -180 }}
-              whileInView={{ scale: 1, rotate: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1, type: 'spring', damping: 15 }}
+              initial={{ opacity: 0, scale: 0.94 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={MOTION.reveal.viewport}
+              transition={createRevealTransition(0.1)}
               className="mx-auto w-16 h-16 mb-6 bg-linear-to-br from-indigo-500 via-purple-600 to-pink-500 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/25"
             >
               <motion.div

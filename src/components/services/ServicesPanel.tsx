@@ -39,6 +39,12 @@ import type {
 } from '../../core/domain/entities/TenantService'
 import type { ServiceCatalog } from '../../core/domain/entities/ServiceCatalog'
 import { PLAN_CATALOG } from '../../core/domain/planCatalog'
+import {
+  LINUX_EXTRA_PC_PRICE,
+  MAINTENANCE_PLANS,
+  NEW_PC_BENCHMARK,
+  UNIFIED_PRICING,
+} from '@/shared/pricing-catalog'
 import type { PlanData } from '../store/PlanCard'
 import type { TicketDraft } from '../dashboard/SupportTicketPanel'
 import HudButton from '../HudButton'
@@ -69,37 +75,37 @@ const QUOTER_MODULES: readonly QuoterModule[] = [
   {
     id: 'web-pro',
     category: 'WEB EDGE',
-    title: 'Landing / Web Corporativa Pro',
+    title: 'Landing Page Profesional',
     detail: 'Velocidad <0.4s, SEO técnico, diseño a medida y contacto directo.',
-    priceARS: 280000,
-    priceUSD: 260,
+    priceARS: UNIFIED_PRICING['landing-express'].setup.numericARS,
+    priceUSD: UNIFIED_PRICING['landing-express'].setup.numericUsdIntl,
     days: 7,
+  },
+  {
+    id: 'web-institucional',
+    category: 'SITIO MULTI-PÁGINA',
+    title: 'Sitio Web Institucional (5–10 págs)',
+    detail: 'Estructura corporativa completa, SEO técnico y blog autogestionable.',
+    priceARS: UNIFIED_PRICING['sitio-institucional'].setup.numericARS,
+    priceUSD: UNIFIED_PRICING['sitio-institucional'].setup.numericUsdIntl,
+    days: 10,
   },
   {
     id: 'turnos-247',
     category: 'AGENDA SAAS',
-    title: 'Motor de Turnos & Recordatorios 24/7',
-    detail: 'Reservas automáticas sin solapamiento y avisos por WhatsApp.',
-    priceARS: 390000,
-    priceUSD: 360,
+    title: 'Sistema de Turnos & Reservas',
+    detail: 'Reservas automáticas sin solapamiento, señas y avisos por WhatsApp.',
+    priceARS: UNIFIED_PRICING['sistema-reservas'].setup.numericARS,
+    priceUSD: UNIFIED_PRICING['sistema-reservas'].setup.numericUsdIntl,
     days: 10,
-  },
-  {
-    id: 'canchas-rt',
-    category: 'COMPLEJOS',
-    title: 'Grilla de Canchas & Ocupación en Vivo',
-    detail: 'Bloqueo transaccional en tiempo real, señas y turnos fijos.',
-    priceARS: 440000,
-    priceUSD: 410,
-    days: 12,
   },
   {
     id: 'ecommerce-direct',
     category: 'TIENDA 0% FEE',
     title: 'Tienda Online E-Commerce Propia',
-    detail: 'Catálogo, variantes, stock en vivo y cobros directos sin comisiones.',
-    priceARS: 460000,
-    priceUSD: 430,
+    detail: 'Catálogo autogestionable, stock en vivo y cobros directos sin comisiones.',
+    priceARS: UNIFIED_PRICING['tienda-turnos'].setup.numericARS,
+    priceUSD: UNIFIED_PRICING['tienda-turnos'].setup.numericUsdIntl,
     days: 12,
   },
   {
@@ -107,8 +113,8 @@ const QUOTER_MODULES: readonly QuoterModule[] = [
     category: 'LINUX CAJA',
     title: 'Terminal Linux POS & Quiosco Blindado',
     detail: 'Arranque en 4.5s, drivers térmicos ESC/POS y pendrive USB de rescate.',
-    priceARS: 350000,
-    priceUSD: 320,
+    priceARS: UNIFIED_PRICING['linux-pos'].setup.numericARS,
+    priceUSD: UNIFIED_PRICING['linux-pos'].setup.numericUsdIntl,
     days: 4,
   },
   {
@@ -116,8 +122,8 @@ const QUOTER_MODULES: readonly QuoterModule[] = [
     category: 'OFFLINE-FIRST',
     title: 'Nodo Servidor Local LAN PostgreSQL',
     detail: 'Operación continua <0.4ms ante cortes de internet + réplica cloud.',
-    priceARS: 680000,
-    priceUSD: 620,
+    priceARS: UNIFIED_PRICING['linux-lan-server'].setup.numericARS,
+    priceUSD: UNIFIED_PRICING['linux-lan-server'].setup.numericUsdIntl,
     days: 6,
   },
 ] as const
@@ -167,7 +173,7 @@ export default function ServicesPanel({
         tenant_id: tenantId,
         service_id: 'srv-web',
         estado: 'activo',
-        precio_actual: 65000,
+        precio_actual: MAINTENANCE_PLANS['mantenimiento-avanzado'].numericARS,
         moneda: 'ARS',
         started_at: new Date().toISOString(),
         ends_at: null,
@@ -183,7 +189,7 @@ export default function ServicesPanel({
             'Sitio web corporativo de alta velocidad con CDN global, SSL y monitoreo continuo.',
           tipo: 'hosting',
           intervalo: 'mensual',
-          precio_base: 65000,
+          precio_base: MAINTENANCE_PLANS['mantenimiento-avanzado'].numericARS,
           moneda: 'ARS',
           activo: true,
           created_at: new Date().toISOString(),
@@ -274,8 +280,9 @@ export default function ServicesPanel({
 
     return defs.map((d) => {
       const cat = PLAN_CATALOG.find((c) => c.id === d.id)
-      const rawPriceARS = cat?.precio ?? 32000
-      const rawPriceUSD = cat?.precioUSD ?? 28
+      const fallbackPlan = PLAN_CATALOG[0]!
+      const rawPriceARS = cat?.precio ?? fallbackPlan.precio
+      const rawPriceUSD = cat?.precioUSD ?? fallbackPlan.precioUSD
       return {
         ...d,
         rawPriceARS,
@@ -406,13 +413,17 @@ export default function ServicesPanel({
     [t, i18n.language, estadoConfig, tipoLabels]
   )
 
-  // Cálculos Simulador Linux Flota
-  const newPcCostUSD = 620
-  const linuxMigrationUSD = pcCount === 1 ? 320 : 320 + (pcCount - 1) * 140
+  // Cálculos Simulador Linux Flota (SSOT)
+  const newPcCostUSD = NEW_PC_BENCHMARK.usd
+  const linuxPosUsd = UNIFIED_PRICING['linux-pos'].setup.numericUsdIntl
+  const linuxMigrationUSD =
+    pcCount === 1 ? linuxPosUsd : linuxPosUsd + (pcCount - 1) * LINUX_EXTRA_PC_PRICE.usdIntl
   const savedUSD = Math.max(0, pcCount * newPcCostUSD - linuxMigrationUSD)
 
-  const newPcCostARS = 720000
-  const linuxMigrationARS = pcCount === 1 ? 350000 : 350000 + (pcCount - 1) * 155000
+  const newPcCostARS = NEW_PC_BENCHMARK.ars
+  const linuxPosArs = UNIFIED_PRICING['linux-pos'].setup.numericARS
+  const linuxMigrationARS =
+    pcCount === 1 ? linuxPosArs : linuxPosArs + (pcCount - 1) * LINUX_EXTRA_PC_PRICE.ars
   const savedARS = Math.max(0, pcCount * newPcCostARS - linuxMigrationARS)
 
   // Cálculos Cotizador Rápido Integrado
@@ -825,7 +836,9 @@ export default function ServicesPanel({
               <div className="flex items-center gap-4 shrink-0">
                 <div className="text-right font-mono">
                   <div className="text-lg font-extrabold text-foreground">
-                    {currency === 'ARS' ? '$32.000' : 'u$s 28'}
+                    {currency === 'ARS'
+                      ? MAINTENANCE_PLANS['mantenimiento-basico'].ARS_PYME.replace(/\/mes$/, '')
+                      : MAINTENANCE_PLANS['mantenimiento-basico'].USD_AR.replace(/\/mes$/, '')}
                     <span className="text-xs font-normal text-muted-foreground">/mes</span>
                   </div>
                 </div>
@@ -1045,7 +1058,9 @@ export default function ServicesPanel({
                       <span>CONTINUIDAD OPERATIVA LAN</span>
                     </span>
                     <span className="font-mono text-base font-extrabold text-foreground">
-                      {currency === 'ARS' ? '$680.000' : 'u$s 620'}
+                      {currency === 'ARS'
+                        ? UNIFIED_PRICING['linux-lan-server'].setup.ARS_PYME
+                        : UNIFIED_PRICING['linux-lan-server'].setup.USD_INTL}
                     </span>
                   </div>
                   <h4 className="text-base font-bold text-foreground mt-2">
@@ -1062,7 +1077,7 @@ export default function ServicesPanel({
                   onClick={() =>
                     onOpenTicket?.({
                       asunto: 'Evaluación Nodo Servidor Local LAN Offline-First',
-                      mensaje: `Hola Exequiel, me interesa instalar un Nodo Servidor Local PostgreSQL Offline-First (${currency === 'ARS' ? '$680.000' : 'u$s 620'}) para mi operación.`,
+                      mensaje: `Hola Exequiel, me interesa instalar un Nodo Servidor Local PostgreSQL Offline-First (${currency === 'ARS' ? UNIFIED_PRICING['linux-lan-server'].setup.ARS_PYME : UNIFIED_PRICING['linux-lan-server'].setup.USD_INTL}) para mi operación.`,
                       categoria: 'consulta',
                     })
                   }

@@ -15,9 +15,9 @@ describe('year-end offer', () => {
   })
 
   it('calculates the proposed discounts from the catalog', () => {
-    expect(calculateOffer('landing-express', 'ARS_PYME', 1).totalCents).toBe(38_250_000n)
-    expect(calculateOffer('landing-express', 'ARS_PYME', 3).installmentCents).toBe(13_500_000n)
-    expect(calculateOffer('landing-express', 'ARS_PYME', 6).installmentCents).toBe(7_125_000n)
+    expect(calculateOffer('landing-express', 'ARS_PYME', 1).totalCents).toBe(41_650_000n)
+    expect(calculateOffer('landing-express', 'ARS_PYME', 3).installmentCents).toBe(14_700_000n)
+    expect(calculateOffer('landing-express', 'ARS_PYME', 6).installmentCents).toBe(7_758_334n)
   })
 
   it('preserves the total when installments require rounding', () => {
@@ -38,6 +38,6 @@ describe('year-end offer', () => {
 
   it('formats amounts and includes the chosen terms in the inquiry', () => {
     expect(formatOfferMoney(123_456n, 'ARS')).toBe('$1.234,56')
-    expect(describeOffer('landing-express', 'ARS_PYME', 3)).toContain('3 cuotas de $135.000')
+    expect(describeOffer('landing-express', 'ARS_PYME', 3)).toContain('3 cuotas de $147.000')
   })
 })

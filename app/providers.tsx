@@ -41,6 +41,10 @@ const MobileBottomNav = dynamic(() => import('@/components/mobile/MobileBottomNa
   ssr: false,
 })
 
+const KineticScrollRail = dynamic(() => import('@/components/layout/KineticScrollRail'), {
+  ssr: false,
+})
+
 export default function Providers({ children }: { readonly children: React.ReactNode }) {
   const pathname = usePathname()
   const isIsolatedFace = pathname === '/' || pathname?.startsWith('/v2')
@@ -103,6 +107,7 @@ export default function Providers({ children }: { readonly children: React.React
         <ThemeProvider>
           <PostHogProvider>
             <ScrollProvider>
+              <KineticScrollRail />
               {isIsolatedFace ? (
                 <>
                   <ThemedToaster />

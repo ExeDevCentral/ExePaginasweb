@@ -7,7 +7,6 @@
 
 import React from 'react'
 import { motion, useTransform, type MotionValue } from 'framer-motion'
-import { useTheme } from '@/core/theme/ThemeContext'
 import { MatrixWordmark } from '@/components/Effects/MatrixText'
 import CyberNeonLogo from '../CyberNeonLogo'
 
@@ -22,9 +21,6 @@ export default function NavLogo({
   isCompact,
   reduceMotion = false,
 }: Readonly<NavLogoProps>) {
-  const { theme } = useTheme()
-  const light = theme === 'light'
-
   // Mantener escala nítida y visible (1 a 0.94x en scroll profundo)
   const logoScale = useTransform(scrollY, [0, 300], [1, 0.94], { clamp: true })
 
@@ -65,11 +61,11 @@ export default function NavLogo({
         <span aria-hidden="true">
           <MatrixWordmark
             parts={[
-              { text: 'EXE', color: light ? '#0f172a' : '#ffffff' },
-              { text: '//', color: light ? '#b45309' : '#facc15' },
-              { text: 'PAGINASWEB', color: light ? '#0f172a' : '#ffffff' },
-              { text: '.', color: light ? '#0e7490' : '#22d3ee' },
-              { text: 'COM', color: light ? '#0e7490' : '#22d3ee' },
+              { text: 'EXE', color: 'var(--foreground)' },
+              { text: '//', color: 'var(--signal-amber)' },
+              { text: 'PAGINASWEB', color: 'var(--foreground)' },
+              { text: '.', color: 'var(--accent-cyan)' },
+              { text: 'COM', color: 'var(--accent-cyan)' },
             ]}
             className="text-xs font-black tracking-tight"
           />

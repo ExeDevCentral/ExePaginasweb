@@ -16,7 +16,7 @@ import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import { trackEvent } from '@/core/analytics/trackEvent'
 import YearEndOffer from '@/components/Pricing/YearEndOffer'
 import { useYearEndOffer } from '@/shared/use-year-end-offer'
-import { UNIFIED_PRICING } from '@/shared/pricing-catalog'
+import { MAINTENANCE_PLANS, REFERENCE_ARS_PER_USD, UNIFIED_PRICING } from '@/shared/pricing-catalog'
 import { describeOffer, type PaymentCount } from '@/shared/year-end-offer'
 
 type Currency = 'ARS' | 'USD'
@@ -99,11 +99,12 @@ export default function MobilePricingView() {
   const annualSavingsFormatted = useMemo(() => {
     const monthlyRevenueCents = BigInt(monthlyRevenueMillions) * BigInt(1_000_000) * BigInt(100)
     const monthlyCommissionCents = (monthlyRevenueCents * BigInt(3)) / BigInt(100)
-    const monthlyRentCents = BigInt(65_000) * BigInt(100)
+    const monthlyRentCents =
+      BigInt(MAINTENANCE_PLANS['mantenimiento-avanzado'].numericARS) * BigInt(100)
     const annualTotalCents = (monthlyCommissionCents + monthlyRentCents) * BigInt(12)
 
     if (currency === 'USD') {
-      const usdUnits = annualTotalCents / BigInt(100) / BigInt(1150)
+      const usdUnits = annualTotalCents / BigInt(100) / REFERENCE_ARS_PER_USD
       return `u$s ${usdUnits.toLocaleString('es-AR')}`
     }
     const arsUnits = annualTotalCents / BigInt(100)

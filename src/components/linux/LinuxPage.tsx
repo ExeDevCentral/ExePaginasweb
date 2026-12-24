@@ -40,6 +40,12 @@ import Footer from '@/components/layout/Footer'
 import { smoothScrollTo } from '@/components/shared/scrollUtils'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import { trackEvent } from '@/core/analytics/trackEvent'
+import {
+  LINUX_EXTRA_PC_PRICE,
+  MAINTENANCE_PLANS,
+  NEW_PC_BENCHMARK,
+  UNIFIED_PRICING,
+} from '@/shared/pricing-catalog'
 import { KineticNumber, KineticStage, MaskReveal, StretchyPillTabs } from '@/shared/kineticMotion'
 import {
   BorderBeam,
@@ -352,13 +358,17 @@ export default function LinuxPage() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isDockVisible, jumpToStation])
 
-  // Cálculo conservador y transparente de ahorro CAPEX/OPEX
-  const newPcCostUSD = 850
-  const linuxMigrationUSD = pcCount === 1 ? 450 : 450 + (pcCount - 1) * 190
+  // Cálculo conservador y transparente de ahorro CAPEX/OPEX (SSOT)
+  const newPcCostUSD = NEW_PC_BENCHMARK.usd
+  const linuxPosUsd = UNIFIED_PRICING['linux-pos'].setup.numericUsdIntl
+  const linuxMigrationUSD =
+    pcCount === 1 ? linuxPosUsd : linuxPosUsd + (pcCount - 1) * LINUX_EXTRA_PC_PRICE.usdIntl
   const savedUSD = Math.max(0, pcCount * newPcCostUSD - linuxMigrationUSD)
 
-  const newPcCostARS = 950000
-  const linuxMigrationARS = pcCount === 1 ? 520000 : 520000 + (pcCount - 1) * 210000
+  const newPcCostARS = NEW_PC_BENCHMARK.ars
+  const linuxPosArs = UNIFIED_PRICING['linux-pos'].setup.numericARS
+  const linuxMigrationARS =
+    pcCount === 1 ? linuxPosArs : linuxPosArs + (pcCount - 1) * LINUX_EXTRA_PC_PRICE.ars
   const savedARS = Math.max(0, pcCount * newPcCostARS - linuxMigrationARS)
 
   const formatARS = (val: number) => '$' + val.toLocaleString('es-AR')
@@ -990,7 +1000,13 @@ export default function LinuxPage() {
                     {t('linux_page.plan_1_title')}
                   </h3>
                   <div className="text-2xl sm:text-3xl font-mono font-semibold text-slate-950 dark:text-white my-4 tabular-nums">
-                    <KineticNumber formatted={currency === 'ARS' ? '$520.000' : 'u$s 450'} />
+                    <KineticNumber
+                      formatted={
+                        currency === 'ARS'
+                          ? UNIFIED_PRICING['linux-pos'].setup.ARS_PYME
+                          : UNIFIED_PRICING['linux-pos'].setup.USD_INTL
+                      }
+                    />
                   </div>
                   <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6 font-mono">
                     {[
@@ -1027,7 +1043,13 @@ export default function LinuxPage() {
                     {t('linux_page.plan_2_title')}
                   </h3>
                   <div className="text-2xl sm:text-3xl font-mono font-semibold text-emerald-700 dark:text-emerald-300 my-4 tabular-nums">
-                    <KineticNumber formatted={currency === 'ARS' ? '$980.000' : 'u$s 890'} />
+                    <KineticNumber
+                      formatted={
+                        currency === 'ARS'
+                          ? UNIFIED_PRICING['linux-lan-server'].setup.ARS_PYME
+                          : UNIFIED_PRICING['linux-lan-server'].setup.USD_INTL
+                      }
+                    />
                   </div>
                   <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-200 mb-6 font-mono">
                     {[
@@ -1064,7 +1086,13 @@ export default function LinuxPage() {
                     {t('linux_page.plan_3_title')}
                   </h3>
                   <div className="text-2xl sm:text-3xl font-mono font-semibold text-slate-950 dark:text-white my-4 tabular-nums">
-                    <KineticNumber formatted={currency === 'ARS' ? '$55.000' : 'u$s 48'} />
+                    <KineticNumber
+                      formatted={
+                        currency === 'ARS'
+                          ? MAINTENANCE_PLANS['mantenimiento-basico'].ARS_PYME.replace(/\/mes$/, '')
+                          : MAINTENANCE_PLANS['mantenimiento-basico'].USD_INTL.replace(/\/mes$/, '')
+                      }
+                    />
                     <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
                       {' '}
                       {t('linux_page.plan_3_period')}

@@ -67,7 +67,7 @@ const LIVE_DEMOS: readonly MobileDemo[] = [
     tab: 'RESTOia',
     title: 'Suite Gastronómica & KDS',
     summary: 'Salón POS, cocina KDS en vivo, inventario FEFO, cierre Z ARCA y auditoría SHA-256.',
-    image: '/portfolio/restoai-v2.webp',
+    image: '/portfolio/restoai.webp',
     metrics: ['POS + KDS', 'Motor KOBE'],
     href: 'https://kobe-sand.vercel.app/',
   },

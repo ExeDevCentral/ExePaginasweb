@@ -337,4 +337,30 @@ export const INITIAL_PROJECTS: Project[] = [
     status: 'live',
     statusLabel: 'EN PRODUCCIÓN',
   },
+  {
+    id: 'sevre',
+    title: 'SÉVRE — Casa de Moda Femenina',
+    category: 'ecommerce',
+    categoryLabel: 'E-Commerce Couture',
+    client: 'SÉVRE · Alta Costura Femenina',
+    description:
+      'Tienda editorial de moda femenina contemporánea con lookbook interactivo, estudio de combinaciones de looks, asistente de talla inteligente y comparador de paletas y luz en seda. Experiencia cinematográfica con GSAP, Lenis y atmósfera WebGL, bolsa persistente y favoritos.',
+    image: '/portfolio/sevre.webp',
+    tags: ['React 19', 'Vite', 'GSAP', 'Lenis', 'WebGL', 'Look Studio'],
+    metrics: [
+      { label: 'Stack', value: 'React + Vite' },
+      { label: 'Experiencia', value: 'Couture + Fit' },
+    ],
+    highlights: [
+      'Lookbook editorial interactivo con secuencias de pasarela y capítulos curados',
+      'Estudio de combinaciones (Look Studio) para armar looks completos desde el catálogo',
+      'Asistente de talla inteligente guiado por altura, busto, cintura y preferencia de calce',
+      'Comparador de paletas de atmósfera y luz en seda: cerise, cobalt y pistachio',
+      'Bolsa de compras y favoritos persistentes con recibo de orden y código propio',
+      'Movimiento cinematográfico con GSAP + Lenis y atmósfera WebGL',
+    ],
+    link: 'https://sevre-two.vercel.app',
+    status: 'live',
+    statusLabel: 'EN PRODUCCIÓN',
+  },
 ]

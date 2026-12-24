@@ -528,6 +528,17 @@
         "metric_0_value": "$0/月 Edge",
         "metric_1_label": "电子票务",
         "metric_1_value": "QR HMAC-256"
+      },
+      "sevre": {
+        "statusLabel": "生产运行中",
+        "categoryLabel": "高级定制电商",
+        "client": "SÉVRE · 女士高级定制",
+        "title": "SÉVRE — 当代女装之家",
+        "description": "当代女装编辑式精品店，配备交互式造型画册、穿搭组合工作室、智能尺码助手，以及丝绸光泽与色盘对比器。",
+        "metric_0_label": "技术栈",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "体验",
+        "metric_1_value": "Couture + Fit"
       }
     },
     "real_production": "真实生产",

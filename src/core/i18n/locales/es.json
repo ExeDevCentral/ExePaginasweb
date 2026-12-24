@@ -528,6 +528,17 @@
         "metric_0_value": "$0/mes Edge",
         "metric_1_label": "Entradas",
         "metric_1_value": "QR HMAC-256"
+      },
+      "sevre": {
+        "statusLabel": "EN PRODUCCIÓN",
+        "categoryLabel": "E-Commerce Couture",
+        "client": "SÉVRE · Alta Costura Femenina",
+        "title": "SÉVRE — Casa de Moda Femenina",
+        "description": "Tienda editorial de moda femenina contemporánea con lookbook interactivo, estudio de combinaciones, asistente de talla inteligente y comparador de paletas y luz en seda.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Experiencia",
+        "metric_1_value": "Couture + Fit"
       }
     },
     "real_production": "producción real",

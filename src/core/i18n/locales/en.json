@@ -528,6 +528,17 @@
         "metric_0_value": "$0/mo Edge",
         "metric_1_label": "Tickets",
         "metric_1_value": "QR HMAC-256"
+      },
+      "sevre": {
+        "statusLabel": "IN PRODUCTION",
+        "categoryLabel": "Couture E-Commerce",
+        "client": "SÉVRE · Women's Haute Couture",
+        "title": "SÉVRE — Contemporary Fashion House",
+        "description": "Editorial storefront for contemporary womenswear with an interactive lookbook, outfit studio, smart size assistant, and a silk light-and-palette comparator.",
+        "metric_0_label": "Stack",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "Experience",
+        "metric_1_value": "Couture + Fit"
       }
     },
     "real_production": "real production",

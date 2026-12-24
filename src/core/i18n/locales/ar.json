@@ -528,6 +528,17 @@
         "metric_0_value": "$0/شهر Edge",
         "metric_1_label": "التذاكر",
         "metric_1_value": "QR HMAC-256"
+      },
+      "sevre": {
+        "statusLabel": "قيد التشغيل",
+        "categoryLabel": "تجارة أزياء راقية",
+        "client": "SÉVRE · أزياء نسائية راقية",
+        "title": "SÉVRE — دار الأزياء النسائية",
+        "description": "متجر تحريري للأزياء النسائية المعاصرة مع كتالوج تفاعلي، استوديو لتنسيق الإطلالات، مساعد ذكي للمقاس ومقارنة لوحات الألوان وانعكاس الضوء على الحرير.",
+        "metric_0_label": "التقنية",
+        "metric_0_value": "React + Vite",
+        "metric_1_label": "التجربة",
+        "metric_1_value": "Couture + Fit"
       }
     },
     "real_production": "إنتاج حقيقي",

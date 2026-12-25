@@ -54,7 +54,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
     activeCategory === 'all'
       ? INITIAL_PROJECTS
       : INITIAL_PROJECTS.filter((p) => p.category === activeCategory)
-  const FEATURED_IDS = ['cuarteto-arquus', 'restoai', 'celstore']
+  const FEATURED_IDS = ['sevre', 'restoai', 'celstore']
   const visibleProjects = featuredOnly
     ? FEATURED_IDS.map((id) => INITIAL_PROJECTS.find((p) => p.id === id)).filter(
         (p): p is Project => Boolean(p)
@@ -237,7 +237,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                         {project.link && (
                           <a
                             href={project.link}
-                            target="_blank"
+                            target={project.id === 'sevre' ? '_self' : '_blank'}
                             rel="noopener noreferrer"
                             aria-label={t('portfolio.view_live_aria', {
                               defaultValue: 'Ver sitio web de {{title}} en producción',
@@ -329,14 +329,16 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                                       ? t('portfolio.launch_restoai')
                                       : project.id === 'owleye'
                                         ? t('portfolio.launch_owleye')
-                                        : t('portfolio.launch_default')
+                                        : project.id === 'sevre'
+                                          ? t('portfolio.launch_sevre')
+                                          : t('portfolio.launch_default')
                               }
                               sublabel={t('portfolio.launch_sublabel')}
                               href={project.link}
                               icon={
                                 project.id === 'sportmanager' ? (
                                   <CyberPitchRadarIcon size={16} />
-                                ) : project.id === 'celstore' ? (
+                                ) : project.id === 'celstore' || project.id === 'sevre' ? (
                                   <CyberShopBagIcon size={16} />
                                 ) : project.id === 'restoai' ? (
                                   <RestoiaEngineIcon size={16} />
@@ -355,6 +357,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                                       ? 'amber'
                                       : 'emerald'
                               }
+                              target={project.id === 'sevre' ? '_self' : undefined}
                               compact
                             />
                           )}
@@ -616,14 +619,16 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                           ? t('portfolio.modal_open_celstore')
                           : selectedProject.id === 'restoai'
                             ? t('portfolio.modal_open_restoai')
-                            : t('portfolio.modal_open_default')
+                            : selectedProject.id === 'sevre'
+                              ? t('portfolio.modal_open_sevre')
+                              : t('portfolio.modal_open_default')
                     }
                     sublabel={t('portfolio.modal_open_sublabel')}
                     href={selectedProject.link}
                     icon={
                       selectedProject.id === 'sportmanager' ? (
                         <CyberPitchRadarIcon size={18} />
-                      ) : selectedProject.id === 'celstore' ? (
+                      ) : selectedProject.id === 'celstore' || selectedProject.id === 'sevre' ? (
                         <CyberShopBagIcon size={18} />
                       ) : selectedProject.id === 'restoai' ? (
                         <RestoiaEngineIcon size={18} />
@@ -640,6 +645,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                             ? 'amber'
                             : 'emerald'
                     }
+                    target={selectedProject.id === 'sevre' ? '_self' : undefined}
                   />
                 )}
               </div>

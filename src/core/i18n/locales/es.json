@@ -518,6 +518,17 @@
         "metric_1_label": "Innovación",
         "metric_1_value": "Visagismo IA"
       },
+      "sevre": {
+        "statusLabel": "EN PRODUCCIÓN",
+        "categoryLabel": "E-Commerce Editorial",
+        "client": "SEVRÉ · Casa de Moda Femenina",
+        "title": "SEVRÉ — Casa de Moda Femenina",
+        "description": "Tienda editorial de moda femenina con lookbook interactivo de 3 capítulos, colección de 6 prendas con inclinación 3D y ficha de atelier, Estudio de Look con iluminación cromática en vivo, comparador de luz en seda y asistente inteligente de talla. 5 idiomas, 3 paletas y bolsa persistente.",
+        "metric_0_label": "Colección",
+        "metric_0_value": "06 piezas 3D",
+        "metric_1_label": "Alcance",
+        "metric_1_value": "5 idiomas"
+      },
       "cuarteto-arquus": {
         "statusLabel": "EN PRODUCCIÓN",
         "categoryLabel": "Boletería & Entradas QR",
@@ -538,12 +549,14 @@
     "launch_restoai": "PROBAR RESTOIA",
     "launch_owleye": "TESTEAR RADAR",
     "launch_default": "LANZAR APP EN VIVO",
+    "launch_sevre": "PROBAR SEVRÉ",
     "launch_sublabel": "PRODUCCIÓN · DIRECTO",
     "custom_card_badge": "OBRA A MEDIDA // 2025",
     "modal_open_sportmanager": "ABRIR SPORTMANAGER EN VIVO",
     "modal_open_celstore": "ABRIR TIENDA CELSTORE 3D",
     "modal_open_restoai": "ABRIR RESTOIA EN VIVO",
     "modal_open_default": "ABRIR SISTEMA EN PRODUCCIÓN",
+    "modal_open_sevre": "ABRIR SEVRÉ EN VIVO",
     "modal_open_sublabel": "ACCESO DIRECTO · DESPLEGADO EN VERCEL"
   },
   "pricing": {

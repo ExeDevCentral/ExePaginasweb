@@ -18,6 +18,7 @@ export interface LiveSystemLauncherButtonProps {
   href: string
   icon?: React.ReactNode | undefined
   color?: ('emerald' | 'cyan' | 'amber' | 'fuchsia') | undefined
+  target?: '_self' | '_blank' | undefined
   className?: string | undefined
   compact?: boolean | undefined
   variant?: ('tactical' | 'pill' | 'arcade') | undefined
@@ -57,6 +58,7 @@ export default function LiveSystemLauncherButton({
   href,
   icon,
   color = 'cyan',
+  target = '_blank',
   className = '',
   compact = false,
   surface = 'auto',
@@ -104,7 +106,7 @@ export default function LiveSystemLauncherButton({
   return (
     <motion.a
       href={href}
-      target="_blank"
+      target={target}
       rel="noopener noreferrer"
       data-live-launcher="true"
       data-target-url={href}

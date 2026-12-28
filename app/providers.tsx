@@ -16,6 +16,7 @@ import { PostHogProvider } from '@/lib/posthog/PostHogProvider'
 import dynamic from 'next/dynamic'
 import ThemedToaster from '@/components/shared/ThemedToaster'
 import ScrollProvider from '@/components/shared/ScrollProvider'
+import BrandIntroSplash from '@/components/layout/BrandIntroSplash'
 import LiquidIslandNavbar from '@/components/layout/LiquidIsland/LiquidIslandNavbar'
 import {
   SiteHeaderPersistenceContext,
@@ -114,24 +115,27 @@ export default function Providers({ children }: { readonly children: React.React
           <PostHogProvider>
             <ScrollProvider>
               <KineticScrollRail />
-              {isIsolatedFace ? (
-                <>
-                  <ThemedToaster />
-                  {children}
-                </>
-              ) : (
-                <SiteHeaderPersistenceContext.Provider value={showPersistentSiteHeader}>
-                  <LaserScrollBeam />
-                  <AnimatedFavicon />
-                  <PremiumBackground />
-                  <MouseSpotlight />
-                  <ThemedToaster />
-                  <CommandPalette />
-                  {showPersistentSiteHeader && <LiquidIslandNavbar />}
-                  {children}
-                  <MobileBottomNav />
-                </SiteHeaderPersistenceContext.Provider>
-              )}
+              <BrandIntroSplash />
+              <div id="exe-warp-arrival-stage" className="fx-warp-arrival-stage">
+                {isIsolatedFace ? (
+                  <>
+                    <ThemedToaster />
+                    {children}
+                  </>
+                ) : (
+                  <SiteHeaderPersistenceContext.Provider value={showPersistentSiteHeader}>
+                    <LaserScrollBeam />
+                    <AnimatedFavicon />
+                    <PremiumBackground />
+                    <MouseSpotlight />
+                    <ThemedToaster />
+                    <CommandPalette />
+                    {showPersistentSiteHeader && <LiquidIslandNavbar />}
+                    {children}
+                    <MobileBottomNav />
+                  </SiteHeaderPersistenceContext.Provider>
+                )}
+              </div>
             </ScrollProvider>
           </PostHogProvider>
         </ThemeProvider>

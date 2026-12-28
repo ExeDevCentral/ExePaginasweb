@@ -1990,6 +1990,215 @@ h2 {
   transform: scaleX(1);
 }
 
+/* ============================================================================
+   12. HOLIDAY 2027 ATELIER SPLASH (BrandIntroSplash)
+   Escenario arquitectónico champán/obsidiana 100% GPU (sin animar blur)
+   ============================================================================ */
+
+.fx-splash-card-frame {
+  aspect-ratio: 9 / 16;
+  width: min(calc(100vw - 3.5rem), 340px, calc((100vh - 12rem) * 0.5625));
+  width: min(calc(100vw - 3.5rem), 340px, calc((100dvh - 12rem) * 0.5625));
+}
+
+.fx-splash-curtain {
+  background-color: #050609;
+  opacity: 1;
+  transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fx-splash-curtain--open {
+  opacity: 0;
+}
+
+.fx-warp-arrival-stage {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@keyframes fxStarTrekPageEmerge {
+  0%,
+  12% {
+    opacity: 0;
+    transform: scale3d(0.06, 0.06, 1);
+    border-radius: 24px;
+    box-shadow:
+      0 0 0 1px rgba(243, 229, 200, 0.42),
+      0 24px 80px rgba(0, 0, 0, 0.92),
+      0 0 60px 6px rgba(56, 189, 248, 0.18),
+      0 0 100px 14px rgba(217, 184, 120, 0.14);
+  }
+  30% {
+    opacity: 1;
+    transform: scale3d(0.22, 0.22, 1);
+    border-radius: 20px;
+    box-shadow:
+      0 0 0 1px rgba(243, 229, 200, 0.38),
+      0 28px 90px rgba(0, 0, 0, 0.9),
+      0 0 70px 8px rgba(56, 189, 248, 0.16),
+      0 0 110px 16px rgba(217, 184, 120, 0.12);
+  }
+  56% {
+    opacity: 1;
+    transform: scale3d(0.52, 0.52, 1);
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 1px rgba(243, 229, 200, 0.28),
+      0 32px 100px rgba(0, 0, 0, 0.85),
+      0 0 60px 6px rgba(56, 189, 248, 0.12);
+  }
+  82% {
+    opacity: 1;
+    transform: scale3d(0.88, 0.88, 1);
+    border-radius: 8px;
+    box-shadow:
+      0 0 0 1px rgba(243, 229, 200, 0.14),
+      0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+    border-radius: 0px;
+    box-shadow: none;
+  }
+}
+
+html.exe-warp-active {
+  overflow-y: scroll;
+  background-color: #020308 !important;
+}
+
+html.exe-warp-active body {
+  background-color: #020308 !important;
+}
+
+html.exe-warp-active .fx-warp-arrival-stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: clip;
+  transform-origin: 50% 50%;
+  animation: fxStarTrekPageEmerge 1480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.fx-splash-triptych {
+  transition:
+    transform 480ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.fx-splash-triptych--warp {
+  opacity: 0;
+  transform: perspective(900px) translate3d(0, -8px, 380px) scale(1.48);
+}
+
+@keyframes fxSplashCardIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.968);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.fx-splash-vitrine-in {
+  animation: fxSplashCardIn 680ms var(--fx-ease-out) both;
+  will-change: transform, opacity;
+}
+
+@keyframes fxSplashFoilSheen {
+  0% {
+    transform: translate3d(-130%, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(130%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.fx-splash-foil-sheen {
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(243, 229, 200, 0.14) 44%,
+    rgba(255, 245, 220, 0.34) 50%,
+    rgba(201, 169, 110, 0.14) 56%,
+    transparent 76%
+  );
+  mix-blend-mode: screen;
+  animation: fxSplashFoilSheen 3.4s var(--fx-ease-out) 0.25s both;
+  will-change: transform, opacity;
+}
+
+@keyframes fxSplashProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.fx-splash-progress-fill {
+  transform-origin: left center;
+  animation: fxSplashProgress 4000ms linear both;
+  will-change: transform;
+}
+
+@keyframes fxSplashCompassSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fx-splash-compass-spin {
+  transform-origin: center;
+  animation: fxSplashCompassSpin 56s linear infinite;
+  will-change: transform;
+}
+
+@keyframes fxSplashSparkFloat {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.75);
+    opacity: 0;
+  }
+  30% {
+    opacity: var(--spark-op, 0.45);
+  }
+  75% {
+    opacity: var(--spark-op, 0.45);
+  }
+  100% {
+    transform: translate3d(0, -26px, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.fx-splash-spark {
+  animation: fxSplashSparkFloat var(--spark-dur, 3.8s) ease-in-out var(--spark-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.fx-splash-tilt {
+  transform: perspective(1200px) rotateX(var(--splash-rx, 0deg)) rotateY(var(--splash-ry, 0deg));
+  transition: transform 260ms var(--fx-ease-out);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fx-border-beam,
   .fx-blur-word,
@@ -2008,11 +2217,37 @@ h2 {
   .fx-linux-cursor,
   .fx-plan-tick,
   .fx-plan-tick-path,
-  .fx-exe-node-wrap {
+  .fx-exe-node-wrap,
+  .fx-splash-vitrine-in,
+  .fx-splash-compass-spin,
+  .fx-splash-progress-fill {
     animation: none !important;
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
+  }
+
+  .fx-splash-progress-fill {
+    transform: scaleX(1) !important;
+  }
+
+  .fx-splash-foil-sheen,
+  .fx-splash-spark {
+    display: none !important;
+  }
+
+  .fx-splash-tilt,
+  .fx-splash-triptych--warp {
+    transform: none !important;
+  }
+
+  html.exe-warp-active .fx-warp-arrival-stage {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    animation: none !important;
+    transform: none !important;
+    box-shadow: none !important;
   }
 
   .fx-plan-tick-path {

@@ -237,7 +237,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                         {project.link && (
                           <a
                             href={project.link}
-                            target={project.id === 'sevre' ? '_self' : '_blank'}
+                            target={featuredOnly && project.id === 'sevre' ? '_self' : '_blank'}
                             rel="noopener noreferrer"
                             aria-label={t('portfolio.view_live_aria', {
                               defaultValue: 'Ver sitio web de {{title}} en producción',
@@ -357,7 +357,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                                       ? 'amber'
                                       : 'emerald'
                               }
-                              target={project.id === 'sevre' ? '_self' : undefined}
+                              target={featuredOnly && project.id === 'sevre' ? '_self' : undefined}
                               compact
                             />
                           )}
@@ -645,7 +645,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                             ? 'amber'
                             : 'emerald'
                     }
-                    target={selectedProject.id === 'sevre' ? '_self' : undefined}
+                    target={featuredOnly && selectedProject.id === 'sevre' ? '_self' : undefined}
                   />
                 )}
               </div>

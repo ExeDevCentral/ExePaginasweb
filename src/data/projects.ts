@@ -22,6 +22,32 @@ export interface Project {
 // Proyectos reales desplegados en producción
 export const INITIAL_PROJECTS: Project[] = [
   {
+    id: 'sevre',
+    title: 'SEVRÉ — Casa de Moda Femenina',
+    category: 'ecommerce',
+    categoryLabel: 'E-Commerce Editorial',
+    client: 'SEVRÉ · Casa de Moda Femenina',
+    description:
+      'Tienda editorial de moda femenina con lookbook interactivo de 3 capítulos, colección de 6 prendas con inclinación 3D y ficha de atelier, Estudio de Look con iluminación cromática en vivo, comparador de luz en seda y asistente inteligente de talla por medidas. Multi-idioma (5), multi-moneda (EUR/GBP/AED), 3 atmósferas de paleta, favoritos y bolsa con promociones.',
+    image: '/portfolio/sevre.webp',
+    tags: ['React 19', 'Vite', '3D Lookbook', 'FitFinder', 'i18n ×5', 'Editorial UI'],
+    metrics: [
+      { label: 'Colección', value: '06 piezas 3D' },
+      { label: 'Alcance', value: '5 idiomas' },
+    ],
+    highlights: [
+      'Colección viva de 6 prendas con inclinación 3D al hover, reflejo en seda y ficha técnica de atelier',
+      'Estudio de Look: combina 3 piezas en abanico 3D con iluminación de sala que cambia según la ocasión',
+      'Lookbook de 3 capítulos con comparador deslizable de luz natural y nocturna sobre la seda',
+      'Asistente de talla inteligente (FitFinder) por altura, contorno de pecho, cintura y preferencia de caída',
+      '3 atmósferas cromáticas conmutables (Noir Cerise, Cobalto & Yeso, Pistacho & Expreso)',
+      'Experiencia multilingual en 5 idiomas (ES/EN/FR/IT/AR) con conversión EUR/GBP/AED, favoritos y bolsa persistente',
+    ],
+    link: 'https://sevre-two.vercel.app/',
+    status: 'live',
+    statusLabel: 'EN PRODUCCIÓN',
+  },
+  {
     id: 'cuarteto-arquus',
     title: 'Cuarteto Arquus — Plataforma Cultural & Boletería QR',
     category: 'turnos',

@@ -99,7 +99,7 @@ export function CountryFlag({ code, size = 20, className = '' }: Readonly<Countr
           <>
             <rect width="24" height="24" fill="#003399" />
             {EU_STARS.map((st, i) => (
-              <circle key={i} cx={st.x} cy={st.y} r="1" fill="#FFCC00" />
+              <circle key={i} cx={st.x.toFixed(2)} cy={st.y.toFixed(2)} r="1" fill="#FFCC00" />
             ))}
           </>
         )}

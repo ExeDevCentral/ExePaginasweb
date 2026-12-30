@@ -518,6 +518,17 @@
         "metric_1_label": "الابتكار",
         "metric_1_value": "تحليل الوجه بالذكاء الاصطناعي"
       },
+      "sevre": {
+        "statusLabel": "قيد التشغيل",
+        "categoryLabel": "تجارة إلكترونية تحريرية",
+        "client": "سيفر · دار الأزياء النسائية",
+        "title": "سيفر — دار الأزياء النسائية",
+        "description": "متجر أزياء نسائية تحريري مع كتالوج تفاعلي من 3 فصول، مجموعة من 6 قطع بإمالة ثلاثية الأبعاد وبطاقة تفاصيل الدار، استوديو إطلالة بإضاءة لونية حية، مقارنة انعكاس الحرير بين ضوئين ومساعد ذكي لاختيار المقاس. 5 لغات، 3 لوحات ألوان وسلة حفظ تلقائي.",
+        "metric_0_label": "المجموعة",
+        "metric_0_value": "06 قطع 3D",
+        "metric_1_label": "اللغات",
+        "metric_1_value": "5 لغات"
+      },
       "cuarteto-arquus": {
         "statusLabel": "قيد التشغيل",
         "categoryLabel": "تذاكر ودخول QR",
@@ -538,12 +549,14 @@
     "launch_restoai": "جرّب RESTOIA",
     "launch_owleye": "اختبر الرادار",
     "launch_default": "تشغيل التطبيق مباشرة",
+    "launch_sevre": "جرّب سيفر",
     "launch_sublabel": "إنتاج · مباشر",
     "custom_card_badge": "بناء مخصص // 2025",
     "modal_open_sportmanager": "افتح SPORTMANAGER مباشرة",
     "modal_open_celstore": "افتح متجر CELSTORE 3D",
     "modal_open_restoai": "افتح RESTOIA مباشرة",
     "modal_open_default": "افتح النظام في الإنتاج",
+    "modal_open_sevre": "افتح سيفر مباشرة",
     "modal_open_sublabel": "وصول مباشر · منشور على السحابة"
   },
   "pricing": {

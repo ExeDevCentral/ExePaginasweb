@@ -598,6 +598,25 @@
     animation: none;
   }
 
+  ::view-transition-group(brand-intro-splash) {
+    animation: none;
+    z-index: 999999;
+  }
+
+  ::view-transition-old(brand-intro-splash) {
+    display: none;
+  }
+
+  ::view-transition-new(brand-intro-splash) {
+    animation: none;
+  }
+
+  html.exe-splash-active::view-transition-old(.page-exit),
+  html.exe-splash-active::view-transition-new(.page-enter) {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
   ::view-transition-group(site-header) {
     animation: none;
     z-index: 100;

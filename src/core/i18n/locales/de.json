@@ -518,6 +518,17 @@
         "metric_1_label": "Innovation",
         "metric_1_value": "KI-Visagismus"
       },
+      "sevre": {
+        "statusLabel": "IN PRODUKTION",
+        "categoryLabel": "Editorial-E-Commerce",
+        "client": "SEVRÉ · Maison für Damenmode",
+        "title": "SEVRÉ — Maison für Damenmode",
+        "description": "Editorialer Damenmode-Shop mit interaktivem 3-Kapitel-Lookbook, 6 Teilen mit 3D-Neigung und Atelier-Spezifikation, Look-Studio mit live chromatiertem Licht, Seidenlicht-Vergleich und intelligentem Größenassistenten. 5 Sprachen, 3 Paletten und persistente Tasche.",
+        "metric_0_label": "Kollektion",
+        "metric_0_value": "06 3D-Teile",
+        "metric_1_label": "Reichweite",
+        "metric_1_value": "5 Sprachen"
+      },
       "cuarteto-arquus": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Ticketing & QR-Einlass",
@@ -538,12 +549,14 @@
     "launch_restoai": "RESTOIA TESTEN",
     "launch_owleye": "RADAR TESTEN",
     "launch_default": "LIVE-APP STARTEN",
+    "launch_sevre": "SEVRÉ TESTEN",
     "launch_sublabel": "PRODUKTION · DIREKT",
     "custom_card_badge": "MASSANFERTIGUNG // 2025",
     "modal_open_sportmanager": "SPORTMANAGER LIVE ÖFFNEN",
     "modal_open_celstore": "CELSTORE 3D-SHOP ÖFFNEN",
     "modal_open_restoai": "RESTOIA LIVE ÖFFNEN",
     "modal_open_default": "PRODUKTIVSYSTEM ÖFFNEN",
+    "modal_open_sevre": "SEVRÉ LIVE ÖFFNEN",
     "modal_open_sublabel": "DIREKTZUGANG · LIVE DEPLOYED"
   },
   "pricing": {

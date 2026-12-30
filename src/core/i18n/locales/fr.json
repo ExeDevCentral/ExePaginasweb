@@ -518,6 +518,17 @@
         "metric_1_label": "Innovation",
         "metric_1_value": "Visagisme IA"
       },
+      "sevre": {
+        "statusLabel": "EN PRODUCTION",
+        "categoryLabel": "E-Commerce Éditorial",
+        "client": "SEVRÉ · Maison de Mode Féminine",
+        "title": "SEVRÉ — Maison de Mode Féminine",
+        "description": "Boutique éditoriale de mode féminine avec lookbook interactif en 3 chapitres, collection de 6 pièces en inclinaison 3D et fiche d’atelier, Salon de Silhouette à lumière chromatique en direct, comparateur de lumière sur la soie et assistant intelligent de taille. 5 langues, 3 palettes et panier persistant.",
+        "metric_0_label": "Collection",
+        "metric_0_value": "06 pièces 3D",
+        "metric_1_label": "Portée",
+        "metric_1_value": "5 langues"
+      },
       "cuarteto-arquus": {
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "Billetterie & Accès QR",
@@ -538,12 +549,14 @@
     "launch_restoai": "ESSAYER RESTOIA",
     "launch_owleye": "TESTER RADAR",
     "launch_default": "LANCER L’APP EN LIGNE",
+    "launch_sevre": "ESSAYER SEVRÉ",
     "launch_sublabel": "PRODUCTION · DIRECT",
     "custom_card_badge": "PROJET SUR MESURE // 2025",
     "modal_open_sportmanager": "OUVRIR SPORTMANAGER EN LIGNE",
     "modal_open_celstore": "OUVRIR BOUTIQUE CELSTORE 3D",
     "modal_open_restoai": "OUVRIR RESTOIA EN LIGNE",
     "modal_open_default": "OUVRIR LE SYSTÈME EN PRODUCTION",
+    "modal_open_sevre": "OUVRIR SEVRÉ EN LIGNE",
     "modal_open_sublabel": "ACCÈS DIRECT · DÉPLOYÉ EN LIGNE"
   },
   "pricing": {

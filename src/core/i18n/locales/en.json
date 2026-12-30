@@ -518,6 +518,17 @@
         "metric_1_label": "Innovation",
         "metric_1_value": "AI Visagism"
       },
+      "sevre": {
+        "statusLabel": "IN PRODUCTION",
+        "categoryLabel": "Editorial E-Commerce",
+        "client": "SEVRÉ — House of Womenswear",
+        "title": "SEVRÉ — House of Womenswear",
+        "description": "Editorial womenswear storefront with a 3-chapter interactive lookbook, 6 garments with 3D tilt and atelier spec card, Look Studio with live chromatic lighting, silk light comparator and smart size finder. 5 languages, 3 palettes and persistent bag.",
+        "metric_0_label": "Collection",
+        "metric_0_value": "06 3D pieces",
+        "metric_1_label": "Reach",
+        "metric_1_value": "5 languages"
+      },
       "cuarteto-arquus": {
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "Ticketing & QR Access",
@@ -538,12 +549,14 @@
     "launch_restoai": "TRY RESTOIA",
     "launch_owleye": "TEST RADAR",
     "launch_default": "LAUNCH LIVE APP",
+    "launch_sevre": "TRY SEVRÉ",
     "launch_sublabel": "PRODUCTION · DIRECT",
     "custom_card_badge": "CUSTOM BUILD // 2025",
     "modal_open_sportmanager": "OPEN SPORTMANAGER LIVE",
     "modal_open_celstore": "OPEN CELSTORE 3D STORE",
     "modal_open_restoai": "OPEN RESTOIA LIVE",
     "modal_open_default": "OPEN PRODUCTION SYSTEM",
+    "modal_open_sevre": "OPEN SEVRÉ LIVE",
     "modal_open_sublabel": "DIRECT ACCESS · DEPLOYED ON EDGE"
   },
   "pricing": {

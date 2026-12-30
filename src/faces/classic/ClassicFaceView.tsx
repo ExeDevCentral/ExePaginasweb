@@ -8,7 +8,6 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import ErrorBoundary from '@/components/layout/ErrorBoundary'
 import SiteHeader from '@/components/layout/SiteHeader'
-import BrandIntroSplash from '@/components/layout/BrandIntroSplash'
 import MobileLandingView from '@/components/landing/MobileLandingView'
 import DesktopLandingView from '@/components/landing/DesktopLandingView'
 import { FaceReturnDock } from '@/shared/FaceReturnDock'
@@ -72,7 +71,6 @@ export default function ClassicFaceView() {
   return (
     <ErrorBoundary>
       <div data-face="classic" className="min-h-screen bg-transparent text-primary-text">
-        <BrandIntroSplash />
         <SiteHeader />
 
         <main id="inicio">

@@ -518,6 +518,17 @@
         "metric_1_label": "创新",
         "metric_1_value": "AI 发型顾问"
       },
+      "sevre": {
+        "statusLabel": "生产运行中",
+        "categoryLabel": "编辑式电商",
+        "client": "SEVRÉ · 女装精品屋",
+        "title": "SEVRÉ — 女装精品屋",
+        "description": "编辑式女装精品店：3 章节互动 Lookbook、6 款支持 3D 倾斜与工坊规格卡的成衣、实时色光氛围的造型工作室、丝绸自然光/夜光对比滑块与智能尺码顾问。支持 5 种语言、3 套配色与持久化购物袋。",
+        "metric_0_label": "系列",
+        "metric_0_value": "06 款 3D 单品",
+        "metric_1_label": "覆盖",
+        "metric_1_value": "5 种语言"
+      },
       "cuarteto-arquus": {
         "statusLabel": "生产运行中",
         "categoryLabel": "票务与 QR 核销",
@@ -538,12 +549,14 @@
     "launch_restoai": "体验 RESTOIA",
     "launch_owleye": "测试雷达",
     "launch_default": "启动在线应用",
+    "launch_sevre": "体验 SEVRÉ",
     "launch_sublabel": "生产环境 · 直连",
     "custom_card_badge": "定制开发 // 2025",
     "modal_open_sportmanager": "打开 SPORTMANAGER 在线版",
     "modal_open_celstore": "打开 CELSTORE 3D 商店",
     "modal_open_restoai": "打开 RESTOIA 在线版",
     "modal_open_default": "打开生产环境系统",
+    "modal_open_sevre": "打开 SEVRÉ 在线版",
     "modal_open_sublabel": "直接访问 · 已部署上线"
   },
   "pricing": {

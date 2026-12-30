@@ -69,4 +69,30 @@ describe('BrandIntroSplash — Holiday 2027 4s pre-carga', () => {
     expect(splash).toContain("classList.add('exe-warp-active')")
     expect(splash).toContain("classList.remove('exe-warp-active')")
   })
+
+  it('evita el destello del logo durante ViewTransition, suaviza la llegada y coreografía cruz, dragón, caballo, círculos y triángulos', () => {
+    const splash = read('src/components/layout/BrandIntroSplash.tsx')
+    const indexCss = read('src/index.css')
+    const fxCss = read('src/styles/fx-surfaces.css')
+    const finale = read('src/components/layout/splashHyperspaceFinale.ts')
+
+    // 1. Aislamiento del splash sobre cualquier ViewTransition (evita flash de BrandLoader)
+    expect(splash).toContain("viewTransitionName: 'brand-intro-splash'")
+    expect(splash).toContain("classList.toggle('exe-splash-active'")
+    expect(indexCss).toContain('::view-transition-group(brand-intro-splash)')
+    expect(indexCss).toContain('html.exe-splash-active::view-transition-new(.page-enter)')
+
+    // 2. Llegada suave continua sin saltos rígidos ni borde encajonado
+    expect(fxCss).toContain('cubic-bezier(0.16, 1, 0.3, 1)')
+    expect(finale).toContain('smoothstep(')
+
+    // 3. Pirotecnia escultórica y rotatoria + cascadas willow existentes
+    expect(finale).toContain("kind: 'christ-cross'")
+    expect(finale).toContain("kind: 'dragon'")
+    expect(finale).toContain("kind: 'horse'")
+    expect(finale).toContain("kind: 'spinning-circle'")
+    expect(finale).toContain("kind: 'spinning-triangle'")
+    expect(finale).toContain('CASCADE_SCHEDULE')
+    expect(finale).toContain('SCULPTURAL_SCHEDULE')
+  })
 })

@@ -145,6 +145,15 @@ export default function BrandIntroSplash() {
 
   const shouldRender = !dismissed && !shouldSkipSplashForPath(pathname)
 
+  // Mantiene el splash por encima de cualquier ViewTransition interna (ej. redirección inicial / -> /classic)
+  useIsomorphicLayoutEffect(() => {
+    if (typeof document === 'undefined') return
+    document.documentElement.classList.toggle('exe-splash-active', shouldRender)
+    return () => {
+      document.documentElement.classList.remove('exe-splash-active')
+    }
+  }, [shouldRender])
+
   const launchFinale = useCallback(() => {
     if (warpingRef.current) return
     if (prefersReducedMotionNow()) {
@@ -253,7 +262,11 @@ export default function BrandIntroSplash() {
             duration: 0.28,
             ease: MOTION.ease.out,
           }}
-          style={{ zIndex: 99999 }}
+          style={{
+            zIndex: 99999,
+            viewTransitionName: 'brand-intro-splash',
+            backgroundColor: warping ? 'transparent' : '#050609',
+          }}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
           className={`fixed inset-0 z-[99999] flex flex-col items-center justify-between overflow-hidden px-4 py-4 sm:py-5 select-none ${
@@ -389,6 +402,7 @@ export default function BrandIntroSplash() {
 
           {/* Capa 1: Contenido Atelier (corona + tríptico + consola) con salto 3D hacia cámara al lanzar finale */}
           <div
+            aria-hidden={warping || undefined}
             className={`fx-splash-triptych relative z-10 flex h-full w-full flex-col items-center justify-between ${
               warping ? 'fx-splash-triptych--warp' : ''
             }`}

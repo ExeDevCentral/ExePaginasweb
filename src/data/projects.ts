@@ -43,7 +43,7 @@ export const INITIAL_PROJECTS: Project[] = [
       'Control de acceso por rol (Estudiante, Profesor y Admin) con permisos de mínimo privilegio',
       'Carnet digital personalizable en canvas con descarga directa y paleta académica WCAG AA/AAA',
     ],
-    link: 'https://tuprofeonline.vercel.app',
+    link: 'https://tuprofeonline.exedevcentral.workers.dev',
     status: 'live',
     statusLabel: 'EN PRODUCCIÓN',
   },

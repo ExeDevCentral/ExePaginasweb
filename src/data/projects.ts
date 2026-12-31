@@ -22,6 +22,32 @@ export interface Project {
 // Proyectos reales desplegados en producción
 export const INITIAL_PROJECTS: Project[] = [
   {
+    id: 'tuprofeonline',
+    title: 'TuProfeOnline — Clases en Vivo & Campus Virtual',
+    category: 'saas',
+    categoryLabel: 'EdTech & Clases en Vivo',
+    client: 'TuProfeOnline · EduStream',
+    description:
+      'Plataforma educativa de clases en vivo con estética académica MIT/Stanford: horario interactivo de 18 sesiones con detección automática de superposiciones, directorio de 10 profesores, catálogo de cursos con seguimiento de progreso, simulación de aulas virtuales estilo Google Meet, flashcards con algoritmo SM-2, planes y carnet digital editable.',
+    image: '/portfolio/tuprofeonline.webp',
+    tags: ['Vite', 'TypeScript', 'Flashcards SM-2', 'Aulas en Vivo', 'RBAC', 'WCAG AAA'],
+    metrics: [
+      { label: 'Campus', value: '18 sesiones' },
+      { label: 'Estudio', value: 'SM-2 + Live' },
+    ],
+    highlights: [
+      'Horario interactivo con 2 aulas, 4 áreas temáticas y detección automática de choques horarios',
+      'Catálogo de cursos y perfiles de 10 docentes con seguimiento deduplicado de progreso',
+      'Demo de aula virtual estilo Google Meet: micrófono, cámara, subtítulos, levantar mano y chat en vivo',
+      'Sistema de flashcards con algoritmo de repetición espaciada SM-2 (Nueva / Repaso / Dominada)',
+      'Control de acceso por rol (Estudiante, Profesor y Admin) con permisos de mínimo privilegio',
+      'Carnet digital personalizable en canvas con descarga directa y paleta académica WCAG AA/AAA',
+    ],
+    link: 'https://tuprofeonline.vercel.app',
+    status: 'live',
+    statusLabel: 'EN PRODUCCIÓN',
+  },
+  {
     id: 'sevre',
     title: 'SEVRÉ — Casa de Moda Femenina',
     category: 'ecommerce',

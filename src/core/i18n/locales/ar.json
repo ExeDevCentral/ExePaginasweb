@@ -539,6 +539,17 @@
         "metric_0_value": "$0/شهر Edge",
         "metric_1_label": "التذاكر",
         "metric_1_value": "QR HMAC-256"
+      },
+      "tuprofeonline": {
+        "statusLabel": "متاح في الإنتاج",
+        "categoryLabel": "تكنولوجيا التعليم والدروس المباشرة",
+        "client": "TuProfeOnline · EduStream",
+        "title": "TuProfeOnline — دروس مباشرة وحرم جامعي افتراضي",
+        "description": "منصة تعليمية للدروس المباشرة بطابع أكاديمي مستوحى من MIT وStanford: جدول تفاعلي من 18 جلسة مع كشف تلقائي لتعارض المواعيد، دليل 10 مدرسين، كتالوج دورات، فصول افتراضية بأسلوب Google Meet، بطاقات SM-2، خطط وبطاقة طالب رقمية قابلة للتعديل.",
+        "metric_0_label": "الحرم",
+        "metric_0_value": "18 جلسة",
+        "metric_1_label": "الدراسة",
+        "metric_1_value": "SM-2 + مباشر"
       }
     },
     "real_production": "إنتاج حقيقي",

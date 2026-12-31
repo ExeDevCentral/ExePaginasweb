@@ -539,6 +539,17 @@
         "metric_0_value": "$0/月 Edge",
         "metric_1_label": "电子票务",
         "metric_1_value": "QR HMAC-256"
+      },
+      "tuprofeonline": {
+        "statusLabel": "已上线生产",
+        "categoryLabel": "在线教育与直播课堂",
+        "client": "TuProfeOnline · EduStream",
+        "title": "TuProfeOnline — 直播课堂与虚拟校园",
+        "description": "采用 MIT/Stanford 学术美学的直播教育平台：含 18 节课的交互式课表（自动检测时间冲突）、10 位教师目录、课程目录、类 Google Meet 虚拟教室、SM-2 间隔重复抽认卡、订阅方案与可编辑数字学生证。",
+        "metric_0_label": "校园",
+        "metric_0_value": "18 节课程",
+        "metric_1_label": "学习",
+        "metric_1_value": "SM-2 + 直播"
       }
     },
     "real_production": "真实生产",

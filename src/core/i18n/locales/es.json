@@ -539,6 +539,17 @@
         "metric_0_value": "$0/mes Edge",
         "metric_1_label": "Entradas",
         "metric_1_value": "QR HMAC-256"
+      },
+      "tuprofeonline": {
+        "statusLabel": "EN PRODUCCIÓN",
+        "categoryLabel": "EdTech & Clases en Vivo",
+        "client": "TuProfeOnline · EduStream",
+        "title": "TuProfeOnline — Clases en Vivo & Campus Virtual",
+        "description": "Plataforma educativa de clases en vivo con estética académica MIT/Stanford: horario interactivo de 18 sesiones con detección de choques, directorio de 10 profesores, catálogo de cursos, aulas virtuales estilo Google Meet, flashcards SM-2, planes y carnet digital editable.",
+        "metric_0_label": "Campus",
+        "metric_0_value": "18 sesiones",
+        "metric_1_label": "Estudio",
+        "metric_1_value": "SM-2 + Live"
       }
     },
     "real_production": "producción real",

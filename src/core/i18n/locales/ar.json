@@ -420,7 +420,10 @@
         "metric_0_value": "POS + KDS",
         "metric_1_label": "التدقيق",
         "metric_1_value": "SHA-256",
-        "client": "RESTOia · إدارة المطاعم الدقيقة"
+        "client": "RESTOia · إدارة المطاعم الدقيقة",
+        "demo_summary": "نقطة بيع الصالة، شاشة مطبخ مباشرة، مخزون FEFO، إغلاق Z لـ ARCA وتدقيق SHA-256.",
+        "demo_metric_0": "POS + KDS",
+        "demo_metric_1": "Motor KOBE"
       },
       "chispa32": {
         "statusLabel": "قيد الإنتاج",
@@ -460,7 +463,10 @@
         "metric_0_label": "التقنية",
         "metric_0_value": "Next.js + 3D",
         "metric_1_label": "المدفوعات",
-        "metric_1_value": "MercadoPago"
+        "metric_1_value": "MercadoPago",
+        "demo_summary": "كتالوج تفاعلي بـ Three.js ومخزون ذري ومدفوعات بدون عمولات.",
+        "demo_metric_0": "عارض ثلاثي الأبعاد",
+        "demo_metric_1": "0% عمولة"
       },
       "coleccion-patrimonial": {
         "statusLabel": "قيد الإنتاج",
@@ -496,11 +502,20 @@
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "الحجوزات والمواعيد",
         "title": "SportManager / PlayHub — نظام إدارة المراكز الرياضية",
-        "description": "منصة SaaS متكاملة للمجمعات الرياضية: حجز ملاعب متعددة، مدفوعات آلية، CRM وإدارة متعددة المستأجرين.",
+        "description": "منصة SaaS متكاملة للمجمعات الرياضية: حجز ملاعب متعددة، مدفوعات آلية، CRM ولوحة تحكم بـ 3 سمات رياضية 60-30-10 (Pistacho وTenis Wimbledon وFull Sport Megathlon).",
         "metric_0_label": "التقنية",
         "metric_0_value": "Next.js + Supabase",
-        "metric_1_label": "النوع",
-        "metric_1_value": "SaaS متعدد المستأجرين"
+        "metric_1_label": "السمات",
+        "metric_1_value": "3 سمات 60-30-10",
+        "demo_summary": "حجوزات ملاعب على مدار الساعة، عربون Mercado Pago ولوحة رياضية بـ 3 سمات 60-30-10 (Pistacho وTenis Wimbledon وFull Sport Megathlon).",
+        "demo_metric_0": "3 سمات 60-30-10",
+        "demo_metric_1": "Multi-Tenant",
+        "highlight_0": "لوحة رياضية بـ 3 سمات 60-30-10 (Pistacho وTenis Wimbledon وFull Sport Megathlon) وعناصر تحكم مخصصة",
+        "tag_0": "Next.js 16",
+        "tag_1": "Supabase",
+        "tag_2": "Mercado Pago",
+        "tag_3": "سمات 60-30-10",
+        "tag_4": "Multi-Tenant"
       },
       "pelu-rosario": {
         "statusLabel": "قيد الإنتاج",

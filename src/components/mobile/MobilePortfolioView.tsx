@@ -192,12 +192,12 @@ export default function MobilePortfolioView() {
                 </p>
 
                 <div className="flex flex-wrap gap-1.5">
-                  {selected.tags.map((tag) => (
+                  {selected.tags.map((tag, tIdx) => (
                     <span
                       key={tag}
                       className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.06] text-[10px] font-mono text-slate-700 dark:text-slate-300"
                     >
-                      {tag}
+                      {portfolioItemText(t, selected.id, `tag_${tIdx}`, tag)}
                     </span>
                   ))}
                 </div>

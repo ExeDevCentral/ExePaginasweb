@@ -26,6 +26,9 @@ export type PortfolioItemField =
   | `metric_${number}_label`
   | `metric_${number}_value`
   | `highlight_${number}`
+  | `tag_${number}`
+  | 'demo_summary'
+  | `demo_metric_${number}`
 
 /**
  * Resuelve texto de una card del portafolio en el locale activo,

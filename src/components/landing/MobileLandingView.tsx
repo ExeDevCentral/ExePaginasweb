@@ -14,6 +14,7 @@
 'use client'
 
 import { UNIFIED_PRICING } from '@/shared/pricing-catalog'
+import { portfolioItemText } from '@/core/i18n/typedT'
 
 import React, { useState } from 'react'
 import dynamic from 'next/dynamic'
@@ -75,9 +76,10 @@ const LIVE_DEMOS: readonly MobileDemo[] = [
     id: 'sportmanager',
     tab: 'Deportes',
     title: 'SportManager / PlayHub',
-    summary: 'Reservas de canchas 24/7 con señas por Mercado Pago y bloqueo anti-solapamiento.',
+    summary:
+      'Reservas de canchas 24/7, señas Mercado Pago y dashboard deportivo con 3 temas 60-30-10 (Pistacho, Tenis Wimbledon y Full Sport Megathlon).',
     image: '/portfolio/sportmanager.webp',
-    metrics: ['Turnos 24/7', 'Multi-Tenant'],
+    metrics: ['3 Temas 60-30-10', 'Multi-Tenant'],
     href: 'https://sportmanager-playhub.vercel.app',
   },
   {
@@ -358,12 +360,12 @@ export default function MobileLandingView() {
                   LIVE
                 </span>
                 <div className="absolute bottom-3 left-3 right-3 flex items-center gap-1.5">
-                  {activeDemo.metrics.map((metric) => (
+                  {activeDemo.metrics.map((metric, mIdx) => (
                     <span
                       key={metric}
                       className="px-2 py-0.5 rounded-md bg-white/12 backdrop-blur-md text-[10px] font-mono font-medium text-white border border-white/15"
                     >
-                      {metric}
+                      {portfolioItemText(t, activeDemo.id, `demo_metric_${mIdx}`, metric)}
                     </span>
                   ))}
                 </div>
@@ -375,7 +377,7 @@ export default function MobileLandingView() {
                     {activeDemo.title}
                   </h3>
                   <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                    {activeDemo.summary}
+                    {portfolioItemText(t, activeDemo.id, 'demo_summary', activeDemo.summary)}
                   </p>
                 </div>
 

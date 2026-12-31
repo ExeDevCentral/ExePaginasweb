@@ -420,7 +420,10 @@
         "metric_0_value": "POS + KDS",
         "metric_1_label": "Audit",
         "metric_1_value": "SHA-256",
-        "client": "RESTOia · Precision Gastronomy"
+        "client": "RESTOia · Precision Gastronomy",
+        "demo_summary": "Dining-room POS, live kitchen KDS, FEFO inventory, ARCA Z closing and SHA-256 audit trail.",
+        "demo_metric_0": "POS + KDS",
+        "demo_metric_1": "Motor KOBE"
       },
       "chispa32": {
         "statusLabel": "IN PRODUCTION",
@@ -460,7 +463,10 @@
         "metric_0_label": "Stack",
         "metric_0_value": "Next.js + 3D",
         "metric_1_label": "Payments",
-        "metric_1_value": "MercadoPago"
+        "metric_1_value": "MercadoPago",
+        "demo_summary": "Interactive Three.js catalog, atomic stock and commission-free payments.",
+        "demo_metric_0": "3D Viewer",
+        "demo_metric_1": "0% Commission"
       },
       "coleccion-patrimonial": {
         "statusLabel": "IN PRODUCTION",
@@ -496,11 +502,20 @@
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "Booking & Scheduling",
         "title": "SportManager / PlayHub — Sports Venue SaaS",
-        "description": "Complete SaaS platform for sports complexes: multi-court booking, MercadoPago webhook payments, CRM, Excel import, WhatsApp/email alerts, and multi-tenant Supabase architecture.",
+        "description": "Complete SaaS platform for sports complexes: multi-court booking, MercadoPago webhooks, CRM, Excel import, 3 custom 60-30-10 sports dashboard themes (Pistacho, Tenis Wimbledon and Full Sport Megathlon), and multi-tenant Supabase.",
         "metric_0_label": "Stack",
         "metric_0_value": "Next.js + Supabase",
-        "metric_1_label": "Type",
-        "metric_1_value": "Multi-Tenant SaaS"
+        "metric_1_label": "Themes",
+        "metric_1_value": "3 × 60-30-10",
+        "demo_summary": "24/7 court bookings, Mercado Pago deposits and sports dashboard with 3 60-30-10 themes (Pistacho, Tenis Wimbledon and Full Sport Megathlon).",
+        "demo_metric_0": "3 Themes 60-30-10",
+        "demo_metric_1": "Multi-Tenant",
+        "highlight_0": "Sports dashboard with 3 60-30-10 themes (Pistacho, Tenis Wimbledon and Full Sport Megathlon) and custom controls",
+        "tag_0": "Next.js 16",
+        "tag_1": "Supabase",
+        "tag_2": "Mercado Pago",
+        "tag_3": "60-30-10 Themes",
+        "tag_4": "Multi-Tenant"
       },
       "pelu-rosario": {
         "statusLabel": "IN PRODUCTION",

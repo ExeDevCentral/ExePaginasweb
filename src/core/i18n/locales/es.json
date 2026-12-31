@@ -1251,8 +1251,6 @@
     "tipo_ecommerce_desc": "Catálogo, carrito, pasarela de pagos, stock",
     "tipo_reservas": "Sistema de Reservas",
     "tipo_reservas_desc": "Calendario, turnos, notificaciones, disponibilidad",
-    "tipo_automatizacion": "Automatización IA & Flujos (n8n)",
-    "tipo_automatizacion_desc": "Bots en WhatsApp/web, clasificación de leads y conexión automática con CRM",
     "tipo_webapp": "Aplicación Web / SaaS / CRM",
     "tipo_webapp_desc": "Software a medida con usuarios, roles, dashboards y lógica de negocio propia",
     "tipo_crm": "CRM / Panel Gestión",

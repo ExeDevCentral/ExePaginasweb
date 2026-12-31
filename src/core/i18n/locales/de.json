@@ -405,6 +405,10 @@
     "client_domain": "Kunde / Domain",
     "dev_summary": "Entwicklungsübersicht",
     "key_features": "Hauptmerkmale",
+    "movil_casos": "Produktive Projekte ({{count}})",
+    "movil_titulo": "Echte Systeme, live",
+    "movil_quiero_algo_asi": "So etwas möchte ich",
+    "movil_whatsapp": "Hallo Exequiel! Mir hat das Projekt {{title}} gefallen und ich möchte etwas Ähnliches für mein Unternehmen.",
     "close": "Schließen",
     "items": {
       "restoai": {
@@ -539,7 +543,13 @@
         "metric_0_label": "Campus",
         "metric_0_value": "18 Sitzungen",
         "metric_1_label": "Lernen",
-        "metric_1_value": "SM-2 + Live"
+        "metric_1_value": "SM-2 + Live",
+        "highlight_0": "Interaktiver Stundenplan mit 2 Klassenzimmern, 4 Fachbereichen und automatischer Konflikterkennung",
+        "highlight_1": "Kurskatalog und Profile von 10 Dozierenden mit deduplizierter Fortschrittsverfolgung",
+        "highlight_2": "Demo eines virtuellen Klassenzimmers im Google-Meet-Stil: Mikro, Kamera, Untertitel, Hand melden und Live-Chat",
+        "highlight_3": "Flashcard-System mit SM-2-Spaced-Repetition-Algorithmus (Neu / Wiederholung / Gemeistert)",
+        "highlight_4": "Rollenbasierte Zugriffssteuerung (Studierend, Dozierend, Admin) mit minimalen Berechtigungen",
+        "highlight_5": "Anpassbarer digitaler Ausweis auf Canvas mit Direktdownload und akademischer WCAG-AA/AAA-Palette"
       },
       "owleye-v5": {
         "statusLabel": "LIVE IN PRODUKTION",
@@ -550,7 +560,12 @@
         "metric_0_label": "Diagramme",
         "metric_0_value": "10 SVG",
         "metric_1_label": "Routen",
-        "metric_1_value": "24 FastAPI"
+        "metric_1_value": "24 FastAPI",
+        "highlight_0": "10 interaktive SVG-Visualisierungen: Subsystem-Matrix, Sprach-Dumbbell, CIS/OWL-Audit, Commit-Timeline, Spalten, Heatmap, Waffle, Likert, Scatter und Routenbalken",
+        "highlight_1": "Echte Repository-Daten: 100 Dateien, 74 Commits, 9 Sprachen, 340,8 KB Code und 24 FastAPI-Endpunkte mit kopierbaren curl-Befehlen",
+        "highlight_2": "8 prüfbare CIS/OWL-Kontrollen und MITRE-ATT&CK-Matrix mit Tooltips, Tastaturnavigation und Shortcut-Panel",
+        "highlight_3": "7 redaktionelle Themes, geprüft nach WCAG 2.2 AA (34 Farbpaare pro Theme), mit lokaler Persistenz",
+        "highlight_4": "Optionale GitHub-API-Synchronisierung mit eingebettetem Snapshot als Fallback; bereitgestellt auf Cloudflare Workers mit strikten Security-Headern"
       }
     },
     "real_production": "echte Produktion",

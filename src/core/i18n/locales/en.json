@@ -405,6 +405,10 @@
     "client_domain": "Client / Domain",
     "dev_summary": "Development Summary",
     "key_features": "Key Features",
+    "movil_casos": "Live production cases ({{count}})",
+    "movil_titulo": "Real systems, live",
+    "movil_quiero_algo_asi": "I want something like this",
+    "movil_whatsapp": "Hi Exequiel! I liked the {{title}} project and want something similar for my business.",
     "close": "Close",
     "items": {
       "restoai": {
@@ -539,7 +543,13 @@
         "metric_0_label": "Campus",
         "metric_0_value": "18 sessions",
         "metric_1_label": "Learning",
-        "metric_1_value": "SM-2 + Live"
+        "metric_1_value": "SM-2 + Live",
+        "highlight_0": "Interactive schedule with 2 classrooms, 4 subject areas and automatic clash detection",
+        "highlight_1": "Course catalog and profiles for 10 teachers with deduplicated progress tracking",
+        "highlight_2": "Google Meet-style virtual classroom demo: mic, camera, captions, raise hand and live chat",
+        "highlight_3": "Flashcard system with SM-2 spaced repetition algorithm (New / Review / Mastered)",
+        "highlight_4": "Role-based access control (Student, Teacher, Admin) with least-privilege permissions",
+        "highlight_5": "Customizable digital ID card on canvas with direct download and WCAG AA/AAA academic palette"
       },
       "owleye-v5": {
         "statusLabel": "LIVE IN PRODUCTION",
@@ -550,7 +560,12 @@
         "metric_0_label": "Charts",
         "metric_0_value": "10 SVG",
         "metric_1_label": "Routes",
-        "metric_1_value": "24 FastAPI"
+        "metric_1_value": "24 FastAPI",
+        "highlight_0": "10 interactive SVG visualizations: subsystem matrix, language dumbbell, CIS/OWL audit, commit timeline, columns, heatmap, waffle, Likert, scatter and route bars",
+        "highlight_1": "Real repository data: 100 files, 74 commits, 9 languages, 340.8 KB of code and 24 FastAPI endpoints with copy-ready curl commands",
+        "highlight_2": "8 auditable CIS/OWL controls and MITRE ATT&CK matrix with tooltips, keyboard navigation and shortcuts panel",
+        "highlight_3": "7 editorial themes verified WCAG 2.2 AA (34 colour pairs per theme) with local persistence",
+        "highlight_4": "Optional GitHub API sync with embedded snapshot fallback; served from Cloudflare Workers with strict security headers"
       }
     },
     "real_production": "real production",

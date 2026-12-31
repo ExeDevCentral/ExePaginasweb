@@ -405,6 +405,10 @@
     "client_domain": "Client / Domaine",
     "dev_summary": "Résumé du Développement",
     "key_features": "Fonctionnalités Clés",
+    "movil_casos": "Cas en production ({{count}})",
+    "movil_titulo": "Systèmes réels en direct",
+    "movil_quiero_algo_asi": "Je veux quelque chose comme ça",
+    "movil_whatsapp": "Bonjour Exequiel ! J'ai aimé le projet {{title}} et je souhaite quelque chose de similaire pour mon entreprise.",
     "close": "Fermer",
     "items": {
       "restoai": {
@@ -539,7 +543,13 @@
         "metric_0_label": "Campus",
         "metric_0_value": "18 sessions",
         "metric_1_label": "Étude",
-        "metric_1_value": "SM-2 + Live"
+        "metric_1_value": "SM-2 + Live",
+        "highlight_0": "Emploi du temps interactif avec 2 salles, 4 domaines thématiques et détection automatique des conflits",
+        "highlight_1": "Catalogue de cours et profils de 10 enseignants avec suivi de progression dédupliqué",
+        "highlight_2": "Démo de salle virtuelle façon Google Meet : micro, caméra, sous-titres, lever la main et chat en direct",
+        "highlight_3": "Système de flashcards avec répétition espacée SM-2 (Nouvelle / Révision / Maîtrisée)",
+        "highlight_4": "Contrôle d’accès par rôle (Étudiant, Enseignant, Admin) avec permissions de moindre privilège",
+        "highlight_5": "Carte numérique personnalisable sur canvas avec téléchargement direct et palette académique WCAG AA/AAA"
       },
       "owleye-v5": {
         "statusLabel": "EN PRODUCTION",
@@ -550,7 +560,12 @@
         "metric_0_label": "Graphiques",
         "metric_0_value": "10 SVG",
         "metric_1_label": "Routes",
-        "metric_1_value": "24 FastAPI"
+        "metric_1_value": "24 FastAPI",
+        "highlight_0": "10 visualisations SVG interactives : matrice des sous-systèmes, dumbbell des langages, audit CIS/OWL, chronologie des commits, colonnes, heatmap, waffle, Likert, scatter et barres de routes",
+        "highlight_1": "Données réelles du dépôt : 100 fichiers, 74 commits, 9 langages, 340,8 Ko de code et 24 endpoints FastAPI avec commandes curl prêtes à copier",
+        "highlight_2": "8 contrôles CIS/OWL auditables et matrice MITRE ATT&CK avec infobulles, navigation au clavier et panneau de raccourcis",
+        "highlight_3": "7 thèmes éditoriaux vérifiés WCAG 2.2 AA (34 paires de couleurs par thème) avec persistance locale",
+        "highlight_4": "Synchronisation optionnelle avec l’API GitHub et snapshot intégré en repli ; servi depuis Cloudflare Workers avec des en-têtes de sécurité stricts"
       }
     },
     "real_production": "production réelle",

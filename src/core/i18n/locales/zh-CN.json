@@ -405,6 +405,10 @@
     "client_domain": "客户 / 域名",
     "dev_summary": "开发概览",
     "key_features": "核心特性",
+    "movil_casos": "生产环境案例（{{count}}）",
+    "movil_titulo": "真实系统，在线运行",
+    "movil_quiero_algo_asi": "我想要类似的系统",
+    "movil_whatsapp": "你好 Exequiel！我很喜欢 {{title}} 项目，想为我的业务做一个类似的。",
     "close": "关闭",
     "items": {
       "restoai": {
@@ -539,7 +543,13 @@
         "metric_0_label": "校园",
         "metric_0_value": "18 节课程",
         "metric_1_label": "学习",
-        "metric_1_value": "SM-2 + 直播"
+        "metric_1_value": "SM-2 + 直播",
+        "highlight_0": "交互式课表，含 2 间教室、4 个学科领域，自动检测时间冲突",
+        "highlight_1": "课程目录与 10 位教师档案，去重跟踪学习进度",
+        "highlight_2": "类 Google Meet 虚拟课堂演示：麦克风、摄像头、字幕、举手和实时聊天",
+        "highlight_3": "基于 SM-2 间隔重复算法的记忆卡片系统（新卡 / 复习 / 已掌握）",
+        "highlight_4": "基于角色的访问控制（学生、教师、管理员），遵循最小权限原则",
+        "highlight_5": "Canvas 可定制数字学生证，支持直接下载，采用 WCAG AA/AAA 学术配色"
       },
       "owleye-v5": {
         "statusLabel": "已上线生产",
@@ -550,7 +560,12 @@
         "metric_0_label": "图表",
         "metric_0_value": "10 SVG",
         "metric_1_label": "路由",
-        "metric_1_value": "24 FastAPI"
+        "metric_1_value": "24 FastAPI",
+        "highlight_0": "10 个交互式 SVG 可视化：子系统矩阵、语言哑铃图、CIS/OWL 审计、提交时间线、柱状图、热力图、华夫图、李克特图、散点图与路由条形图",
+        "highlight_1": "真实仓库数据：100 个文件、74 次提交、9 种语言、340.8 KB 代码与 24 个 FastAPI 端点，附可直接复制的 curl 命令",
+        "highlight_2": "8 项可审计的 CIS/OWL 控制与 MITRE ATT&CK 矩阵，支持提示框、键盘导航与快捷键面板",
+        "highlight_3": "7 套通过 WCAG 2.2 AA 验证的编辑主题（每套 34 组配色），支持本地持久化",
+        "highlight_4": "可选的 GitHub API 同步，内置快照作为降级方案；部署于 Cloudflare Workers 并启用严格安全响应头"
       }
     },
     "real_production": "真实生产",

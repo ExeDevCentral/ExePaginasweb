@@ -15,3 +15,28 @@ export function ti(
   const val = (t as any)(...args)
   return typeof val === 'string' ? val : String(val ?? key)
 }
+
+/** Campos traducibles de una card del portafolio. */
+export type PortfolioItemField =
+  | 'statusLabel'
+  | 'categoryLabel'
+  | 'client'
+  | 'title'
+  | 'description'
+  | `metric_${number}_label`
+  | `metric_${number}_value`
+  | `highlight_${number}`
+
+/**
+ * Resuelve texto de una card del portafolio en el locale activo,
+ * con fallback al canon español del objeto Project.
+ * Centraliza la convención `portfolio.items.<id>.<field>` para desktop y móvil.
+ */
+export function portfolioItemText(
+  t: TFunction,
+  projectId: string,
+  field: PortfolioItemField,
+  fallback: string
+): string {
+  return ti(t, `portfolio.items.${projectId}.${field}`, fallback)
+}

@@ -405,6 +405,10 @@
     "client_domain": "Cliente / Domínio",
     "dev_summary": "Resumo do Desenvolvimento",
     "key_features": "Recursos Principais",
+    "movil_casos": "Casos em produção ({{count}})",
+    "movil_titulo": "Sistemas reais ao vivo",
+    "movil_quiero_algo_asi": "Quero algo assim",
+    "movil_whatsapp": "Olá Exequiel! Gostei do projeto {{title}} e quero algo similar para meu negócio.",
     "close": "Fechar",
     "items": {
       "restoai": {
@@ -478,16 +482,6 @@
         "metric_1_label": "Tipo",
         "metric_1_value": "Ferramenta OCR/IA"
       },
-      "owleye": {
-        "statusLabel": "EM PRODUÇÃO",
-        "categoryLabel": "SaaS & Cloud",
-        "title": "OwlEyeEngine — Cibersegurança e Defesa Ativa",
-        "description": "Plataforma de cibersegurança em tempo real com pontuação heurística de ameaças, mitigação ativa e dashboard WebSocket.",
-        "metric_0_label": "Stack",
-        "metric_0_value": "Python + FastAPI",
-        "metric_1_label": "Tipo",
-        "metric_1_value": "Segurança / EDR"
-      },
       "fixi": {
         "statusLabel": "EM PRODUÇÃO",
         "categoryLabel": "Marketplace",
@@ -539,6 +533,39 @@
         "metric_0_value": "$0/mês Edge",
         "metric_1_label": "Ingressos",
         "metric_1_value": "QR HMAC-256"
+      },
+      "tuprofeonline": {
+        "statusLabel": "EM PRODUÇÃO",
+        "categoryLabel": "EdTech & Aulas ao Vivo",
+        "client": "TuProfeOnline · EduStream",
+        "title": "TuProfeOnline — Aulas ao Vivo & Campus Virtual",
+        "description": "Plataforma educacional de aulas ao vivo com design editorial de alto contraste: grade interativa de 18 sessões com detecção de conflitos, diretório de 10 professores, catálogo de cursos, salas virtuais estilo Google Meet, flashcards SM-2, planos e carteirinha digital editável.",
+        "metric_0_label": "Campus",
+        "metric_0_value": "18 sessões",
+        "metric_1_label": "Estudo",
+        "metric_1_value": "SM-2 + Live",
+        "highlight_0": "Grade interativa com 2 salas, 4 áreas temáticas e detecção automática de conflitos de horário",
+        "highlight_1": "Catálogo de cursos e perfis de 10 docentes com acompanhamento deduplicado de progresso",
+        "highlight_2": "Demo de sala virtual estilo Google Meet: microfone, câmera, legendas, levantar a mão e chat ao vivo",
+        "highlight_3": "Sistema de flashcards com algoritmo de repetição espaçada SM-2 (Nova / Revisão / Dominada)",
+        "highlight_4": "Controle de acesso por perfil (Estudante, Professor e Admin) com permissões de menor privilégio",
+        "highlight_5": "Carteira digital personalizável em canvas com download direto e paleta acadêmica WCAG AA/AAA"
+      },
+      "owleye-v5": {
+        "statusLabel": "EM PRODUÇÃO",
+        "categoryLabel": "Segurança EDR & Compliance",
+        "client": "OwlEyeEngine · Linux EDR",
+        "title": "OwlEyeEngine v5.0 — Painel Editorial de Segurança Linux",
+        "description": "Explorador interativo da arquitetura do OwlEyeEngine v5.0: 10 gráficos SVG sobre agente C11 de 34 KB, sondas eBPF, 8 controles CIS/OWL, matriz MITRE ATT&CK e 24 rotas FastAPI, com 7 temas verificados WCAG 2.2 AA em Cloudflare Workers.",
+        "metric_0_label": "Gráficos",
+        "metric_0_value": "10 SVG",
+        "metric_1_label": "Rotas",
+        "metric_1_value": "24 FastAPI",
+        "highlight_0": "10 visualizações SVG interativas: matriz de subsistemas, dumbbell de linguagens, auditoria CIS/OWL, timeline de commits, colunas, heatmap, waffle, Likert, scatter e barras de rotas",
+        "highlight_1": "Dados reais do repositório: 100 arquivos, 74 commits, 9 linguagens, 340,8 KB de código e 24 endpoints FastAPI com comandos curl prontos para copiar",
+        "highlight_2": "8 controles CIS/OWL auditáveis e matriz MITRE ATT&CK com tooltips, navegação por teclado e painel de atalhos",
+        "highlight_3": "7 temas editoriais verificados WCAG 2.2 AA (34 pares de cor por tema) com persistência local",
+        "highlight_4": "Sincronização opcional com a API do GitHub e snapshot embutido como fallback; servido em Cloudflare Workers com headers de segurança rigorosos"
       }
     },
     "real_production": "produção real",
@@ -547,7 +574,6 @@
     "launch_padel": "TESTAR PADEL AO VIVO",
     "launch_celstore": "TESTAR LOJA 3D",
     "launch_restoai": "TESTAR RESTOIA",
-    "launch_owleye": "TESTAR RADAR",
     "launch_default": "ABRIR APP AO VIVO",
     "launch_sevre": "TESTAR SEVRÉ",
     "launch_sublabel": "PRODUÇÃO · DIRETO",

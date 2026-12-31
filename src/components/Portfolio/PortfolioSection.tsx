@@ -9,7 +9,7 @@ import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { createRevealTransition, MOTION } from '@/lib/motion'
-import { ti } from '@/core/i18n/typedT'
+import { portfolioItemText } from '@/core/i18n/typedT'
 import {
   Calendar,
   ShoppingBag,
@@ -225,9 +225,10 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                               aria-hidden="true"
                               className="w-[2.5px] h-2.5 rounded-[1px] bg-emerald-400 shrink-0"
                             />
-                            {ti(
+                            {portfolioItemText(
                               t,
-                              `portfolio.items.${project.id}.statusLabel`,
+                              project.id,
+                              'statusLabel',
                               project.statusLabel || t('portfolio.en_produccion')
                             )}
                           </span>
@@ -241,12 +242,12 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                             rel="noopener noreferrer"
                             aria-label={t('portfolio.view_live_aria', {
                               defaultValue: 'Ver sitio web de {{title}} en producción',
-                              title: ti(t, `portfolio.items.${project.id}.title`, project.title),
+                              title: portfolioItemText(t, project.id, 'title', project.title),
                             })}
                             className="absolute top-3.5 right-3.5 p-1.5 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/15 text-slate-200 hover:bg-emerald-500 hover:text-slate-950 hover:border-emerald-400 transition-colors flex items-center justify-center cursor-pointer"
                             title={t('portfolio.view_live_aria', {
                               defaultValue: 'Ver sitio web de {{title}} en producción',
-                              title: ti(t, `portfolio.items.${project.id}.title`, project.title),
+                              title: portfolioItemText(t, project.id, 'title', project.title),
                             })}
                           >
                             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -258,10 +259,10 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                           <div>
                             <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider block mb-0.5 font-semibold">
                               0{idx + 1} ·{' '}
-                              {ti(t, `portfolio.items.${project.id}.client`, project.client)}
+                              {portfolioItemText(t, project.id, 'client', project.client)}
                             </span>
                             <h3 className="text-base sm:text-lg font-bold text-white font-display leading-tight group-hover:text-emerald-300 transition-colors">
-                              {ti(t, `portfolio.items.${project.id}.title`, project.title)}
+                              {portfolioItemText(t, project.id, 'title', project.title)}
                             </h3>
                           </div>
                         </div>
@@ -270,7 +271,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                       {/* Contenido & Detalles */}
                       <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                         <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 min-h-[3.2rem]">
-                          {ti(t, `portfolio.items.${project.id}.description`, project.description)}
+                          {portfolioItemText(t, project.id, 'description', project.description)}
                         </p>
 
                         {/* Métricas destacadas limpias sin sombra pesada */}
@@ -278,18 +279,10 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                           {project.metrics.map((m, mIdx) => (
                             <div key={m.label} className="px-2">
                               <div className="text-sm font-bold text-slate-950 dark:text-white font-mono">
-                                {ti(
-                                  t,
-                                  `portfolio.items.${project.id}.metric_${mIdx}_value`,
-                                  m.value
-                                )}
+                                {portfolioItemText(t, project.id, `metric_${mIdx}_value`, m.value)}
                               </div>
                               <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
-                                {ti(
-                                  t,
-                                  `portfolio.items.${project.id}.metric_${mIdx}_label`,
-                                  m.label
-                                )}
+                                {portfolioItemText(t, project.id, `metric_${mIdx}_label`, m.label)}
                               </div>
                             </div>
                           ))}
@@ -327,11 +320,9 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                                     ? t('portfolio.launch_celstore')
                                     : project.id === 'restoai'
                                       ? t('portfolio.launch_restoai')
-                                      : project.id === 'owleye'
-                                        ? t('portfolio.launch_owleye')
-                                        : project.id === 'sevre'
-                                          ? t('portfolio.launch_sevre')
-                                          : t('portfolio.launch_default')
+                                      : project.id === 'sevre'
+                                        ? t('portfolio.launch_sevre')
+                                        : t('portfolio.launch_default')
                               }
                               sublabel={t('portfolio.launch_sublabel')}
                               href={project.link}
@@ -342,7 +333,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                                   <CyberShopBagIcon size={16} />
                                 ) : project.id === 'restoai' ? (
                                   <RestoiaEngineIcon size={16} />
-                                ) : project.id === 'owleye' ? (
+                                ) : project.id === 'owleye-v5' ? (
                                   <CyberMetricShield size={16} />
                                 ) : (
                                   <CyberRocketLaunch size={16} />
@@ -537,34 +528,36 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                   <span className="px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 font-black text-xs uppercase tracking-wider flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     <span>
-                      {ti(
+                      {portfolioItemText(
                         t,
-                        `portfolio.items.${selectedProject.id}.statusLabel`,
+                        selectedProject.id,
+                        'statusLabel',
                         selectedProject.statusLabel || t('portfolio.en_produccion')
                       )}
                     </span>
                   </span>
                   <span className="px-3 py-1 rounded-full bg-accent-cyan/20 text-accent-cyan font-bold text-xs uppercase tracking-wider">
-                    {ti(
+                    {portfolioItemText(
                       t,
-                      `portfolio.items.${selectedProject.id}.categoryLabel`,
+                      selectedProject.id,
+                      'categoryLabel',
                       selectedProject.categoryLabel
                     )}
                   </span>
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-black text-foreground font-montserrat">
-                  {ti(t, `portfolio.items.${selectedProject.id}.title`, selectedProject.title)}
+                  {portfolioItemText(t, selectedProject.id, 'title', selectedProject.title)}
                 </h3>
                 <p className="text-xs text-muted-foreground font-medium">
                   {t('portfolio.client_domain')}:{' '}
-                  {ti(t, `portfolio.items.${selectedProject.id}.client`, selectedProject.client)}
+                  {portfolioItemText(t, selectedProject.id, 'client', selectedProject.client)}
                 </p>
               </div>
 
               <div className="rounded-2xl overflow-hidden border border-border h-60 sm:h-72 bg-muted">
                 <img
                   src={selectedProject.image}
-                  alt={ti(t, `portfolio.items.${selectedProject.id}.title`, selectedProject.title)}
+                  alt={portfolioItemText(t, selectedProject.id, 'title', selectedProject.title)}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -574,9 +567,10 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                   {t('portfolio.dev_summary')}
                 </h4>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  {ti(
+                  {portfolioItemText(
                     t,
-                    `portfolio.items.${selectedProject.id}.description`,
+                    selectedProject.id,
+                    'description',
                     selectedProject.description
                   )}
                 </p>
@@ -594,7 +588,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                     >
                       <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                       <span>
-                        {ti(t, `portfolio.items.${selectedProject.id}.highlight_${hIdx}`, h)}
+                        {portfolioItemText(t, selectedProject.id, `highlight_${hIdx}`, h)}
                       </span>
                     </div>
                   ))}

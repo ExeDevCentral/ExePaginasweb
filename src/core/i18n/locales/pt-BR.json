@@ -502,11 +502,11 @@
         "statusLabel": "EM PRODUÇÃO",
         "categoryLabel": "Agendamento e Reservas",
         "title": "SportManager / PlayHub — Gestão Esportiva SaaS",
-        "description": "Plataforma SaaS completa para complexos esportivos: reservas, pagamentos Mercado Pago, CRM, importação Excel e multi-tenant Supabase.",
+        "description": "Plataforma SaaS completa para complexos esportivos: reservas, Mercado Pago, CRM, Excel, dashboard com 3 temas 60-30-10 (Pistacho, Wimbledon e Megathlon) e multi-tenant Supabase.",
         "metric_0_label": "Stack",
         "metric_0_value": "Next.js + Supabase",
-        "metric_1_label": "Tipo",
-        "metric_1_value": "SaaS Multi-Tenant"
+        "metric_1_label": "Estilos",
+        "metric_1_value": "3 Temas 60-30-10"
       },
       "pelu-rosario": {
         "statusLabel": "EM PRODUÇÃO",

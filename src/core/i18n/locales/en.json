@@ -502,11 +502,11 @@
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "Booking & Scheduling",
         "title": "SportManager / PlayHub — Sports Venue SaaS",
-        "description": "Complete SaaS platform for sports complexes: multi-court booking, MercadoPago webhook payments, CRM, Excel import, WhatsApp/email alerts, and multi-tenant Supabase architecture.",
+        "description": "Complete SaaS platform for sports complexes: multi-court booking, MercadoPago webhooks, CRM, Excel import, 3 custom 60-30-10 sports dashboard themes (Pistacho, Wimbledon, Megathlon), and multi-tenant Supabase.",
         "metric_0_label": "Stack",
         "metric_0_value": "Next.js + Supabase",
-        "metric_1_label": "Type",
-        "metric_1_value": "Multi-Tenant SaaS"
+        "metric_1_label": "Themes",
+        "metric_1_value": "3 × 60-30-10"
       },
       "pelu-rosario": {
         "statusLabel": "IN PRODUCTION",

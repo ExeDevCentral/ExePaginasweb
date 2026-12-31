@@ -502,11 +502,11 @@
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "الحجوزات والمواعيد",
         "title": "SportManager / PlayHub — نظام إدارة المراكز الرياضية",
-        "description": "منصة SaaS متكاملة للمجمعات الرياضية: حجز ملاعب متعددة، مدفوعات آلية، CRM وإدارة متعددة المستأجرين.",
+        "description": "منصة SaaS متكاملة للمجمعات الرياضية: حجز ملاعب متعددة، مدفوعات آلية، CRM ولوحة تحكم بـ 3 سمات رياضية 60-30-10 (Pistacho وWimbledon وMegathlon).",
         "metric_0_label": "التقنية",
         "metric_0_value": "Next.js + Supabase",
-        "metric_1_label": "النوع",
-        "metric_1_value": "SaaS متعدد المستأجرين"
+        "metric_1_label": "السمات",
+        "metric_1_value": "3 سمات 60-30-10"
       },
       "pelu-rosario": {
         "statusLabel": "قيد الإنتاج",

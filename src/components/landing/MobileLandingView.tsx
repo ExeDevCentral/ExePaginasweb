@@ -75,9 +75,10 @@ const LIVE_DEMOS: readonly MobileDemo[] = [
     id: 'sportmanager',
     tab: 'Deportes',
     title: 'SportManager / PlayHub',
-    summary: 'Reservas de canchas 24/7 con señas por Mercado Pago y bloqueo anti-solapamiento.',
+    summary:
+      'Reservas de canchas 24/7, señas Mercado Pago y dashboard deportivo con 3 temas 60-30-10.',
     image: '/portfolio/sportmanager.webp',
-    metrics: ['Turnos 24/7', 'Multi-Tenant'],
+    metrics: ['3 Temas 60-30-10', 'Multi-Tenant'],
     href: 'https://sportmanager-playhub.vercel.app',
   },
   {

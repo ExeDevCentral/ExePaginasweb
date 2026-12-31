@@ -502,11 +502,11 @@
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Buchung & Termine",
         "title": "SportManager / PlayHub — Sportanlagen-SaaS",
-        "description": "Komplette SaaS-Plattform für Sportanlagen: Multi-Platz-Buchung, Webhook-Zahlungen, CRM, Excel-Import und Multi-Tenant-Supabase.",
+        "description": "Komplette SaaS-Plattform für Sportanlagen: Multi-Platz-Buchung, Webhook-Zahlungen, CRM, 3 Sport-Themes im 60-30-10-System (Pistacho, Wimbledon, Megathlon) und Multi-Tenant-Supabase.",
         "metric_0_label": "Stack",
         "metric_0_value": "Next.js + Supabase",
-        "metric_1_label": "Typ",
-        "metric_1_value": "Multi-Tenant SaaS"
+        "metric_1_label": "Themes",
+        "metric_1_value": "3 × 60-30-10"
       },
       "pelu-rosario": {
         "statusLabel": "IN PRODUKTION",

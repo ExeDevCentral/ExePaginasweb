@@ -502,11 +502,11 @@
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "Réservations",
         "title": "SportManager / PlayHub — SaaS Gestion Sportive",
-        "description": "Plateforme SaaS complète pour complexes sportifs : réservations multi-terrains, paiements Mercado Pago, CRM et architecture multi-tenant.",
+        "description": "Plateforme SaaS pour complexes sportifs : réservations multi-terrains, Mercado Pago, CRM, 3 thèmes sportifs 60-30-10 (Pistacho, Wimbledon, Megathlon) et architecture multi-tenant.",
         "metric_0_label": "Stack",
         "metric_0_value": "Next.js + Supabase",
-        "metric_1_label": "Type",
-        "metric_1_value": "SaaS Multi-Tenant"
+        "metric_1_label": "Thèmes",
+        "metric_1_value": "3 × 60-30-10"
       },
       "pelu-rosario": {
         "statusLabel": "EN PRODUCTION",

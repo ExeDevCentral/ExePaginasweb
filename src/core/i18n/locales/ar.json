@@ -478,16 +478,6 @@
         "metric_1_label": "النوع",
         "metric_1_value": "أداة OCR/ذكاء اصطناعي"
       },
-      "owleye": {
-        "statusLabel": "قيد الإنتاج",
-        "categoryLabel": "SaaS وسحابة",
-        "title": "OwlEyeEngine — الأمن السيبراني والدفاع النشط",
-        "description": "منصة أمن سيبراني للمراقبة الفورية مع تقييم التهديدات واستجابة نشطة عبر WebSocket.",
-        "metric_0_label": "التقنية",
-        "metric_0_value": "Python + FastAPI",
-        "metric_1_label": "النوع",
-        "metric_1_value": "أمن سيبراني / EDR"
-      },
       "fixi": {
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "سوق خدمات",
@@ -569,7 +559,6 @@
     "launch_padel": "جرّب نظام البادل مباشرة",
     "launch_celstore": "جرّب المتجر ثلاثي الأبعاد",
     "launch_restoai": "جرّب RESTOIA",
-    "launch_owleye": "اختبر الرادار",
     "launch_default": "تشغيل التطبيق مباشرة",
     "launch_sevre": "جرّب سيفر",
     "launch_sublabel": "إنتاج · مباشر",

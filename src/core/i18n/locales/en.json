@@ -478,16 +478,6 @@
         "metric_1_label": "Type",
         "metric_1_value": "OCR/AI Tool"
       },
-      "owleye": {
-        "statusLabel": "IN PRODUCTION",
-        "categoryLabel": "SaaS & Cloud",
-        "title": "OwlEyeEngine — Cybersecurity & Active Defense",
-        "description": "Real-time cybersecurity monitoring platform: low-level process & network inspection, heuristic threat scoring (0-100), active mitigation, and live WebSocket dashboard.",
-        "metric_0_label": "Stack",
-        "metric_0_value": "Python + FastAPI",
-        "metric_1_label": "Type",
-        "metric_1_value": "Security / EDR"
-      },
       "fixi": {
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "Marketplace",
@@ -569,7 +559,6 @@
     "launch_padel": "TRY PADEL LIVE",
     "launch_celstore": "TRY 3D STORE",
     "launch_restoai": "TRY RESTOIA",
-    "launch_owleye": "TEST RADAR",
     "launch_default": "LAUNCH LIVE APP",
     "launch_sevre": "TRY SEVRÉ",
     "launch_sublabel": "PRODUCTION · DIRECT",

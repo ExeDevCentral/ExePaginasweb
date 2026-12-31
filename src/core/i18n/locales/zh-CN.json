@@ -478,16 +478,6 @@
         "metric_1_label": "类型",
         "metric_1_value": "OCR/AI 工具"
       },
-      "owleye": {
-        "statusLabel": "已上线",
-        "categoryLabel": "SaaS 与云安全",
-        "title": "OwlEyeEngine — 网络安全与主动防御引擎",
-        "description": "实时网络安全监控平台：底层进程与网络检测、启发式威胁评分 (0-100)、主动防御与 WebSocket 实时面板。",
-        "metric_0_label": "技术栈",
-        "metric_0_value": "Python + FastAPI",
-        "metric_1_label": "类型",
-        "metric_1_value": "安全 / EDR"
-      },
       "fixi": {
         "statusLabel": "已上线",
         "categoryLabel": "服务交易平台",
@@ -569,7 +559,6 @@
     "launch_padel": "在线体验板式网球",
     "launch_celstore": "体验 3D 商店",
     "launch_restoai": "体验 RESTOIA",
-    "launch_owleye": "测试雷达",
     "launch_default": "启动在线应用",
     "launch_sevre": "体验 SEVRÉ",
     "launch_sublabel": "生产环境 · 直连",

@@ -327,11 +327,9 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                                     ? t('portfolio.launch_celstore')
                                     : project.id === 'restoai'
                                       ? t('portfolio.launch_restoai')
-                                      : project.id === 'owleye'
-                                        ? t('portfolio.launch_owleye')
-                                        : project.id === 'sevre'
-                                          ? t('portfolio.launch_sevre')
-                                          : t('portfolio.launch_default')
+                                      : project.id === 'sevre'
+                                        ? t('portfolio.launch_sevre')
+                                        : t('portfolio.launch_default')
                               }
                               sublabel={t('portfolio.launch_sublabel')}
                               href={project.link}
@@ -342,7 +340,7 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
                                   <CyberShopBagIcon size={16} />
                                 ) : project.id === 'restoai' ? (
                                   <RestoiaEngineIcon size={16} />
-                                ) : project.id === 'owleye' ? (
+                                ) : project.id === 'owleye-v5' ? (
                                   <CyberMetricShield size={16} />
                                 ) : (
                                   <CyberRocketLaunch size={16} />

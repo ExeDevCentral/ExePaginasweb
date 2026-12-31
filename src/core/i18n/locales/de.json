@@ -478,16 +478,6 @@
         "metric_1_label": "Typ",
         "metric_1_value": "OCR/KI-Tool"
       },
-      "owleye": {
-        "statusLabel": "IN PRODUKTION",
-        "categoryLabel": "SaaS & Cloud",
-        "title": "OwlEyeEngine — Cybersicherheit & Aktive Abwehr",
-        "description": "Echtzeit-Cybersicherheitsplattform mit heuristischem Threat-Scoring, aktiver Abwehr und WebSocket-Dashboard.",
-        "metric_0_label": "Stack",
-        "metric_0_value": "Python + FastAPI",
-        "metric_1_label": "Typ",
-        "metric_1_value": "Sicherheit / EDR"
-      },
       "fixi": {
         "statusLabel": "IN PRODUKTION",
         "categoryLabel": "Marktplatz",
@@ -569,7 +559,6 @@
     "launch_padel": "PADEL LIVE TESTEN",
     "launch_celstore": "3D-SHOP TESTEN",
     "launch_restoai": "RESTOIA TESTEN",
-    "launch_owleye": "RADAR TESTEN",
     "launch_default": "LIVE-APP STARTEN",
     "launch_sevre": "SEVRÉ TESTEN",
     "launch_sublabel": "PRODUKTION · DIREKT",

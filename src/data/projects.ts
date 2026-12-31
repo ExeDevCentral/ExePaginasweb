@@ -28,7 +28,7 @@ export const INITIAL_PROJECTS: Project[] = [
     categoryLabel: 'EdTech & Clases en Vivo',
     client: 'TuProfeOnline · EduStream',
     description:
-      'Plataforma educativa de clases en vivo con estética académica MIT/Stanford: horario interactivo de 18 sesiones con detección automática de superposiciones, directorio de 10 profesores, catálogo de cursos con seguimiento de progreso, simulación de aulas virtuales estilo Google Meet, flashcards con algoritmo SM-2, planes y carnet digital editable.',
+      'Plataforma educativa de clases en vivo con diseño editorial de alto contraste: horario interactivo de 18 sesiones con detección automática de superposiciones, directorio de 10 profesores, catálogo de cursos con seguimiento de progreso, simulación de aulas virtuales estilo Google Meet, flashcards con algoritmo SM-2, planes y carnet digital editable.',
     image: '/portfolio/tuprofeonline.webp',
     tags: ['Vite', 'TypeScript', 'Flashcards SM-2', 'Aulas en Vivo', 'RBAC', 'WCAG AAA'],
     metrics: [

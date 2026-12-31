@@ -405,6 +405,10 @@
     "client_domain": "客户 / 域名",
     "dev_summary": "开发概览",
     "key_features": "核心特性",
+    "movil_casos": "生产环境案例（{{count}}）",
+    "movil_titulo": "真实系统，在线运行",
+    "movil_quiero_algo_asi": "我想要类似的系统",
+    "movil_whatsapp": "你好 Exequiel！我很喜欢 {{title}} 项目，想为我的业务做一个类似的。",
     "close": "关闭",
     "items": {
       "restoai": {
@@ -478,16 +482,6 @@
         "metric_1_label": "类型",
         "metric_1_value": "OCR/AI 工具"
       },
-      "owleye": {
-        "statusLabel": "已上线",
-        "categoryLabel": "SaaS 与云安全",
-        "title": "OwlEyeEngine — 网络安全与主动防御引擎",
-        "description": "实时网络安全监控平台：底层进程与网络检测、启发式威胁评分 (0-100)、主动防御与 WebSocket 实时面板。",
-        "metric_0_label": "技术栈",
-        "metric_0_value": "Python + FastAPI",
-        "metric_1_label": "类型",
-        "metric_1_value": "安全 / EDR"
-      },
       "fixi": {
         "statusLabel": "已上线",
         "categoryLabel": "服务交易平台",
@@ -539,6 +533,39 @@
         "metric_0_value": "$0/月 Edge",
         "metric_1_label": "电子票务",
         "metric_1_value": "QR HMAC-256"
+      },
+      "tuprofeonline": {
+        "statusLabel": "已上线生产",
+        "categoryLabel": "在线教育与直播课堂",
+        "client": "TuProfeOnline · EduStream",
+        "title": "TuProfeOnline — 直播课堂与虚拟校园",
+        "description": "采用高对比度编辑设计的直播教育平台：含 18 节课的交互式课表（自动检测时间冲突）、10 位教师目录、课程目录、类 Google Meet 虚拟教室、SM-2 间隔重复抽认卡、订阅方案与可编辑数字学生证。",
+        "metric_0_label": "校园",
+        "metric_0_value": "18 节课程",
+        "metric_1_label": "学习",
+        "metric_1_value": "SM-2 + 直播",
+        "highlight_0": "交互式课表，含 2 间教室、4 个学科领域，自动检测时间冲突",
+        "highlight_1": "课程目录与 10 位教师档案，去重跟踪学习进度",
+        "highlight_2": "类 Google Meet 虚拟课堂演示：麦克风、摄像头、字幕、举手和实时聊天",
+        "highlight_3": "基于 SM-2 间隔重复算法的记忆卡片系统（新卡 / 复习 / 已掌握）",
+        "highlight_4": "基于角色的访问控制（学生、教师、管理员），遵循最小权限原则",
+        "highlight_5": "Canvas 可定制数字学生证，支持直接下载，采用 WCAG AA/AAA 学术配色"
+      },
+      "owleye-v5": {
+        "statusLabel": "已上线生产",
+        "categoryLabel": "EDR 安全与合规",
+        "client": "OwlEyeEngine · Linux EDR",
+        "title": "OwlEyeEngine v5.0 — Linux 安全编辑式面板",
+        "description": "OwlEyeEngine v5.0 架构交互式浏览器：通过 10 个 SVG 图表呈现 34 KB C11 代理、eBPF 探针、8 项 CIS/OWL 控制、MITRE ATT&CK 矩阵与 24 条 FastAPI 路由，含 7 套通过 WCAG 2.2 AA 验证的主题，部署于 Cloudflare Workers。",
+        "metric_0_label": "图表",
+        "metric_0_value": "10 SVG",
+        "metric_1_label": "路由",
+        "metric_1_value": "24 FastAPI",
+        "highlight_0": "10 个交互式 SVG 可视化：子系统矩阵、语言哑铃图、CIS/OWL 审计、提交时间线、柱状图、热力图、华夫图、李克特图、散点图与路由条形图",
+        "highlight_1": "真实仓库数据：100 个文件、74 次提交、9 种语言、340.8 KB 代码与 24 个 FastAPI 端点，附可直接复制的 curl 命令",
+        "highlight_2": "8 项可审计的 CIS/OWL 控制与 MITRE ATT&CK 矩阵，支持提示框、键盘导航与快捷键面板",
+        "highlight_3": "7 套通过 WCAG 2.2 AA 验证的编辑主题（每套 34 组配色），支持本地持久化",
+        "highlight_4": "可选的 GitHub API 同步，内置快照作为降级方案；部署于 Cloudflare Workers 并启用严格安全响应头"
       }
     },
     "real_production": "真实生产",
@@ -547,7 +574,6 @@
     "launch_padel": "在线体验板式网球",
     "launch_celstore": "体验 3D 商店",
     "launch_restoai": "体验 RESTOIA",
-    "launch_owleye": "测试雷达",
     "launch_default": "启动在线应用",
     "launch_sevre": "体验 SEVRÉ",
     "launch_sublabel": "生产环境 · 直连",

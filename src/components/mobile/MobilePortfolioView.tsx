@@ -13,20 +13,23 @@
 
 import React, { useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 import { ArrowUpRight, Check, X } from 'lucide-react'
 import { INITIAL_PROJECTS, type Project } from '@/data/projects'
+import { portfolioItemText } from '@/core/i18n/typedT'
 import { getWhatsAppUrl } from '@/core/utils/whatsappUtils'
 import { trackEvent } from '@/core/analytics/trackEvent'
 
 const CATEGORIES = [
-  { id: 'all', label: 'Todos' },
-  { id: 'saas', label: 'SaaS' },
-  { id: 'turnos', label: 'Turnos' },
-  { id: 'ecommerce', label: 'Tienda' },
-  { id: 'web', label: 'Web' },
+  { id: 'all', labelKey: 'portfolio.cat_todos' },
+  { id: 'saas', labelKey: 'portfolio.cat_saas' },
+  { id: 'turnos', labelKey: 'portfolio.cat_turnos' },
+  { id: 'ecommerce', labelKey: 'portfolio.cat_ecommerce' },
+  { id: 'web', labelKey: 'portfolio.cat_web' },
 ] as const
 
 export default function MobilePortfolioView() {
+  const { t } = useTranslation()
   const [category, setCategory] = useState<string>('all')
   const [selected, setSelected] = useState<Project | null>(null)
 
@@ -47,10 +50,10 @@ export default function MobilePortfolioView() {
         {/* Cabecera */}
         <div>
           <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-600 dark:text-cyan-400">
-            Casos en producción ({INITIAL_PROJECTS.length})
+            {t('portfolio.movil_casos', { count: INITIAL_PROJECTS.length })}
           </p>
           <h1 className="text-2xl font-display font-bold tracking-tight mt-0.5">
-            Sistemas reales en vivo
+            {t('portfolio.movil_titulo')}
           </h1>
         </div>
 
@@ -69,7 +72,7 @@ export default function MobilePortfolioView() {
                     : 'bg-slate-100 dark:bg-white/[0.04] border-slate-200/80 dark:border-white/10 text-slate-600 dark:text-slate-300'
                 }`}
               >
-                {cat.label}
+                {t(cat.labelKey)}
               </button>
             )
           })}
@@ -90,22 +93,22 @@ export default function MobilePortfolioView() {
                 <div className="relative aspect-[16/9] w-full bg-slate-900 overflow-hidden">
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={portfolioItemText(t, project.id, 'title', project.title)}
                     loading="lazy"
                     className="w-full h-full object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-[#090e1a]/80 via-transparent to-transparent" />
                   <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-slate-950/80 backdrop-blur-md text-[10px] font-mono font-semibold text-emerald-400 border border-white/12">
-                    {project.categoryLabel}
+                    {portfolioItemText(t, project.id, 'categoryLabel', project.categoryLabel)}
                   </span>
                 </div>
 
                 <div className="p-3.5 pb-2">
                   <h2 className="text-sm font-bold text-foreground leading-snug line-clamp-1">
-                    {project.title}
+                    {portfolioItemText(t, project.id, 'title', project.title)}
                   </h2>
                   <p className="text-xs text-muted-foreground mt-1 line-clamp-2 leading-relaxed">
-                    {project.description}
+                    {portfolioItemText(t, project.id, 'description', project.description)}
                   </p>
                 </div>
               </button>
@@ -116,7 +119,7 @@ export default function MobilePortfolioView() {
                   onClick={() => setSelected(project)}
                   className="text-xs font-semibold text-muted-foreground hover:text-foreground cursor-pointer"
                 >
-                  Ver detalles
+                  {t('portfolio.detalles')}
                 </button>
 
                 {project.link && (
@@ -127,7 +130,7 @@ export default function MobilePortfolioView() {
                     onClick={() => trackEvent('demo_interactive_used', { demoId: project.id })}
                     className="h-9 px-3.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-bold text-xs inline-flex items-center gap-1 active:scale-95 transition-transform"
                   >
-                    <span>Probar en vivo</span>
+                    <span>{t('portfolio.ver_en_vivo')}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -152,7 +155,7 @@ export default function MobilePortfolioView() {
             <motion.div
               role="dialog"
               aria-modal="true"
-              aria-label={selected.title}
+              aria-label={portfolioItemText(t, selected.id, 'title', selected.title)}
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
@@ -162,14 +165,16 @@ export default function MobilePortfolioView() {
               <div className="px-5 pt-3 pb-3 border-b border-slate-200/80 dark:border-white/8 flex items-center justify-between gap-3 shrink-0">
                 <div className="min-w-0">
                   <p className="text-[10px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                    {selected.categoryLabel}
+                    {portfolioItemText(t, selected.id, 'categoryLabel', selected.categoryLabel)}
                   </p>
-                  <h3 className="text-sm font-bold text-foreground truncate">{selected.title}</h3>
+                  <h3 className="text-sm font-bold text-foreground truncate">
+                    {portfolioItemText(t, selected.id, 'title', selected.title)}
+                  </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  aria-label="Cerrar detalle"
+                  aria-label={t('portfolio.close')}
                   className="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/8 flex items-center justify-center shrink-0 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
@@ -179,11 +184,11 @@ export default function MobilePortfolioView() {
               <div className="overflow-y-auto px-5 py-4 space-y-4">
                 <img
                   src={selected.image}
-                  alt={selected.title}
+                  alt={portfolioItemText(t, selected.id, 'title', selected.title)}
                   className="w-full aspect-[16/9] object-cover object-top rounded-xl border border-slate-200 dark:border-white/10"
                 />
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  {selected.description}
+                  {portfolioItemText(t, selected.id, 'description', selected.description)}
                 </p>
 
                 <div className="flex flex-wrap gap-1.5">
@@ -198,13 +203,13 @@ export default function MobilePortfolioView() {
                 </div>
 
                 <ul className="space-y-2">
-                  {selected.highlights.slice(0, 4).map((hl) => (
+                  {selected.highlights.slice(0, 4).map((hl, hlIdx) => (
                     <li
                       key={hl}
                       className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300"
                     >
                       <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>{hl}</span>
+                      <span>{portfolioItemText(t, selected.id, `highlight_${hlIdx}`, hl)}</span>
                     </li>
                   ))}
                 </ul>
@@ -218,19 +223,21 @@ export default function MobilePortfolioView() {
                     rel="noopener noreferrer"
                     className="h-11 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-bold text-xs flex items-center justify-center gap-1"
                   >
-                    <span>Ver en vivo</span>
+                    <span>{t('portfolio.ver_en_vivo')}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 )}
                 <a
                   href={getWhatsAppUrl(
-                    `¡Hola Exequiel! Me gustó el proyecto ${selected.title} y quiero algo similar para mi negocio.`
+                    t('portfolio.movil_whatsapp', {
+                      title: portfolioItemText(t, selected.id, 'title', selected.title),
+                    })
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="h-11 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-1"
                 >
-                  <span>Quiero algo así</span>
+                  <span>{t('portfolio.movil_quiero_algo_asi')}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>

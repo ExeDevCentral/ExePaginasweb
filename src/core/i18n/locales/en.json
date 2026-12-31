@@ -405,6 +405,10 @@
     "client_domain": "Client / Domain",
     "dev_summary": "Development Summary",
     "key_features": "Key Features",
+    "movil_casos": "Live production cases ({{count}})",
+    "movil_titulo": "Real systems, live",
+    "movil_quiero_algo_asi": "I want something like this",
+    "movil_whatsapp": "Hi Exequiel! I liked the {{title}} project and want something similar for my business.",
     "close": "Close",
     "items": {
       "restoai": {
@@ -478,16 +482,6 @@
         "metric_1_label": "Type",
         "metric_1_value": "OCR/AI Tool"
       },
-      "owleye": {
-        "statusLabel": "IN PRODUCTION",
-        "categoryLabel": "SaaS & Cloud",
-        "title": "OwlEyeEngine — Cybersecurity & Active Defense",
-        "description": "Real-time cybersecurity monitoring platform: low-level process & network inspection, heuristic threat scoring (0-100), active mitigation, and live WebSocket dashboard.",
-        "metric_0_label": "Stack",
-        "metric_0_value": "Python + FastAPI",
-        "metric_1_label": "Type",
-        "metric_1_value": "Security / EDR"
-      },
       "fixi": {
         "statusLabel": "IN PRODUCTION",
         "categoryLabel": "Marketplace",
@@ -539,6 +533,39 @@
         "metric_0_value": "$0/mo Edge",
         "metric_1_label": "Tickets",
         "metric_1_value": "QR HMAC-256"
+      },
+      "tuprofeonline": {
+        "statusLabel": "LIVE IN PRODUCTION",
+        "categoryLabel": "EdTech & Live Classes",
+        "client": "TuProfeOnline · EduStream",
+        "title": "TuProfeOnline — Live Classes & Virtual Campus",
+        "description": "Live-class educational platform with high-contrast editorial design: interactive 18-session schedule with automatic clash detection, 10-instructor directory, course catalog, Google Meet-style virtual classrooms, SM-2 spaced-repetition flashcards, plans, and editable digital student ID.",
+        "metric_0_label": "Campus",
+        "metric_0_value": "18 sessions",
+        "metric_1_label": "Learning",
+        "metric_1_value": "SM-2 + Live",
+        "highlight_0": "Interactive schedule with 2 classrooms, 4 subject areas and automatic clash detection",
+        "highlight_1": "Course catalog and profiles for 10 teachers with deduplicated progress tracking",
+        "highlight_2": "Google Meet-style virtual classroom demo: mic, camera, captions, raise hand and live chat",
+        "highlight_3": "Flashcard system with SM-2 spaced repetition algorithm (New / Review / Mastered)",
+        "highlight_4": "Role-based access control (Student, Teacher, Admin) with least-privilege permissions",
+        "highlight_5": "Customizable digital ID card on canvas with direct download and WCAG AA/AAA academic palette"
+      },
+      "owleye-v5": {
+        "statusLabel": "LIVE IN PRODUCTION",
+        "categoryLabel": "EDR Security & Compliance",
+        "client": "OwlEyeEngine · Linux EDR",
+        "title": "OwlEyeEngine v5.0 — Editorial Linux Security Dashboard",
+        "description": "Interactive explorer of the OwlEyeEngine v5.0 architecture: 10 SVG charts on the 34 KB C11 agent, eBPF probes, 8 CIS/OWL controls, MITRE ATT&CK matrix and 24 FastAPI routes, with 7 WCAG 2.2 AA verified themes on Cloudflare Workers.",
+        "metric_0_label": "Charts",
+        "metric_0_value": "10 SVG",
+        "metric_1_label": "Routes",
+        "metric_1_value": "24 FastAPI",
+        "highlight_0": "10 interactive SVG visualizations: subsystem matrix, language dumbbell, CIS/OWL audit, commit timeline, columns, heatmap, waffle, Likert, scatter and route bars",
+        "highlight_1": "Real repository data: 100 files, 74 commits, 9 languages, 340.8 KB of code and 24 FastAPI endpoints with copy-ready curl commands",
+        "highlight_2": "8 auditable CIS/OWL controls and MITRE ATT&CK matrix with tooltips, keyboard navigation and shortcuts panel",
+        "highlight_3": "7 editorial themes verified WCAG 2.2 AA (34 colour pairs per theme) with local persistence",
+        "highlight_4": "Optional GitHub API sync with embedded snapshot fallback; served from Cloudflare Workers with strict security headers"
       }
     },
     "real_production": "real production",
@@ -547,7 +574,6 @@
     "launch_padel": "TRY PADEL LIVE",
     "launch_celstore": "TRY 3D STORE",
     "launch_restoai": "TRY RESTOIA",
-    "launch_owleye": "TEST RADAR",
     "launch_default": "LAUNCH LIVE APP",
     "launch_sevre": "TRY SEVRÉ",
     "launch_sublabel": "PRODUCTION · DIRECT",

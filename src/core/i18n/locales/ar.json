@@ -405,6 +405,10 @@
     "client_domain": "العميل / النطاق",
     "dev_summary": "ملخص التطوير",
     "key_features": "المزايا الرئيسية",
+    "movil_casos": "حالات في الإنتاج ({{count}})",
+    "movil_titulo": "أنظمة حقيقية تعمل مباشرة",
+    "movil_quiero_algo_asi": "أريد شيئاً كهذا",
+    "movil_whatsapp": "مرحباً إكسيكييل! أعجبتني خدمة {{title}} وأريد شيئاً مشابهاً لعملي.",
     "close": "إغلاق",
     "items": {
       "restoai": {
@@ -478,16 +482,6 @@
         "metric_1_label": "النوع",
         "metric_1_value": "أداة OCR/ذكاء اصطناعي"
       },
-      "owleye": {
-        "statusLabel": "قيد الإنتاج",
-        "categoryLabel": "SaaS وسحابة",
-        "title": "OwlEyeEngine — الأمن السيبراني والدفاع النشط",
-        "description": "منصة أمن سيبراني للمراقبة الفورية مع تقييم التهديدات واستجابة نشطة عبر WebSocket.",
-        "metric_0_label": "التقنية",
-        "metric_0_value": "Python + FastAPI",
-        "metric_1_label": "النوع",
-        "metric_1_value": "أمن سيبراني / EDR"
-      },
       "fixi": {
         "statusLabel": "قيد الإنتاج",
         "categoryLabel": "سوق خدمات",
@@ -539,6 +533,39 @@
         "metric_0_value": "$0/شهر Edge",
         "metric_1_label": "التذاكر",
         "metric_1_value": "QR HMAC-256"
+      },
+      "tuprofeonline": {
+        "statusLabel": "متاح في الإنتاج",
+        "categoryLabel": "تكنولوجيا التعليم والدروس المباشرة",
+        "client": "TuProfeOnline · EduStream",
+        "title": "TuProfeOnline — دروس مباشرة وحرم جامعي افتراضي",
+        "description": "منصة تعليمية للدروس المباشرة بتصميم تحريري عالي التباين: جدول تفاعلي من 18 جلسة مع كشف تلقائي لتعارض المواعيد، دليل 10 مدرسين، كتالوج دورات، فصول افتراضية بأسلوب Google Meet، بطاقات SM-2، خطط وبطاقة طالب رقمية قابلة للتعديل.",
+        "metric_0_label": "الحرم",
+        "metric_0_value": "18 جلسة",
+        "metric_1_label": "الدراسة",
+        "metric_1_value": "SM-2 + مباشر",
+        "highlight_0": "جدول تفاعلي بغرفتين و4 مجالات دراسية مع كشف تلقائي لتعارض المواعيد",
+        "highlight_1": "كتالوج دورات وملفات 10 معلمين مع تتبع تقدم خالٍ من التكرار",
+        "highlight_2": "عرض فصل افتراضي بأسلوب Google Meet: ميكروفون، كاميرا، ترجمة فورية، رفع اليد ودردشة مباشرة",
+        "highlight_3": "نظام بطاقات ذاكرة بخوارزمية التكرار المتباعد SM-2 (جديدة / مراجعة / متقنة)",
+        "highlight_4": "تحكم بالوصول حسب الدور (طالب، معلم، مدير) بأقل الصلاحيات المطلوبة",
+        "highlight_5": "بطاقة رقمية قابلة للتخصيص على Canvas مع تنزيل مباشر ولوحة أكاديمية متوافقة مع WCAG AA/AAA"
+      },
+      "owleye-v5": {
+        "statusLabel": "متاح في الإنتاج",
+        "categoryLabel": "أمن EDR والامتثال",
+        "client": "OwlEyeEngine · Linux EDR",
+        "title": "OwlEyeEngine v5.0 — لوحة تحريرية لأمن Linux",
+        "description": "مستكشف تفاعلي لبنية OwlEyeEngine v5.0: 10 رسوم SVG حول وكيل C11 بحجم 34 كيلوبايت، مجسات eBPF، 8 ضوابط CIS/OWL، مصفوفة MITRE ATT&CK و24 مسار FastAPI، مع 7 سمات معتمدة وفق WCAG 2.2 AA على Cloudflare Workers.",
+        "metric_0_label": "الرسوم",
+        "metric_0_value": "10 SVG",
+        "metric_1_label": "المسارات",
+        "metric_1_value": "24 FastAPI",
+        "highlight_0": "10 تصورات SVG تفاعلية: مصفوفة الأنظمة الفرعية، مقارنة اللغات، تدقيق CIS/OWL، خط زمني للالتزامات، أعمدة، خريطة حرارية، وافل، ليكرت، تشتت وأشرطة المسارات",
+        "highlight_1": "بيانات فعلية من المستودع: 100 ملف، 74 التزاماً، 9 لغات، 340.8 كيلوبايت من الكود و24 نقطة نهاية FastAPI مع أوامر curl جاهزة للنسخ",
+        "highlight_2": "8 ضوابط CIS/OWL قابلة للتدقيق ومصفوفة MITRE ATT&CK مع تلميحات وتنقل بلوحة المفاتيح ولوحة اختصارات",
+        "highlight_3": "7 سمات تحريرية معتمدة وفق WCAG 2.2 AA (34 زوجاً لونياً لكل سمة) مع حفظ محلي",
+        "highlight_4": "مزامنة اختيارية مع واجهة GitHub API ولقطة مدمجة كبديل؛ تُخدم عبر Cloudflare Workers مع ترويسات أمان صارمة"
       }
     },
     "real_production": "إنتاج حقيقي",
@@ -547,7 +574,6 @@
     "launch_padel": "جرّب نظام البادل مباشرة",
     "launch_celstore": "جرّب المتجر ثلاثي الأبعاد",
     "launch_restoai": "جرّب RESTOIA",
-    "launch_owleye": "اختبر الرادار",
     "launch_default": "تشغيل التطبيق مباشرة",
     "launch_sevre": "جرّب سيفر",
     "launch_sublabel": "إنتاج · مباشر",

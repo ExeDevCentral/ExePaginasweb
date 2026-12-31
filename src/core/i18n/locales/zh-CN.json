@@ -550,6 +550,17 @@
         "metric_0_value": "18 节课程",
         "metric_1_label": "学习",
         "metric_1_value": "SM-2 + 直播"
+      },
+      "owleye-v5": {
+        "statusLabel": "已上线生产",
+        "categoryLabel": "EDR 安全与合规",
+        "client": "OwlEyeEngine · Linux EDR",
+        "title": "OwlEyeEngine v5.0 — Linux Kernel EDR & CIS Compliance",
+        "description": "面向 Linux 机群的运行时安全平台：34 KB 无依赖原生 C11 代理、eBPF CO-RE 内核探针、CIS Linux Benchmark 加固审计、具备关联分析与 nftables 主动缓解的 NIDS 引擎，以及运行在 Cloudflare Workers 上的实时 SOC 控制台。",
+        "metric_0_label": "代理",
+        "metric_0_value": "34 KB C11",
+        "metric_1_label": "内核",
+        "metric_1_value": "eBPF + CIS"
       }
     },
     "real_production": "真实生产",

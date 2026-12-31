@@ -550,6 +550,17 @@
         "metric_0_value": "18 sessões",
         "metric_1_label": "Estudo",
         "metric_1_value": "SM-2 + Live"
+      },
+      "owleye-v5": {
+        "statusLabel": "EM PRODUÇÃO",
+        "categoryLabel": "Segurança EDR & Compliance",
+        "client": "OwlEyeEngine · Linux EDR",
+        "title": "OwlEyeEngine v5.0 — Linux Kernel EDR & CIS Compliance",
+        "description": "Segurança em tempo de execução para frotas Linux: agente nativo C11 de 34 KB sem dependências, sondas eBPF CO-RE, auditoria de hardening CIS Linux Benchmark, motor NIDS com correlação e mitigação ativa via nftables, com console SOC ao vivo em Cloudflare Workers.",
+        "metric_0_label": "Agente",
+        "metric_0_value": "34 KB C11",
+        "metric_1_label": "Kernel",
+        "metric_1_value": "eBPF + CIS"
       }
     },
     "real_production": "produção real",

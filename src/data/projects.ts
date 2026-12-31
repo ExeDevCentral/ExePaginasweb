@@ -356,7 +356,7 @@ export const INITIAL_PROJECTS: Project[] = [
       { label: 'Estilos', value: '3 Temas 60-30-10' },
     ],
     highlights: [
-      'Dashboard deportivo con 3 temas 60-30-10 (Pistacho, Wimbledon y Megathlon) y controles a medida',
+      'Dashboard deportivo con 3 temas 60-30-10 (Pistacho, Tenis Wimbledon y Full Sport Megathlon) y controles a medida',
       'Calendario visual multi-espacio con anti doble-reserva (GiST EXCLUDE)',
       'Pagos confirmados solo por webhook Mercado Pago (idempotentes)',
       'CRM completo: ficha de cliente, historial, gasto total y preferencias',

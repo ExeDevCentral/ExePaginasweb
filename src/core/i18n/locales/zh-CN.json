@@ -420,7 +420,10 @@
         "metric_0_value": "POS + KDS",
         "metric_1_label": "审计追踪",
         "metric_1_value": "SHA-256",
-        "client": "RESTOia · 精密餐饮管理"
+        "client": "RESTOia · 精密餐饮管理",
+        "demo_summary": "大厅 POS、实时厨房 KDS、FEFO 库存、ARCA Z 结账与 SHA-256 审计。",
+        "demo_metric_0": "POS + KDS",
+        "demo_metric_1": "Motor KOBE"
       },
       "chispa32": {
         "statusLabel": "已上线",
@@ -460,7 +463,10 @@
         "metric_0_label": "技术栈",
         "metric_0_value": "Next.js + 3D",
         "metric_1_label": "支付",
-        "metric_1_value": "MercadoPago"
+        "metric_1_value": "MercadoPago",
+        "demo_summary": "Three.js 交互式目录、原子库存与零佣金收款。",
+        "demo_metric_0": "3D 查看器",
+        "demo_metric_1": "0% 佣金"
       },
       "coleccion-patrimonial": {
         "statusLabel": "已上线",
@@ -496,11 +502,20 @@
         "statusLabel": "已上线",
         "categoryLabel": "预约与场馆管理",
         "title": "SportManager / PlayHub — 体育场馆 SaaS 管理系统",
-        "description": "面向体育场馆的完整 SaaS 平台：多场地可视化预约、支付回调、CRM、Excel 导入、3 套 60-30-10 运动仪表盘主题（Pistacho、Wimbledon、Megathlon）及多租户架构。",
+        "description": "面向体育场馆的完整 SaaS 平台：多场地可视化预约、支付回调、CRM、Excel 导入、3 套 60-30-10 运动仪表盘主题（Pistacho、Tenis Wimbledon 和 Full Sport Megathlon）及多租户架构。",
         "metric_0_label": "技术栈",
         "metric_0_value": "Next.js + Supabase",
         "metric_1_label": "主题",
-        "metric_1_value": "3 套 60-30-10"
+        "metric_1_value": "3 套 60-30-10",
+        "demo_summary": "24/7 场地预约、Mercado Pago 定金与 3 套 60-30-10 运动仪表盘主题（Pistacho、Tenis Wimbledon 和 Full Sport Megathlon）。",
+        "demo_metric_0": "3 套 60-30-10 主题",
+        "demo_metric_1": "Multi-Tenant",
+        "highlight_0": "含 3 套 60-30-10 主题（Pistacho、Tenis Wimbledon 和 Full Sport Megathlon）与定制控件的运动仪表盘",
+        "tag_0": "Next.js 16",
+        "tag_1": "Supabase",
+        "tag_2": "Mercado Pago",
+        "tag_3": "60-30-10 主题",
+        "tag_4": "Multi-Tenant"
       },
       "pelu-rosario": {
         "statusLabel": "已上线",

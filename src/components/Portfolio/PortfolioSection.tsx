@@ -290,12 +290,12 @@ export const PortfolioSection: React.FC<{ featuredOnly?: boolean }> = ({
 
                         {/* Tags tecnológicos */}
                         <div className="flex flex-wrap gap-1.5 min-h-6">
-                          {project.tags.map((tTag) => (
+                          {project.tags.map((tTag, tIdx) => (
                             <span
                               key={tTag}
                               className="px-2 py-0.5 rounded-md bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-[10px] font-mono font-medium text-slate-600 dark:text-slate-300"
                             >
-                              {tTag}
+                              {portfolioItemText(t, project.id, `tag_${tIdx}`, tTag)}
                             </span>
                           ))}
                         </div>

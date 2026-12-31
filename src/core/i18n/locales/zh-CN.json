@@ -555,12 +555,12 @@
         "statusLabel": "已上线生产",
         "categoryLabel": "EDR 安全与合规",
         "client": "OwlEyeEngine · Linux EDR",
-        "title": "OwlEyeEngine v5.0 — Linux Kernel EDR & CIS Compliance",
-        "description": "面向 Linux 机群的运行时安全平台：34 KB 无依赖原生 C11 代理、eBPF CO-RE 内核探针、CIS Linux Benchmark 加固审计、具备关联分析与 nftables 主动缓解的 NIDS 引擎，以及运行在 Cloudflare Workers 上的实时 SOC 控制台。",
-        "metric_0_label": "代理",
-        "metric_0_value": "34 KB C11",
-        "metric_1_label": "内核",
-        "metric_1_value": "eBPF + CIS"
+        "title": "OwlEyeEngine v5.0 — Linux 安全编辑式面板",
+        "description": "OwlEyeEngine v5.0 架构交互式浏览器：通过 10 个 SVG 图表呈现 34 KB C11 代理、eBPF 探针、8 项 CIS/OWL 控制、MITRE ATT&CK 矩阵与 24 条 FastAPI 路由，含 7 套通过 WCAG 2.2 AA 验证的主题，部署于 Cloudflare Workers。",
+        "metric_0_label": "图表",
+        "metric_0_value": "10 SVG",
+        "metric_1_label": "路由",
+        "metric_1_value": "24 FastAPI"
       }
     },
     "real_production": "真实生产",

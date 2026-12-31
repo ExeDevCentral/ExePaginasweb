@@ -555,12 +555,12 @@
         "statusLabel": "متاح في الإنتاج",
         "categoryLabel": "أمن EDR والامتثال",
         "client": "OwlEyeEngine · Linux EDR",
-        "title": "OwlEyeEngine v5.0 — Linux Kernel EDR & CIS Compliance",
-        "description": "أمن وقت التشغيل لأساطيل Linux: وكيل C11 أصلي بحجم 34 كيلوبايت دون تبعيات، مجسات eBPF CO-RE، تدقيق تحصين CIS Linux Benchmark، محرك NIDS مع الربط والتخفيف النشط عبر nftables، مع وحدة SOC مباشرة على Cloudflare Workers.",
-        "metric_0_label": "الوكيل",
-        "metric_0_value": "34 KB C11",
-        "metric_1_label": "النواة",
-        "metric_1_value": "eBPF + CIS"
+        "title": "OwlEyeEngine v5.0 — لوحة تحريرية لأمن Linux",
+        "description": "مستكشف تفاعلي لبنية OwlEyeEngine v5.0: 10 رسوم SVG حول وكيل C11 بحجم 34 كيلوبايت، مجسات eBPF، 8 ضوابط CIS/OWL، مصفوفة MITRE ATT&CK و24 مسار FastAPI، مع 7 سمات معتمدة وفق WCAG 2.2 AA على Cloudflare Workers.",
+        "metric_0_label": "الرسوم",
+        "metric_0_value": "10 SVG",
+        "metric_1_label": "المسارات",
+        "metric_1_value": "24 FastAPI"
       }
     },
     "real_production": "إنتاج حقيقي",

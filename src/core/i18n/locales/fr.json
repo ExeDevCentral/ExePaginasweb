@@ -555,12 +555,12 @@
         "statusLabel": "EN PRODUCTION",
         "categoryLabel": "Sécurité EDR & Conformité",
         "client": "OwlEyeEngine · Linux EDR",
-        "title": "OwlEyeEngine v5.0 — Linux Kernel EDR & CIS Compliance",
-        "description": "Sécurité d'exécution pour parcs Linux : agent natif C11 de 34 Ko sans dépendance, sondes eBPF CO-RE, audit de durcissement CIS Linux Benchmark, moteur NIDS avec corrélation et mitigation active via nftables, avec console SOC en direct sur Cloudflare Workers.",
-        "metric_0_label": "Agent",
-        "metric_0_value": "34 Ko C11",
-        "metric_1_label": "Noyau",
-        "metric_1_value": "eBPF + CIS"
+        "title": "OwlEyeEngine v5.0 — Tableau de Bord Éditorial Linux",
+        "description": "Explorateur interactif de l'architecture OwlEyeEngine v5.0 : 10 graphiques SVG sur l'agent C11 de 34 Ko, sondes eBPF, 8 contrôles CIS/OWL, matrice MITRE ATT&CK et 24 routes FastAPI, avec 7 thèmes vérifiés WCAG 2.2 AA sur Cloudflare Workers.",
+        "metric_0_label": "Graphiques",
+        "metric_0_value": "10 SVG",
+        "metric_1_label": "Routes",
+        "metric_1_value": "24 FastAPI"
       }
     },
     "real_production": "production réelle",

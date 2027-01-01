@@ -3,6 +3,10 @@
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
 ALTER TABLE public.reservations
+  ADD COLUMN IF NOT EXISTS inicio_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS fin_at TIMESTAMPTZ;
+
+ALTER TABLE public.reservations
   ADD CONSTRAINT reservations_employee_time_no_overlap
   EXCLUDE USING gist (
     employee_id WITH =,
